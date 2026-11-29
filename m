@@ -1,61 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795878021;
-	b=31V0Z5hKb79ONoqdZuEKJHAlAwhxe6f4nrW9+Et8nNOx5NfIJTEW/mOxKfEZO93NEbac
-	 lBoHpBlzHWOqCVN3zKk0gfjoQc2HCpxe4OtmUkQ8NvA/mGgJAjBX4mEJQRlq25Llcfda6
-	 wVuiLkJAASAsbYTDwP7xTgzvTnQ2amXXv11me6Vg3137z0L/zyX/LnfGCU16LLAMfKiw1
-	 00uxv/8k7Qw2hHX+h9L4OgH/foBnX1RVUYwnqhFs0jHgU+J92ejARUCwXRlK3ZVkar+l4
-	 64bMQy48zjTR9b/h7XKlv/aNF5EzBLGOSFzUazNvuWIJleq+rQbqkmwMjDZyTo8YeGw==
+	t=1795939304;
+	b=vi6CfaPsmdZVDRqHBsBJZtWU1uXH1JM/OTc+Odf0aUnPl1ERcsi3Ylfu2zuUbuSLPjwF
+	 XKzn8acctUQJ48GZLt4ROQz2ALYVoXBrNnB5biMeE/Q1e49QxmuPpZ9sg6s56BTy76cA5
+	 FYKFpYqIgPE8/l5YyETaA+lBD0GQQNIadnxn9r8rR+Ci/MW7FyE4FxrjCATRE7ZvpV22x
+	 6TBKTFoEutqFJP5VcLKnBYdx4I0QOpiUXOX13OrC6BoFBSn7sUXHcvlW3Kt32eeh1KD8F
+	 9aliEAGrwmz30rdrk8lixwMpgAnHjOFSGShMojwL7w56ExXLJDvR9QVpFpyjBbeMIGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878021;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Rspamd-Queue-Id;
-	bh=iwJ2iNowiHeIyJMDUz4HB42+qE+NikCxYbeX04mfSWo=;
-	b=vKxH0JWHxXjIxxLqHBAasp80nEZ5/9SuSqKYreIIQtrX3fpdRRq83BS3CUnuNezvWNHO
-	 EH53vn2cPesZwkt2oe67ueYPXgwQlV43P+XUTggcr/G8KZmiAnHfjX1YqzHqynnEnOrqU
-	 yqoWmiGDRaxVrqiivmN/Bw5zw9KEM1V38XNVcnQi51W2D+oxG7QzfeluiMQ6TPk66xFac
-	 gD8W5cP1zIC8rU4iRgNQuxs6a1ljBfivTMstBTDD4tujtRass6AZxqcyCbkLas1a6cT0P
-	 FH0gMhWEoB+U3RvOAqcAxeRGr4N8lFaJbSkp029viooPF9PE0WpThTVnALqkis6mPOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795939304;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=OCL2T3vW37ERH1KgwXp70I0Mwn9X4RVZVmhjWiMwW2M=;
+	b=PeUtcNMkU+rzGatVK5cJU7Kn7AcYOA9CsQaxtfno+8yuQvmsFD6W99mS2fs+swFpI8Co
+	 bIT++eNCUtn/UvWtjLTgoF+HaRj/OoOBnHRqlsIvjbFWZH/BuBKijek3ITYZfD2kBAxnz
+	 L4IQ8XkdqRBLujQWpGigfiDSlpcrMxD3qhE/0oj74SvjFET+NaOdM43exZtUxusNVRVv4
+	 GzPtCJJUufZDf7bDU2dQKLeUFuap21RR+gHn5QTjOlcvjnV7rgxEvWbLtCHlBLwhkH/Py
+	 0tIQLxLI5M4L03tLKsxXzzYqAZSlZF4F45Vu7w7E1LaY5HiI3T1pXlgqMM4vAc/mItA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=timmermann.space;
-	spf=pass smtp.mailfrom=timmermann.space;
-	dkim=pass header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=Okqn4bo2;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6ah0Igo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC76B606A31F;
-	Sat, 28 Nov 2026 15:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC76B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timmermann.space
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timmermann.space
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC109606A31C;
+	Sun, 29 Nov 2026 08:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=Okqn4bo2
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jcD3k44LVzMm1N;
-	Sat, 28 Nov 2026 16:00:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timmermann.space;
-	s=MBO0001; t=1795878018;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=iwJ2iNowiHeIyJMDUz4HB42+qE+NikCxYbeX04mfSWo=;
-	b=Okqn4bo2RBpL0XXjCxFI/doT/Kp7sfr0KRlqBrv2ayiC+rO3p80NiATL3Y8ftuZZMHk9KL
-	lh1/RDxZc3FRhkkrZH/07wPcp7cXmR6YdZBjuyl9sqjBnDcLShDMXRlgrEVLZNLQ0T7oH4
-	TCgUbE+giBcEH86YIpNL/42Hob7Ajwu6V36F2/KYV7A4RIeFn6USBzt8KtMVd9HusjEpo7
-	SrqV/uAXhr4KHUlo5sMjL6eAu4E2zNwq5mt7wzIrC4+hR8DU+ZfetEyTNewa33j+EFNLP9
-	y3D0IQljOijGUQUMGignZflJQDVWaNNNZEaZbc5+BDmn73RbMEHZrdbM5aGZ7Q==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of foss@timmermann.space designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=foss@timmermann.space
-From: Lukas Timmermann <foss@timmermann.space>
-Date: Sat, 28 Nov 2026 16:00:14 +0100
-Subject: [PATCH] clk: samsung: exynos5250: Ignore trustzone clocks
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6ah0Igo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486FB1F00896;
+	Sun, 29 Nov 2026 08:01:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795939303;
+	bh=OCL2T3vW37ERH1KgwXp70I0Mwn9X4RVZVmhjWiMwW2M=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=D6ah0IgoqWSuR8VA+EM60a71P3E37MZAc+62FWvDvTfAzLFWepWA1/ZWGyU6kwzUo
+	 0FV9GkE+DZL4j6De3z7hAPn1PbJ898N0KCrlRKOgvuVyDw2Cv9ljoWEPwP9+h3rFh9
+	 oMeSmMwuuoY9of6Rww9ajAHOlGr3pQtSGL28q6Sg46uU3u/w+i+HzDdXS3DvF2eJbR
+	 6HxJXD3HgJX9lQz3dTdDyLg4mcFL0kJk98xwP14MDkB2qyvCMSLiE81X6O7cb7Vcp+
+	 BEmV/d09Q+uyM/U8vGwn46oEwojbIbtSi5gUoD6FUhPit5IFR0s6Yh5Gsc0juud5sW
+	 kcAQNQjVodmuQ==
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -66,83 +50,70 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-exynos5250-clk-tzpc-fix-v1-1-fb0d9ba7b2fa@timmermann.space>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwrCQBCE4auEXtuQaRkjXkVcJJNSW2USphPJg
- 9zdUZdfQf0rGZLC6FSslPBW0y5muF1B4V7HG1jbbJJSDs7JkTHNsTMvvuTwevKw9IGvOnHjfVt
- XsgdQUX73CXn+lc+Xv21sHgjDN0fb9gFORFcgewAAAA==
-X-Change-ID: 20261128-exynos5250-clk-tzpc-fix-b55da723eee7
-To: Krzysztof Kozlowski <krzk@kernel.org>, 
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] pinctrl: samsung: keep bus clock enabled
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
  Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, 
  Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Lukas Timmermann <foss@timmermann.space>
-X-Mailer: b4 0.15.2
-X-Rspamd-Queue-Id: 4jcD3k44LVzMm1N
+ Alim Akhtar <alim.akhtar@samsung.com>, Linus Walleij <linusw@kernel.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ stable@vger.kernel.org
+In-Reply-To: <20261123-samsung-pinctrl-busclk-v1-1-6732c10a7f48@linaro.org>
+References: <20261123-samsung-pinctrl-busclk-v1-1-6732c10a7f48@linaro.org>
+Date: Sun, 29 Nov 2026 09:01:39 +0100
+Message-Id: <179593929932.20644.11152172716314554034.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Add flags to keep the trustzone related clocks enabled on exynos5250
-devices during suspend. This fixes a crash for manta boards when trying
-to suspend to ram.
+On 2026-11-23 15:59 +0000, André Draszik wrote:
+> With CONFIG_PROVE_RAW_LOCK_NESTING=y, lockdep reports:
+> 
+>     [ BUG: Invalid wait context ]
+>     irq/130-1-0025/196 is trying to lock:
+>     (enable_lock){....}-{3:3}, at: clk_enable_lock+0x68/0x110
+>     other info that might help us debug this:
+>     context-{5:5}
+>     locks held by irq/130-1-0025/196: 1, on CPU#0:
+>      #0: (&irq_desc_lock_class){-.-.}-{2:2}, at: irq_finalize_oneshot
+>     Call trace:
+>      _raw_spin_lock_irqsave+0x60/0x98
+>      clk_enable_lock+0x68/0x110
+>      clk_disable+0x34/0x68
+>      exynos_irq_unmask+0xd8/0x1c0
+>      unmask_threaded_irq+0x58/0x80
+>      irq_finalize_oneshot.part.0+0x98/0x108
+>      irq_thread_fn+0x68/0xc0
+>      irq_thread+0xd0/0x1e0
+>      kthread+0x118/0x138
+>      ret_from_fork+0x10/0x20
+> 
+> The driver enables the optional bus clock ("pclk") around each register
+> access using clk_enable() and clk_disable(). Both acquire the clock
+> framework's enable_lock, which is a spinlock_t. On PREEMPT_RT,
+> spinlock_t turns into a sleeping lock and must not be acquired in hard
+> interrupt context or while holding a raw_spinlock_t. Most register
+> accesses happen in such contexts:
 
-This fix is based on the exynos5433 clock driver.
+This does not apply on my pinctrl-next, probably because concurrent
+work through treewide change for devm. Please rebase and resend.
 
-Signed-off-by: Lukas Timmermann <foss@timmermann.space>
----
- drivers/clk/samsung/clk-exynos5250.c | 30 ++++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/clk/samsung/clk-exynos5250.c b/drivers/clk/samsung/clk-exynos5250.c
-index 802300c945a9..3bf0876bbb2d 100644
---- a/drivers/clk/samsung/clk-exynos5250.c
-+++ b/drivers/clk/samsung/clk-exynos5250.c
-@@ -614,16 +614,26 @@ static const struct samsung_gate_clock exynos5250_gate_clks[] __initconst = {
- 			GATE_IP_PERIS, 4, CLK_IGNORE_UNUSED, 0),
- 	GATE(CLK_CMU_MEM, "cmu_mem", "div_aclk66",
- 			GATE_IP_PERIS, 5, CLK_IGNORE_UNUSED, 0),
--	GATE(CLK_TZPC0, "tzpc0", "div_aclk66", GATE_IP_PERIS, 6, 0, 0),
--	GATE(CLK_TZPC1, "tzpc1", "div_aclk66", GATE_IP_PERIS, 7, 0, 0),
--	GATE(CLK_TZPC2, "tzpc2", "div_aclk66", GATE_IP_PERIS, 8, 0, 0),
--	GATE(CLK_TZPC3, "tzpc3", "div_aclk66", GATE_IP_PERIS, 9, 0, 0),
--	GATE(CLK_TZPC4, "tzpc4", "div_aclk66", GATE_IP_PERIS, 10, 0, 0),
--	GATE(CLK_TZPC5, "tzpc5", "div_aclk66", GATE_IP_PERIS, 11, 0, 0),
--	GATE(CLK_TZPC6, "tzpc6", "div_aclk66", GATE_IP_PERIS, 12, 0, 0),
--	GATE(CLK_TZPC7, "tzpc7", "div_aclk66", GATE_IP_PERIS, 13, 0, 0),
--	GATE(CLK_TZPC8, "tzpc8", "div_aclk66", GATE_IP_PERIS, 14, 0, 0),
--	GATE(CLK_TZPC9, "tzpc9", "div_aclk66", GATE_IP_PERIS, 15, 0, 0),
-+	GATE(CLK_TZPC0, "tzpc0", "div_aclk66", GATE_IP_PERIS, 6,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC1, "tzpc1", "div_aclk66", GATE_IP_PERIS, 7,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC2, "tzpc2", "div_aclk66", GATE_IP_PERIS, 8,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC3, "tzpc3", "div_aclk66", GATE_IP_PERIS, 9,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC4, "tzpc4", "div_aclk66", GATE_IP_PERIS, 10,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC5, "tzpc5", "div_aclk66", GATE_IP_PERIS, 11,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC6, "tzpc6", "div_aclk66", GATE_IP_PERIS, 12,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC7, "tzpc7", "div_aclk66", GATE_IP_PERIS, 13,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC8, "tzpc8", "div_aclk66", GATE_IP_PERIS, 14,
-+			CLK_IGNORE_UNUSED, 0),
-+	GATE(CLK_TZPC9, "tzpc9", "div_aclk66", GATE_IP_PERIS, 15,
-+			CLK_IGNORE_UNUSED, 0),
- 	GATE(CLK_HDMI_CEC, "hdmi_cec", "div_aclk66", GATE_IP_PERIS, 16, 0, 0),
- 	GATE(CLK_MCT, "mct", "div_aclk66", GATE_IP_PERIS, 18, 0, 0),
- 	GATE(CLK_WDT, "wdt", "div_aclk66", GATE_IP_PERIS, 19, 0, 0),
-
----
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-change-id: 20261128-exynos5250-clk-tzpc-fix-b55da723eee7
+> 
+> * The IRQ core invokes the irq_chip callbacks .irq_mask(),
+>   .irq_unmask(), .irq_ack() and .irq_set_type() with the raw_spinlock_t
+>   irq_desc::lock held.
+> * exynos_irq_demux_eint16_31() is a chained interrupt handler and runs
+>   in hard interrupt context.
+> * The gpio_chip callbacks don't sleep, so GPIO consumers may call them
+>   in hard interrupt context or with a raw_spinlock_t held.
 
 Best regards,
---  
-Lukas Timmermann <foss@timmermann.space>
+Krzysztof
 
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
