@@ -1,105 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032639;
-	b=HMXHdhMj4RPr7hdtXiKD3ZMHu1Dkulb4zTu1WiNZ7eOqqDyYvAEh+jYqDk5H2ixPrsYx
-	 ea+YAFESMCHyWXHCVv0XxIv5/hFN+elqjm++L5w7EMRXJk8SkNaAufPKLlBrdH+nsjp/L
-	 V/feHst7Lg6lYr6fFEnpsiQuBk4bFCUePlSJLQjAxRTThr54x2ozZF32U6o7MAosGT9Ey
-	 4Q3kO8yG2p0KXfwwcrs2IJzZNJHe/MLbcyLgNivhzeuqI45faxqUQ+olXO+knUrDRylha
-	 75aW3mXt2zF2GbnongiOyK0OLxp43aUh//ykW/1aPHDXoVR46pXe6a/FjhxzEm1ovHQ==
+	t=1796039354;
+	b=h46DX6CqMy5yYuBR/rCkxc+pYEzxsviih3VQmSSqS9QeuGifj2FRENmX3Piey5Lw4mTx
+	 QuAUxMcsD7Pm0dP7R1u7Jtb/o9weOpRJwqbkxq5eP1nobJi4OhHvEfzohMVYUUJFsLEhr
+	 uvPMmbjP12rnrfX2tF0wOnRDjvAJoJh55uyt81Zy+DuiNCVAiuGCUMono//mG31KWmQqz
+	 fOeLVVWFQesirLNBN8dDH0Qgg9UzYlpm4TmtvqF6dUnUqqgJa2AJdxfcOqCyYYtVqm9P6
+	 B/TZo+PtyvRvmZ+4si9r2QoRh+/vlffMKrbC+1cgeRZfhb+kLVhMdmQ5l6DMVOeDCJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032639;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=iK60ocFjEAVHc6Rin0QYxQpkGro4UYmt60daqH/xH9k=;
-	b=VTHlLbDqOp/OXc91Amr+nnuwe3aBsCSSybh1P+iFJ/I8C5jDuISP4GR6qWc/U/+mqhE8
-	 ROZUVDlttEucDiB4LjMAI8MEGY3bMYsWYMojIDXEoLWhJ5LXjX/7PtQW4E5Gou6yc13Ni
-	 x2LGTn9PwITFDBwxYnBW2jHAb0BudkSf7kAZ+9gBZL0/pkENNry6BoUV2s+VDEESP2jOc
-	 WyyqdhaFxhwJb6kfZQNYBNO9o0OmbMwodPlWAC181jevB1UGzBY0ffg1W/GtwnMKv38aR
-	 VGHKjd1na2ZtvWzgDebDR1s4Avy0o+n2j9lCOh34xp61aJJmdXO/rtl+KudtEXji4DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039354;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rKbtopcZJcfWibw3RCuaCkroKrVVN0N2ymOKMgQk4Ns=;
+	b=2o5h6bdg4y9vHSyT5nDANAxjjJmetoQ/xHtsjrmTp5+NCS7mwQbZS1/YIBKey3/KQ/CE
+	 eem2weslgs+NhHV8bdH+s+FskDDUiaJHf/NPTKmahB56xIsYD7ZHGFONy7g36fXVvnIHh
+	 ujJkWzFceuy8/pwfR/+7kjSX2jckLHo6m6q3GRLKPgFWpvexFlGOUqkZL1AnqUQuoPGq/
+	 9KwxhhlSSTvVKbrUHydLcQ3fbNM/nFHc3knKDtGruvUO9QHi+4nKyLAxmaisaGMmOzCO7
+	 b7J5MjWhvnNtgkswORzPLcC3UQwpBb/FEriCUEEDcs7qKW92OliLHrJg51kkY2ukNEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FlvEDxRQ;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k+mQ2JGi;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958DA606A325
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 09:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 958DA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B866606A31C;
+	Mon, 30 Nov 2026 11:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B866606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FlvEDxRQ
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491971ac844so8904134f8f.2
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 01:57:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k+mQ2JGi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796032637; x=1796637437; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=iK60ocFjEAVHc6Rin0QYxQpkGro4UYmt60daqH/xH9k=;
-        b=FlvEDxRQvSnxStMmR90EdAFWTGggowORGm5tIGMwPaSm2ieHAJeHBWDx7zXEr8WCqn
-         3/VihOM9FOd2kv0/BVHD7IPtVTaZZkXNfYzjdOq3F1+ExyzRTy+ct8CyZPODbfE5WQtw
-         ae/sZY59qzfezO7vfXrOE4Bo1S4zcNUB1N8TZh3Vy3ThcyU3F3qsIqSaf+MiUoyvwtNj
-         W01WixuRQ9T6htOeRdV1ru59VCq/kpPqgFQeGXrbBmi8SCGhqPiO8QRYn7d47fZXdwv1
-         mWJH+q/HHMYZaZQqLwAYZfFbX8pb/8sajA3DlxYmMoK3yeRN9ndf0fNrAtzgDLxxVSiP
-         CcSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032637; x=1796637437;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iK60ocFjEAVHc6Rin0QYxQpkGro4UYmt60daqH/xH9k=;
-        b=nFwhULed0j6XL8Oq+7udZyUEoiRd7klGeITyf9xiIpKENA04TmwTuma+21mFBDywlp
-         b3/ADH/6MceNFUd3xiXX4+Bn1uetqNusxZMKWt5SzMiekvyfAxLgiu16/jb3WKXnS/aP
-         RdhDhB46s/uf94dwQUUFf2995GQdwJ+t+qt5xbX1BIW0/td3mDBdjHfij5HoO1txip7M
-         G5MVhiQpgrxiBs9kkRzRZZBFSbuaGeyk0NWSr0Y+hZcEHci5Oz44MAUojBQDYGtCVEu3
-         p2BJjYbiPjZitrf3EzQuTgQdxO5kvWFyrF61B+VCUKaJM2Dr9vn6FyH/vWLXZKwmYGLK
-         Ghrw==
-X-Forwarded-Encrypted: i=1; AL+hErFDJ5zkTYoCa5/0X5dGSui+FDTEJq5vIp/q2zI664+Dm2o8OoUgCbLbpiDrnNru/q6KCMTf3OUXS+qiEAgRzPBg3w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JL5Yhw81INzaHsuBjm7oajRloQFa2FlxJGuE8EKs3YLGTBt5v
-	uAJBAM3q8ycfjTPIgpYwJEGk6qH6Cb6RXjP6AMCzWLeuNEpqkObnuQsZHgs/T82ONWY=
-X-Gm-Gg: AZFdTZeQNQtgVy+v8Zi5UqXqKm1R6dgocn4kQQXoa5QcYHcOqBjJOf5XTHeK7q8X2aG
-	43ICwRw3BslJzOsljtSdJqK5axmJKRqqz1dWy9op04nrH2yXB3JhGdTjVHsFcvjiVhhkgZVBa1a
-	riTirsavZFbbcn/8CJijuSD0ngbE5sfA7SGPkfcDsUBVzu7pYibo5hYocMGQvVEnZgT+DmgVFfu
-	mXwqth63neYJ09OJjWlAJQdSSdey4ERa2shQIQyqYR23yMXM2svuAwE96UtMSh6fmz8nnCumWo8
-	fSv+/KOjUZWPwWUBhlqn02KiOaqjJD+MQ7sCY7jFCshlv2qlOeP2UV/MBIyPIo/Kj6NfEzNlEW1
-	S36l7cMOiE2I0pL7O5yAs7D9NBYV9pMwX80hRYx21JBF04cEHUjmzcMjemlE1ptheZ5KPTx5hiO
-	El+VCyxIy6M+H1mlp9vmpguqGpcqkkX5kssrBhBrnK+n0ZSRRzNydYpYs/J+TTHJBVyn91Q4qX/
-	M4KI5WGcZr7uyGj4aI88XZHNlqByTF4xvmxaNqknoz9z88SvsXdwPMyhhoA1SxZmV9XjGjbTsdg
-	OI8EfE3YiBSAt4vw/AhWX5VYNSxuT8SK8Lw=
-X-Received: by 2002:a05:600c:638f:b0:4aa:2339:a375 with SMTP id 5b1f17b1804b1-4bb8880607cmr628677485e9.13.1796032637155;
-        Mon, 30 Nov 2026 01:57:17 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm781540715e9.2.2026.11.30.01.57.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:57:16 -0800 (PST)
-Message-ID: <ff91db46fb6a98d3f600f1e7553d544416318554.camel@linaro.org>
-Subject: Re: [PATCH v2 2/7] Input: s6sy761 - split into core and I2C modules
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Lukas Timmermann <foss@timmermann.space>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Peter Griffin	 <peter.griffin@linaro.org>, Tudor Ambarus
- <tudor.ambarus@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, Dmitry Torokhov
- <dmitry.torokhov@gmail.com>
-Date: Mon, 30 Nov 2026 09:57:33 +0000
-In-Reply-To: <awz3XATT4k0l4T0Z@google.com>
-References: 
-	<20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
-	 <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
-	 <awz3XATT4k0l4T0Z@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796039353; x=1827575353;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=rKbtopcZJcfWibw3RCuaCkroKrVVN0N2ymOKMgQk4Ns=;
+  b=k+mQ2JGiSdUKxrp+Od2SgASZdMz/tDpT9eaNdPubjK0D7g8tSljCMR8T
+   s2mtm6HGdyp8Tb1R24lo2Q434jV0IlLrZZtCg4ATkrpSZsrZseA9pxS5m
+   FkWhFTtwayJQ7Vup3YS8EXzS1MQRfe2VK858l2TJ+kRwLN4AqQsZ+buFR
+   R3wVBKk8JutOi9f/LaBO1Z6+s1U3u/Rt7NpJoB7b6ClmaRapZQYSVcXAK
+   WG4mogvYdwqcteP1Dd72jSM+2+kQD44dWUUmvHlizpbP+SRAdX0LSXU1A
+   R1y5ALxzeLWmpStAAa3NGPS2hFdxYjZaZ7S+09gWffxvac3E9EzBWYa8n
+   A==;
+X-CSE-ConnectionGUID: Gs7KVjVMQ6C1euq8uETS7A==
+X-CSE-MsgGUID: XRGYExR3QVSMCKokiYFzFg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4756577"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4756577"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:49:12 -0800
+X-CSE-ConnectionGUID: jlx96aE1TASh/fX57yrgoA==
+X-CSE-MsgGUID: 86t5mIpKRWOGOQPAsV/XUw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12788305"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa004.jf.intel.com with ESMTP; 30 Nov 2026 03:49:05 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 5D77E98; Mon, 30 Nov 2026 12:49:04 +0100 (CET)
+Date: Mon, 30 Nov 2026 12:49:04 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Mika Westerberg <westeri@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Tony Lindgren <tony@atomide.com>, Vignesh R <vigneshr@ti.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Vladimir Zapolskiy <vz@mleia.com>,
+	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Linus Walleij <linusw@kernel.org>, linux-i2c@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	linux-omap@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, Peng Fan <peng.fan@nxp.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v2] i2c: Convert to subsys_platform_driver()
+Message-ID: <20261130114904.GJ953667@black.igk.intel.com>
+References: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -109,26 +107,35 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
 
-Hi Lukas,
+Hi,
 
-Thank you for your patch! Great to see others working on Pixel :-)
+On Mon, Nov 30, 2026 at 04:08:08PM +0800, Peng Fan wrote:
+> From: Peng Fan <peng.fan@nxp.com>
+> 
+> Replace the open-coded subsys_initcall()/module_exit() platform driver
+> registration with subsys_platform_driver().
+> 
+> No functional change.
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Reviewed-by: Vladimir Zapolskiy <vz@mleia.com> # I2C PNX
+> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+> ---
+> Changes in v2:
+> - Collects R-b
+> - Drop empty line, add back some comments, move subsys_platform_driver
+>   above "MODULE_X" macros for some drivers. (Wolfram Sang)
+> - Link to v1: https://lore.kernel.org/all/20261104113316.1634141-1-peng.fan@oss.nxp.com/
+> ---
+>  drivers/i2c/busses/i2c-at91-core.c          | 14 +-------------
+>  drivers/i2c/busses/i2c-davinci.c            | 13 +------------
+>  drivers/i2c/busses/i2c-designware-platdrv.c | 13 +------------
 
-On Sun, 2026-11-29 at 20:12 -0800, Dmitry Torokhov wrote:
-> Hi Lukas,
->=20
-> On Sat, Nov 28, 2026 at 02:51:29PM +0100, Lukas Timmermann wrote:
-> > =C2=A0struct s6sy761_data {
-> > -	struct i2c_client *client;
-> > +	struct device *dev;
-> > +	const struct s6sy761_bus_ops *bus_ops;
->=20
-> Would the driver benefit from using regmap instead of
-> hand-rolled transport accessors?
+For i2c-dw,
 
-For an example (there are others of course), commits 5338709089b7 680ef5791=
-5db
-did a similar split into transport and common code.
-
-Cheers,
-Andre'
+Acked-by: Mika Westerberg (Intel) <westeri@kernel.org>
