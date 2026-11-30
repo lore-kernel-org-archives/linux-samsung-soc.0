@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796004712;
-	b=VUXG/A9wYKoL9sBSKM2TuDJFaQD2ZjkyBR6Y67nLsbpjOSu8gmEZoq5rB0rsVuAZ/erI
-	 +exXuL7F9DzkDOLX7m47Z6M/O48oTNLOkDzfbLdUQE8Lydn5tnMB0iK5xRuNrmixKHyM4
-	 arLzNGHnaBk3cbGQlgdxyda1bzfta3ylFl40UVMDJYMc0I3H606Wk52Ue1G5dQMYUnJxg
-	 lLrYE6PUeXyblsbl/vWSBjv0mXEdrHNivLeCBi0LwCt/o8irxgWbyQ6LXk3piPQhSL5A2
-	 nmCNny/RSX+KF/6wkAfY+6j6NboraB7bzM9I3U51RvVlqf3d2LwH+lxHKw2J4BrA88A==
+	b=qeWHuyq+dv9aRhIYOZyDIzfg/HuP1a8J1/U1lVwU48iztTOWbQkdq48iyfuYD+xoplaJ
+	 yDgqc4Bc1DOojoEuHGf//PxBbPL2dTk1ECb+t8N0jUHwp7FXwoK/lBdjICE8ADGjSB0mM
+	 eu3+zwjZnen5RrDDcF0ZLxerYs1440iyBaYANggfm9Ssb6oGf38GGkfelIysf+T1JQxwI
+	 eh5sPg9CnbHeejeGLGK5RWCF1TOzwmqs5B8emz5sdTF5E4ZStHlRABRhNu5WXcnoroVsl
+	 sruB7z72gWrC95h/xc3CMGUNvbcnirNMU9TEk2gwAxrJtlcNz0CKKOhmFEb5DMbhnGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0MSw+lqQ8SSU7CpGg1CIEnIty6vFWW3xHFB7uHkPUEs=;
-	b=AdJgiD2ahc4MTO1e9pQ3Rt4ba0pMKkfA3IjfKw1k11q0AwSS86zUTzgZ22LCLXsVlY6f
-	 zovQQyqLbt7uf51oAzPOiXHdHd6vcwStg98BgwP2P34CWnsCMPLslktiw6FDOVeaexKDI
-	 2Q5dglqBSN9Y1X7wRSCQ80aGETxCjyh6eGwJo1UM2H0xd2FqeC5Cjkh5s1Ox+35yvAsu7
-	 B5iAWGR9IS1R/dbShXaJCrgh14YQrUt6v1oe3JlfqfpbWXGmu9YA46ZZExv4Nqy3g9dSM
-	 pwjiQzSMPCttsmPW+KxCH/n8vo4AGuDHDV7I8DMpd54lIwl4Fo2bmv0WKm9WmvJE56A==
+	bh=eSPDGHYpFNwdmQ36Eq9PfVBtuUCaUFES9HKKrHdBePk=;
+	b=PqYKHw4iWzCp/Gv+gGamRRX3yhD+4i2qahLqjk4ODKAOnFr34vxxErkDsoF9Pc1o0D6u
+	 vPRt54a2pOkGLUb4pFnA97YVQxmqTfzLZxmbAjRS9q1Qy9EISHJ+MEJ0ZQ83o90NitykF
+	 Wj6VuyOOlK6oyNLmGR5MwujVqIE2nbpOXgfyAAHbwWnLVnL+YhtBY6/kiKyx562AGSU+y
+	 q2AG/4pLyuNc7On5L6bjaXFuorhnxP6DhgIcTjZZXWPMa6wk8iiN0B112pzXx/VjzzVIV
+	 h/l5a+BlLsr1V8CzyLOJPIjWc17ZWLVsHnxrdvPL55ksBdYKC2JWU10yVZb6Rgiy78Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6SZcwno;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihuj4GJf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EEB606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E17606A329;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6SZcwno
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E111F00899;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihuj4GJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D1E1F0089B;
 	Mon, 30 Nov 2026 02:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796004711;
-	bh=0MSw+lqQ8SSU7CpGg1CIEnIty6vFWW3xHFB7uHkPUEs=;
+	s=k20260515; t=1796004712;
+	bh=eSPDGHYpFNwdmQ36Eq9PfVBtuUCaUFES9HKKrHdBePk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e6SZcwnop1eVezzwMPAdLp1wPrA9ocYPRFREa/9np8/AaadM9sFzIIDB6MkXSP7Do
-	 eYUN1TcasPZjKhOOkrf/T8yu/QiCi+G+Ic7XjHgvFdmFE15GUNDAO6B9J0IoKvc9BB
-	 RdIDaHXiAETH5O80ZXKBVV0flt6UfRtOhPrziJRkqQu2le5z9MN2CejpdozpcKppLE
-	 fMmBYv5HmoVKQh4xxfqH5VvVeanYhn1Y9yNGoQIOXYY4BjA7DuWDSkiHXr5hMnBUv4
-	 kmgx7lymj/RRN9rITlmRqoGhkahJOq8I2SzoINUZCYBc4TiMnJG40cIdA8G5hn48m6
-	 qZ/W5gtvKaXlg==
+	b=ihuj4GJfywn0n9Jg3+48tdxBPDuh6twY4gTc2HaAT/1yfuXfBb+t3jezMaO0AiDEw
+	 KlwaoMQc6+BO0VLiouF+EgABmLODbU/c9CGRnfwKICfyOhtWIKT5o81Ygfj+B5MhIz
+	 qcOIfPYvmOn83hNyfH9PqQJFo7PKJNb6lN0RCHdwMKmti2q0GzUpyoONOkvAH6dqdd
+	 KJk1O7Dl/kFytXOudajsnaojCfgOKqqt646YM85N6HyM76GbhKt5d8/wrhhfiP/c+n
+	 FQJ+3oJGaDtGxqhGRhGJpAHBVO0h1628BcUknFYSmm5ua6/c4A5ErIvJ2cJ/l7Bnmy
+	 3c5yhiVrPyGCQ==
 Date: Mon, 30 Nov 2026 03:11:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Alim Akhtar <alim.akhtar@samsung.com>
-Subject: Re: [PATCH] serial: samsung: Handle clock enable errors in noirq
- resume
-Message-ID: <20261130-dazzling-owl-of-chaos-2a5ca9@quoll>
-References: <179598034086.2.8243056622030752053.pattern-ext-118.18@gmail.com>
+Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>, linux-clk@vger.kernel.org, 
+	Stephen Boyd <sboyd@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org, 
+	Chanwoo Choi <cw00.choi@samsung.com>, Brian Masney <bmasney+clk@redhat.com>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Peter Griffin <peter.griffin@linaro.org>
+Subject: Re: [PATCH] clk: samsung: exynos-arm64: Propagate CMU resume clock
+ errors
+Message-ID: <20261130-little-succinct-herring-73c2dc@quoll>
+References: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -61,34 +62,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598034086.2.8243056622030752053.pattern-ext-118.18@gmail.com>
+In-Reply-To: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> On Exynos5433 TM2 and TM2e, the audio UART gets its controller clock
-> from the audio CMU. If the CMU is runtime-suspended and runtime PM is
-> still disabled during noirq resume, preparing the clock can fail with
-> -EACCES. The S3C6400 resume callback ignores the error, attempts to
-> write the interrupt mask without acquiring the controller clock, and
-> releases an unacquired clock reference. The clock framework warns
-> when the enable or prepare count is zero.
+> When runtime PM resumes a suspended Exynos5433 audio CMU, enabling
+> fout_aud_pll can return -ETIMEDOUT if the PLL fails to lock. The
+> resume callback ignores the error and can restore registers without
+> the required clock. It then reports success to runtime PM, allowing
+> a later suspend to release a clock reference that resume never acquired.
 > 
-> Return the clock error before writing the interrupt mask. If enabling
-> a present baud clock fails, release the controller clock before
-> returning the error. The PM core reports the error and continues
-> system resume.
+> Return the error from clk_prepare_enable() before enabling temporary
+> parent clocks or restoring registers. The clock framework rolls back
+> preparation if enable fails. On success, the callback keeps its clock
+> reference until suspend.
 > 
-> The drafting input was the source
-> review of the noirq clock failure. Verification included source
-> inspection of the clock paths, an ARM64 Exynos driver object build
-> with CONFIG_PM_SLEEP=y, checkpatch, and git diff --check. No runtime
-> or hardware reproduction was performed.
+> Verification included static
+> review of the clock and PM paths, ARM64 builds of the Exynos clock
+> objects with and without CONFIG_PM_SLEEP, and the kernel patch style
+> check. Runtime and hardware reproduction were not performed.
 > 
-> Fixes: a8a1781b8726 ("serial: samsung: enable clock before accessing interrupt mask resister")
+> Fixes: 523d3de41f02 ("clk: samsung: exynos5433: Add support for runtime PM")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/tty/serial/samsung_tty.c | 16 +++++++++++++---
->  1 file changed, 13 insertions(+), 3 deletions(-)
+>  drivers/clk/samsung/clk-exynos-arm64.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
