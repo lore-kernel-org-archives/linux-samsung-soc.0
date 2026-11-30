@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039595;
-	b=I8wdoZtuRoqYbkR48kJEc2bVf1czqmfhelgAtP6fhI9sy+fvKhirGEEjWnfCAAz08O68
-	 8CQNRx4HkErihOJeF/JVfbGBntRnRLRiQMVuntWuRZOBz2eV7v72zzIvkg5l5UmpN0459
-	 TS0u/BWouMFalVEEFzBmwqubeyUty7sXl1Q3rnenyNGNRfgAx4k+XZ9u8hJU6n5XBlb8q
-	 TnIyVUWFNgdkEi/Z8Hkq2cw8vaFWZWMJdseuCMXyj2rg2pH4ffptrFKKhhOndowem/0Ce
-	 /I0E3PtfmQSG/qqNxn65YztjK0B+QYVrj9od4l/e6S6RnxF6AeWLYKZMWNcil8ziQXQ==
+	t=1796039597;
+	b=aXU5WvfOxndcC1HO1IOiCxfg1jp0auUXoKCzjwjLPbsntPGVYJAj5IBVDqKRdwvsJ0i4
+	 YLkhh039tQKUvwp626Gb0M8ozBGC9v2E8UPQquXnpSQJJQO41mtp/q9Lff/ZizuRqsAEa
+	 1eqB44Yf5GAXfPbgo91rUa4BziQm5YVjO14LmP4ErjRFF5bKQ2O8OtGuwuR8v95Zf9fix
+	 PZci+5pUeBoDgWOFpy1n1sgRsvLZ70fQV9aGg1iisybOkl/mUd/2AtMWRgmTlnrk/qXkk
+	 vLMy8IGZ1to1UQVF5OG4LLSb1sbrSHEkVDXTJxzXujUQpia7Z4Y6Fj6UcQoX0oX3iFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039597;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=OoUZO8zs3TmxBfppHkvlHGN4tMeCNw0+lZ4xajfyM8o=;
-	b=kusc7Pk2uc7+eaY1L5n1b367jQZ1qpTrjKyyH+6SXLAlUxa9dHycFHBrVjC7sGNtzN13
-	 kR8vylWoUayi6ibai4mw7OtbhUY/6o4FD1X8ZSBcKzKRbJgOBtYj8eGdW6A/UwOaNasyd
-	 XTyDpfXefpTTqnv1BXIYyLEoWGdXl//I2jAU0a3PeOj7+4G/YJaWpyYQADm0PKsuXS+ql
-	 gUSPqGZgBeRV8iI/ENYACbhd5okzDvbfhfFf6tf2KveFIP040CqbnxbIxyhFD1tWghzKT
-	 xOh10nTkLPIlOla49bxDpgqpVuwtfPQz5yeTuO0bVgJzW8FBBT0pq0EU/jz9CoVY2/w==
+	bh=r1sgNTtOTxGFkviz2IS0gxx57sXQFZje7LJwFaRMU1A=;
+	b=1oKKd2APgnAtWXyOkOf4GTX9BtQHDjx1VGd0ak2e9GAXDTHB2lTRPgBJuqPpwjzTwLVf
+	 XpRonSWNy8/ewrTmt4VSDgvbhdZ9aUX4m3pz17ItlqyLkLH0D3l0130Dck7Va7HXzTlI+
+	 O0liOmnsvIdMhV+TMfMzVsWut/mjBqFx9nAS6/HH3Flo5DgYEIin+1+M/FzP+KwKykeI/
+	 0KRlLJtsAzBLJLNEijJ725mMOQGGt5A2/hY2i7CvugTLm3/qez7v5PzfIri128pSTe2xk
+	 rNYURcEzSXMWnBqu/WwPuII+HCWQ0KP/H/AHC+PKI+iPykJzFcCzqEZnZXiXc039CnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YkfyubVY;
-	arc=none smtp.remote-ip=210.79.60.235
-Received: from mail-m60235.netease.com (mail-m60235.netease.com [210.79.60.235])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="K/jMW97a";
+	arc=none smtp.remote-ip=103.209.128.86
+Received: from mail-m12886.netease.com (mail-m12886.netease.com [103.209.128.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBE560A6F56;
-	Mon, 30 Nov 2026 11:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DBE560A6F56
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECEC60A6F4B;
+	Mon, 30 Nov 2026 11:53:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ECEC60A6F4B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YkfyubVY
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=K/jMW97a
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e65;
-	Mon, 30 Nov 2026 19:53:04 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e63;
+	Mon, 30 Nov 2026 19:53:03 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -68,9 +68,9 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 17/20] drm/bridge: analogix_dp: Manage pm runtime and IRQ for native HPD pin detection
-Date: Mon, 30 Nov 2026 19:51:49 +0800
-Message-Id: <20261130115152.1797928-18-damon.ding@rock-chips.com>
+Subject: [PATCH v8 16/20] drm/bridge: analogix_dp: Move IRQ enable/disable to bind/unbind
+Date: Mon, 30 Nov 2026 19:51:48 +0800
+Message-Id: <20261130115152.1797928-17-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
@@ -84,148 +84,150 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4d2b9403a8kunm7cbe3259a518a2
+X-HM-Tid: 0aa22c4d266803a8kunm7cbe3259a5189e
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUpMVh8aGR9KS00fTk8YSFYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0xOVh1IS0lJQx0aHhgdHVYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=YkfyubVYyUpm+bJwbG6KkJIhUt7pHxHanKrTHHUPI3S7A3/GBLioHsmWbMOtvW+d5dk8Np2ndCP7pElqlH0rxycFa4SvMkBzSr3LEYjl3FWeqEAn2ZfY2z9YHMLXCajwEItYbhwaWZBM6jPODQaFNTZCZ/V7gpcDbp691RQm4eI=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=OoUZO8zs3TmxBfppHkvlHGN4tMeCNw0+lZ4xajfyM8o=;
+	b=K/jMW97aMmhME6AHVT96SfpqyltgzjcfKLhl/0QOAaFiQiaPYTfyS5VgPsvc8X0ElfupVwko43+0EivvmLAvmbvbMIuNyr7+JHjR8jsWVA+0Iy/xyF5t0VXkQh/v1kfwu/d5/u4CvpNY1q3Mti8KH3Dvqd6kp8TBowSG//e6AOE=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=r1sgNTtOTxGFkviz2IS0gxx57sXQFZje7LJwFaRMU1A=;
 	h=date:mime-version:subject:message-id:from;
 
-This commit holds the runtime PM reference across the bind/unbind
-lifecycle on the RK3576 and RK3588 platforms, which rely on the native
-controller interrupt for hotplug detection. The hotplug IRQ is enabled
-only for the platforms which support hotplug detection, and its
-lifetime follows the bridge lifetime.
+Move enable_irq()/disable_irq() from bridge enable/disable handlers
+into analogix_dp_bind()/analogix_dp_unbind(). This keeps the IRQ
+active throughout the device lifecycle rather than only during display
+activity, which is a prerequisite for supporting HPD detection while
+the display pipeline is inactive.
 
-The force-connected and force-HPD modes are excluded from the hotplug
-detection support, since the HPD events shall not be reported for the
-fixed panels.
+Make the interrupt fully threaded and hold a runtime PM reference in
+the threaded handler, so that no register is accessed while the
+controller is runtime suspended.
 
+Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
-Changes in v2:
-- Split IRQ enable/disable logic, handle native HPD pin and
-  GPIO/force-HPD modes separately to avoid unbalanced enable_irq()
-  calls. (Sashiko)
-
 Changes in v3:
-- Modify the commit msg according to the previous commit for moving IRQ
-  enabling/disabling.
+- Move this patch after mute/unmute related modification and detail the
+  commit msg.
 
 Changes in v4:
 - Add Tested-by tag.
 
 Changes in v5:
-- Limit the runtime PM holding to the RK3576/RK3588 platforms, which
-  are the only ones confirmed to support the DP mode hotplug
-  detection, and exclude the boards with a fixed panel, so that the
-  runtime suspend still works when the screen is blanked. (Sashiko)
-- Add a new commit declaring DRM_BRIDGE_OP_HPD on the Analogix DP
-  bridge and reporting the hotplug events via drm_bridge_hpd_notify().
-  (Sashiko)
+- Use a pure threaded IRQ handler and hold a runtime PM reference in
+  it, so that no MMIO happens on the unclocked controller after
+  runtime suspend. (Sashiko)
+- Add prep patches to call analogix_dp_unbind() when
+  drm_bridge_connector_init() fails, so that the IRQ enabled across
+  the bind lifetime gets properly disabled on bind failures. (Sashiko)
 
 Changes in v6:
-- Enable the hotplug IRQ only for the platforms which support hotplug
-  detection (the GPIO HPD mode, or the native HPD mode on RK3576 and
-  RK3588). (Sashiko)
-- Exclude the force-connected and force-HPD modes from the hotplug
-  detection support check. (Sashiko)
-- Simplify the commit msg.
+- Skip the runtime PM reference in the IRQ thread for the GPIO HPD
+  mode, since it only reads the GPIO level. (Sashiko)
 - Add Tested-by tag.
 
 Changes in v7:
-- Derive analogix_dp_require_pm_for_hpd_irq() from
-  analogix_dp_supports_hpd().
-- Track the hotplug IRQ enable state for an idempotent enable/disable,
-  and gate the IRQ around the runtime PM transitions only for the
-  platforms which hold the runtime PM reference. (Sashiko)
-- Drop the Tested-by tags, as the design of this patch changed
-  significantly in this version.
+- Do not add the redundant pm_runtime_mark_last_busy() call, as
+  pm_runtime_put_autosuspend() updates the last busy stamp since
+  commit b3db492e8335.
 
 Changes in v8:
-- Drop the IRQ gating from the runtime PM callbacks and keep the
-  hotplug IRQ lifetime tied to the bridge lifetime, as the callbacks
-  may run before the mode flags are initialized and the deadlock with
-  the IRQ thread is not worth the gain. (Sashiko)
-- Accept the remaining window of a HPD edge at the very moment the
-  system goes to sleep: it is basically impossible to hit, and the
-  unclocked MMIO access of the eDP controller on Rockchip platforms
-  returns an invalid value without crashing the system.
+- Simplify the error check of pm_runtime_resume_and_get().
+- Remove redundant comments in analogix_dp_irq_thread().
 ---
- .../drm/bridge/analogix/analogix_dp_core.c    | 43 ++++++++++++++++++-
- 1 file changed, 41 insertions(+), 2 deletions(-)
+ .../drm/bridge/analogix/analogix_dp_core.c    | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index f85b57bb33cd..a48f8f3726da 100644
+index af855f33cf6f..f85b57bb33cd 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -42,6 +42,33 @@
+@@ -700,25 +700,17 @@ static int analogix_dp_enable_scramble(struct analogix_dp_device *dp,
+ 	return ret < 0 ? ret : 0;
+ }
  
- static const bool verify_fast_training;
- 
-+/*
-+ * The hotplug events are reported either through the optional GPIO HPD
-+ * pin or through the native controller interrupt, which is confirmed
-+ * to work only on the RK3576 and RK3588 platforms.
-+ */
-+static bool analogix_dp_supports_hpd(struct analogix_dp_device *dp)
-+{
-+	if (dp->force_connected_mode || dp->force_hpd)
-+		return false;
-+
-+	if (dp->hpd_gpiod)
-+		return true;
-+
-+	return dp->plat_data->dev_type == RK3576_EDP || dp->plat_data->dev_type == RK3588_EDP;
-+}
-+
-+/*
-+ * The native HPD interrupt relies on the controller staying powered
-+ * and clocked to report the hotplug events, so a runtime PM reference
-+ * is held for it. The GPIO HPD mode needs no such reference, as it
-+ * reads the GPIO level directly.
-+ */
-+static bool analogix_dp_require_pm_for_hpd_irq(struct analogix_dp_device *dp)
-+{
-+	return analogix_dp_supports_hpd(dp) && !dp->hpd_gpiod;
-+}
-+
- static void analogix_dp_init_dp(struct analogix_dp_device *dp)
+-static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
+-{
+-	struct analogix_dp_device *dp = arg;
+-	irqreturn_t ret = IRQ_NONE;
+-	u32 irq_type;
+-
+-	irq_type = analogix_dp_get_irq_type(dp);
+-	if (irq_type)
+-		ret = IRQ_WAKE_THREAD;
+-
+-	return ret;
+-}
+-
+ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
  {
- 	analogix_dp_reset(dp);
-@@ -1600,7 +1627,14 @@ int analogix_dp_bind(struct analogix_dp_device *dp, struct drm_device *drm_dev)
- 		goto err_unregister_aux;
+ 	struct analogix_dp_device *dp = arg;
+ 	u32 irq_type;
+ 	bool hpd_detected;
+ 
++	if (!dp->hpd_gpiod) {
++		if (pm_runtime_resume_and_get(dp->dev))
++			return IRQ_HANDLED;
++	}
++
+ 	irq_type = analogix_dp_get_irq_type(dp);
+ 	if (!dp->hpd_gpiod && irq_type)
+ 		analogix_dp_clear_hotplug_interrupts(dp, irq_type);
+@@ -734,6 +726,9 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
+ 			drm_helper_hpd_irq_event(dp->drm_dev);
+ 	}
+ 
++	if (!dp->hpd_gpiod)
++		pm_runtime_put_autosuspend(dp->dev);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -1053,7 +1048,6 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
+ 		goto out_dp_init;
  	}
  
 -	enable_irq(dp->irq);
-+	if (analogix_dp_require_pm_for_hpd_irq(dp)) {
-+		ret = pm_runtime_resume_and_get(dp->dev);
-+		if (ret)
-+			goto err_unregister_aux;
-+	}
-+
-+	if (analogix_dp_supports_hpd(dp))
-+		enable_irq(dp->irq);
- 
  	return 0;
  
-@@ -1613,7 +1647,12 @@ EXPORT_SYMBOL_GPL(analogix_dp_bind);
+ out_dp_init:
+@@ -1195,8 +1189,6 @@ static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
+ 	if (dp->dpms_mode != DRM_MODE_DPMS_ON)
+ 		return;
+ 
+-	disable_irq(dp->irq);
+-
+ 	analogix_dp_set_analog_power_down(dp, POWER_ALL, 1);
+ 
+ 	pm_runtime_put_sync(dp->dev);
+@@ -1522,7 +1514,7 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
+ 	}
+ 
+ 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
+-					analogix_dp_hardirq,
++					NULL,
+ 					analogix_dp_irq_thread,
+ 					irq_flags, "analogix-dp", dp);
+ 	if (ret)
+@@ -1608,6 +1600,8 @@ int analogix_dp_bind(struct analogix_dp_device *dp, struct drm_device *drm_dev)
+ 		goto err_unregister_aux;
+ 	}
+ 
++	enable_irq(dp->irq);
++
+ 	return 0;
+ 
+ err_unregister_aux:
+@@ -1619,6 +1613,7 @@ EXPORT_SYMBOL_GPL(analogix_dp_bind);
  
  void analogix_dp_unbind(struct analogix_dp_device *dp)
  {
--	disable_irq(dp->irq);
-+	if (analogix_dp_supports_hpd(dp))
-+		disable_irq(dp->irq);
-+
-+	if (analogix_dp_require_pm_for_hpd_irq(dp))
-+		pm_runtime_put_sync(dp->dev);
-+
++	disable_irq(dp->irq);
  	drm_dp_aux_unregister(&dp->aux);
  }
  EXPORT_SYMBOL_GPL(analogix_dp_unbind);
