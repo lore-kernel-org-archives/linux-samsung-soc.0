@@ -1,117 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017645;
-	b=ATnhSGl9eFt5zlbTRas6Me0ciZq+mKpnSPSGaLj0Bv1hI+tSUxuFEKUTXtmZu5cGe0nG
-	 qSuctZfLo7WBiXk5g6H07BUtaPWCtcoxPz/Yp9q5q/6T1ZQRbOizIF6CCRnC14COOefnw
-	 x7ZNHofeMNQTPnd8NZFxnprPGWuOXA7mEKzKOmVGBG4+wi+bZGvdlqfsYVyqQUdxetDCC
-	 /kVbaeAQJt3/UmzOCfYq9Lt5wCzv72xPr5GY/r4Hogn0c+jxvJ3Yy2bPxlsA/1Wk5QLQs
-	 Iuq4gc7ya3gP7jSOo9cvVrdLAZsxubd/FMDHLCB89v0EGiEGWhWhEUog/q2sWRZ0K7Q==
+	t=1796026114;
+	b=H7cqQWM9FtGQN+dpirUGC8xsvO5It7NByi6xHFZNwizAlV0LXSASAY42VUW4q87aHcUg
+	 RG/G89PBg2iiFKrqeN/W6l8uP9gKDd9E2IkbX4T+pgwoubKtJ1+NctlqKjIUU8i62k8sL
+	 8Azg1i5iNiXEXH3+nRX2LCDePL/pm8HglowVH5fvzLG0oZYMRc+vPeJgway6lo/tG1TpX
+	 vrdkTL/GrPyyIro8cv7fL6KmNhwwfpplqTUvNLjetvDlpRWy/3HZxfWP4v19XFDVwiBNg
+	 4JcEgU8H+OMVxdL2rY0AnzwuQpPp//ol7ncrjR1PsE9fRyO4M6qg9NH5Buhb3g7+3Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017645;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
-	b=VYQP4uenPWAPQ1RR0NqTXKTxGaWOlERL/nn/o/rgVtVRZKnpoREjNW1ge0XE6v8fWd1/
-	 Li0ZmwEzyg5SvHnfAS1MClpRJgopM9HJx32VC6nLvQyVHhDKlXw0syhJ42Yi1a0sDrcBA
-	 JB6gZnYti+F9CJZcvfOEPxW0BQ6A/u+LJRMeMfZ85wiYmpvCcL6h/s+bMUk4Gi8Uh6snT
-	 7qXqawl3h9sWaJC5kPq5Ik+hdeTlEUDrAGRLxCpT7mGvqRIP2+p1lD+gH/NMPFx68XyiA
-	 q6eH5xNm5aCEoJRqGbWMK3Zgmu2LP1xMzsLOWDiq9ZbHYpC/nxwMzmJe/R2E0PSDdkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026114;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=t+jL2kZNi1HBhbdXn2PTg+TJ0FDqMXHdz4SBFPt5KDk=;
+	b=Y71+qbbMtiULxzWugfHxSEZu9Ci4u+D+1h2wlfdavS+QexPZIMWEywAhHqu6GC0/Q8p7
+	 YLY2VuqCoZEEmSLKz+0luzGCoRXLCP2TfEjrM1qPwBPVCMq7a5kRo4i1TEa8eIIoBZHfw
+	 Seu6w/SbEMGwjRTzwBBNwlKc8QZJ/MHlVxPOD39Cy6Yk4AE1maz1/bwrYmPtd6q70VmJX
+	 FNb4hXijmnC1DEC0ogq2FJzhPXGp3QFMawPM0/0nWZY1rPiEIeB4B6oQIXKEcJ0ZkuPhm
+	 BOCzcrJBrLklNyIkpkXrzSKtQc4uAdeyvs7WmysPuNG8/THIdqQA50f7M7tpfphkbew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBTtdHpy;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="TM/UHuPF";
+	arc=none smtp.remote-ip=91.218.175.150
+Received: from mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD5F606A329
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 05:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD5F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6F6606A31C
+	for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 08:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D6F6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBTtdHpy
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so9101128f8f.0
-        for <linux-samsung-soc@vger.kernel.org>; Sun, 29 Nov 2026 21:47:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017643; x=1796622443; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
-        b=XBTtdHpytVfZ/CzL2LGUUkupkGL8QCeoYWiXcH+Qns+7etBYR06YZxvmAS5ZgSHtYx
-         uDUJy5hm+s/00RLlIzR6oZYkDSGjhvJXkt6LZVG+2mhS3Rn59jYS6Cl7kCPWltBv/83R
-         lDuMuDYk9tmWVUmrVJOc5e7d0hXswvJKBtg2+qtEGPIaN+KH5aFPqPe+ZCyv3hiOBA1T
-         /8iSavbpQH9BBTf3Fy+SDqHyshVImRzXXtKs+Dw3ptgFCDKxTqNfiMiz7AZqcxKYAuUI
-         USfkbTuWBl28deqsVwJBYSOV/acjEpuF+XBqkhIW8jDA1Uw+weMzB89ifpT8qiAamdET
-         t48Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017643; x=1796622443;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
-        b=QQWooXOFj+6u+P32txzylDYePDXAETiNDWVsOLz0tr/ZTB5u7MuZuwEqYpQdypiylj
-         2wLM9g7XReAlzx1NuLp6HC0urJcSZejClc8KBXcq98Mpf9hrnzkMNIpiK2TLtDpFYfHO
-         TgFbM1kgPK1LsEZr1FxGCfitiWm9+QosQdu8GQgTPQ8UKcoAei4JunD3DL+PnzdOub4b
-         LoTsOpNkiZPU/IsVjPyLtI4rfwiVmc72X/NSKKGE1PAF6KM4I4m93lhqqL2LqpmDWu9r
-         M9HzzldYAe3N8Z2T+f+JoHdVV0X9YjBJpt+2gTB8Jc/APJTnRta1OleAY+k2vi8xat2x
-         8Icw==
-X-Forwarded-Encrypted: i=1; AL+hErHfp9nkoZwYpltwMhYK+DCCCkKQ/GKMRNRoi+SKbZ0szyQntMDkEfSti+CbV6eJJTlfvCv59k6wqAmicsbi/xW0PA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+KVi8e9j9zTtSFvsBUwr3iSY0okzjLimS82kQOsDto0qaUed3b
-	ORKD/aCxq3nFfoCpGAg+zimHr9x8ZntVDPfnr+OlWpxR13kSfOE6bF5j
-X-Gm-Gg: AZFdTZe82HSbbOFYAVFXyi+EOOJlH/GGmDxf1GejFb2iGRWAbTbI4gxvk9Pqg7TC4bO
-	Us/XE3I7s6sXlu8q8LLxVnCEkACpITcY/UakEwJoExM35SSJZEy4OvaaTvWhpifnHKvUc4Akvm5
-	F5yjjmk+TrECxsxj5veP6uBGWjTNs8KqCzn4GUQOe5s6fJWBv0XQSmg8QTlNtQYee8U2mZkkp+F
-	8bpijCTr5Y2qYeEU9KaEYvAmpXbhdvZoV0T0WqH/u2e0jCmA69vPUXs2k7Z1nRq7VD1GNLaElaK
-	RXIanjW181hkzAsk11otVAhvMM/+U4kq9iDZx3cpd8tFqEmEfHT1ZTQF9A/9T5vwaCu5gOgl92P
-	Cl/y6CYy3ZsupAukUrCX9mmIcNK0gs2O8M7ZPYGi24JufEhG+DkLeWIZG9kioglCS5t4GeMMnHF
-	RrQMc+XfNmKsTDG6r5Mr6HCRXV4BI2dISOaYu59dhxe1sc9KCzhd8plyoFou7cFD3Xf/3O58u0A
-	F1Oge7F4WMGpO9pfm8I5QIG7VJ4HLOQuNm/lY6vCBg5ZEQg/bNmE/fThccXJt3uwQajy66ypDkM
-	OIOlhjz3Dbpi4NRRxGFiyzLLwzfH2Gs8zv2EvQm5wF5imTvi35ysR29axTmO4O2TxtyCBn5lwej
-	G8Co80MjpV1iP6c26yKJCry5dpOnHaRpncvYHYAaJOkM2PGKLMgxTSflA3mZ92jSYOn0=
-X-Received: by 2002:a05:6000:299c:20b0:4a7:9630:7b4c with SMTP id ffacd0b85a97d-4abb9459073mr45637905f8f.47.1796017642876;
-        Sun, 29 Nov 2026 21:47:22 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm71376677f8f.14.2026.11.29.21.47.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:47:21 -0800 (PST)
-Date: Mon, 30 Nov 2026 08:47:17 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: oe-kbuild@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
-	Andy Yan <andyshrk@163.com>
-Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific
- HPD detection scheme
-Message-ID: <20261127191930.YPrJQfCE-lkp@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TM/UHuPF
+X-Envelope-To: linux-samsung-soc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4Gf3t7XPlLhXXCXgG64vGJm4P5gOQaLG4kJHCFDALAA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796026110; v=1; x=1796630910;
+ b=TM/UHuPFTvzJHE1uhL7KW653afChvO5kT9+yrBy6O0DYwa+wL2MOY2DgewaGk4b/xCsbJyae
+ xHiBA+oVhD80r6w9qfopqtUDn5USsN4/2BRz2TY3I53WzaA1+3sNm9ciwqixxRoZvABP/DLe3Jd
+ iqI/lWoXjbGGSAFZZuGNyZPM=
+X-Envelope-To: linux-samsung-soc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5cb544f505593894;
+	Mon, 30 Nov 2026 08:08:30 +0000
+X-Mizu-Trace-ID: 5cb544f505593894
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Date: Mon, 30 Nov 2026 16:08:08 +0800
+Subject: [PATCH v2] i2c: Convert to subsys_platform_driver()
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -121,85 +59,354 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125112141.1434903-13-damon.ding@rock-chips.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDQ2MD3UyjZN3i0qTiymJdS0OLJANTo0RTi2RjJaCGgqLUtMwKsGHRsbW
+ 1AABgGgBcAAAA
+X-Change-ID: 20261130-i2c-subsys-918b052a58c3
+To: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
+ Andi Shyti <andi.shyti@kernel.org>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Mika Westerberg <westeri@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>, 
+ Vignesh R <vigneshr@ti.com>, Andreas Kemnade <andreas@kemnade.info>, 
+ Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
+ Vladimir Zapolskiy <vz@mleia.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ imx@lists.linux.dev, linux-omap@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ Peng Fan <peng.fan@nxp.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
 
-Hi Damon,
+From: Peng Fan <peng.fan@nxp.com>
 
-kernel test robot noticed the following build warnings:
+Replace the open-coded subsys_initcall()/module_exit() platform driver
+registration with subsys_platform_driver().
 
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+No functional change.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/drm-bridge-Select-VIDEOMODE_HELPERS-for-DRM_OF_DISPLAY_MODE_BRIDGE/20261125-192122
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/20261125112141.1434903-13-damon.ding%40rock-chips.com
-patch subject: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
-config: riscv-randconfig-2200-20261127 (https://download.01.org/0day-ci/archive/20261127/20261127191930.YPrJQfCE-lkp@intel.com/config)
-compiler: riscv32-linux-gcc (GCC) 13.5.0
-smatch: v0.5.0-9187-g5189e3fb
+Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Vladimir Zapolskiy <vz@mleia.com> # I2C PNX
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+---
+Changes in v2:
+- Collects R-b
+- Drop empty line, add back some comments, move subsys_platform_driver
+  above "MODULE_X" macros for some drivers. (Wolfram Sang)
+- Link to v1: https://lore.kernel.org/all/20261104113316.1634141-1-peng.fan@oss.nxp.com/
+---
+ drivers/i2c/busses/i2c-at91-core.c          | 14 +-------------
+ drivers/i2c/busses/i2c-davinci.c            | 13 +------------
+ drivers/i2c/busses/i2c-designware-platdrv.c | 13 +------------
+ drivers/i2c/busses/i2c-imx.c                | 13 +------------
+ drivers/i2c/busses/i2c-mxs.c                | 13 +------------
+ drivers/i2c/busses/i2c-omap.c               | 14 +-------------
+ drivers/i2c/busses/i2c-pnx.c                | 16 ++--------------
+ drivers/i2c/busses/i2c-pxa.c                | 14 +-------------
+ drivers/i2c/busses/i2c-s3c2410.c            | 13 +------------
+ drivers/i2c/busses/i2c-sh_mobile.c          | 13 +------------
+ drivers/i2c/busses/i2c-versatile.c          | 14 +-------------
+ 11 files changed, 12 insertions(+), 138 deletions(-)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261127191930.YPrJQfCE-lkp@intel.com/
+diff --git a/drivers/i2c/busses/i2c-at91-core.c b/drivers/i2c/busses/i2c-at91-core.c
+index 2a515a2e4ef5..0846321a9912 100644
+--- a/drivers/i2c/busses/i2c-at91-core.c
++++ b/drivers/i2c/busses/i2c-at91-core.c
+@@ -340,19 +340,7 @@ static struct platform_driver at91_twi_driver = {
+ 		.pm	= pm_ptr(&at91_twi_pm),
+ 	},
+ };
+-
+-static int __init at91_twi_init(void)
+-{
+-	return platform_driver_register(&at91_twi_driver);
+-}
+-
+-static void __exit at91_twi_exit(void)
+-{
+-	platform_driver_unregister(&at91_twi_driver);
+-}
+-
+-subsys_initcall(at91_twi_init);
+-module_exit(at91_twi_exit);
++subsys_platform_driver(at91_twi_driver);
+ 
+ MODULE_AUTHOR("Nikolaus Voss <n.voss@weinmann.de>");
+ MODULE_DESCRIPTION("I2C (TWI) driver for Atmel AT91");
+diff --git a/drivers/i2c/busses/i2c-davinci.c b/drivers/i2c/busses/i2c-davinci.c
+index 34f5f99dfd62..b49f3fddbddb 100644
+--- a/drivers/i2c/busses/i2c-davinci.c
++++ b/drivers/i2c/busses/i2c-davinci.c
+@@ -896,19 +896,8 @@ static struct platform_driver davinci_i2c_driver = {
+ 		.of_match_table = davinci_i2c_of_match,
+ 	},
+ };
+-
+ /* I2C may be needed to bring up other drivers */
+-static int __init davinci_i2c_init_driver(void)
+-{
+-	return platform_driver_register(&davinci_i2c_driver);
+-}
+-subsys_initcall(davinci_i2c_init_driver);
+-
+-static void __exit davinci_i2c_exit_driver(void)
+-{
+-	platform_driver_unregister(&davinci_i2c_driver);
+-}
+-module_exit(davinci_i2c_exit_driver);
++subsys_platform_driver(davinci_i2c_driver);
+ 
+ MODULE_AUTHOR("Texas Instruments India");
+ MODULE_DESCRIPTION("TI DaVinci I2C bus adapter");
+diff --git a/drivers/i2c/busses/i2c-designware-platdrv.c b/drivers/i2c/busses/i2c-designware-platdrv.c
+index 13dd7c50486a..ea83b0b329b1 100644
+--- a/drivers/i2c/busses/i2c-designware-platdrv.c
++++ b/drivers/i2c/busses/i2c-designware-platdrv.c
+@@ -315,18 +315,7 @@ static struct platform_driver dw_i2c_driver = {
+ 	},
+ 	.id_table = dw_i2c_platform_ids,
+ };
+-
+-static int __init dw_i2c_init_driver(void)
+-{
+-	return platform_driver_register(&dw_i2c_driver);
+-}
+-subsys_initcall(dw_i2c_init_driver);
+-
+-static void __exit dw_i2c_exit_driver(void)
+-{
+-	platform_driver_unregister(&dw_i2c_driver);
+-}
+-module_exit(dw_i2c_exit_driver);
++subsys_platform_driver(dw_i2c_driver);
+ 
+ MODULE_AUTHOR("Baruch Siach <baruch@tkos.co.il>");
+ MODULE_DESCRIPTION("Synopsys DesignWare I2C bus adapter");
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index 89f2b764bbc4..14885a3ab924 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -2126,18 +2126,7 @@ static struct platform_driver i2c_imx_driver = {
+ 	},
+ 	.id_table = imx_i2c_devtype,
+ };
+-
+-static int __init i2c_adap_imx_init(void)
+-{
+-	return platform_driver_register(&i2c_imx_driver);
+-}
+-subsys_initcall(i2c_adap_imx_init);
+-
+-static void __exit i2c_adap_imx_exit(void)
+-{
+-	platform_driver_unregister(&i2c_imx_driver);
+-}
+-module_exit(i2c_adap_imx_exit);
++subsys_platform_driver(i2c_imx_driver);
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Darius Augulis");
+diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
+index 0e634c23919b..7a4c2d0e29a0 100644
+--- a/drivers/i2c/busses/i2c-mxs.c
++++ b/drivers/i2c/busses/i2c-mxs.c
+@@ -888,18 +888,7 @@ static struct platform_driver mxs_i2c_driver = {
+ 	.probe = mxs_i2c_probe,
+ 	.remove = mxs_i2c_remove,
+ };
+-
+-static int __init mxs_i2c_init(void)
+-{
+-	return platform_driver_register(&mxs_i2c_driver);
+-}
+-subsys_initcall(mxs_i2c_init);
+-
+-static void __exit mxs_i2c_exit(void)
+-{
+-	platform_driver_unregister(&mxs_i2c_driver);
+-}
+-module_exit(mxs_i2c_exit);
++subsys_platform_driver(mxs_i2c_driver);
+ 
+ MODULE_AUTHOR("Marek Vasut <marex@denx.de>");
+ MODULE_AUTHOR("Wolfram Sang <kernel@pengutronix.de>");
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index 6a577db3cb64..5a1e43f47e71 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -1608,20 +1608,8 @@ static struct platform_driver omap_i2c_driver = {
+ 		.of_match_table = of_match_ptr(omap_i2c_of_match),
+ 	},
+ };
+-
+ /* I2C may be needed to bring up other drivers */
+-static int __init
+-omap_i2c_init_driver(void)
+-{
+-	return platform_driver_register(&omap_i2c_driver);
+-}
+-subsys_initcall(omap_i2c_init_driver);
+-
+-static void __exit omap_i2c_exit_driver(void)
+-{
+-	platform_driver_unregister(&omap_i2c_driver);
+-}
+-module_exit(omap_i2c_exit_driver);
++subsys_platform_driver(omap_i2c_driver);
+ 
+ MODULE_AUTHOR("MontaVista Software, Inc. (and others)");
+ MODULE_DESCRIPTION("TI OMAP I2C bus adapter");
+diff --git a/drivers/i2c/busses/i2c-pnx.c b/drivers/i2c/busses/i2c-pnx.c
+index 9df76f4b15b7..1222fdfd4d76 100644
+--- a/drivers/i2c/busses/i2c-pnx.c
++++ b/drivers/i2c/busses/i2c-pnx.c
+@@ -734,23 +734,11 @@ static struct platform_driver i2c_pnx_driver = {
+ 	.probe = i2c_pnx_probe,
+ 	.remove = i2c_pnx_remove,
+ };
+-
+-static int __init i2c_adap_pnx_init(void)
+-{
+-	return platform_driver_register(&i2c_pnx_driver);
+-}
+-
+-static void __exit i2c_adap_pnx_exit(void)
+-{
+-	platform_driver_unregister(&i2c_pnx_driver);
+-}
++/* We need to make sure I2C is initialized before USB */
++subsys_platform_driver(i2c_pnx_driver);
+ 
+ MODULE_AUTHOR("Vitaly Wool");
+ MODULE_AUTHOR("Dennis Kovalev <source@mvista.com>");
+ MODULE_DESCRIPTION("I2C driver for Philips IP3204-based I2C busses");
+ MODULE_LICENSE("GPL");
+ MODULE_ALIAS("platform:pnx-i2c");
+-
+-/* We need to make sure I2C is initialized before USB */
+-subsys_initcall(i2c_adap_pnx_init);
+-module_exit(i2c_adap_pnx_exit);
+diff --git a/drivers/i2c/busses/i2c-pxa.c b/drivers/i2c/busses/i2c-pxa.c
+index bbc5a6141b0b..c981532fb127 100644
+--- a/drivers/i2c/busses/i2c-pxa.c
++++ b/drivers/i2c/busses/i2c-pxa.c
+@@ -1606,19 +1606,7 @@ static struct platform_driver i2c_pxa_driver = {
+ 	},
+ 	.id_table	= i2c_pxa_id_table,
+ };
+-
+-static int __init i2c_adap_pxa_init(void)
+-{
+-	return platform_driver_register(&i2c_pxa_driver);
+-}
+-
+-static void __exit i2c_adap_pxa_exit(void)
+-{
+-	platform_driver_unregister(&i2c_pxa_driver);
+-}
++subsys_platform_driver(i2c_pxa_driver);
+ 
+ MODULE_DESCRIPTION("Intel PXA2XX I2C adapter");
+ MODULE_LICENSE("GPL");
+-
+-subsys_initcall(i2c_adap_pxa_init);
+-module_exit(i2c_adap_pxa_exit);
+diff --git a/drivers/i2c/busses/i2c-s3c2410.c b/drivers/i2c/busses/i2c-s3c2410.c
+index 35583d7f34a7..e38b654ade3d 100644
+--- a/drivers/i2c/busses/i2c-s3c2410.c
++++ b/drivers/i2c/busses/i2c-s3c2410.c
+@@ -1188,18 +1188,7 @@ static struct platform_driver s3c24xx_i2c_driver = {
+ 		.of_match_table = of_match_ptr(s3c24xx_i2c_match),
+ 	},
+ };
+-
+-static int __init i2c_adap_s3c_init(void)
+-{
+-	return platform_driver_register(&s3c24xx_i2c_driver);
+-}
+-subsys_initcall(i2c_adap_s3c_init);
+-
+-static void __exit i2c_adap_s3c_exit(void)
+-{
+-	platform_driver_unregister(&s3c24xx_i2c_driver);
+-}
+-module_exit(i2c_adap_s3c_exit);
++subsys_platform_driver(s3c24xx_i2c_driver);
+ 
+ MODULE_DESCRIPTION("S3C24XX I2C Bus driver");
+ MODULE_AUTHOR("Ben Dooks <ben@simtec.co.uk>");
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 1aefa1bb54ce..0a9964c76d05 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -986,18 +986,7 @@ static struct platform_driver sh_mobile_i2c_driver = {
+ 	.probe		= sh_mobile_i2c_probe,
+ 	.remove		= sh_mobile_i2c_remove,
+ };
+-
+-static int __init sh_mobile_i2c_adap_init(void)
+-{
+-	return platform_driver_register(&sh_mobile_i2c_driver);
+-}
+-subsys_initcall(sh_mobile_i2c_adap_init);
+-
+-static void __exit sh_mobile_i2c_adap_exit(void)
+-{
+-	platform_driver_unregister(&sh_mobile_i2c_driver);
+-}
+-module_exit(sh_mobile_i2c_adap_exit);
++subsys_platform_driver(sh_mobile_i2c_driver);
+ 
+ MODULE_DESCRIPTION("SuperH Mobile I2C Bus Controller driver");
+ MODULE_AUTHOR("Magnus Damm");
+diff --git a/drivers/i2c/busses/i2c-versatile.c b/drivers/i2c/busses/i2c-versatile.c
+index ad2fc895bb8d..7c482de2e609 100644
+--- a/drivers/i2c/busses/i2c-versatile.c
++++ b/drivers/i2c/busses/i2c-versatile.c
+@@ -115,19 +115,7 @@ static struct platform_driver i2c_versatile_driver = {
+ 		.of_match_table = i2c_versatile_match,
+ 	},
+ };
+-
+-static int __init i2c_versatile_init(void)
+-{
+-	return platform_driver_register(&i2c_versatile_driver);
+-}
+-
+-static void __exit i2c_versatile_exit(void)
+-{
+-	platform_driver_unregister(&i2c_versatile_driver);
+-}
+-
+-subsys_initcall(i2c_versatile_init);
+-module_exit(i2c_versatile_exit);
++subsys_platform_driver(i2c_versatile_driver);
+ 
+ MODULE_DESCRIPTION("ARM Versatile I2C bus driver");
+ MODULE_LICENSE("GPL");
 
-smatch warnings:
-drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c:163 analogix_dp_reset() error: we previously assumed 'dp->plat_data' could be null (see line 136)
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20261130-i2c-subsys-918b052a58c3
 
-vim +163 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  129  void analogix_dp_reset(struct analogix_dp_device *dp)
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  130  {
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  131  	u32 reg;
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  132  
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  133  	analogix_dp_stop_video(dp);
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  134  	analogix_dp_enable_video_mute(dp, 0);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  135  
-709445fb6fc57aa drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-06-01 @136  	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
-                                                                                                            ^^^^^^^^^^^^^
-Can this really be NULL?
-
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  137  		reg = RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N |
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  138  			SW_FUNC_EN_N;
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  139  	else
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  140  		reg = MASTER_VID_FUNC_EN_N | SLAVE_VID_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  141  			AUD_FIFO_FUNC_EN_N | AUD_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  142  			HDCP_FUNC_EN_N | SW_FUNC_EN_N;
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  143  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  144  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  145  
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  146  	reg = SSC_FUNC_EN_N | AUX_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  147  		SERDES_FIFO_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  148  		LS_CLK_DOMAIN_FUNC_EN_N;
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  149  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  150  
-a2c81bc12c81189 drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-07-18  151  	usleep_range(20, 30);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  152  
-bf63a72ea005d5e drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-08-28  153  	analogix_dp_lane_mapping(dp);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  154  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  155  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_1);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  156  	writel(0x40, dp->reg_base + ANALOGIX_DP_SYS_CTL_2);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  157  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  158  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_4);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  159  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  160  	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  161  	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  162  
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25 @163  	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
-                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
-Because if so we are screwed.
-
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  164  		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  165  		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  166  	} else {
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  167  		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  168  		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  169  	}
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  170  
-
+Best regards,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Peng Fan <peng.fan@nxp.com>
 
