@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998352;
-	b=bPjs3ltEKxECLSqAHSjHwkwey3X2+q0XN0eOjNeBJk6oQfmfQpJwin7Ub991gLyKylYo
-	 6s1tNIWTMATu3HIYAcEcu+mrLovPUUmi04cFYGQc/eDLlYwuGFMqyO2heWbExnYOsH3+a
-	 QSJuu9Dk6uOhJKslelY+1hIzcTOVqQql3REalzROv8pb4WMuhWM7ONdQfjVKHJacHKbQZ
-	 t/NkK8NF8HA4eefNcQWEyMQoweMlJh7gpO9tY9DjhpZu56XFqEWA1LWAKKXvlMg/cP4WA
-	 Xu3eeKLj6cD61U1CfFpt7Pu80Fut5vJo3y43/Fmr5swDCDr7ZCdRqiIT33TxA2NN9zA==
+	t=1796004068;
+	b=xpthm57jteiF+zcR2791376WbbmUcYYfVHtUgP7QZKF5QaSVxU8wPNnrP+Y9dwEIE1HO
+	 gQ3HwbUiBTw1gWpb4CK1cxOG8Z2NSLowhOoYcpAQpX6HyfaLMDadVBYK7hpVw0BT8t8Qg
+	 Go0Ic4kAYE9bbFs4gsfnlGIqhtZ9QNUaB1tIdQCihcUs34MHegZWtCfb42dLyRPLf4w+2
+	 SnjGhEE7VHgj2Tq8cBlbdrh5GmWhi0FJ2mR8AO+77IWW03GA5D1kddKofcDtqAxt8FiuU
+	 7Pi/OcqA21i2X2UWcJXiqpoNc2d4doPheLpKB5Xanj/7GQOCBZS05XCirPOiqf9UtiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998352;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
-	b=Koz3ft44HM/p1pPz5YtTd3OTnfEPy9Le8JCkb+TKGKPBiAK1PMXi+MxQrfKu30bItJyF
-	 PAwWHBk7cYj8t81Y+Qu2hrA6YYWgaMvUM4dcg+jd1KEZEJ9qGOcDDMe902QqQBKWilEb0
-	 LoIsqfLsbRKPPwPehsYxAkWDLy/aCtTLRG8xBamcGLfbsngWFjYS/bsqf5NiYV6jl/JAi
-	 2Vkn5wfRrHhjDPV1zFXCBFXExFehumbE8Ky+GL9Etg+8JuO0c1j3xr0nn3LOpTGjc1nWt
-	 3fj1JkTSQyo4567b2hsIXE5n9PwO8oU61X6yKjfNgeLYMAYYkVTU/50mBJT8xpWdSnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004068;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Zhy0RQu4e7L8bJ5axmeZlodByRjlfSEVPeIG3vfShME=;
+	b=xDGhAm5sQsSo8aoiIywmAaGRq9iSiuUlhK94u1PAryKhsHvg1QqKeXKQ9f4I7VKeWrpc
+	 8XZCUikF2HO/SSfhfBEbVSS24c9hEtiKJv/KSFCEeojLqJVxrEiuNNn2LsMFaJnzGV2il
+	 1d0qyH0IXRBZKaBONQXdKVx6NaFWPhHhLSRbExB6jbQ3dqHiT80PONn0jGzCsXZ5KvhjD
+	 y+fNxLIVt1m/fjwFQheps0IGoe32HUbra4964fvCT+sRFepljfJcQdJSlSapoigRfp4XW
+	 Yr+U94HMlIhuur+txe+ftXfrgL7VeIL57S6/DVLHb+D8THfVl0aLxmN9dCC0AqjhmgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzWg0cq5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gy/eOwq1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC1C606A32D
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 00:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F404606A31C;
+	Mon, 30 Nov 2026 02:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzWg0cq5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BC2B1F00924
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 00:25:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gy/eOwq1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386F31F00896;
+	Mon, 30 Nov 2026 02:01:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998352;
-	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=EzWg0cq5sp/P3kMxWfFFZ4iI+lus3CS3b45qYVwPYcd9jEWxG8K6sAQF6gb/Qe5Ra
-	 v+2wOG7xBKouBkfsMISMeYwnHrecqG3amwBo3qBMUde4XBnPcmptxrph+jl97Tk8S8
-	 J5JUuXbj+ZKJetah9hiC2P7A6iTBkmXZFFUe4BugN4Z6IZPKT+ePSAml0ew6ECHmIt
-	 FS91w1B8Ey0B/nGWUUJFKagxrPE7o6dRBbydl5uyKcVZaywiA+RTp0YTxQrdYcxfXF
-	 G7H02H2+ifBOxTYrS0JFTtL4cRzzLE2Z7njfOIk7ilagd3wqcmamGqadYWpki/u5to
-	 r2sbtTMectiEA==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so4398096e87.1
-        for <linux-samsung-soc@vger.kernel.org>; Sun, 29 Nov 2026 16:25:52 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGphSW58tpuP8nt0tLZv3grLHXfRE1G94UI3ffjf2ctSa24mitI3LOdrFH1vvfOEHyz8JGexkUPbyhwJkeGqA9XXA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WABFPKhbEtOx8qzeAGItujOyC2HDC4KoJkMaVhJiaVtlPo74G
-	qHVcf65UuEvFRaPgMaR3q71kHz1zZGgFj8JXx9evzy4N0kAHSz0IWJWznvb9O778lnRWjMJibVB
-	nbU/IeLLICcDxKgAQ7L9MH35YpNliKVM=
-X-Received: by 2002:ac2:4f0e:0:b0:5c3:282d:4ee9 with SMTP id
- 2adb3069b0e04-5c3282d4f55mr5429579e87.48.1795998349836; Sun, 29 Nov 2026
- 16:25:49 -0800 (PST)
+	s=k20260515; t=1796004067;
+	bh=Zhy0RQu4e7L8bJ5axmeZlodByRjlfSEVPeIG3vfShME=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gy/eOwq1yRnqPtymWWyXjhhkPviHSUBlgflWPtrUfYZok7fYlTVzqVJgwHg/2sqPl
+	 RgA1qllBZpImuNK/81VLoQY0uIXTlA/wPuXgvMUka8qzF9nhRkrtLi8yWARjkcMKif
+	 sxhygNmaerW27LfaKu2YRPalxUo034Lx1ml2n6k1pZx/asABJq94UY3VXhaTKfAPDd
+	 hRaAo9znzZAGLnR4as8EUGMSFkXsmVDEYKo9xzoY6YPwHZD4/UPkKY9YLR/Uipq+xh
+	 n8ApWJUFvHVkIULED8UcmkArybHpRQIYKwa1xGloevNrT2Z8lfj/2XWMSjV04gx8Q2
+	 jb70b/fKGx5YA==
+Message-ID: <a1f981eb-9ca3-4adc-82bc-96a82548a85d@kernel.org>
+Date: Mon, 30 Nov 2026 03:01:00 +0100
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -59,67 +51,87 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
-In-Reply-To: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 01:25:36 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ozV4kMo1J7VtYrlzDggA1CUr1VdoqjrnoVzCJUDm0WakBPQGzWS0HfFNw
-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
-Subject: Re: [PATCH] irqchip: Convert chained handlers to guard_chained_irq()
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Gregory Clement <gregory.clement@bootlin.com>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Ryan Chen <ryan_chen@aspeedtech.com>, 
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Tan Siewert <tan.siewert@9elements.com>, Eddie James <eajames@linux.ibm.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
-	Scott Branden <sbranden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Caleb James DeLisle <cjd@cjdns.fr>, 
-	Marc Zyngier <maz@kernel.org>, Miodrag Dinic <miodrag.dinic@mips.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Herve Codina <herve.codina@bootlin.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, Vladimir Zapolskiy <vz@mleia.com>, 
-	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, Anup Patel <anup@brainfault.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Samuel Holland <samuel.holland@sifive.com>, 
-	Qin Jian <qinjian@cqplus1.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Nishanth Menon <nm@ti.com>, 
-	Tero Kristo <kristo@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, 
-	Michal Simek <michal.simek@amd.com>, Anirudha Sarangi <anirudha.sarangi@amd.com>, 
-	Tushar Nimkar <tushar.nimkar@amd.com>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, 
-	linux-aspeed@lists.ozlabs.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-mips@vger.kernel.org, imx@lists.linux.dev, loongarch@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-sunxi@lists.linux.dev, git@amd.com, linux-arm-msm@vger.kernel.org, 
-	Peng Fan <peng.fan@nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] clk: samsung: exynos-arm64: Propagate CMU resume clock
+ errors
+To: Jiawen Liu <liu1298662399@gmail.com>,
+ Sylwester Nawrocki <s.nawrocki@samsung.com>,
+ Chanwoo Choi <cw00.choi@samsung.com>,
+ Peter Griffin <peter.griffin@linaro.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, linux-samsung-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Nov 14, 2026 at 4:06=E2=80=AFPM Peng Fan <peng.fan@linux.dev> wrote=
-:
+On 29/11/2026 20:25, Jiawen Liu wrote:
+> When runtime PM resumes a suspended Exynos5433 audio CMU, enabling
+> fout_aud_pll can return -ETIMEDOUT if the PLL fails to lock. The
+> resume callback ignores the error and can restore registers without
+> the required clock. It then reports success to runtime PM, allowing
+> a later suspend to release a clock reference that resume never acquired.
+> 
+> Return the error from clk_prepare_enable() before enabling temporary
+> parent clocks or restoring registers. The clock framework rolls back
+> preparation if enable fails. On success, the callback keeps its clock
+> reference until suspend.
+> 
+> Verification included static
+> review of the clock and PM paths, ARM64 builds of the Exynos clock
+> objects with and without CONFIG_PM_SLEEP, and the kernel patch style
+> check. Runtime and hardware reproduction were not performed.
 
-> From: Peng Fan <peng.fan@nxp.com>
->
-> Use the scope-based guard_chained_irq() helper in all chained handlers
-> under drivers/irqchip/ so that chained_irq_exit() is always invoked when
-> the handler returns. Handlers that duplicated the exit call on an error
-> path or jumped to a common exit label simply return now and rely on the
-> guard.
->
-> No functional changes.
->
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+Unfortunately "kernel patch style check" is not a step of verification
+whether code is correct or not. Do not use LLM to write commit msgs,
+they are pretty pointless.
 
-Nice.
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-
-Yours,
-Linus Walleij
+Best regards,
+Krzysztof
