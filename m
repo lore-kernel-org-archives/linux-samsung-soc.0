@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039576;
-	b=2BM4XLRBlnYL1ng1lvW8VEdTKh2nZJBYNKzPnNOIS3la/42ULrwDlyRtL621/yKUF/jI
-	 txeZCMFGsioV0nMn8aJ0hCRzLlVl8dC3/ksdynQ1B8X3QYyzVqrs7ZgN5lK83+17NNwFN
-	 0tyMo2Fgg7Xte+/4eyYSIEe+WVeZG56VxcFlUSoSgAxzCuYBF/PrFQ2dg6CMIGnxEMy1C
-	 MpXggYyshM07pFeEH4eFLB332/MB20zQ/229xOdw8t1iHRyEUa/wVW112K9u/10DEnMHq
-	 Bgdnzn0WFNULJLKx+Ic9U20u8MCrbgIaK9kTIcXIasKr5lrFRwZOy7pxvpWLE7XJT1A==
+	t=1796039580;
+	b=XWpHs3iCyCwXUorJouXF5xQLWozjLg0G2zxh00yoGILaK5Qobonve62i2DI/K5tpe7tF
+	 jBqoWVVUMRiFr0GepcjVMQiA6N9s7SNKgS9uOQGmDPpBnIrdmB7svlFwASnbKkcyWsB6j
+	 Lm3LdiQkItwimq0kd+10L0h/jLYci6IffWjWDuRoksessM1FPSU4LKZX5F+iIKurKUr6J
+	 4PEjUYBbKoPOemSc5Jf2Fbh7Ulb9i3crSGVzsQf32KlyGZ7Vkxy2aQqBowf+BB+tBEA9N
+	 DZIoxV4I2fC/g6yZwHghKNlJPpWRKc8M7mvMrl3q+IqqJhQbWFJapzImGPMLbSiiddg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039580;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=;
-	b=OTPR8mvOD66idnahXYrbIgY96GTDql+iko68fsPYg/JIr6BBtbwVF2e6ziqeM+beaSW5
-	 2YFND7bOMsOcmSp29eSYa8uPJ3Bds9sWq55MuP4UtevuwVVmjED8n2XrAhVezFmpZz6ZV
-	 d/CoxVU1LrGeC0V1tOH94pmWThNK8JVpeUutXPlZUizmfv4U/ZPrAMTgDgWqudbJFlfwM
-	 6S/I26SxLp9MwOMTJRxrLrJRu5x2d7jfTj6rXtzrUraxqfKtVwKKgSuQLiG1tF2ilsZ4i
-	 ZeLMKHl+aNKr8FUdBzcKCO154IZ3oAY8HAXtWYnmoUhL8uzglAU+vSKoLKJmzf/YWIg==
+	bh=8OvgXfV5RW6MUZS7JD0F5QsbBBUeIDq2o+22mmfeqcQ=;
+	b=w+KJqjUa0RXpdRmWPeRa3gFppnJpmhTwWM4VlUd0XHTz+japYC6jBK8QWz3W6J9U33IT
+	 ErzrlnyrpBHn0Lg4f34nB5GC4IHVh2Dcyq9Lrm/4jWlEKEPZ29H5UJZvSOWPWvXGe1noN
+	 /i21NzVe+vXZ2tsstXsgY7b/rxx1ERJpdEGSbKWXxYi6Jux+C0M1LU916M43b1YPqTKj0
+	 v+9olA3Eu6Ck+lGID8T6nwdgr99CVxckM6g17E3aLHeQ/EhOAf9sGDn3+rfIy4Z/ddPJo
+	 JZXlxTDDQ3FntsU2qIgZOguQE2e8v0wCZt97vTUc+HZTRVj/kGNMFAE2GGfNUAzSuYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Ap2tjk1N;
-	arc=none smtp.remote-ip=103.209.128.138
-Received: from mail-m128138.netease.com (mail-m128138.netease.com [103.209.128.138])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ObYgwyLX;
+	arc=none smtp.remote-ip=156.224.83.202
+Received: from mail-m83202.xmail.ntesmail.com (mail-m83202.xmail.ntesmail.com [156.224.83.202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A49606A683;
-	Mon, 30 Nov 2026 11:52:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A49606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27527606A696;
+	Mon, 30 Nov 2026 11:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27527606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Ap2tjk1N
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ObYgwyLX
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e1d;
-	Mon, 30 Nov 2026 19:52:44 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e23;
+	Mon, 30 Nov 2026 19:52:47 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -68,9 +68,9 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 02/20] drm/bridge: analogix_dp: Drop the redundant pm_runtime_mark_last_busy() calls
-Date: Mon, 30 Nov 2026 19:51:34 +0800
-Message-Id: <20261130115152.1797928-3-damon.ding@rock-chips.com>
+Subject: [PATCH v8 04/20] drm/bridge: analogix_dp: Restrict forced connected status to panel endpoints
+Date: Mon, 30 Nov 2026 19:51:36 +0800
+Message-Id: <20261130115152.1797928-5-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
@@ -84,54 +84,139 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4cddc703a8kunm7cbe3259a5181e
+X-HM-Tid: 0aa22c4ce85403a8kunm7cbe3259a5182f
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHRpCVktKT0saGRhOS0NCTlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGBkeVh4YTBpIGUMYGE8YSlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Ap2tjk1NJcqFHgJIMtiJ1fDE5B55hhMEYU1yCW3VmHH6GipvQTDH8j184yt6B8G7yztlI/vrD31L67x6UX+t30yQjY2VwZH1QjRR4vTx1GZaQxAnjm1USnhlTZu/V6Nt3eew5yblqOq+gswcdG5fPt9seTMYLxGosXwsdBZpGoE=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=;
+	b=ObYgwyLXExysL+7hNYOmBcLv3Qfjs/OfJdS5POAZxsAs9wQp61xAxbddiBxLU/FDmhPVHGuvZ452btdya9D0nF/XHTUpuzVJozMLwD+FwcceXjVw2IfGXqpfqzfamosVp1G16yjxHFUn68M3bVVRLqZXGpVRzrL0TH2qs0EPCjc=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=8OvgXfV5RW6MUZS7JD0F5QsbBBUeIDq2o+22mmfeqcQ=;
 	h=date:mime-version:subject:message-id:from;
 
-Since commit b3db492e8335 ("PM: runtime: Mark last busy stamp in
-pm_runtime_put_autosuspend()"), pm_runtime_put_autosuspend() updates
-the last busy timestamp itself, so the explicit
-pm_runtime_mark_last_busy() calls right before it are no longer needed.
+Limit the forced connected status so that it only applies when the
+bridge chain ends with a panel and no downstream bridge supports
+DRM_BRIDGE_OP_DETECT, which is tracked by the new
+&analogix_dp_device.force_connected_mode.  For all the other cases,
+rely on analogix_dp_detect_hpd() to report the accurate hotplug
+state.
 
+Background for the special handling:
+- If the chain ends with a DP connector bridge, the connector relies
+  on Analogix DP to perform detection. We must avoid hardcoding
+  connected status here.
+- For intermediate bridges such as PS8625 / PTN3460 without detect
+  support [1], historically the bridge connector defaults to connected
+  via drm_helper_probe_detect() when no per-bridge detect callback
+  exists.
+
+[1] https://lore.kernel.org/all/4939d55e-b560-4235-8295-adf8e48d9b74@samsung.com/
+
+Reported-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://lore.kernel.org/all/5209243.oAaWjsssbx@diego/
+Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
+Changes in v3:
+- Add missing drm_bridge_put() after drm_bridge_chain_get_last_bridge()
+  to fix a reference count leak. (Sashiko)
+- Report panel endpoints as always connected from
+  analogix_dp_get_plug_in_status() via newly added
+  &analogix_dp_device.force_connected_mode.
+
+Changes in v4:
+- Add Tested-by tag.
+
+Changes in v5:
+- Move the force_connected_mode check from
+  analogix_dp_get_plug_in_status() to analogix_dp_bridge_detect(), as
+  the hardware status reader is also used by the force HPD fallback
+  and the AUX HPD waiting paths. (Sashiko)
+- Hold a runtime PM reference in analogix_dp_bridge_detect(), since
+  analogix_dp_detect_hpd() may access the registers while the device
+  is runtime suspended. (Sashiko)
+
+Changes in v6:
+- Add Tested-by tag.
+
 Changes in v7:
-- Add this patch to drop the redundant pm_runtime_mark_last_busy()
-  calls, as pm_runtime_put_autosuspend() updates the last busy stamp
-  since commit b3db492e8335.
+- Move the runtime PM reference handling in analogix_dp_bridge_detect()
+  to a separate patch.
 ---
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 2 --
- 1 file changed, 2 deletions(-)
+ .../drm/bridge/analogix/analogix_dp_core.c    | 29 ++++++++++++++++++-
+ .../drm/bridge/analogix/analogix_dp_core.h    |  1 +
+ 2 files changed, 29 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 8bb4c48aa3b4..50da43d64034 100644
+index af7fc5afb8ec..46d4dd9d7cd7 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -1369,7 +1369,6 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
+@@ -905,7 +905,7 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+ 	struct analogix_dp_device *dp = to_dp(bridge);
+ 	enum drm_connector_status status = connector_status_disconnected;
  
- 	ret = analogix_dp_transfer(dp, msg);
- out:
--	pm_runtime_mark_last_busy(dp->dev);
- 	pm_runtime_put_autosuspend(dp->dev);
+-	if (dp->bridge.next_bridge)
++	if (dp->force_connected_mode)
+ 		return connector_status_connected;
  
- 	return ret;
-@@ -1389,7 +1388,6 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
- 	ret = readx_poll_timeout(analogix_dp_get_plug_in_status, dp, val, !val,
- 				 wait_us / 100, wait_us);
+ 	if (!analogix_dp_detect_hpd(dp))
+@@ -914,6 +914,24 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+ 	return status;
+ }
  
--	pm_runtime_mark_last_busy(dp->dev);
- 	pm_runtime_put_autosuspend(dp->dev);
++static bool analogix_dp_bridge_force_connected(struct analogix_dp_device *dp)
++{
++	struct drm_bridge *last_bridge;
++	bool force_connected = false;
++
++	drm_for_each_bridge_in_chain_from(dp->bridge.next_bridge, bridge) {
++		if (bridge->ops & DRM_BRIDGE_OP_DETECT)
++			return false;
++	}
++
++	last_bridge = drm_bridge_chain_get_last_bridge(dp->encoder);
++	if (last_bridge)
++		force_connected = drm_bridge_is_panel(last_bridge);
++	drm_bridge_put(last_bridge);
++
++	return force_connected;
++}
++
+ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 				     struct drm_encoder *encoder,
+ 				     enum drm_bridge_attach_flags flags)
+@@ -933,6 +951,15 @@ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 			dev_err(dp->dev, "failed to attach following panel or bridge (%d)\n", ret);
+ 			return ret;
+ 		}
++
++		/*
++		 * Only assume connected when the bridge chain ends with a panel.
++		 * Panel bridges lack a detect callback and historically rely on
++		 * this shortcut. For other next bridge types (e.g., DP connector
++		 * bridges), fall back to analogix_dp_detect_hpd() to report
++		 * accurate hotplug state.
++		 */
++		dp->force_connected_mode = analogix_dp_bridge_force_connected(dp);
+ 	}
  
- 	return ret;
+ 	return 0;
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+index 4560597604ad..64aaba67e669 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+@@ -170,6 +170,7 @@ struct analogix_dp_device {
+ 	bool			force_hpd;
+ 	bool			fast_train_enable;
+ 	bool			psr_supported;
++	bool			force_connected_mode;
+ 
+ 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+ 
 -- 
 2.34.1
 
