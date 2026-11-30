@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039595;
-	b=c0Ej86eV2MuKD+7TH4t6TPa7WmERW3TDfI3u53dTPo7nG3x75Jcvp95E5lt9jq4f2hEs
-	 rE7/15M5os0lRGLYX5yRd9/n9NYn/H2G5zfZymdry5cq0u/h29gRS4h3x5wOHNpUrNu7g
-	 Zoe1IOtfBvSogXiXDsxGSu/OC0iWkScV+YPYqRm3es81m/Q70bLJVooU39K18k42HYmI6
-	 p64nvb5s/eDrJ1SQzAEIv41gLeGMEgtCrs/FbJcbGcDyQpNNkAJo1S1WqJnN46Pyb00xk
-	 ULSx6YQUT+WQM9C0I+ashzw1h6NohDgElw1DNaRcbXkm/5YvtHOW8cqd5WCp3GQtJCw==
+	t=1796039600;
+	b=ah/lNoMAfCVw+iR4c1dh/7i5yD1/R6Mz8GY7ggwvC3Ai0DFQ1MSgXQD9Ut+CI0HVmuaD
+	 aFxdaqW4L0LqktwfQ1pEWyBpfBo3ryMwOpVK5wANeJnfp+VH09gW3eG4L5VOhtSrvBx7o
+	 R24XWNBQQDdtW3Z3eClmcY1GFO44s2XhIRtikvxp7LnEze2zICMloJlZ2/V7yH4b5Pfae
+	 N7lLYhDe4/PucnRNXTkcGdgoZhVn/kSU0CI8rvzQSIWYVIUOLCO1gB1DVpXbqmiy7O0rp
+	 dyqwKoYAyauQKTmtg4bsNL+ozbH0Xbwu2FZbnWpxTUD4Twh7MTykQcJ9OeUPahftACA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039600;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=Gg3kdOGzr2Dkez0kgLvTIRKpiERPEnIRxqHy1nCckXw=;
-	b=XsFtFyxBG2Py2j38C3AWpFx8+CsjK2uehd0qA6Yu9dRzhKPoaCHwN+pdGWpIGxdT24LE
-	 IbAPUgecsT9d9333wvN210dU98jcMJCWcmBqHCOn6XEY/sSwVZ2PWszFa8m8IDYf1DyS7
-	 /8QI9LO5YMX3qKkHXHvXgSsb0XlbRwyd7LpKRGkxFziwLLizRX15nndx+1CNpHc7AaCyg
-	 LQtaqbZybIXUf+aBE+kVJt7iT1rD5zMENDi42biFsL2XVOLuYIgK3mL9cgHhtf5kzL3il
-	 s0WqEwdcYZ+MfVPLQIIek2lC2aEkSpqilEhtYYI8DicTwaFA4AypXxSZbUlwI+zLpRA==
+	bh=gmZHWIOlyYgqDIirQ48xhqOjkBCiYW5Z/q+rVf0qEZU=;
+	b=kzD5MivEFEvEebSrkXkfvmsEyFCbXIquAgPfr63z+8+nrXZoeV4zALC1FbtqQRrmJ63a
+	 T9x66bmQrXIjX0VgdQFl1NRAs8S/ho2iT6mWFvd02Tu4rh+kLkjwoGQtLnKV95dT08Qcw
+	 NUs0mM3762Rwmx0PLLnQ9WaNJOd5RgWoi0O+gkpwnQcPN77iSwpTSpczSNqqZo3UeSb7R
+	 uKfikBCz/826tEtBMUJt4v41Uvl0gFKi+bVZvbfb4Pvgg2W7rhLbw09fz7o4OHytYTb6+
+	 BaFM5FxBeu2qG3wmtrWBPZmNRaPEBzHjQOqKzOVtb2+lB7AsQdt+dFpkTCtWuN3YMDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DRSFxVnx;
-	arc=none smtp.remote-ip=103.209.128.209
-Received: from mail-m128209.netease.com (mail-m128209.netease.com [103.209.128.209])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=iJ27Fd0g;
+	arc=none smtp.remote-ip=160.236.52.242
+Received: from mail-m16023652242.xmail.ntesmail.com (mail-m16023652242.xmail.ntesmail.com [160.236.52.242])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53249606A688;
-	Mon, 30 Nov 2026 11:53:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53249606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30822606C421;
+	Mon, 30 Nov 2026 11:53:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30822606C421
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DRSFxVnx
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=iJ27Fd0g
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e52;
-	Mon, 30 Nov 2026 19:52:58 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e71;
+	Mon, 30 Nov 2026 19:53:07 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -68,9 +68,9 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 12/20] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
-Date: Mon, 30 Nov 2026 19:51:44 +0800
-Message-Id: <20261130115152.1797928-13-damon.ding@rock-chips.com>
+Subject: [PATCH v8 19/20] drm/bridge: analogix_dp: Handle HPD notification from downstream bridge
+Date: Mon, 30 Nov 2026 19:51:51 +0800
+Message-Id: <20261130115152.1797928-20-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
@@ -84,119 +84,271 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4d11fd03a8kunm7cbe3259a5187c
+X-HM-Tid: 0aa22c4d35e703a8kunm7cbe3259a518b9
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGkgaVkNDSUMaTRpCTx0YHVYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSB0YVhoaTRpNTx5CGRkdGFYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=DRSFxVnxWob/p01Pw0csZcFZ2Kc2qJUdp3t6p5WSYpP0z5DzyQyht5wHLgKo4AY+sCPWVFlPaThuvsbrZPneWzmGPWES/HhJm/tdaCR4VGQR/cMK3/liPMEbOsEjQWNkGcsVHm7o8I9oB9BbfvgL3CMVmblGDq87B7oRDWdQUAY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=Gg3kdOGzr2Dkez0kgLvTIRKpiERPEnIRxqHy1nCckXw=;
+	b=iJ27Fd0gHR4FZoRMPGP7NsA0wINIMd/wVABb24+PR4/JxusCDEsdeF6y9GMUpprmlgfJcYVEsrP51sPiPplC2wcHgNeyvDjs1YRblMemK8I1Qr9VdLnO3OnFxstnJIE9zF1xXgIqe9ygvtIbgzdhRSCNemvkI6srKsQpy5REyhk=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=gmZHWIOlyYgqDIirQ48xhqOjkBCiYW5Z/q+rVf0qEZU=;
 	h=date:mime-version:subject:message-id:from;
 
-The Analogix DP controller provides two sets of interrupt sources for
-hotplug detection: HOTPLUG_CHG for any HPD level change, and the
-PLUG/HPD_LOST pair for connect/disconnect transitions respectively.
+When the display pipeline includes a display-connector bridge with
+hpd-gpios configured, the connector's hotplug status is managed by the
+display-connector bridge through its GPIO, not by the Analogix DP
+controller's native HPD. In this configuration, the DP controller's
+internal HPD polling in analogix_dp_detect_hpd() does not reflect the
+actual connection state.
 
-On Rockchip platforms, configure the HPD deglitch filter and use
-HOTPLUG_CHG interrupt for hotplug detection. Other platforms retain the
-original PLUG + HPD_LOST scheme with unchanged deglitch values.
+At attach time, detect whether a downstream bridge provides HPD events
+(DRM_BRIDGE_OP_HPD) while none of them provides detection
+(DRM_BRIDGE_OP_DETECT). When found, switch to hpd notify mode: mute
+the controller's native HPD interrupts and skip their initialization,
+and use the downstream notifications only as a trigger to probe the
+sink over the AUX channel, treating it as connected when its DPCD can
+be read back. The probe result is cached and refreshed by both the
+notify and the detect paths, so that the reported state always comes
+from the hardware and the stale echo cannot overwrite it.
 
-Move the HPD deglitch configuration into analogix_dp_reset() so that
-platform-specific values are set alongside the existing register
-defaults in a single location. Update the threaded IRQ handler to check
-the corresponding interrupt flag based on platform type.
-
-Tested-by: Heiko Stuebner <heiko@sntech.de>
-Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Suggested-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://lore.kernel.org/all/5609825.iZASKD2KPV@diego/
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
-Changes in v2:
-- Move ANALOGIX_DP_HPD_DEGLITCH_L/ANALOGIX_DP_HPD_DEGLITCH_H configs to
-  analogix_dp_reset().
-
 Changes in v3:
-- Modify the commit msg.
-- Replace macro HPD_IRQ with HPD_IRQ_ALL.
+- Introduce hpd_notify_mode flag to skip native HPD operations when
+  HPD comes from a downstream bridge.
 
 Changes in v4:
 - Add Tested-by tag.
 
+Changes in v5:
+- Return the connector status directly from analogix_dp_bridge_detect()
+  in the hpd notify mode, to avoid the race where the hpd_notify() echo
+  of the detect path overwrites a newer notification cached by
+  analogix_dp_bridge_notify(). (Sashiko)
+
 Changes in v6:
+- Return the cached connection status instead of connector->status from
+  analogix_dp_bridge_detect(), as connector->status may still be
+  unknown before the first HPD notification or stale after the sysfs
+  state forcing. (Sashiko)
 - Add Tested-by tag.
+
+Changes in v7:
+- Probe the sink over the AUX channel in the hpd notify mode instead
+  of relying on the notified status, refreshing the cached state in
+  both the .hpd_notify and the detect path. (Sashiko)
+- Exclude the hpd notify mode from analogix_dp_supports_hpd(), so
+  that neither DRM_BRIDGE_OP_HPD is declared nor the hotplug IRQ is
+  enabled for the muted native interrupts. (Sashiko)
+- Skip the HPD polling and the AUX probe where they are not needed in
+  the hpd notify mode and the other modes respectively.
+- Drop the Tested-by tag, as the design of this patch changed
+  significantly in this version.
+
+Changes in v8:
+- Report the cached sink state from analogix_dp_bridge_detect() and
+  probe the sink only in analogix_dp_bridge_notify(), so that each
+  connector probe triggers a single AUX transfer instead of multiple
+  redundant probes, and there is no concurrent update of the cached
+  state. (Sashiko)
+- Probe the sink directly in analogix_dpaux_wait_hpd_asserted() in
+  the hpd notify mode, so that it no longer polls a value nothing
+  refreshes. (Sashiko)
 ---
- .../drm/bridge/analogix/analogix_dp_core.c    |  9 ++++++--
- .../gpu/drm/bridge/analogix/analogix_dp_reg.c | 22 ++++++++++++++++---
- 2 files changed, 26 insertions(+), 5 deletions(-)
+ .../drm/bridge/analogix/analogix_dp_core.c    | 60 ++++++++++++++++++-
+ .../drm/bridge/analogix/analogix_dp_core.h    |  2 +
+ .../gpu/drm/bridge/analogix/analogix_dp_reg.c | 21 ++++---
+ 3 files changed, 70 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 44ccdf496bac..f2ffa30e335f 100644
+index dcec2ac7508a..1223c9288d12 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -717,13 +717,18 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
+@@ -48,7 +48,7 @@ static const bool verify_fast_training;
+  */
+ static bool analogix_dp_supports_hpd(struct analogix_dp_device *dp)
  {
- 	struct analogix_dp_device *dp = arg;
- 	u32 irq_type;
-+	bool hpd_detected;
+-	if (dp->force_connected_mode || dp->force_hpd)
++	if (dp->force_connected_mode || dp->force_hpd || dp->hpd_notify_mode)
+ 		return false;
  
- 	irq_type = analogix_dp_get_irq_type(dp);
- 	if (irq_type)
- 		analogix_dp_clear_hotplug_interrupts(dp, irq_type);
+ 	if (dp->hpd_gpiod)
+@@ -86,10 +86,29 @@ static void analogix_dp_init_dp(struct analogix_dp_device *dp)
+ 	analogix_dp_init_aux(dp);
+ }
  
--	if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN ||
--	    irq_type & DP_IRQ_TYPE_HP_CABLE_OUT) {
-+	if (!dp->hpd_gpiod && analogix_dp_is_rockchip(dp->plat_data->dev_type))
-+		hpd_detected = irq_type & DP_IRQ_TYPE_HP_CHANGE;
-+	else
-+		hpd_detected = (irq_type & DP_IRQ_TYPE_HP_CABLE_IN) ||
-+			       (irq_type & DP_IRQ_TYPE_HP_CABLE_OUT);
-+	if (hpd_detected) {
- 		dev_dbg(dp->dev, "Detected cable status changed!\n");
- 		if (dp->drm_dev)
- 			drm_helper_hpd_irq_event(dp->drm_dev);
++static bool analogix_dp_probe_sink(struct analogix_dp_device *dp)
++{
++	u8 dpcd_rev = 0;
++	int ret;
++
++	ret = pm_runtime_resume_and_get(dp->dev);
++	if (ret)
++		return false;
++
++	ret = drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &dpcd_rev);
++
++	pm_runtime_put_autosuspend(dp->dev);
++
++	return ret == 1 && dpcd_rev != 0;
++}
++
+ static int analogix_dp_detect_hpd(struct analogix_dp_device *dp)
+ {
+ 	int timeout_loop = 0;
+ 
++	if (dp->hpd_notify_mode)
++		return 0;
++
+ 	while (timeout_loop < DP_TIMEOUT_LOOP_COUNT) {
+ 		if (analogix_dp_get_plug_in_status(dp) == 0)
+ 			return 0;
+@@ -931,6 +950,10 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+ 	struct analogix_dp_device *dp = to_dp(bridge);
+ 	enum drm_connector_status status = connector_status_disconnected;
+ 
++	if (dp->hpd_notify_mode)
++		return dp->connection_notified ? connector_status_connected :
++						 connector_status_disconnected;
++
+ 	if (dp->force_connected_mode)
+ 		return connector_status_connected;
+ 
+@@ -963,6 +986,21 @@ static bool analogix_dp_bridge_force_connected(struct analogix_dp_device *dp)
+ 	return force_connected;
+ }
+ 
++static bool analogix_dp_has_downstream_hpd(struct analogix_dp_device *dp)
++{
++	bool hpd_bridge = false;
++
++	drm_for_each_bridge_in_chain_from(dp->bridge.next_bridge, bridge) {
++		if (bridge->ops & DRM_BRIDGE_OP_DETECT)
++			return false;
++
++		if (bridge->ops & DRM_BRIDGE_OP_HPD)
++			hpd_bridge = true;
++	}
++
++	return hpd_bridge;
++}
++
+ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 				     struct drm_encoder *encoder,
+ 				     enum drm_bridge_attach_flags flags)
+@@ -991,6 +1029,7 @@ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 		 * accurate hotplug state.
+ 		 */
+ 		dp->force_connected_mode = analogix_dp_bridge_force_connected(dp);
++		dp->hpd_notify_mode = analogix_dp_has_downstream_hpd(dp);
+ 	}
+ 
+ 	return 0;
+@@ -1287,6 +1326,17 @@ static void analogix_dp_bridge_atomic_post_disable(struct drm_bridge *bridge,
+ 		DRM_ERROR("Failed to enable psr (%d)\n", ret);
+ }
+ 
++static void analogix_dp_bridge_notify(struct drm_bridge *bridge, struct drm_connector *connector,
++				      enum drm_connector_status status)
++{
++	struct analogix_dp_device *dp = to_dp(bridge);
++
++	if (!dp->hpd_notify_mode)
++		return;
++
++	dp->connection_notified = analogix_dp_probe_sink(dp);
++}
++
+ static void analogix_dp_bridge_hpd_enable(struct drm_bridge *bridge)
+ {
+ }
+@@ -1307,6 +1357,7 @@ static const struct drm_bridge_funcs analogix_dp_bridge_funcs = {
+ 	.attach = analogix_dp_bridge_attach,
+ 	.edid_read = analogix_dp_bridge_edid_read,
+ 	.detect = analogix_dp_bridge_detect,
++	.hpd_notify = analogix_dp_bridge_notify,
+ 	.hpd_enable = analogix_dp_bridge_hpd_enable,
+ 	.hpd_disable = analogix_dp_bridge_hpd_disable,
+ };
+@@ -1451,7 +1502,12 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
+ 	if (dp->force_hpd)
+ 		return 0;
+ 
+-	pm_runtime_get_sync(dp->dev);
++	if (dp->hpd_notify_mode)
++		return analogix_dp_probe_sink(dp) ? 0 : -ETIMEDOUT;
++
++	ret = pm_runtime_resume_and_get(dp->dev);
++	if (ret)
++		return ret;
+ 
+ 	ret = readx_poll_timeout(analogix_dp_get_plug_in_status, dp, val, !val,
+ 				 wait_us / 100, wait_us);
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+index 2ac92b2bac0a..04db14a91074 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+@@ -171,6 +171,8 @@ struct analogix_dp_device {
+ 	bool			fast_train_enable;
+ 	bool			psr_supported;
+ 	bool			force_connected_mode;
++	bool			hpd_notify_mode;
++	bool			connection_notified;
+ 
+ 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+ 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-index 3aea594373e2..3b7847c2581a 100644
+index 2faeaa835397..f31300867bed 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-@@ -160,8 +160,13 @@ void analogix_dp_reset(struct analogix_dp_device *dp)
- 	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
- 	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
- 
--	writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
--	writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-+	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
-+		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-+		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-+	} else {
-+		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-+		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-+	}
- 
- 	writel(0x10, dp->reg_base + ANALOGIX_DP_LINK_DEBUG_CTL);
- 
-@@ -188,7 +193,18 @@ void analogix_dp_config_interrupt(struct analogix_dp_device *dp)
+@@ -193,7 +193,7 @@ void analogix_dp_config_interrupt(struct analogix_dp_device *dp)
  	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_2);
  	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_3);
  
--	analogix_dp_unmute_hpd_interrupt(dp, HPD_IRQ_ALL);
-+	/*
-+	 * Either HOTPLUG_CHG interrupt or PLUG + HPD_LOST interrupt
-+	 * pair can be used to implement hotplug detection.
-+	 *
-+	 * On Rockchip platforms, configuring HPD deglitch to 2ms and
-+	 * using HOTPLUG_CHG interrupt for hotplug detection is proven
-+	 * as a better solution via engineering verification.
-+	 */
-+	if (analogix_dp_is_rockchip(dp->plat_data->dev_type))
-+		analogix_dp_unmute_hpd_interrupt(dp, DP_IRQ_TYPE_HP_CHANGE);
-+	else
-+		analogix_dp_unmute_hpd_interrupt(dp, HPD_IRQ_ALL);
+-	if (dp->hpd_gpiod) {
++	if (dp->hpd_gpiod || dp->hpd_notify_mode) {
+ 		analogix_dp_mute_hpd_interrupt(dp, HPD_IRQ_ALL);
+ 		return;
+ 	}
+@@ -435,7 +435,7 @@ void analogix_dp_init_hpd(struct analogix_dp_device *dp)
+ {
+ 	u32 reg;
+ 
+-	if (dp->hpd_gpiod)
++	if (dp->hpd_gpiod || dp->hpd_notify_mode)
+ 		return;
+ 
+ 	analogix_dp_clear_hotplug_interrupts(dp, HPD_IRQ_ALL);
+@@ -533,16 +533,15 @@ int analogix_dp_get_plug_in_status(struct analogix_dp_device *dp)
+ {
+ 	u32 reg;
+ 
+-	if (dp->hpd_gpiod) {
+-		if (gpiod_get_value(dp->hpd_gpiod))
+-			return 0;
+-	} else {
+-		reg = readl(dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+-		if (reg & HPD_STATUS)
+-			return 0;
+-	}
++	if (dp->hpd_gpiod)
++		return gpiod_get_value(dp->hpd_gpiod) ? 0 : -EINVAL;
++
++	if (dp->hpd_notify_mode)
++		return dp->connection_notified ? 0 : -EINVAL;
++
++	reg = readl(dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+ 
+-	return -EINVAL;
++	return (reg & HPD_STATUS) ? 0 : -EINVAL;
  }
  
- /*
+ void analogix_dp_enable_sw_function(struct analogix_dp_device *dp)
 -- 
 2.34.1
 
