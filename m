@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026114;
-	b=H7cqQWM9FtGQN+dpirUGC8xsvO5It7NByi6xHFZNwizAlV0LXSASAY42VUW4q87aHcUg
-	 RG/G89PBg2iiFKrqeN/W6l8uP9gKDd9E2IkbX4T+pgwoubKtJ1+NctlqKjIUU8i62k8sL
-	 8Azg1i5iNiXEXH3+nRX2LCDePL/pm8HglowVH5fvzLG0oZYMRc+vPeJgway6lo/tG1TpX
-	 vrdkTL/GrPyyIro8cv7fL6KmNhwwfpplqTUvNLjetvDlpRWy/3HZxfWP4v19XFDVwiBNg
-	 4JcEgU8H+OMVxdL2rY0AnzwuQpPp//ol7ncrjR1PsE9fRyO4M6qg9NH5Buhb3g7+3Gg==
+	t=1796027278;
+	b=sNdzZDSKwLYYLbry/8eZZZq7q8bfR80Dq/DkzAhUCHXQ5QOvH/6apvWjx7a1MHqkVMkR
+	 O4M4marZtauXeAUOtiB/w9aOUcNRt2MVp86LWXVn3E2YKnl/kx0ZixjdzG2L50DpCnonS
+	 D2zcOqtxrfLIV0LVisSwbWy3dVoIvl0p0eFkNQ9j6Yx0L+t7wlURelu3XhgDcwBN7UFtD
+	 L0soBo5Zm886L66iQU9t1+W1Af4CMz3m+r19Eun1NOWdQR4TKDVohjyRHehk4AnhrypYz
+	 hvHVOwyejmvvAQu0g6JTZmeHAm8z9h5I3au4CPlILs4N5tmsYlOPGZybjGzPgrBIvcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026114;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=t+jL2kZNi1HBhbdXn2PTg+TJ0FDqMXHdz4SBFPt5KDk=;
-	b=Y71+qbbMtiULxzWugfHxSEZu9Ci4u+D+1h2wlfdavS+QexPZIMWEywAhHqu6GC0/Q8p7
-	 YLY2VuqCoZEEmSLKz+0luzGCoRXLCP2TfEjrM1qPwBPVCMq7a5kRo4i1TEa8eIIoBZHfw
-	 Seu6w/SbEMGwjRTzwBBNwlKc8QZJ/MHlVxPOD39Cy6Yk4AE1maz1/bwrYmPtd6q70VmJX
-	 FNb4hXijmnC1DEC0ogq2FJzhPXGp3QFMawPM0/0nWZY1rPiEIeB4B6oQIXKEcJ0ZkuPhm
-	 BOCzcrJBrLklNyIkpkXrzSKtQc4uAdeyvs7WmysPuNG8/THIdqQA50f7M7tpfphkbew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027278;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=iTEjrOwQvjqFfKImmEMWWKvt+SK9pcgS7nZ/2YDNZ00=;
+	b=VuljqRdMJb3Mr0wPntZ+DmzCMTnQ3D581M8rIFOznWtGDVu0qRFLkrSoCigrpqk9MVjA
+	 8QB6TV6GvDX38hR0TByWb/cXyZ6yWW/Ep8SBhGKZb67zx3RQdLwfsSDzBClOM0DiLmYxW
+	 5PeMajp8hn1AGY3UuRVbddf1/LuWNGRdkG6G6FvovcmXs2HryXrFT7Ypmt+0ehni49ekm
+	 zbSnJcSMcgqzabZCSdB76W3+diIs5OzV/69ezn9v+l95bET062XABJJ7uBHa0HKQYjGHt
+	 9FTKoQszK4Y3aHJ183wcLB5ywKgHYpcEY8pbi7zFBsf1xjCNxlQQbNAuwfPfkYT1X/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="TM/UHuPF";
-	arc=none smtp.remote-ip=91.218.175.150
-Received: from mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PTKUWCv0;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6F6606A31C
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 08:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D6F6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B792606A338;
+	Mon, 30 Nov 2026 08:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B792606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TM/UHuPF
-X-Envelope-To: linux-samsung-soc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4Gf3t7XPlLhXXCXgG64vGJm4P5gOQaLG4kJHCFDALAA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796026110; v=1; x=1796630910;
- b=TM/UHuPFTvzJHE1uhL7KW653afChvO5kT9+yrBy6O0DYwa+wL2MOY2DgewaGk4b/xCsbJyae
- xHiBA+oVhD80r6w9qfopqtUDn5USsN4/2BRz2TY3I53WzaA1+3sNm9ciwqixxRoZvABP/DLe3Jd
- iqI/lWoXjbGGSAFZZuGNyZPM=
-X-Envelope-To: linux-samsung-soc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5cb544f505593894;
-	Mon, 30 Nov 2026 08:08:30 +0000
-X-Mizu-Trace-ID: 5cb544f505593894
-X-Migadu-Flow: FLOW_OUT
-From: Peng Fan <peng.fan@linux.dev>
-Date: Mon, 30 Nov 2026 16:08:08 +0800
-Subject: [PATCH v2] i2c: Convert to subsys_platform_driver()
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PTKUWCv0
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 567bfb2cc;
+	Mon, 30 Nov 2026 16:27:53 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	krzk@kernel.org,
+	peter.griffin@linaro.org,
+	t.figa@samsung.com,
+	kgene.kim@samsung.com
+Cc: alim.akhtar@samsung.com,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	zhongqiu.han@oss.qualcomm.com
+Subject: [PATCH v2 2/2] cpufreq: spear: Add a platform remove callback
+Date: Mon, 30 Nov 2026 16:27:51 +0800
+Message-Id: <20261130082751.2183908-3-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130082751.2183908-1-202300460064@mail.sdu.edu.cn>
+References: <20261130082751.2183908-1-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -59,354 +63,56 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDQ2MD3UyjZN3i0qTiymJdS0OLJANTo0RTi2RjJaCGgqLUtMwKsGHRsbW
- 1AABgGgBcAAAA
-X-Change-ID: 20261130-i2c-subsys-918b052a58c3
-To: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
- Andi Shyti <andi.shyti@kernel.org>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Bartosz Golaszewski <brgl@kernel.org>, Mika Westerberg <westeri@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Oleksij Rempel <o.rempel@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>, 
- Vignesh R <vigneshr@ti.com>, Andreas Kemnade <andreas@kemnade.info>, 
- Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
- Vladimir Zapolskiy <vz@mleia.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Linus Walleij <linusw@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- imx@lists.linux.dev, linux-omap@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- Peng Fan <peng.fan@nxp.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22b91528d03a2kunm582e8b60438214
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUIaVk1DH00ZTUIaT0xLQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=PTKUWCv0ju3MeCz/c3+jX6rtK3MDrtYtIR0npcL8Kb2FpeZ5pw16TB+XW7OYbmimIQsir6lIYSV14ABALEcbruOfxDFY52xBaDIXCFSPhpWZswF2mRNeea6n02WjUblGpYzvSlBqN7accVRaaOkWvawf1543hExHbMD/Z2VaWBc=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=iTEjrOwQvjqFfKImmEMWWKvt+SK9pcgS7nZ/2YDNZ00=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Peng Fan <peng.fan@nxp.com>
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Replace the open-coded subsys_initcall()/module_exit() platform driver
-registration with subsys_platform_driver().
+The SPEAr platform device registers a cpufreq driver and retains the CPU
+clock and frequency table. Unbinding it leaves the driver and those
+resources registered.
 
-No functional change.
+Unregister the cpufreq driver before dropping the clock reference and
+freeing the table.
 
-Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Reviewed-by: Vladimir Zapolskiy <vz@mleia.com> # I2C PNX
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
+This issue was found by our static analysis tool under development.
+
+Fixes: 2449d33a4055 ("cpufreq: SPEAr: Instantiate as platform_driver")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
-Changes in v2:
-- Collects R-b
-- Drop empty line, add back some comments, move subsys_platform_driver
-  above "MODULE_X" macros for some drivers. (Wolfram Sang)
-- Link to v1: https://lore.kernel.org/all/20261104113316.1634141-1-peng.fan@oss.nxp.com/
----
- drivers/i2c/busses/i2c-at91-core.c          | 14 +-------------
- drivers/i2c/busses/i2c-davinci.c            | 13 +------------
- drivers/i2c/busses/i2c-designware-platdrv.c | 13 +------------
- drivers/i2c/busses/i2c-imx.c                | 13 +------------
- drivers/i2c/busses/i2c-mxs.c                | 13 +------------
- drivers/i2c/busses/i2c-omap.c               | 14 +-------------
- drivers/i2c/busses/i2c-pnx.c                | 16 ++--------------
- drivers/i2c/busses/i2c-pxa.c                | 14 +-------------
- drivers/i2c/busses/i2c-s3c2410.c            | 13 +------------
- drivers/i2c/busses/i2c-sh_mobile.c          | 13 +------------
- drivers/i2c/busses/i2c-versatile.c          | 14 +-------------
- 11 files changed, 12 insertions(+), 138 deletions(-)
+ drivers/cpufreq/spear-cpufreq.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/i2c/busses/i2c-at91-core.c b/drivers/i2c/busses/i2c-at91-core.c
-index 2a515a2e4ef5..0846321a9912 100644
---- a/drivers/i2c/busses/i2c-at91-core.c
-+++ b/drivers/i2c/busses/i2c-at91-core.c
-@@ -340,19 +340,7 @@ static struct platform_driver at91_twi_driver = {
- 		.pm	= pm_ptr(&at91_twi_pm),
+diff --git a/drivers/cpufreq/spear-cpufreq.c b/drivers/cpufreq/spear-cpufreq.c
+index 188d4d0b2c56..6c3e6ceefeec 100644
+--- a/drivers/cpufreq/spear-cpufreq.c
++++ b/drivers/cpufreq/spear-cpufreq.c
+@@ -233,11 +233,19 @@ static int spear_cpufreq_probe(struct platform_device *pdev)
+ 	return ret;
+ }
+ 
++static void spear_cpufreq_remove(struct platform_device *pdev)
++{
++	cpufreq_unregister_driver(&spear_cpufreq_driver);
++	clk_put(spear_cpufreq.clk);
++	kfree(spear_cpufreq.freq_tbl);
++}
++
+ static struct platform_driver spear_cpufreq_platdrv = {
+ 	.driver = {
+ 		.name	= "spear-cpufreq",
  	},
+ 	.probe		= spear_cpufreq_probe,
++	.remove		= spear_cpufreq_remove,
  };
--
--static int __init at91_twi_init(void)
--{
--	return platform_driver_register(&at91_twi_driver);
--}
--
--static void __exit at91_twi_exit(void)
--{
--	platform_driver_unregister(&at91_twi_driver);
--}
--
--subsys_initcall(at91_twi_init);
--module_exit(at91_twi_exit);
-+subsys_platform_driver(at91_twi_driver);
+ module_platform_driver(spear_cpufreq_platdrv);
  
- MODULE_AUTHOR("Nikolaus Voss <n.voss@weinmann.de>");
- MODULE_DESCRIPTION("I2C (TWI) driver for Atmel AT91");
-diff --git a/drivers/i2c/busses/i2c-davinci.c b/drivers/i2c/busses/i2c-davinci.c
-index 34f5f99dfd62..b49f3fddbddb 100644
---- a/drivers/i2c/busses/i2c-davinci.c
-+++ b/drivers/i2c/busses/i2c-davinci.c
-@@ -896,19 +896,8 @@ static struct platform_driver davinci_i2c_driver = {
- 		.of_match_table = davinci_i2c_of_match,
- 	},
- };
--
- /* I2C may be needed to bring up other drivers */
--static int __init davinci_i2c_init_driver(void)
--{
--	return platform_driver_register(&davinci_i2c_driver);
--}
--subsys_initcall(davinci_i2c_init_driver);
--
--static void __exit davinci_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&davinci_i2c_driver);
--}
--module_exit(davinci_i2c_exit_driver);
-+subsys_platform_driver(davinci_i2c_driver);
- 
- MODULE_AUTHOR("Texas Instruments India");
- MODULE_DESCRIPTION("TI DaVinci I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-designware-platdrv.c b/drivers/i2c/busses/i2c-designware-platdrv.c
-index 13dd7c50486a..ea83b0b329b1 100644
---- a/drivers/i2c/busses/i2c-designware-platdrv.c
-+++ b/drivers/i2c/busses/i2c-designware-platdrv.c
-@@ -315,18 +315,7 @@ static struct platform_driver dw_i2c_driver = {
- 	},
- 	.id_table = dw_i2c_platform_ids,
- };
--
--static int __init dw_i2c_init_driver(void)
--{
--	return platform_driver_register(&dw_i2c_driver);
--}
--subsys_initcall(dw_i2c_init_driver);
--
--static void __exit dw_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&dw_i2c_driver);
--}
--module_exit(dw_i2c_exit_driver);
-+subsys_platform_driver(dw_i2c_driver);
- 
- MODULE_AUTHOR("Baruch Siach <baruch@tkos.co.il>");
- MODULE_DESCRIPTION("Synopsys DesignWare I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index 89f2b764bbc4..14885a3ab924 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -2126,18 +2126,7 @@ static struct platform_driver i2c_imx_driver = {
- 	},
- 	.id_table = imx_i2c_devtype,
- };
--
--static int __init i2c_adap_imx_init(void)
--{
--	return platform_driver_register(&i2c_imx_driver);
--}
--subsys_initcall(i2c_adap_imx_init);
--
--static void __exit i2c_adap_imx_exit(void)
--{
--	platform_driver_unregister(&i2c_imx_driver);
--}
--module_exit(i2c_adap_imx_exit);
-+subsys_platform_driver(i2c_imx_driver);
- 
- MODULE_LICENSE("GPL");
- MODULE_AUTHOR("Darius Augulis");
-diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
-index 0e634c23919b..7a4c2d0e29a0 100644
---- a/drivers/i2c/busses/i2c-mxs.c
-+++ b/drivers/i2c/busses/i2c-mxs.c
-@@ -888,18 +888,7 @@ static struct platform_driver mxs_i2c_driver = {
- 	.probe = mxs_i2c_probe,
- 	.remove = mxs_i2c_remove,
- };
--
--static int __init mxs_i2c_init(void)
--{
--	return platform_driver_register(&mxs_i2c_driver);
--}
--subsys_initcall(mxs_i2c_init);
--
--static void __exit mxs_i2c_exit(void)
--{
--	platform_driver_unregister(&mxs_i2c_driver);
--}
--module_exit(mxs_i2c_exit);
-+subsys_platform_driver(mxs_i2c_driver);
- 
- MODULE_AUTHOR("Marek Vasut <marex@denx.de>");
- MODULE_AUTHOR("Wolfram Sang <kernel@pengutronix.de>");
-diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index 6a577db3cb64..5a1e43f47e71 100644
---- a/drivers/i2c/busses/i2c-omap.c
-+++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1608,20 +1608,8 @@ static struct platform_driver omap_i2c_driver = {
- 		.of_match_table = of_match_ptr(omap_i2c_of_match),
- 	},
- };
--
- /* I2C may be needed to bring up other drivers */
--static int __init
--omap_i2c_init_driver(void)
--{
--	return platform_driver_register(&omap_i2c_driver);
--}
--subsys_initcall(omap_i2c_init_driver);
--
--static void __exit omap_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&omap_i2c_driver);
--}
--module_exit(omap_i2c_exit_driver);
-+subsys_platform_driver(omap_i2c_driver);
- 
- MODULE_AUTHOR("MontaVista Software, Inc. (and others)");
- MODULE_DESCRIPTION("TI OMAP I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-pnx.c b/drivers/i2c/busses/i2c-pnx.c
-index 9df76f4b15b7..1222fdfd4d76 100644
---- a/drivers/i2c/busses/i2c-pnx.c
-+++ b/drivers/i2c/busses/i2c-pnx.c
-@@ -734,23 +734,11 @@ static struct platform_driver i2c_pnx_driver = {
- 	.probe = i2c_pnx_probe,
- 	.remove = i2c_pnx_remove,
- };
--
--static int __init i2c_adap_pnx_init(void)
--{
--	return platform_driver_register(&i2c_pnx_driver);
--}
--
--static void __exit i2c_adap_pnx_exit(void)
--{
--	platform_driver_unregister(&i2c_pnx_driver);
--}
-+/* We need to make sure I2C is initialized before USB */
-+subsys_platform_driver(i2c_pnx_driver);
- 
- MODULE_AUTHOR("Vitaly Wool");
- MODULE_AUTHOR("Dennis Kovalev <source@mvista.com>");
- MODULE_DESCRIPTION("I2C driver for Philips IP3204-based I2C busses");
- MODULE_LICENSE("GPL");
- MODULE_ALIAS("platform:pnx-i2c");
--
--/* We need to make sure I2C is initialized before USB */
--subsys_initcall(i2c_adap_pnx_init);
--module_exit(i2c_adap_pnx_exit);
-diff --git a/drivers/i2c/busses/i2c-pxa.c b/drivers/i2c/busses/i2c-pxa.c
-index bbc5a6141b0b..c981532fb127 100644
---- a/drivers/i2c/busses/i2c-pxa.c
-+++ b/drivers/i2c/busses/i2c-pxa.c
-@@ -1606,19 +1606,7 @@ static struct platform_driver i2c_pxa_driver = {
- 	},
- 	.id_table	= i2c_pxa_id_table,
- };
--
--static int __init i2c_adap_pxa_init(void)
--{
--	return platform_driver_register(&i2c_pxa_driver);
--}
--
--static void __exit i2c_adap_pxa_exit(void)
--{
--	platform_driver_unregister(&i2c_pxa_driver);
--}
-+subsys_platform_driver(i2c_pxa_driver);
- 
- MODULE_DESCRIPTION("Intel PXA2XX I2C adapter");
- MODULE_LICENSE("GPL");
--
--subsys_initcall(i2c_adap_pxa_init);
--module_exit(i2c_adap_pxa_exit);
-diff --git a/drivers/i2c/busses/i2c-s3c2410.c b/drivers/i2c/busses/i2c-s3c2410.c
-index 35583d7f34a7..e38b654ade3d 100644
---- a/drivers/i2c/busses/i2c-s3c2410.c
-+++ b/drivers/i2c/busses/i2c-s3c2410.c
-@@ -1188,18 +1188,7 @@ static struct platform_driver s3c24xx_i2c_driver = {
- 		.of_match_table = of_match_ptr(s3c24xx_i2c_match),
- 	},
- };
--
--static int __init i2c_adap_s3c_init(void)
--{
--	return platform_driver_register(&s3c24xx_i2c_driver);
--}
--subsys_initcall(i2c_adap_s3c_init);
--
--static void __exit i2c_adap_s3c_exit(void)
--{
--	platform_driver_unregister(&s3c24xx_i2c_driver);
--}
--module_exit(i2c_adap_s3c_exit);
-+subsys_platform_driver(s3c24xx_i2c_driver);
- 
- MODULE_DESCRIPTION("S3C24XX I2C Bus driver");
- MODULE_AUTHOR("Ben Dooks <ben@simtec.co.uk>");
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 1aefa1bb54ce..0a9964c76d05 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -986,18 +986,7 @@ static struct platform_driver sh_mobile_i2c_driver = {
- 	.probe		= sh_mobile_i2c_probe,
- 	.remove		= sh_mobile_i2c_remove,
- };
--
--static int __init sh_mobile_i2c_adap_init(void)
--{
--	return platform_driver_register(&sh_mobile_i2c_driver);
--}
--subsys_initcall(sh_mobile_i2c_adap_init);
--
--static void __exit sh_mobile_i2c_adap_exit(void)
--{
--	platform_driver_unregister(&sh_mobile_i2c_driver);
--}
--module_exit(sh_mobile_i2c_adap_exit);
-+subsys_platform_driver(sh_mobile_i2c_driver);
- 
- MODULE_DESCRIPTION("SuperH Mobile I2C Bus Controller driver");
- MODULE_AUTHOR("Magnus Damm");
-diff --git a/drivers/i2c/busses/i2c-versatile.c b/drivers/i2c/busses/i2c-versatile.c
-index ad2fc895bb8d..7c482de2e609 100644
---- a/drivers/i2c/busses/i2c-versatile.c
-+++ b/drivers/i2c/busses/i2c-versatile.c
-@@ -115,19 +115,7 @@ static struct platform_driver i2c_versatile_driver = {
- 		.of_match_table = i2c_versatile_match,
- 	},
- };
--
--static int __init i2c_versatile_init(void)
--{
--	return platform_driver_register(&i2c_versatile_driver);
--}
--
--static void __exit i2c_versatile_exit(void)
--{
--	platform_driver_unregister(&i2c_versatile_driver);
--}
--
--subsys_initcall(i2c_versatile_init);
--module_exit(i2c_versatile_exit);
-+subsys_platform_driver(i2c_versatile_driver);
- 
- MODULE_DESCRIPTION("ARM Versatile I2C bus driver");
- MODULE_LICENSE("GPL");
-
----
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-change-id: 20261130-i2c-subsys-918b052a58c3
-
-Best regards,
--- 
-Peng Fan <peng.fan@nxp.com>
-
