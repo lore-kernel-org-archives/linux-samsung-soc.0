@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040601;
-	b=xGjB2Cx2vcbCokOdqALiG6c/uG7o8PVkztwyUbfnLx8eogVTfdv6EsdlBG/5qhJwsM0G
-	 tXGPJ3Efsq8Xi502N4c9orBTDt09d2MvyfRBllFIudKrm4xMIFOMjpB2INkYqTwvG4i43
-	 y0Swu78IksVCrKEQGABFWbXsYqTDbXrclHdo3Kcl1u4Yd2H/iEdPtsMATNC5FJR4J2QIs
-	 XhULJtid2SnW00Z0IcqFgBFCDAIE4Q5bNi1ShmQRdI43p64QY2AdVg6AhvQoKRv11tOCB
-	 fKF5ofpaHINr4vdhUMopzuqy3CmH10HHTdmf6T04korAnbYQy6mENSzskc7hV9FyTDg==
+	t=1796045588;
+	b=r2/rdBzy/smSY6e1u0Tun/+qCIYip974FG9nsCPNwtm6zVuY7r/NGSnb4Oddeu3sGdwW
+	 PqIIAiNq4d59NfI34Nb50R5d61htEMsVxuzok0X+l7Zsg9AP28d6kNUkVJldvOYrfMWdl
+	 1b3aC9nJHqXkvF/6DroHDLLF5GWWkMfeV1X9sTaG8b6N3CktkqrZAfDwCUIS1mdnK6q9g
+	 wZZ1A1XjhulBrjur2vNNxg4caHYobjCSaDsccG6OVEk5dJwUF9moOAg+Ni29cHwccjTLI
+	 QRv6urobcxEwrowyOKTJnL6cvpljhpB3pcEOjB674ZLO6HpnNccT+jfDX321kNzUVJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040601;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=LMKkb39Jb9Vr3E5i/VAaZc2yO3gcI/rXXsWoRU12EA4=;
-	b=VtBg09Fe5OdZaBJEkYw7i8qPwrd81vETWvwQxWk/9iR1u2Ewj0B1tj4h73aOU8Ra0p9h
-	 LmBKZpQznl0PZglPG3uI7eh6jNzUldKCo2NXt/y8KAnDl8JN+IaCe9YUspf7ag71llhcG
-	 hsLHz0IPnMgH4RMkvBZCuWVa38/3tI4ucbi3ctKjBgsHslO/0XIxB/ahOLhrS6v27vM47
-	 d3W2WrEWJloOuxk2QhooMsa226Vkg2i/7vX3NEFO+Rp90Ni5gfmJc3trco2cWkMqalR4x
-	 JCZ1lH9Z2haFK/Jmh8VcT0P+zST6knQ1KfOUqW6r/8KXc5oQz6C+OA6rv9KFHcaBqCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045588;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kisvvAv8zfPr62eimfH6MmxtDD16HcUqaMThIhns2f0=;
+	b=BC+dVW6ryOptYh9Ve8E8JRPinXtTVI3P6Q3Q751fiCC9VXKtSQj3CLzn0ssfVG4qxGIi
+	 LqwB+ZIvOODDZL7PxTsp+7z4I9gYg74NIk5QTe/7qc2R/G8RSzZCiPpWUA+FqAt5Yl1a8
+	 AlzPy5hlEIpxZ/UNCKt2+OeNUTpiW14GueiSWck2ROB2VzPvgf+ieiJw06WTIatB99KKn
+	 X8oZRgfdXDAzECLHjAIRctHL1CopghaQrW5HvpzUzrKoE5U3NHzPbnBjJWwuQ/BHMQNZu
+	 1rV2elPT+if8ZMQMZ0a2StMZElrnBX2a6cHzOY3HLlGtE9rCsZsy8wbaC6lKN0iM0BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SbuCuLFz;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mJ28AHDO;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7452E606A325;
-	Mon, 30 Nov 2026 12:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7452E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9097606A31C;
+	Mon, 30 Nov 2026 13:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9097606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SbuCuLFz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796040601; x=1827576601;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=LMKkb39Jb9Vr3E5i/VAaZc2yO3gcI/rXXsWoRU12EA4=;
-  b=SbuCuLFz8ih1EfndovJyUZx0zsLDONAodvmpJaaTdVXT5wi9AvpV+NNG
-   AQKFnKl9ubK/t56ZwPKNwiTkYBSZmbeVIaRPRFavHugWMS7yuxbDlKXqO
-   c2eTR4aTylXNBAFxdoYJWCkGpjZwuYULRYXYACV8Eho1Z5i3hlspbwbG4
-   4kycqnVHvVb/gJ269riL3XINJ4z9BrLxbQYTtl8Kz+ALGce5KDelKcKkz
-   b+hn+MGkmyAQCDwfsH+al+RZ5EWXOqi1kyPR9Uamb9HCzl7RRkOaERYae
-   qzQXv/fdv4WsnZUx1L21+aOzhlVJjuTBLWJSjN4LgNQc75tiU5Yt3gtXR
-   Q==;
-X-CSE-ConnectionGUID: FhNZYdXkS92EOKZ+wknOgQ==
-X-CSE-MsgGUID: jJIK6X98Tyu/jKn7xyIfBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4717286"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4717286"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:09:58 -0800
-X-CSE-ConnectionGUID: Np57e2jgT+yN6W4MKZGYmg==
-X-CSE-MsgGUID: 5Yb2aGFBSj2w5a3ubHcTmw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12916365"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:09:50 -0800
-Date: Mon, 30 Nov 2026 14:09:48 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mika Westerberg <westeri@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Tony Lindgren <tony@atomide.com>, Vignesh R <vigneshr@ti.com>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Linus Walleij <linusw@kernel.org>, linux-i2c@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
-	linux-omap@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, Peng Fan <peng.fan@nxp.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH v2] i2c: Convert to subsys_platform_driver()
-Message-ID: <aw1njOD_dy9RH0XC@ashevche-desk.local>
-References: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mJ28AHDO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ki
+	svvAv8zfPr62eimfH6MmxtDD16HcUqaMThIhns2f0=; b=mJ28AHDO7p4E/Y32PZ
+	9CuziDfl8vQTEev1ICAlvfDJ9qlZxOTgHUSCDM70RWRTiPoIOxAjHCTB+/nYZLJD
+	8vR/x+78JUeQ6qGrRGOmVr4g+mwJ0iO6Lk5jp0Ddjguk7vhh18/rNk8d2gOoPVDD
+	//Nuh3BWGk9lf5YnOVAKJNDhk=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDXXyvkeg1rVDubLQ--.38796S2;
+	Mon, 30 Nov 2026 21:32:21 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: cw00.choi@samsung.com
+Cc: myungjoo.ham@samsung.com,
+	kyungmin.park@samsung.com,
+	krzk@kernel.org,
+	peter.griffin@linaro.org,
+	alim.akhtar@samsung.com,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] PM / devfreq: exynos-ppmu: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:32:18 +0800
+Message-ID: <20261130133218.85221-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -104,43 +67,45 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXXyvkeg1rVDubLQ--.38796S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CryUZr4UXF47ArWUXFy7Wrg_yoW8GF1xpF
+	42ka4Fyr97G3yjv3WUZFWxZFy5Awn29rWjkF1xuws09F95ZF9xWa4ktFWUWasIyr4kJr1U
+	t34q9as3AFyUArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU5HUhUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gX1vmsNeuVSugAA3x
 
-On Mon, Nov 30, 2026 at 04:08:08PM +0800, Peng Fan wrote:
-> 
-> Replace the open-coded subsys_initcall()/module_exit() platform driver
-> registration with subsys_platform_driver().
-> 
-> No functional change.
+exynos-ppmu.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but DEVFREQ_EVENT_EXYNOS_PPMU does not
+select REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-...
+The issue was found by our static-analysis tool and manually reviewed.
 
->  };
-> -
+Fixes: 2a3ea6478912 ("PM / devfreq: exynos-ppmu: Use the regmap interface to handle the registers")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-Not sure above removal of this blank line (since we have a comment),
-but it's not a big deal either.
+ drivers/devfreq/event/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
->  /* I2C may be needed to bring up other drivers */
-> +subsys_platform_driver(davinci_i2c_driver);
+diff --git a/drivers/devfreq/event/Kconfig b/drivers/devfreq/event/Kconfig
+index 8788253..1d7c05d 100644
+--- a/drivers/devfreq/event/Kconfig
++++ b/drivers/devfreq/event/Kconfig
+@@ -27,6 +27,7 @@ config DEVFREQ_EVENT_EXYNOS_PPMU
+ 	tristate "Exynos PPMU (Platform Performance Monitoring Unit) DEVFREQ event Driver"
+ 	depends on ARCH_EXYNOS || COMPILE_TEST
+ 	select PM_OPP
++	select REGMAP_MMIO
+ 	help
+ 	  This add the devfreq-event driver for Exynos SoC. It provides PPMU
+ 	  (Platform Performance Monitoring Unit) counters to estimate the
 
-...
-
-
-> +++ b/drivers/i2c/busses/i2c-omap.c
-
-> +++ b/drivers/i2c/busses/i2c-pnx.c
-
-Ditto.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
