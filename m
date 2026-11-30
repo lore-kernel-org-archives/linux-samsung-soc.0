@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=8.221.36.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039582;
-	b=PaQwuUziyxQ66dozy22WGzRESQaG/GVDWRnMyj6EPNXRmBR9lfYeOMvIgkjUBV1oem3x
-	 COYkFdawZjUN5n1JQS3wEbRbddu+xbjrBMlvG37wgAOnDVTaHApcc7fk7w1dja4B6tEZ0
-	 /SQfJ+rh783+CPRGiXJ3oROIZEDWv/5B7FlZBh+be9nZFWPEfCo+J9wlAa6icFihaPo0R
-	 8So+EqtiiKn/ze8we9TecDnM3358TOP0lOPvNHT9vVH6fLJ9B8/EEZe3c9ILdNg+TGvLJ
-	 Y2h73UP9K5osOOnwUe0POC7Py4JNsTcovBCLYibkUF7ahcWgAoLSAalUD8wTQLr55/g==
+	t=1796039586;
+	b=AwN8EUk2ovkVUYDF3/mYMY64ury3gXfpY67dQhCTWNAWioY0ezEuU9yDGMLnJBh1TuI3
+	 kkz0iRVbWzbLs7CE/ZrP5SIbDE+nGi3+vQ6qxeI1l68JRzEZn46vXRKyFB0X6mE3ZeGGE
+	 2fD6ix+re/shp3eO8Voj8T8Y8wEEjqynQSYFoIrpPHlnzBDWPaF1sxnOoUKz+uYH70T6t
+	 vDjo8/TK4ZE+0XpeGQJueIsXo0zR2kjg9kfbWdQ5jtqjhKfd4jQ2JQ2P0r8ccjZbFv/Cn
+	 EbV79i+2ibNoEAmAoIWrFcjy/ysp444yXsLDt2vH1SXrykiUzh5wfabjMP7vsGDGGAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039586;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=UmDwXUuD0IBINJgGpdKBVHdSLlPfpjohsIipnE+rGTU=;
-	b=vn+z9hBYjF1rMZxSO9XJfYQDCmMe1GPk3Z14EQ8U5q0XxbpCik036ezt/RrkfcwbvnbU
-	 NOtP0wHtcWf6oaMfzKV4hogp45eRg/jj1W7aba9vRXLfoIxnDiwgSwUp3VxKjrda54GLP
-	 mECG251FMe2yU8RZPdpbD76/3gr8Cxy8rQ8o7nbLvEOPKVjo1OsrHWEF7Vt897sC9BMEL
-	 J/d14/hW70fxqAji3Uw1EGr42/wLiXlc37mfstldBFsnW5KohTIV7c4jDaxz5654twdWB
-	 4kAL5YHEbMMOpOIG/8gAhFn03g+r4AdnV2PibVOHBkNRE3xLsE3MvPMOfZ/lX6SW3yw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=9gfkujI1bgMddtDA9DI2Vvf9r8Cs98nr0wks1hBJnJQ=;
+	b=rcLmq/to/EbpRJvwaEDxcLbQXpKIxh6iuTwKbmrSeiV098ZmYHJ8ClWsjLKsr+2llX8a
+	 co88tafbcwvV0njtGp53KhGyF97RI/GLYYzIGmvPO/lnGGZysGIhivdqZz0swwwlLApSV
+	 cbbNBlX1NlrYdoS0Mzh2CfDFMT3A4GoGGyZaO+fnbiFuPtrY1FsyRcE8wQvepUTo4+IJ2
+	 YSHUbbN+9nwxdge7kB+7QyZWcgnoXZ186HhUJsfsXQoCbrErPL1rklztILSHLgB/6+ih5
+	 0Gzic5m+3UHPlVcc9GZMkENYRBgzqzjz/e40eyevi2HLgtNzkf0PRy3YtnhcubpI35Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IKI3qXqf;
-	arc=none smtp.remote-ip=8.221.36.196
-Received: from mail-m822136196.xmail.ntesmail.com (mail-m822136196.xmail.ntesmail.com [8.221.36.196])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NNyvpSxz;
+	arc=none smtp.remote-ip=103.209.128.113
+Received: from mail-m128113.netease.com (mail-m128113.netease.com [103.209.128.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9F4606A338;
-	Mon, 30 Nov 2026 11:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D9F4606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4206360A2634;
+	Mon, 30 Nov 2026 11:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4206360A2634
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IKI3qXqf
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NNyvpSxz
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e19;
-	Mon, 30 Nov 2026 19:52:42 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e40;
+	Mon, 30 Nov 2026 19:52:54 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -68,10 +68,12 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 00/20] Add HPD support for Rockchip Analogix DP
-Date: Mon, 30 Nov 2026 19:51:32 +0800
-Message-Id: <20261130115152.1797928-1-damon.ding@rock-chips.com>
+Subject: [PATCH v8 09/20] drm/bridge: analogix_dp: Extend clear_hotplug_interrupts to accept IRQ bitmask
+Date: Mon, 30 Nov 2026 19:51:41 +0800
+Message-Id: <20261130115152.1797928-10-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
+References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -82,303 +84,133 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4cd2d003a8kunm7cbe3259a51809
+X-HM-Tid: 0aa22c4d026703a8kunm7cbe3259a5185b
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGhpOVkIaQkgfGEtPTxodGlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHktNVhodGUpMQhlDTUMeSVYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=IKI3qXqfINarTommgl0A/sdW23MCrI772qjScSA3TKmp4zWQrJd2har4jtOtx4sIjNtNkXmZ6xi+Q7F7sJqRGk595DhBD22krRvrqgFfM1zrLVR64UJVX26cHPQGUKh+wWQAd5C2JdrKNGsMTRR5eLCWhbRXux32UAwWMEq44y4=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=UmDwXUuD0IBINJgGpdKBVHdSLlPfpjohsIipnE+rGTU=;
+	b=NNyvpSxzh1l8lVbss7YZptAj2brZi8sEDCOYTB8nPp3y6tuhybJIwVE3HpO5GxpKsqiuz/+pC88Z85NAH1cyC+MSjke6lZqBR8jLyyCqk0mMpJ6uXe/mUhwie99iYeA2Wz/lKrp5M4fKSWwVna8wiUfxUwelnZPa34ZkBwOoMZs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=9gfkujI1bgMddtDA9DI2Vvf9r8Cs98nr0wks1hBJnJQ=;
 	h=date:mime-version:subject:message-id:from;
 
-The series is rebased after the patch at:
-https://lore.kernel.org/all/20261130094346.1776736-1-damon.ding@rock-chips.com/
+Update analogix_dp_clear_hotplug_interrupts() to take an irq_type
+bitmask argument. Instead of clearing all hotplug interrupt bits
+unconditionally, only clear the interrupt flags corresponding to the
+triggered events.
 
-This series improves the HPD (Hotplug Detect) interrupt handling in
-the Analogix DP driver to enable reliable native HPD pin detection on
-Rockchip platforms, and introduces platform-specific HPD detection
-schemes with fine-grained interrupt control.
+Pass the detected IRQ bitmask from the irq thread handler, and use the
+full HPD_IRQ_ALL mask during HPD initialization.
 
-On Rockchip platforms, the Analogix DP native HPD pin IRQ requires the
-DP controller to remain powered, clocked and initialized to generate
-plug/unplug interrupts. The previous driver enabled/disabled IRQ during
-bridge enable/disable, which left no HPD detection when the display
-pipeline was inactive. Additionally, the interrupt mute/unmute/clear
-routines operated on all HPD interrupt bits unconditionally, lacking
-the granularity needed for per-event control.
-
-The series reorganizes IRQ and pm_runtime management into bind/unbind,
-adds IRQF_ONESHOT to eliminate read-modify-write races on interrupt
-mask registers between hardirq and threaded handlers, converts the
-interrupt type detection to a bitmask-based scheme for fine-grained
-mute/unmute/clear operations, and configures Rockchip platforms to use
-the HOTPLUG_CHG interrupt with a 2ms HPD deglitch setting for better
-stability.
-
-Furthermore, the next bridge is now resolved into bridge->next_bridge
-instead of the platform data field, the forced connected-status logic
-is restricted to panel endpoints based on the bridge chain, and HPD
-events from downstream bridges (e.g. display-connector with hpd-gpios)
-are handled through the .hpd_notify callback. The DRM_BRIDGE_OP_HPD
-capability and the hotplug IRQ are only enabled for the platforms
-which actually support hotplug detection, and the fixed panels are
-excluded from the hotplug reporting.
-
-Tested on RK3576 with both native HPD pin and GPIO HPD configurations.
-
-Case 1: No display-connector mode (native HPD pin):
-
-  &edp {
-      status = "okay";
-      pinctrl-names = "default";
-      pinctrl-0 = <&edp_txm0_pins>;
-  };
-
-Case 2: No display-connector mode (HPD GPIO):
-
-  &edp {
-      status = "okay";
-      pinctrl-names = "default";
-      pinctrl-0 = <&edp0_hpd>;
-      hpd-gpios = <&gpio4 RK_PC1 GPIO_ACTIVE_HIGH>;
-  };
-
-  &pinctrl {
-      edp {
-          edp0_hpd: edp0-hpd {
-              rockchip,pins = <4 RK_PC1 0 &pcfg_pull_none>;
-          };
-      };
-  };
-
-Case 3: Display-connector mode (native HPD pin, the &edp node as in case 1):
-
-  &edp_out_conn {
-      remote-endpoint = <&dp_con_in>;
-  };
-
-  dp-con {
-      compatible = "dp-connector";
-      label = "DP OUT";
-      type = "full-size";
-
-      port {
-          dp_con_in: endpoint {
-              remote-endpoint = <&edp_out_conn>;
-          };
-      };
-  };
-
-Case 4: Display-connector mode (HPD GPIO on the eDP node, the &edp node
-as in case 2):
-
-  dp-con {
-      compatible = "dp-connector";
-      label = "DP OUT";
-      type = "full-size";
-
-      port {
-          dp_con_in: endpoint {
-              remote-endpoint = <&edp_out_conn>;
-          };
-      };
-  };
-
-Case 5: Display-connector mode (HPD GPIO on the connector):
-
-  dp-con {
-      compatible = "dp-connector";
-      label = "DP OUT";
-      type = "full-size";
-      pinctrl-0 = <&edp0_hpd>;
-      pinctrl-names = "default";
-      hpd-gpios = <&gpio4 RK_PC1 GPIO_ACTIVE_HIGH>;
-
-      port {
-          dp_con_in: endpoint {
-              remote-endpoint = <&edp_out_conn>;
-          };
-      };
-  };
-
-All five configurations detect cable plug/unplug events correctly.
-
-Damon Ding (20):
-  drm/bridge: Select VIDEOMODE_HELPERS for DRM_OF_DISPLAY_MODE_BRIDGE
-  drm/bridge: analogix_dp: Drop the redundant
-    pm_runtime_mark_last_busy() calls
-  drm/bridge: analogix_dp: Use bridge->next_bridge instead of plat_data
-    field
-  drm/bridge: analogix_dp: Restrict forced connected status to panel
-    endpoints
-  drm/bridge: analogix_dp: Take a runtime PM reference in bridge detect
-  drm/bridge: analogix_dp: Return bitmask from
-    analogix_dp_get_irq_type()
-  drm/bridge: analogix_dp: Check all negative return values for
-    &analogix_dp_device.irq
-  drm/bridge: analogix_dp: Add IRQF_ONESHOT and simplify IRQ handling
-  drm/bridge: analogix_dp: Extend clear_hotplug_interrupts to accept IRQ
-    bitmask
-  drm/bridge: analogix_dp: Extend mute/unmute HPD interrupts to accept
-    irq bitmask
-  drm/bridge: analogix_dp: Simplify analogix_dp_config_interrupt()
-  drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
-  drm/bridge: analogix_dp: Skip native HPD interrupt ops for GPIO HPD
-  drm/rockchip: analogix_dp: Unbind bridge when connector init fails
-  drm/exynos: exynos_dp: Unbind bridge when connector init fails
-  drm/bridge: analogix_dp: Move IRQ enable/disable to bind/unbind
-  drm/bridge: analogix_dp: Manage pm runtime and IRQ for native HPD pin
-    detection
-  drm/bridge: analogix_dp: Declare DRM_BRIDGE_OP_HPD for hotplug
-    reporting
-  drm/bridge: analogix_dp: Handle HPD notification from downstream
-    bridge
-  MAINTAINERS: Add entry for Analogix DP controller bridge
-
- MAINTAINERS                                   |  11 +
- drivers/gpu/drm/bridge/Kconfig                |   1 +
- drivers/gpu/drm/bridge/analogix/Kconfig       |   1 +
- .../drm/bridge/analogix/analogix_dp_core.c    | 258 ++++++++++++++----
- .../drm/bridge/analogix/analogix_dp_core.h    |  15 +-
- .../gpu/drm/bridge/analogix/analogix_dp_reg.c | 167 +++++++----
- drivers/gpu/drm/exynos/Kconfig                |   1 -
- drivers/gpu/drm/exynos/exynos_dp.c            |  16 +-
- .../gpu/drm/rockchip/analogix_dp-rockchip.c   |   1 +
- include/drm/bridge/analogix_dp.h              |   1 -
- 10 files changed, 331 insertions(+), 141 deletions(-)
+Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
 Changes in v2:
-- Split IRQ enable/disable logic, handle native HPD pin and
-  GPIO/force-HPD modes separately to avoid unbalanced enable_irq()
-  calls. (Sashiko)
 - Add separate patch for IRQF_ONESHOT to resolve interrupt mask issues
   triggered by interrupt preemption. (Sashiko)
-- Update commit messages to align with newly added IRQF_ONESHOT related
-  commit.
-- Move ANALOGIX_DP_HPD_DEGLITCH_L/ANALOGIX_DP_HPD_DEGLITCH_H configs to
-  analogix_dp_reset().
-- Add new patch to restrict the forced connected-status shortcut to
-  panel endpoints only, allowing DP connector bridges to rely on HPD
-  detection. (Reported by Heiko Stuebner)
-- Add new patch to handle HPD notification from downstream bridges
-  (e.g., display-connector with hpd-gpios).
 
 Changes in v3:
-- Reorder the series: convert the IRQ handling to a bitmask and add
-  IRQF_ONESHOT before moving IRQ enable/disable to bind/unbind.
-- Add new patch to check all negative return values for
-  &analogix_dp_device.irq and propagate the actual error code. (Sashiko)
-- Rename macro HPD_IRQ to HPD_IRQ_ALL to avoid confusion with the
-  DP specification IRQ_HPD, extract the irq_type-to-register bit
-  mapping into a shared helper, and drop the unused
-  COMMON_INT_4_HPD_IRQ macro.
-- Simplify commit messages across the series.
-- Add new patch to use bridge->next_bridge instead of the plat_data
-  field, resolving the next bridge in
-  analogix_dp_aux_done_probing(). (Suggested by Heiko Stuebner)
-- Report panel endpoints as always connected from
-  analogix_dp_get_plug_in_status() via force_connected_mode, computed
-  from the bridge chain at attach time.
-- Determine the hpd notify mode from DRM_BRIDGE_OP_HPD on downstream
-  bridges that lack DRM_BRIDGE_OP_DETECT.
-- Add a MAINTAINERS entry for the Analogix DP controller bridge.
+- Rename newly added macro HPD_IRQ to HPD_IRQ_ALL.
 
 Changes in v4:
-- Add Tested-by tag from Heiko.
-- Rebase onto latest tree, picking up the two related patch series [0][1].
-
-[0] https://lore.kernel.org/all/20260915-drm-bridge-drm_panel-cleanup-v4-0-30401d9406f3@bootlin.com/
-[1] https://lore.kernel.org/all/20260916-drm-bridge-every-panel-v3-0-83afb4f1a707@bootlin.com/
-
-Changes in v5:
-- Add four new patches:
-  - Select VIDEOMODE_HELPERS for DRM_OF_DISPLAY_MODE_BRIDGE to fix
-    the undefined references for non-Exynos users.
-  - Unbind the bridge when drm_bridge_connector_init() fails on the
-    Rockchip and Exynos platforms.
-  - Declare DRM_BRIDGE_OP_HPD on the Analogix DP bridge and report
-    the hotplug events via drm_bridge_hpd_notify().
-- Move the next_bridge resolving patch and the forced connected
-  status restriction to the front of the series.
-- Use a pure threaded IRQ handler and hold runtime PM references in
-  the IRQ thread and the detect paths. (Sashiko)
-- Limit the runtime PM holding to the RK3576/RK3588 platforms and
-  exclude the boards with a fixed panel. (Sashiko)
-- Fix the display timings leak in analogix_dp_aux_done_probing().
-  (Sashiko)
-- Change the type of &analogix_dp_device.irq to int to fix the dead
-  dp->irq < 0 check. (Sashiko)
-- Rebase onto the latest drm-misc-next.
+- Add Tested-by tag.
 
 Changes in v6:
-- Skip the runtime PM reference in the IRQ thread for the GPIO HPD
-  mode, since it only reads the GPIO level. (Sashiko)
-- Enable the hotplug IRQ only for the platforms which support hotplug
-  detection (the GPIO HPD mode, or the native HPD mode on RK3576 and
-  RK3588). (Sashiko)
-- Exclude the force-connected and force-HPD modes from the hotplug
-  detection support check. (Sashiko)
-- Declare DRM_BRIDGE_OP_HPD only for the platforms which support
-  hotplug detection, since the drm core stops polling the connector
-  once DRM_BRIDGE_OP_HPD is declared. (Sashiko)
-- Return the cached connection status instead of connector->status
-  from analogix_dp_bridge_detect(), as connector->status may still be
-  unknown before the first HPD notification or stale after the sysfs
-  state forcing. (Sashiko)
-- Add Tested-by tags from Heiko and Marek.
+- Add Tested-by tag.
+---
+ .../drm/bridge/analogix/analogix_dp_core.c    |  2 +-
+ .../drm/bridge/analogix/analogix_dp_core.h    |  2 +-
+ .../gpu/drm/bridge/analogix/analogix_dp_reg.c | 28 +++++++++++++------
+ 3 files changed, 22 insertions(+), 10 deletions(-)
 
-Changes in v7:
-- Add a patch to drop the redundant pm_runtime_mark_last_busy()
-  calls, as pm_runtime_put_autosuspend() updates the last busy stamp
-  since commit b3db492e8335.
-- Move the runtime PM reference handling in
-  analogix_dp_bridge_detect() to a separate patch, and add the Fixes
-  and Reported-by tags for it.
-- Derive analogix_dp_require_pm_for_hpd_irq() from
-  analogix_dp_supports_hpd(), so that the runtime PM reference is
-  explicitly a subset of the platforms which support hotplug
-  detection.
-- Track the hotplug IRQ enable state for an idempotent enable/disable,
-  and gate the IRQ around the runtime PM transitions only for the
-  platforms which hold the runtime PM reference, so that the GPIO HPD
-  mode keeps detecting the plug events while the display is off.
-  (Sashiko)
-- Set the bridge ops after the chain is attached, as the
-  DRM_BRIDGE_OP_HPD declaration previously preceded the
-  force_connected_mode initialization, leaving the hotplug detection
-  broken on fixed panels with a wired HPD GPIO. (Sashiko)
-- Probe the sink over the AUX channel in the hpd notify mode instead
-  of relying on the notified status, and skip the HPD polling and the
-  AUX probe where they are not needed. (Sashiko)
-- Exclude the hpd notify mode from analogix_dp_supports_hpd(), so
-  that neither DRM_BRIDGE_OP_HPD is declared nor the hotplug IRQ is
-  enabled for the muted native interrupts. (Sashiko)
-- Drop the Tested-by tags of the patches whose design changed
-  significantly in this version.
-- Add Fixes tags to the two unbind fixes.
-- Rebase onto the latest drm-misc-next.
-
-Changes in v8:
-- Drop the IRQ gating from the runtime PM callbacks and keep the
-  hotplug IRQ lifetime tied to the bridge lifetime, so that neither
-  the pre-bind AUX transfers nor the post-unbind path touches the
-  IRQ, and the deadlock with the IRQ thread cannot happen. (Sashiko)
-- Report the cached sink state from analogix_dp_bridge_detect() and
-  probe the sink only in analogix_dp_bridge_notify(), so that each
-  connector probe triggers a single AUX transfer instead of multiple
-  redundant probes, and there is no concurrent update of the cached
-  state. (Sashiko)
-- Probe the sink directly in analogix_dpaux_wait_hpd_asserted() in
-  the hpd notify mode, so that it no longer polls a value nothing
-  refreshes. (Sashiko)
-- Simplify the error check of pm_runtime_resume_and_get() and remove
-  redundant comments in analogix_dp_irq_thread().
-- Rebase after the series at:
-  https://lore.kernel.org/all/20261130094346.1776736-1-damon.ding@rock-chips.com/
-
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index ecc10a01cb48..44ccdf496bac 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -720,7 +720,7 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
+ 
+ 	irq_type = analogix_dp_get_irq_type(dp);
+ 	if (irq_type)
+-		analogix_dp_clear_hotplug_interrupts(dp);
++		analogix_dp_clear_hotplug_interrupts(dp, irq_type);
+ 
+ 	if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN ||
+ 	    irq_type & DP_IRQ_TYPE_HP_CABLE_OUT) {
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+index cc3466304531..068be3464521 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+@@ -197,7 +197,7 @@ int analogix_dp_init_analog_func(struct analogix_dp_device *dp);
+ void analogix_dp_init_hpd(struct analogix_dp_device *dp);
+ void analogix_dp_force_hpd(struct analogix_dp_device *dp);
+ u32 analogix_dp_get_irq_type(struct analogix_dp_device *dp);
+-void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp);
++void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp, u32 irq_type);
+ void analogix_dp_reset_aux(struct analogix_dp_device *dp);
+ void analogix_dp_init_aux(struct analogix_dp_device *dp);
+ int analogix_dp_get_plug_in_status(struct analogix_dp_device *dp);
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+index 8c5feb0c9b7d..d8abe795858a 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+@@ -24,6 +24,11 @@
+ #define COMMON_INT_MASK_4	(HOTPLUG_CHG | HPD_LOST | PLUG)
+ #define INT_STA_MASK		INT_HPD
+ 
++#define HPD_IRQ_ALL		(DP_IRQ_TYPE_HP_CABLE_IN | DP_IRQ_TYPE_HP_CABLE_OUT | \
++				 DP_IRQ_TYPE_HP_CHANGE | DP_IRQ_TYPE_IRQ_HPD)
++#define COMMON_INT_4_HPD_IRQ	(DP_IRQ_TYPE_HP_CABLE_IN | DP_IRQ_TYPE_HP_CABLE_OUT | \
++				 DP_IRQ_TYPE_HP_CHANGE)
++
+ void analogix_dp_enable_video_mute(struct analogix_dp_device *dp, bool enable)
+ {
+ 	u32 reg;
+@@ -375,18 +380,25 @@ int analogix_dp_init_analog_func(struct analogix_dp_device *dp)
+ 	return 0;
+ }
+ 
+-void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp)
++void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp, u32 irq_type)
+ {
+-	u32 reg;
++	u32 reg = 0;
+ 
+-	if (dp->hpd_gpiod)
++	if (dp->hpd_gpiod || !irq_type)
+ 		return;
+ 
+-	reg = HOTPLUG_CHG | HPD_LOST | PLUG;
+-	writel(reg, dp->reg_base + ANALOGIX_DP_COMMON_INT_STA_4);
++	if (irq_type & COMMON_INT_4_HPD_IRQ) {
++		if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN)
++			reg |= PLUG;
++		if (irq_type & DP_IRQ_TYPE_HP_CABLE_OUT)
++			reg |= HPD_LOST;
++		if (irq_type & DP_IRQ_TYPE_HP_CHANGE)
++			reg |= HOTPLUG_CHG;
++		writel(reg, dp->reg_base + ANALOGIX_DP_COMMON_INT_STA_4);
++	}
+ 
+-	reg = INT_HPD;
+-	writel(reg, dp->reg_base + ANALOGIX_DP_INT_STA);
++	if (irq_type & DP_IRQ_TYPE_IRQ_HPD)
++		writel(INT_HPD, dp->reg_base + ANALOGIX_DP_INT_STA);
+ }
+ 
+ void analogix_dp_init_hpd(struct analogix_dp_device *dp)
+@@ -396,7 +408,7 @@ void analogix_dp_init_hpd(struct analogix_dp_device *dp)
+ 	if (dp->hpd_gpiod)
+ 		return;
+ 
+-	analogix_dp_clear_hotplug_interrupts(dp);
++	analogix_dp_clear_hotplug_interrupts(dp, HPD_IRQ_ALL);
+ 
+ 	reg = readl(dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+ 	reg &= ~(F_HPD | HPD_CTRL);
 -- 
 2.34.1
+
