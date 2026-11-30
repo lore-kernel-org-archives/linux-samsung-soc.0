@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796039576;
-	b=UZteN0Pjeic2aCudbOoXb3BLmxwXCIzxq+eAW2LhQYVSKc17EIz3r/CUnJMplIh0J7Hw
-	 XDb/xajSSpi3aoMerD5o+hQodSwp+Qi1EKvtEF0yOpcjrTTctgP92u19VBws+jAaowwK7
-	 jNQ7UeXOcpxHSvBBkcxV00eEytbqovJCvxpyQmSklYB/LFirJPzkh6R9HIlniKu/wOHEu
-	 J3f2PNrWZs9YP4TApbubf9NwArO7NJ91UIfKoI+WDFtfUmL6ecWNwe8nxZAlG3IHRf5kI
-	 Odt+NO32oAAwJoTi8fUNZw/BXSNV5hA0y1QgQIxJJsWGDdorcmiyTcbl4DtIpeadTOg==
+	b=2BM4XLRBlnYL1ng1lvW8VEdTKh2nZJBYNKzPnNOIS3la/42ULrwDlyRtL621/yKUF/jI
+	 txeZCMFGsioV0nMn8aJ0hCRzLlVl8dC3/ksdynQ1B8X3QYyzVqrs7ZgN5lK83+17NNwFN
+	 0tyMo2Fgg7Xte+/4eyYSIEe+WVeZG56VxcFlUSoSgAxzCuYBF/PrFQ2dg6CMIGnxEMy1C
+	 MpXggYyshM07pFeEH4eFLB332/MB20zQ/229xOdw8t1iHRyEUa/wVW112K9u/10DEnMHq
+	 Bgdnzn0WFNULJLKx+Ic9U20u8MCrbgIaK9kTIcXIasKr5lrFRwZOy7pxvpWLE7XJT1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796039576;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=XNuY/Vo6Av48O204IEijKEDS+EVPpGFz9/aSQiiHflQ=;
-	b=qCwmYtifSGj80nGE/bH1Qn5pV5k4LLYkLgMeP2r277+vIrz8BHbD9jgcCKCzlkn2NQOr
-	 1lF7BuCSwVxBX+onS6+UimMx53+BlvRkbG/H61GzekIv5sh5mZUNqJrpw1ICKW4NZOmIR
-	 ai/QCD9CXJiuYWcRYmsPNRxfATCXXC077hG68btdwUct8kve0R7HVkOgI0/Yy77JYQ25U
-	 9lMbhf1CSA46srYImx/sTZy3wf1kFwl2V10Cep3tPC7ZqoSkqt0fCr7jSj9DD0ME2eQmQ
-	 3HQGrB8a6ZhxpvVf66iayvy2BVt2N8SfvDpLvtnZRvpnelHF1ywUMa2diY3GfpZrR+Q==
+	bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=;
+	b=OTPR8mvOD66idnahXYrbIgY96GTDql+iko68fsPYg/JIr6BBtbwVF2e6ziqeM+beaSW5
+	 2YFND7bOMsOcmSp29eSYa8uPJ3Bds9sWq55MuP4UtevuwVVmjED8n2XrAhVezFmpZz6ZV
+	 d/CoxVU1LrGeC0V1tOH94pmWThNK8JVpeUutXPlZUizmfv4U/ZPrAMTgDgWqudbJFlfwM
+	 6S/I26SxLp9MwOMTJRxrLrJRu5x2d7jfTj6rXtzrUraxqfKtVwKKgSuQLiG1tF2ilsZ4i
+	 ZeLMKHl+aNKr8FUdBzcKCO154IZ3oAY8HAXtWYnmoUhL8uzglAU+vSKoLKJmzf/YWIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=e46j89bC;
-	arc=none smtp.remote-ip=160.236.53.20
-Received: from mail-m1602365320.xmail.ntesmail.com (mail-m1602365320.xmail.ntesmail.com [160.236.53.20])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Ap2tjk1N;
+	arc=none smtp.remote-ip=103.209.128.138
+Received: from mail-m128138.netease.com (mail-m128138.netease.com [103.209.128.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB636606A68F;
-	Mon, 30 Nov 2026 11:52:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB636606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A49606A683;
+	Mon, 30 Nov 2026 11:52:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A49606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=e46j89bC
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Ap2tjk1N
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e1c;
-	Mon, 30 Nov 2026 19:52:43 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e1d;
+	Mon, 30 Nov 2026 19:52:44 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -68,9 +68,9 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 01/20] drm/bridge: Select VIDEOMODE_HELPERS for DRM_OF_DISPLAY_MODE_BRIDGE
-Date: Mon, 30 Nov 2026 19:51:33 +0800
-Message-Id: <20261130115152.1797928-2-damon.ding@rock-chips.com>
+Subject: [PATCH v8 02/20] drm/bridge: analogix_dp: Drop the redundant pm_runtime_mark_last_busy() calls
+Date: Mon, 30 Nov 2026 19:51:34 +0800
+Message-Id: <20261130115152.1797928-3-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
@@ -84,44 +84,54 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4cd89603a8kunm7cbe3259a51817
+X-HM-Tid: 0aa22c4cddc703a8kunm7cbe3259a5181e
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0hJVkNDTxlLT0NMSEIaSlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHRpCVktKT0saGRhOS0NCTlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=e46j89bCDB3yK3+/LoF56Qv2Q3AAMATWocxro47oJUB0Em/6ujWiIfgRdVHDw4KKP15numqD9F6xv9XpNz4hwUxhLAYXUS6LZ5QxBNPuKZd1GfbaaMXAdNxZbsbQPMmSiN95TDqhAbVEBKVgK0/JQ/W3usC7fKmKJfVtabA88r4=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=XNuY/Vo6Av48O204IEijKEDS+EVPpGFz9/aSQiiHflQ=;
+	b=Ap2tjk1NJcqFHgJIMtiJ1fDE5B55hhMEYU1yCW3VmHH6GipvQTDH8j184yt6B8G7yztlI/vrD31L67x6UX+t30yQjY2VwZH1QjRR4vTx1GZaQxAnjm1USnhlTZu/V6Nt3eew5yblqOq+gswcdG5fPt9seTMYLxGosXwsdBZpGoE=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=;
 	h=date:mime-version:subject:message-id:from;
 
-The of-display-mode-bridge driver calls of_get_drm_display_mode(),
-which is provided when VIDEOMODE_HELPERS is selected.  So far the
-dependency has been satisfied by the users selecting
-VIDEOMODE_HELPERS themselves (e.g. the Exynos and i.MX DRM drivers),
-which breaks as soon as a user does not, resulting in undefined
-references to of_get_drm_display_mode() at link time.
-
-Select VIDEOMODE_HELPERS from DRM_OF_DISPLAY_MODE_BRIDGE, so that the
-dependency is always satisfied.
+Since commit b3db492e8335 ("PM: runtime: Mark last busy stamp in
+pm_runtime_put_autosuspend()"), pm_runtime_put_autosuspend() updates
+the last busy timestamp itself, so the explicit
+pm_runtime_mark_last_busy() calls right before it are no longer needed.
 
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
----
- drivers/gpu/drm/bridge/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
-index c7da6b02d7b6..f717523014e8 100644
---- a/drivers/gpu/drm/bridge/Kconfig
-+++ b/drivers/gpu/drm/bridge/Kconfig
-@@ -266,6 +266,7 @@ config DRM_NXP_PTN3460
- config DRM_OF_DISPLAY_MODE_BRIDGE
- 	tristate
- 	depends on DRM_BRIDGE && OF
-+	select VIDEOMODE_HELPERS
- 	help
- 	  This is a DRM bridge implementation that uses of_get_drm_display_mode
- 	  to acquire display mode.
+---
+
+Changes in v7:
+- Add this patch to drop the redundant pm_runtime_mark_last_busy()
+  calls, as pm_runtime_put_autosuspend() updates the last busy stamp
+  since commit b3db492e8335.
+---
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index 8bb4c48aa3b4..50da43d64034 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -1369,7 +1369,6 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
+ 
+ 	ret = analogix_dp_transfer(dp, msg);
+ out:
+-	pm_runtime_mark_last_busy(dp->dev);
+ 	pm_runtime_put_autosuspend(dp->dev);
+ 
+ 	return ret;
+@@ -1389,7 +1388,6 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
+ 	ret = readx_poll_timeout(analogix_dp_get_plug_in_status, dp, val, !val,
+ 				 wait_us / 100, wait_us);
+ 
+-	pm_runtime_mark_last_busy(dp->dev);
+ 	pm_runtime_put_autosuspend(dp->dev);
+ 
+ 	return ret;
 -- 
 2.34.1
 
