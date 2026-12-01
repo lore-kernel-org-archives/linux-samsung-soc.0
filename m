@@ -1,47 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097245;
-	b=urFpxFY94uRx3hqHKQWMlQ+AcVugnbdFh0uWmsb7jHxNPuF4M7hj27OAFDLeGpHDJHkL
-	 UioF/2Moa3t+YaHlqY0PJKGvyDHNGm5s0cncZHz/tUKniQBo7bsxmAis5s+6zi1vTsUr/
-	 a8+YwWM2KdYsNFVuOdop4jSSvVPkQCGsDnnNzexbMmGt7qng3riXLEjx0xT8aoS/eHOL7
-	 bGZBzXZhEu4lAFiUcbof1i+DgksUulsZ2PEy9UNk+QS5Zk/oCC45At2IBVTOxZV+sqCD+
-	 lGLCfCAEwLYM/IsfF5lHd6vjp5ScF4E8fwccY4V1WCiZZoFKj14b2DUz5+eM+KxPqcg==
+	t=1796099647;
+	b=o11vJyCp7E7OmHMvUmQHzwiGNjIY+r8YlhW92ZMSj+xEW/y/D+/O8gW1B3OX9lkybZW1
+	 rGTUzFxSr9XZ+LIwlA2/GpLx4eSZAY65fbsHTQIeOphfwEhNur52xnt0iT507irOmiyup
+	 YsmYrZ2kxjHxxGwfPjYyTOICf0CTrfIrmeOiQycZJaSHn1v0xrflaZ7cI/SYl6smQIFuZ
+	 XkCKUG+SXblVZkZjI4Im7+PMkZdHjaaH5oDK6pZPK3E7LaSf5GPHOBK7lWB2+wx5msgUr
+	 cNgkg/8UTgXxJbJii0rP269dvib2vyd8znb64Sna/aDoaKej/BADNJxbNuE2e4F5jww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097245;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MzHhbPB/RI/YQnm7LysqN/dnZv+oqWm5V4ozIPMhpSA=;
-	b=Nye+rRgZH+utIi+amO1a0hRFj5BMW2usaBDMeG+gMIZvplQ+lQrf3VGGYfS4h/M8kBXL
-	 wkykImQA3e06/z7V13ERmgxu1lupKliQwHe9ub4Rj1xIdTdJ820aSyvlTzItGDvixqTtJ
-	 1tdbROF6vuvG/jQdqOt0Y8aQIzSC/PTgj08tUKhVke52nXgL+j7GmQSagiIudo2Li11b0
-	 72vxxDweV+ShpVcgMUsuxoL+uvz0kpHHJUiD0VI96fMEPnaGtC/TpnM3+mBo1dajXsP39
-	 r/h4Mh9YfYYKtH//xSYSjmnMwvUnYLdXjJJ4XSk/IkTql0Dy/3/2SUrDWhvgtqjeEXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099647;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=U+7F0NLy15xDmvpVHs5UBA2SbGYS2rL4iDwsgmfj6oI=;
+	b=Gr3bzkR3Wx4WlfU1QgdRCF3NTHLko+zjm6i9yiGMALT/HxBIINZp6N3KNOGyYlf3L94a
+	 lVZffINkRwYpAfGlXLP/1RUnRKcXCgHqVcrUp5WSQrib0h3myuBLpYbzt/2JJiSNBKrZX
+	 BTBrcELdyFPLp75+oL0q9rtVaAEFFvg2lBGqwYKIU3fr4oNUtYd7sx7mtVnkzlUOPz9gl
+	 eq0JHZ05dgkPQHB9eCBJ9obbij2cdnQrkZboHXCSTikCwl+m94UVJWFqnY5ZjmohWnB76
+	 dOzpAgv8jCc0fBLhcIAeJtAzRwm3OoiZYIqxTAWHNwF1uq56GVXqVNMeu8CuhCpyTTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sp7/iMch";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iblnHY6Z;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98286606A31A;
-	Tue,  1 Dec 2026 03:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD328606A325
+	for <linux-samsung-soc@vger.kernel.org>; Tue,  1 Dec 2026 04:34:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD328606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp7/iMch
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27021F000C1;
-	Tue,  1 Dec 2026 03:54:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796097245;
-	bh=MzHhbPB/RI/YQnm7LysqN/dnZv+oqWm5V4ozIPMhpSA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Sp7/iMchpWTXmGqZPFWMcqVJ/95eGKMqJ5BpzlRD/eoZrjLFN+3IwO8uDA2gR2yFV
-	 Pc0i5ua6DlloZlt+rTV/HQuKUiMIFFHdgwyzS8LqVvYnEEOJCoR2sgADt/3fIi/dsT
-	 dmrF5uYHwPq0i/VFoW0ZhT2EDQ+7sP1oDNrj2dd3/WuzxVWy1/Cpd7FOQdUK1VypX2
-	 XWK2EepswByPV6Rl6VmYkyk+GHLt3DORN7EHPrjN/sEpni6cUMyvyE+t/niiaMagC2
-	 YlRD2zQGFklv3hkWNnffVZw7cAg8nPy8zNkgBpM4dGHz3IyrKAXI34to747u2JVgOk
-	 x4s8wGcpC+MdA==
-Message-ID: <1499e55b-cc6e-4818-9422-d8939fbc59ff@kernel.org>
-Date: Tue, 1 Dec 2026 04:53:58 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iblnHY6Z
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04e3bf46dso84588575ad.2
+        for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 20:34:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796099646; x=1796704446; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U+7F0NLy15xDmvpVHs5UBA2SbGYS2rL4iDwsgmfj6oI=;
+        b=iblnHY6ZkZZecezBwAwG8Ey5J/OAAFZXdmVVwEQxBeRufUtkC7Lcl3tTwE8PyPmtQp
+         LtVAagyG/LB8jOIcUGtw4JhrHzkkiOHQDQLsGP6F/xnOYBM/sYaLMPsn7oYWzbN51O3i
+         Uww3iXxF9WSxN3Vd/iawFIFaV88yPH/PJEwoT/s3TD5TobxvKeSbrO2RtvUmjiEMzsXy
+         tXO9JDBrMK8qShEkfaPVaaSZYDHIL0OuLxBMGt2Jt2euwVcq4HCZtXIDzFdNl4E2YDIB
+         lBoW8wg1mHgeYGG4Hyt9NP5qC75GIfnmm4JzKaEiyttsZSsr2d+yHVjGoAAYh8tVi/br
+         QYqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796099646; x=1796704446;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U+7F0NLy15xDmvpVHs5UBA2SbGYS2rL4iDwsgmfj6oI=;
+        b=TcA7nxUSq3zktjBJSisqdj6Zfr1ZallLdsySOT4U9C+PCg+CJEgyb3XbRzdmKOOOik
+         lt27lOOKn3WtzTuUIx3eOudcmXeGfK2V1j+fZsIO4qgIN+HmSTrqKYjx9BZjuYML/6bO
+         DWaOfgP3SGgtLGGzTaSruJ95TLKxTFEEk14U2wOJ5x0Pqx9nbBpquYsqVh9UbBlvFARM
+         +TI+7BnwAiOEvhAq6+IElwf1IM2FjAtI2/kFcbloVbvGwaQPvqJiwo3ozuc07xfbA/FP
+         ZvGYXqRJeFZxdj2vdEcX77LEcc51vqtUaXuWsvIvfTA5+TUuy963ll7EUGpa3PzrAaAG
+         jINQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcJ6yDOoD2u5Jo6mO2m2quuz2ZesKqrMG+pnK7DtDWGaRg7UNQVU5EhmR90mMKt4mymPw8IMdmZurfqVpbFdljMQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8T+u9oHvEy72dHJnKI8frw5wWexmZfhgp5Yhj/uXj1mbynsJqf
+	+aMD3B5kmfiuHQZQq3ARHUCX0QVhojBfApGmlkFfwrki2ovGovncHotz
+X-Gm-Gg: AZFdTZdTuAjrTh4VPdRjLOm/7aXF6zSkbiUXZTaPGPZXJu/d8TD/8UWDycQwIydS7FS
+	wgPDfGOrBfqaXKHqKBLiHoG1Y4z7y+v9l0KcjEqihGUoUlrhoqyOvce7K1Uc26Br6n9ftPPBkEv
+	kKqPP7t/Q19RjAwsVTQbPOpowDCAToIxjVoHNv+dhi7H623lLSev9EUQvb3HPqyyjJRVMpJtUu7
+	Npbib6omxHTjlcAbCcboSI4RgxpvpJF/eqgm/bjBhs8uA+clMUmboFuiHnozPG13vlF88gmLsPx
+	14l68C90WInT7Vw8s6/ndLwAixmygCUvYldaWK2qSqbTV7OjEq4OuV1Oz3xpAqWE0rFe8ZQL9E4
+	WRmdMDEkCMw1ZLTDyjiLejLg8l6CMBmXbI0DeGiwKwwm9E2KBVc0lSUc75DSWjNx17iNQpqUqgI
+	/yYEcO0FysiHv8qM0uO8ms6tJlvLSRnRLHiWRmPxvjibuv60O2djNzwYEv/qJbeSWbiN9Um1C6l
+	mQ/jWQ9hRCXCfqb9OiKccf5F5hbjLGia1dxUto9Wy+Kv5BMcR71mtWzuG7YmIhg7ukNTERLkym0
+	pUOpongsxCZbvxFwjTenNUcgwcv73y897vaUvSuaawdEVuunK6OfirMkMXki6KdkQMcbX9smVQo
+	54IBlfPNTlWw/EDS1Z4pb20JaZ3SnST5Ru5p10slOMA==
+X-Received: by 2002:a17:903:1ce:b0:2dd:ad74:ac1d with SMTP id d9443c01a7336-2f03f1ea44bmr381944325ad.24.1796099646230;
+        Mon, 30 Nov 2026 20:34:06 -0800 (PST)
+Received: from NB150512.ADVANTECH.CORP (180-177-145-62.dynamic.kbronet.com.tw. [180.177.145.62])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f191464sm180000515ad.1.2026.11.30.20.34.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 20:34:05 -0800 (PST)
+From: Hsieh Hung-En <hungen3108@gmail.com>
+To: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	dianders@chromium.org
+Cc: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	hoegeun.kwon@samsung.com,
+	human.hwang@samsung.com,
+	dh09.lee@samsung.com,
+	treding@nvidia.com,
+	andrzej.hajda@intel.com,
+	dri-devel@lists.freedesktop.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hsieh Hung-En <hungen3108@gmail.com>
+Subject: [PATCH 0/2] drm/panel: samsung-s6e3ha2: Convert to mipi_dsi_*_multi()
+Date: Tue,  1 Dec 2026 12:33:55 +0800
+Message-ID: <20261201043357.2064027-1-hungen3108@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -51,93 +109,41 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] ARM: s3c: crag6410-module: software node conversion
- and cleanups
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Russell King <linux@armlinux.org.uk>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Charles Keepax <ckeepax@opensource.cirrus.com>,
- Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- patches@opensource.cirrus.com, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261027-crag6410-module-swnode-v1-0-2f885799b6ad@gmail.com>
- <325f9e8691d99808ca84e9b1d30a6718@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <325f9e8691d99808ca84e9b1d30a6718@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 01/12/2026 03:30, Dmitry Torokhov wrote:
-> Hi,
-> 
-> On Tue, Oct 27, 2026 at 02:29:54PM -0700, Dmitry Torokhov wrote:
->> Convert extension module definitions for the Samsung S3C6410 Cragganmore
->> board to use software nodes and property entries instead of GPIO lookup
->> tables. This also fixes GPIO chip label errors, corrects the WM5102 LDO
->> enable GPIO lookup name, and drops the custom WM8958 device name that
->> broke regulator supply matching.
->>
->> Additionally, remove the unused CODEC_GPIO_BASE definition and switch
->> codec platform data to dynamic GPIO base allocation, drop the empty
->> wm0010 platform data, and configure the S3C_EINT(4) falling edge trigger
->> type for wm0010 in board setup code in preparation for dropping
->> platform data in the codec driver.
-> 
-> Gentle ping on this series. It still applies cleanly to next-20261130
-> and has no dependencies on other series; please let me know if it needs
-> a resend or any changes.
+This series converts the Samsung S6E3HA2 MIPI-DSI panel driver to the
+mipi_dsi_*_multi() helpers and fixes an error-handling bug in
+s6e3ha2_disable() beforehand:
 
-I think I dropped them from my queue, because they have Sashiko comments
-which look valid. Did you investigate these reports?
+- Patch 1 fixes s6e3ha2_disable() so that DCS command failures are logged
+  and ignored rather than returning early and leaving panel->enabled set.
+- Patch 2 converts the driver to mipi_dsi_*_multi(), removing the custom
+  hidden-return macros and deprecated MIPI DSI helpers. Patch 2 is
+  intended to be a functional no-op apart from error logging; see the
+  patch notes for how the command sequences were verified.
 
-Best regards,
-Krzysztof
+Note: While converting s6e3ha2_enable(), I noticed that it calls
+s6e3ha2_test_key_on_f0(), then calls the brightness update sequence
+which ends with s6e3ha2_test_key_off_f0(). As a result, the subsequent
+commands (s6e3ha2_aor_control() through s6e3ha2_test()) are sent after
+the F0 test key has been locked, followed by a second
+s6e3ha2_test_key_off_f0() call. I intentionally left this command
+sequence unchanged to avoid altering existing hardware behavior without
+access to the panel. Please let me know if this should be handled
+differently.
+
+Compile-tested on arm64 with W=1, building each patch individually; not
+tested on hardware.
+
+Hsieh Hung-En (2):
+  drm/panel: samsung-s6e3ha2: Ignore DCS errors in disable()
+  drm/panel: samsung-s6e3ha2: Use mipi_dsi_*_multi() functions
+
+ drivers/gpu/drm/panel/panel-samsung-s6e3ha2.c | 286 ++++++++----------
+ 1 file changed, 124 insertions(+), 162 deletions(-)
+
+
+base-commit: 5de4885dae61a0e1708402e1fbf8f9d600ef1f4f
+-- 
+2.43.0
+
