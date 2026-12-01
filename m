@@ -1,83 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138535;
-	b=TnaSSWztMIsG2xAcd/WUr46bUGOe+ytcR7vnPOfVuqAnnZGFpq/Wc0NLrxB4Ljsh5jkD
-	 +diTMaX0dNzVq76p6tqr/30XRy/JKYTXLwTIu+ofNdkb5BgJvAEzt7ESQmx8+aC7V2p1T
-	 jKMlYi2h97ZvBxOtA1L67dh+rUleXtJt0hF1EvdGvZdTf6/pH1ABQwslp8pMa958Tjbk6
-	 JDsoCFTsnyWYZIGdbcS1RPhQSjMIXP/A/PJlYoiGAMhQcwqIe/HPormeM9q1cro1OI6OS
-	 s7o4+YjWqksMK7KxJqoYzHR4a+cqp54AlZFgOZcPLR6eJHZAFN5PERPx8OL4T81Ce1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138535;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=02LdeI9VZj6R9HuzbNS9An6RP9YRSirkwxgo7sR2jqs=;
-	b=OMLDqyH8S+rGQewvsX13d5yWxxmhsjDocBH5aPrYS1PE0HhD+ebfXeLRC/ZJ3aFArJXP
-	 V7R4kGhhLSsRN9MBuobccUWVmKw4b0BCpQf17N5/h/0kBaRdGDsHDm1MDVpfsAxVCC3T2
-	 nGyhEbLE9Zvz24YdJlM3akDq9XoWNr0C+iaihKufgbjz6FgNVhNGxh+9RKdisptsLYPWP
-	 5Sfj/r6Y56uJvbYkelsl2FsO8NE1cSNTdSnwdvOZNSlYeVlKjS/pO1iP1FT17ImnKLGWB
-	 P8anxSDUsGxHT+AQNlLCg4L+dAI/kNOI6bxLOoxzx0wIzJF8b56LvYCptfvRI5qzZ4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sCWTqyYL;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796138895;
+	b=4zlqWS5l/uuIwl0d499s830ROdXT8Du++Vuh48I4AU6jZVv/44Y9uJ71Cy6KClK0Ovzd
+	 5ZUzRvMnYK1DjEvKUWU46ksxWgc/58oKllkWNK6dMDLCNnV1OmDwS8NG8rryzjnk+rn0Y
+	 BJV7hzhdqK/UL+9vhUIRMBPxplSoZrTYC9PxmOXZFc+4GZK3leENkyfYk0Tr/dOfcWptq
+	 roVByXY4wnw5BklqhUiWiDu186R9Y41F/czKfcmtDR6hemTK7dBkISUy2GJUas03kvukt
+	 qepCLjIoIi/IdwSy+frZ+h+YlVynOmexvq3QdB2TFYSL7mDDNr+Q8wGZ33ky2oA4NyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jIwi7DQHfX8VNy5/JvReZn638beFXqAm6mC+CSn+Kp0=;
+	b=txALKXbPLg51dFMfp3Ql2AVTV8QCIpluqeVRyjnRQVrKj5aC/kNyOg8eEO9mNkGswpvk
+	 8NhbkRhdOn5osiGqsQb8GUBTiW3b7NFtFd/2cBg/DYkWaCwDCr0Xltu7B2tMtrnUJB3r5
+	 8hTKVmrlCozwvULMbzLcC+P3nso56n3aFvs+jSOtPCG1oAayiPqvDM0ZN0ihm+PcZSu1o
+	 aRWHzX3ufV8DlYTDvPyah/ejxPOrnYPhbdZzg//WPU1U7sn4SLJi6VDotjFPNaJhK+tkQ
+	 9fonw3KMkJIIS39TMe7uhJpYDsFbShTmDxzYrthtVwbNMLVkYyKqaPzAAgxfJejbCfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aVn8vLyV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307FD606A339;
-	Tue,  1 Dec 2026 15:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 307FD606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B3B606A320
+	for <linux-samsung-soc@vger.kernel.org>; Tue,  1 Dec 2026 15:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B3B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sCWTqyYL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796138522; bh=02LdeI9VZj6R9HuzbNS9An6RP9YRSirkwxgo7sR2jqs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sCWTqyYLEbAjuYN82UhPEnu86AgUAyJis+f1zZmgL5kQPk19nHth0eBlZ1dC28sXJ
-	 lmI+D0EWsnn5eiCTkBQb82BKcm2e6b1qYjMc4g2zFF0rOdrPbAYjwasASxygggHeAd
-	 698E35uV62/44ChoFlPW9p97ZDw4A7nCIb386E48=
-Received: from AllGood.lan ([125.70.184.188])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 57BA24BC; Tue, 01 Dec 2026 23:21:59 +0800
-X-QQ-mid: xmsmtpt1796138519t8ei1ngx9
-Message-ID: <tencent_838D8DF405EB12488C571A1A433893CC6107@qq.com>
-X-QQ-XMAILINFO: M1rD3f8svNzn2iEsSM8nhBAB+ckCxHuzNW5mhhrYfVUKtKj/ZjuJlfFWQhHShq
-	 RO1qfGDBDXcpqemAOdS0BlldOQgjr6WBRs7RF/QGm01QXFERvT+LyDUqK2BqlAVtuagtDS7kIO69
-	 QR6lCd4v0qS86dc/ka3CEmerfgBOtNfEhr3698scuM2Sj8ObVS1z6Bec2WPGZLuXmutRPjKJumxM
-	 v1WuB4FCwG3OGGePh3ycS9mtxG76NlTZDp0Vt2y5PwpceoVQ7tNlXng8tz/DftcL3PmimYShhEie
-	 BTITvMPSTk6gh1u7DmW03Hmi+BiW05RAUI9WYh+dvO45JR23iSImwYGmaYcWBBuOrbqW1CWLniSH
-	 oFM6VU0uldFbfsoBEEgI6rMIbpZ7vywV3Pc7mQbCAZ1lx6bgk/WXAssD6nfHZw6jVqqs+qrPrVhb
-	 V9BFASFB3W/GboAhvnGQrPZKEx9wdpkbUAWj5Y323ul+V/QPnN7/ABuCNiujqI8B5ICwBVoA6xLt
-	 ZqjTOG8zM/Q1nFE7V7yEjt4+fOWMh6h5M6jLLJo7u76otdhQ27IT72ulsS28OMZaCy8JW758QKoJ
-	 Xp1UiicxtlqRI2dMzzqjoDWdaHVOQO7MMKE9acx/8ZKYybPagaQ2i02nqnVVVUev/i0e+SNb7cLN
-	 4nCMZfuGNnJ5xMy8a0sFkEkkAppxIGSTYVvoHh8q9D6qF9WS21hkBmrqVSkJW5VHGj+/LILV7Lay
-	 +XQXwiIJBFh1kAkhC1mZ4Jlpw1nSxm8vJesoOSsocBoJfWLLeW3sbuFWF2XSHXy0fthtajU8HpM/
-	 cOPjSdHtevpbCSInKwOSSmXgeAaA2SMIwP9iz30wWLeNUpUY9dhvHIkabxjJ/clIfPUjwFzCCSMo
-	 39DS8MBTqcRBX8pEwPDFNzoU63Z/WqTAV7eOQS/fW31589SbBXO276stzWbMYIuUs8kjR8EIfxy+
-	 kCmsDfENJcvf5fbcmzwtCa3uGZeYPej68gH9mkcC4iBIW8y6s/kjNhrkdKx7halJuIk3sq1eQGv8
-	 iGI33Ze1HRecIPsQCDICCWDxaQ8B4DDqd6ehcWoZ2uLCF0Isf0ofE5bvG4N4Uc1KoMznh0Y+QTC+
-	 2p4IoP
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Lin Huiyi <xinghui79@qq.com>
-To: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	Lin Huiyi <xinghui79@qq.com>
-Subject: [PATCH v2] media: exynos4-is: fimc: Fix reading uninitialized plane sizes
-Date: Tue,  1 Dec 2026 23:21:56 +0800
-X-OQ-MSGID: <20261201152156.769873-1-xinghui79@qq.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
-References: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aVn8vLyV
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso7726106a12.2
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 01 Dec 2026 07:28:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796138893; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kTETpefH8CJ6hKqNT8XmMIoBrfsDdQcvd8QPNSC0Lqv8X7GLaHSIXktJOdhwbG/E9V
+         qOgCfYDkqIJRujiHm5/JVkCn3kWxZi4+ZoOYRVvRw8mnu67VjedmNIlKTKlOoZgKWWds
+         W6oH5PI7vqYlTuVKml/l7497ldXD8Y6+ejV1cn7Hr0XYncQ0fXobNTH+KLN63B3TQT+Y
+         0mbn+tujBFu+XfN9N8+ksWSVuuKlZpqXuMb83nMWCydhxZx3KbJl/LXtsrayPfqs3VTt
+         v+2ldK0KBxRadWMwvWzZTg/BGICOiBSvlTHKBcDYoxQ5tocVD5XWOr/gjg3jddwC8fTo
+         6RHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jIwi7DQHfX8VNy5/JvReZn638beFXqAm6mC+CSn+Kp0=;
+        fh=J2/tFFbHssmDUwYGtyMNVryH7LUCFTRQjznslmD6RiY=;
+        b=f6u9Qw60SFOKwi3Dh+B/UKUeQI6DpAEmFMRVD3YpltzI/cmKelUxdt8YWo6R+h1GaS
+         UV7nmfiD/HqLmaEqbie04Rbi0CkBtnxAj7TRhHXeofiS2Ly7cA8A/vfdomKr05ZoBc/U
+         DAk7K3lftB3tzgn2eOyA74aB7Sa9FyJi1aXgH9gwuysXkLtOm+QWwB6xSlMXbKRJZTld
+         gkFtpuQ03s7+AQ9S7rEWKHdi7O7gkagqKSLV/BbBGAsqFSKUfUgPRSTeKZ1vsztieCJz
+         StDhGCeAB0bKW275TYF7EbX371GXhi8taSAoWZFxatF12Tl9iUmCvzMFsXJTrH4q5mey
+         GkoA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796138893; x=1796743693; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jIwi7DQHfX8VNy5/JvReZn638beFXqAm6mC+CSn+Kp0=;
+        b=aVn8vLyVQuJO9B46hwxs6531FJp90Ifbw43xak8lBp/aMXJFsROvy2ffb5WMcmjeqt
+         tv5eNobrQMUuu3jmpwfywBJ+aDDKmVFsuPCp6mbaKkg+WKeQWgqWfelTtOkrejcBdKtH
+         YehtNoCulTGgx962kxfq6flIMoLNo3kvCzWi9gwl2D/irSa7ek29LwZ/vEZW0u7g5Hdd
+         u7REK+UoA1hLvfg/NBqSsrUHopgIlaKMmE2h0dNXgFOnQU/fCWnYN4mEljAXzwIPXRik
+         xAu3MOLIwVUWJ3H4yE+oQ6T7X0inGGCj3xzMy3cUcoKKV4dGRitDWxWHLop/Y2qt5UAX
+         l+WA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796138893; x=1796743693;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jIwi7DQHfX8VNy5/JvReZn638beFXqAm6mC+CSn+Kp0=;
+        b=IAH6F00cFjzBgJqKKpI6+DnTu0X9/SYzOYngDxk1fp/iyUGjFQ0H2w+DIunWFAM0q6
+         ex4TCEhFdvfjJXV2vjUinUMuJBHM3knDpFWHAH/GKXl1hUH6HQ9arpUoLiY0l3KAdASb
+         291coQZvw3kXzkGCCAb8GhwwlEoe+VhObWSBjnb8tUwhx9iZ/LemUz76Y9mFKLgyZE6y
+         IMxCrgaUuruSIaDMFkQevjcCFYR413Nr+2ZncET7inKEEkasg/71fOmZZLHIaKJvFvfP
+         9orFNTJC7DJOjltHI1zJVJh4QZ/7yeofBB4Jqki+BP5m5b5/o1h+noSCyMt9xVCCUzGO
+         wI1g==
+X-Forwarded-Encrypted: i=1; AL+hErGDFcenvnqrRtEuj7vIgX3fl4AkvUcCFAlQznjN0VCu+huDEnT419TxbcWEpLif68uO3UJLa/pKnTw5/fL0uYliDg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kYZvoKzGgbbRRR/wzUiCuC/FefaQUWMRuREiM4bj8VxfQluRF
+	7xX8uHtHnMYtlrilhmjLXCTvvmnS0/C8zl987i4yhjnsuwXTwxJMUTEqlXT3wJd1095jbMWWvg3
+	Y13PGeR5FI4BsSQNqLuzROSFIW7lLtRiIcMDF2wIhQw==
+X-Gm-Gg: AZFdTZeIqPUa63iUrHg0nLu90VOjCtVITEBHzYJvmxWcP1C/G6RvtnhDhf/X1gE25+o
+	VZJKjirxcNQIIwKlxZlEivXVf6HJtrMdWtngVyR5p2ZsT2B9My4ogLzq1pRais1DCbDeELBx7NZ
+	RAxnXEBsfz56VrXdHAGDiieoKNVD2X/EJDl3g5xKGz+6JsJ7gx70XXfAf37mn+aAdM42ChL6ALL
+	JNdYaJK1OLzHcKRtOTQ/8zAF7a/r7EctnCLV2guGixczdud5P6215Zd/wgHip5936eFAR+loMj3
+	AvBFHLPUaXMrUEWvaHxi0iew41hDwCwnYF/y3Z7xlfdjhwDsDCVoKc6oNiGNUBzADTWNWtUG8jF
+	c1gqygor9CaazkPsSrDsh4Up9JxhNGLt5sTRWX0yz4JKDSR80GsXSZ3MPwSCn4sjginewZcg=
+X-Received: by 2002:a05:6402:400d:b0:6ba:7ab7:b44a with SMTP id
+ 4fb4d7f45d1cf-6ba7ab7b952mr23247094a12.20.1796138893087; Tue, 01 Dec 2026
+ 07:28:13 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -87,214 +104,87 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261127-gs101-ufs-phy-oob-v1-0-144b0e04c3a8@linaro.org> <20261127-gs101-ufs-phy-oob-v1-1-144b0e04c3a8@linaro.org>
+In-Reply-To: <20261127-gs101-ufs-phy-oob-v1-1-144b0e04c3a8@linaro.org>
+From: Peter Griffin <peter.griffin@linaro.org>
+Date: Tue, 1 Dec 2026 15:28:01 +0000
+X-Gm-Features: Aa3M54pxbxQcbnRE7MGmzr1WmY3px18z1ydVQxcy4qXzSrVj76vKdfCLI0nGHu4
+Message-ID: <CADrjBPpzvtujE2PBEQgQgH1x8T3jvZ6q+Ot9RSHz7gsjvudKyQ@mail.gmail.com>
+Subject: Re: [PATCH 1/3] phy: samsung: gs101-ufs: terminate pre_pwr_hs config
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	linux-phy@lists.infradead.org, linux-hardening@vger.kernel.org, 
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-fimc_get_sensor_frame_desc() takes a 'try' argument that selects between
-set_frame_desc() and get_frame_desc(), so a function named after the
-"get" operation also performs the "set" one and two very different
-contracts end up in a single place:
+On Fri, 27 Nov 2026 at 10:40, Andr=C3=A9 Draszik <andre.draszik@linaro.org>=
+ wrote:
+>
+> Booting a gs101 platform with KASAN triggers a global-out-of-bounds
+> read during UFS PHY calibration:
+>
+>     BUG: KASAN: global-out-of-bounds in
+>      samsung_ufs_phy_calibrate+0x144/0x530
+>     Read of size 1 at addr ffff8000825a894d by task (udev-worker)/179
+>     Call trace:
+>      kasan_report+0xb0/0x108
+>      __asan_load1+0x98/0xa0
+>      samsung_ufs_phy_calibrate+0x144/0x530
+>      phy_calibrate+0x70/0xc0
+>      exynos_ufs_pre_pwr_mode+0x280/0x2b0 [ufs_exynos]
+>      exynos_ufs_pwr_change_notify+0x208/0x2b8 [ufs_exynos]
+>      ufshcd_change_power_mode+0x58/0xd0
+>      ufshcd_config_pwr_mode+0xf4/0x1f0
+>      ufshcd_post_device_init+0x2fc/0x4c8
+>      ufshcd_init+0x12bc/0x18a0
+>      ufshcd_pltfrm_init+0x200/0x3d0
+>      exynos_ufs_probe+0x48/0xa0 [ufs_exynos]
+>     The buggy address belongs to the variable:
+>      tensor_gs101_pre_pwr_hs_config+0x2d/0x40
+>
+> samsung_ufs_phy_calibrate() iterates through each configuration table
+> with for_each_phy_cfg(), stopping only when cfg->id is 0.
+> tensor_gs101_pre_pwr_hs_config[] omits the END_UFS_PHY_CFG sentinel,
+> so the loop reads past the end of the two-element array into adjacent
+> memory (offset 0x2d is cfg[2].id).
+>
+> Add the missing END_UFS_PHY_CFG terminator to
+> tensor_gs101_pre_pwr_hs_config[].
+>
+> Fixes: c1cf725db106 ("phy: samsung-ufs: ufs: Add support for gs101 UFS ph=
+y tuning")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
 
- - set_frame_desc() lets the sensor adjust the descriptor to its
-   capabilities.  s5c73m3_oif_set_frame_desc(), the only implementation
-   in the tree, sets entry[0].length to a fixed value and derives
-   entry[1].length from the value passed in (max_t(fd->entry[1].length,
-   S5C73M3_EMBEDDED_DATA_MAXLEN)), so the caller has to provide
-   initialised plane sizes.
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 
- - get_frame_desc() fills the descriptor in completely, so the incoming
-   plane sizes are irrelevant.
-
-set_frame_desc() is therefore the operation computing the layout for a
-requested size, which both TRY_FMT and S_FMT need, while
-get_frame_desc() only reads back what the sensor stored.  The old code
-called the first one for TRY_FMT and the second one for S_FMT, so an
-application that skipped TRY_FMT was handed back the zero-initialised
-descriptor and had no plane sizes to size its buffers from.
-
-fimc_pipeline_validate() additionally calls the helper with try == false
-and passes an uninitialised stack array, yet the pre-fill loop runs
-unconditionally and reads plane_fmt[].sizeimage before the sensor had any
-chance to fill it in.  That is an uninitialised stack read.
-
-Split the helper into fimc_set_sensor_frame_desc() and
-fimc_get_sensor_frame_desc(), drop the 'try' argument from both, and move
-the common validation into fimc_update_plane_sizes().  Only the set
-variant pre-fills the descriptor and it is now used for both TRY_FMT and
-S_FMT, while the get variant hands the sensor an empty descriptor and is
-left with fimc_pipeline_validate().
-
-Changes since v1:
-- Split the helper into separate set and get functions instead of
-  choosing the operation with the 'try' argument, as suggested by Hans
-  Verkuil.  TRY_FMT and S_FMT now both use the set variant, since that is
-  the one computing the layout; the previous version kept the original
-  set/get assignment.
-
-Suggested-by: Hans Verkuil <hverkuil+cisco@kernel.org>
-Signed-off-by: Lin Huiyi <xinghui79@qq.com>
----
-Hi Hans,
-
-thanks for the review.  I split the helper the way you suggested:
-fimc_set_sensor_frame_desc() only calls set_frame_desc() and pre-fills
-the descriptor, fimc_get_sensor_frame_desc() only calls
-get_frame_desc() and hands the sensor an empty descriptor.  The common
-validation moved into fimc_update_plane_sizes(), and both functions lost
-the 'try' argument.
-
-For "call the correct function": TRY_FMT and S_FMT both use
-fimc_set_sensor_frame_desc() now.  set_frame_desc() is the operation that
-computes the layout from the requested size -- s5c73m3_oif_set_frame_desc()
-doesn't touch the hardware, it stores the result in its own state.
-get_frame_desc() only reads that back, and it returns the zero-initialised
-descriptor when S_FMT is called without a preceding TRY_FMT, leaving the
-application without plane sizes to allocate buffers from.  So
-get_frame_desc() is kept for fimc_pipeline_validate(), where reading back
-is exactly what is wanted.
-
-I'm aware this changes S_FMT behaviour when TRY_FMT was skipped, so I'd
-rather flag it explicitly than do it silently.
-
-Testing: I have no Exynos4 hardware, so this is compile-tested only
-(COMPILE_TEST=y, W=1) plus reading the set and get implementations in
-the tree.  Testing on real hardware would be very welcome.
- .../samsung/exynos4-is/fimc-capture.c         | 89 +++++++++++++------
- 1 file changed, 64 insertions(+), 25 deletions(-)
-
-diff --git a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
-index 8d7e7b1905..8c08875d99 100644
---- a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
-+++ b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
-@@ -841,18 +841,48 @@ static int fimc_pipeline_try_format(struct fimc_ctx *ctx,
- 	return 0;
- }
- 
-+/*
-+ * Validate the frame descriptor returned by the sensor and copy the plane
-+ * sizes back to the caller.
-+ */
-+static int fimc_update_plane_sizes(struct v4l2_subdev *sensor,
-+				   struct v4l2_plane_pix_format *plane_fmt,
-+				   unsigned int num_planes,
-+				   struct v4l2_mbus_frame_desc *fd)
-+{
-+	int i;
-+
-+	if (num_planes != fd->num_entries)
-+		return -EINVAL;
-+
-+	for (i = 0; i < num_planes; i++)
-+		plane_fmt[i].sizeimage = fd->entry[i].length;
-+
-+	if (fd->entry[0].length > FIMC_MAX_JPEG_BUF_SIZE) {
-+		v4l2_err(sensor->v4l2_dev, "Unsupported buffer size: %u\n",
-+			 fd->entry[0].length);
-+
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- /**
-- * fimc_get_sensor_frame_desc - query the sensor for media bus frame parameters
-+ * fimc_set_sensor_frame_desc - negotiate the media bus frame parameters
-  * @sensor: pointer to the sensor subdev
-- * @plane_fmt: provides plane sizes corresponding to the frame layout entries
-+ * @plane_fmt: plane sizes the frame layout is derived from, updated in place
-  * @num_planes: number of planes
-- * @try: true to set the frame parameters, false to query only
-+ *
-+ * The sensor driver may adjust the descriptor to its capabilities, and it may
-+ * use the plane sizes passed in to derive the layout, so @plane_fmt has to be
-+ * initialised by the caller.
-  *
-  * This function is used by this driver only for compressed/blob data formats.
-  */
--static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
-+static int fimc_set_sensor_frame_desc(struct v4l2_subdev *sensor,
- 				      struct v4l2_plane_pix_format *plane_fmt,
--				      unsigned int num_planes, bool try)
-+				      unsigned int num_planes)
- {
- 	struct v4l2_mbus_frame_desc fd = { };
- 	int i, ret;
-@@ -862,28 +892,38 @@ static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
- 		fd.entry[i].length = plane_fmt[i].sizeimage;
- 
- 	pad = sensor->entity.num_pads - 1;
--	if (try)
--		ret = v4l2_subdev_call(sensor, pad, set_frame_desc, pad, &fd);
--	else
--		ret = v4l2_subdev_call(sensor, pad, get_frame_desc, pad, &fd);
--
-+	ret = v4l2_subdev_call(sensor, pad, set_frame_desc, pad, &fd);
- 	if (ret < 0)
- 		return ret;
- 
--	if (num_planes != fd.num_entries)
--		return -EINVAL;
--
--	for (i = 0; i < num_planes; i++)
--		plane_fmt[i].sizeimage = fd.entry[i].length;
-+	return fimc_update_plane_sizes(sensor, plane_fmt, num_planes, &fd);
-+}
- 
--	if (fd.entry[0].length > FIMC_MAX_JPEG_BUF_SIZE) {
--		v4l2_err(sensor->v4l2_dev,  "Unsupported buffer size: %u\n",
--			 fd.entry[0].length);
-+/**
-+ * fimc_get_sensor_frame_desc - read back the media bus frame parameters
-+ * @sensor: pointer to the sensor subdev
-+ * @plane_fmt: plane sizes filled in by the sensor, output only
-+ * @num_planes: number of planes
-+ *
-+ * Unlike fimc_set_sensor_frame_desc(), the descriptor is filled in completely
-+ * by the sensor, so @plane_fmt does not have to be initialised by the caller.
-+ *
-+ * This function is used by this driver only for compressed/blob data formats.
-+ */
-+static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
-+				      struct v4l2_plane_pix_format *plane_fmt,
-+				      unsigned int num_planes)
-+{
-+	struct v4l2_mbus_frame_desc fd = { };
-+	int ret;
-+	int pad;
- 
--		return -EINVAL;
--	}
-+	pad = sensor->entity.num_pads - 1;
-+	ret = v4l2_subdev_call(sensor, pad, get_frame_desc, pad, &fd);
-+	if (ret < 0)
-+		return ret;
- 
--	return 0;
-+	return fimc_update_plane_sizes(sensor, plane_fmt, num_planes, &fd);
- }
- 
- static int fimc_cap_g_fmt_mplane(struct file *file, void *fh,
-@@ -970,8 +1010,8 @@ static int __video_try_or_set_format(struct fimc_dev *fimc,
- 
- 		sensor = __fimc_md_get_subdev(ve->pipe, IDX_SENSOR);
- 		if (sensor)
--			fimc_get_sensor_frame_desc(sensor, pix->plane_fmt,
--						   (*out_fmt)->memplanes, try);
-+			fimc_set_sensor_frame_desc(sensor, pix->plane_fmt,
-+						   (*out_fmt)->memplanes);
- 		else
- 			ret = -EPIPE;
- 
-@@ -1161,8 +1201,7 @@ static int fimc_pipeline_validate(struct fimc_dev *fimc)
- 			unsigned int i;
- 
- 			ret = fimc_get_sensor_frame_desc(sd, plane_fmt,
--							 frame->fmt->memplanes,
--							 false);
-+							 frame->fmt->memplanes);
- 			if (ret < 0)
- 				return -EPIPE;
- 
--- 
-2.56.1
-
+>  drivers/phy/samsung/phy-gs101-ufs.c | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/phy/samsung/phy-gs101-ufs.c b/drivers/phy/samsung/ph=
+y-gs101-ufs.c
+> index a15e1f453f7f..d4af94f3fed4 100644
+> --- a/drivers/phy/samsung/phy-gs101-ufs.c
+> +++ b/drivers/phy/samsung/phy-gs101-ufs.c
+> @@ -98,6 +98,7 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pr=
+e_init_cfg[] =3D {
+>  static const struct samsung_ufs_phy_cfg tensor_gs101_pre_pwr_hs_config[]=
+ =3D {
+>         PHY_TRSV_REG_CFG_GS101(0x369, 0x11, PWR_MODE_ANY),
+>         PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_ANY),
+> +       END_UFS_PHY_CFG,
+>  };
+>
+>  /* Calibration for HS mode series A/B */
+>
+> --
+> 2.56.1.839.g22a8290db9-goog
+>
