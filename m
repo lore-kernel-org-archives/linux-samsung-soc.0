@@ -1,54 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133742;
-	b=xDv+exm3Nc6GZVXNe3gsAynb5nP2R1GMRY9ChkV71aA5+cff+seH3Gcavzz28huXJmsg
-	 DNaBGqa4WxfCrY4T5qGx43AaLJxY+JmgU90/ffC5ZWzuPFoPSUeMIgP9b9rdS+HgTQU0v
-	 rePbXDiwDxa6NkwOVRNco5xhw6CxPngOfEJfn+PVedzscaY8JSl4GygvnV1rZa2iPhgNp
-	 2W23Kdx5bRc+EvM0QRGbTSHBcI7cTNDDgd2mxiBo9eE0NAEoUxJ/nnJ2VqetR2EJH568+
-	 X/ti/82+o/BZbF/WPvjEFdZEORrHKlc0otwiwJmhnYvCgAgegngjy8hDPfxB31EUYvA==
+	t=1796138535;
+	b=TnaSSWztMIsG2xAcd/WUr46bUGOe+ytcR7vnPOfVuqAnnZGFpq/Wc0NLrxB4Ljsh5jkD
+	 +diTMaX0dNzVq76p6tqr/30XRy/JKYTXLwTIu+ofNdkb5BgJvAEzt7ESQmx8+aC7V2p1T
+	 jKMlYi2h97ZvBxOtA1L67dh+rUleXtJt0hF1EvdGvZdTf6/pH1ABQwslp8pMa958Tjbk6
+	 JDsoCFTsnyWYZIGdbcS1RPhQSjMIXP/A/PJlYoiGAMhQcwqIe/HPormeM9q1cro1OI6OS
+	 s7o4+YjWqksMK7KxJqoYzHR4a+cqp54AlZFgOZcPLR6eJHZAFN5PERPx8OL4T81Ce1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133742;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=HktehUYz9Hwxf4PpnBwS4Ai9Lw9q/UJ39WEeLGlCaZc=;
-	b=X5pdkjww/+TPLv5I1TwC+Tqp64LDKH8p4vhhhnLcgHNtaT5jvcPrmHCTZpiM+OLkbTue
-	 D38FoT8TqMKOraq2VYb+aiVHtSG6Ws52DCsuoXE5FGcGWrsEoUmt78wyzldaREOqQbbb2
-	 oe1dlIQ9a2Yu03Go3y6rxY7wubJYmddu0qEwqURl3QNAxKnn2h/v8i+93jAc78jajMBJM
-	 NzrrwVbwB4SMzQ+RmKzvOJQJX65cSnA8kXmZCREHhPjSJX+0icJ5GqWs4aHwgaAB15nyX
-	 0lENquawX5xAwguIJUT9N3BCuaMfJRAnAAcO+dOBrTPu6JiepVNQxRk/ZMAIjdPes/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138535;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=02LdeI9VZj6R9HuzbNS9An6RP9YRSirkwxgo7sR2jqs=;
+	b=OMLDqyH8S+rGQewvsX13d5yWxxmhsjDocBH5aPrYS1PE0HhD+ebfXeLRC/ZJ3aFArJXP
+	 V7R4kGhhLSsRN9MBuobccUWVmKw4b0BCpQf17N5/h/0kBaRdGDsHDm1MDVpfsAxVCC3T2
+	 nGyhEbLE9Zvz24YdJlM3akDq9XoWNr0C+iaihKufgbjz6FgNVhNGxh+9RKdisptsLYPWP
+	 5Sfj/r6Y56uJvbYkelsl2FsO8NE1cSNTdSnwdvOZNSlYeVlKjS/pO1iP1FT17ImnKLGWB
+	 P8anxSDUsGxHT+AQNlLCg4L+dAI/kNOI6bxLOoxzx0wIzJF8b56LvYCptfvRI5qzZ4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GHKpuOBV;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sCWTqyYL;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06EDE606A320;
-	Tue,  1 Dec 2026 14:02:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06EDE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307FD606A339;
+	Tue,  1 Dec 2026 15:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 307FD606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GHKpuOBV
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56b0815f9;
-	Tue, 1 Dec 2026 22:02:15 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: ulfh@kernel.org,
-	krzk@kernel.org,
-	peter.griffin@linaro.org
-Cc: alim.akhtar@samsung.com,
-	m.szyprowski@samsung.com,
-	linux-pm@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sCWTqyYL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796138522; bh=02LdeI9VZj6R9HuzbNS9An6RP9YRSirkwxgo7sR2jqs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=sCWTqyYLEbAjuYN82UhPEnu86AgUAyJis+f1zZmgL5kQPk19nHth0eBlZ1dC28sXJ
+	 lmI+D0EWsnn5eiCTkBQb82BKcm2e6b1qYjMc4g2zFF0rOdrPbAYjwasASxygggHeAd
+	 698E35uV62/44ChoFlPW9p97ZDw4A7nCIb386E48=
+Received: from AllGood.lan ([125.70.184.188])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 57BA24BC; Tue, 01 Dec 2026 23:21:59 +0800
+X-QQ-mid: xmsmtpt1796138519t8ei1ngx9
+Message-ID: <tencent_838D8DF405EB12488C571A1A433893CC6107@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNzn2iEsSM8nhBAB+ckCxHuzNW5mhhrYfVUKtKj/ZjuJlfFWQhHShq
+	 RO1qfGDBDXcpqemAOdS0BlldOQgjr6WBRs7RF/QGm01QXFERvT+LyDUqK2BqlAVtuagtDS7kIO69
+	 QR6lCd4v0qS86dc/ka3CEmerfgBOtNfEhr3698scuM2Sj8ObVS1z6Bec2WPGZLuXmutRPjKJumxM
+	 v1WuB4FCwG3OGGePh3ycS9mtxG76NlTZDp0Vt2y5PwpceoVQ7tNlXng8tz/DftcL3PmimYShhEie
+	 BTITvMPSTk6gh1u7DmW03Hmi+BiW05RAUI9WYh+dvO45JR23iSImwYGmaYcWBBuOrbqW1CWLniSH
+	 oFM6VU0uldFbfsoBEEgI6rMIbpZ7vywV3Pc7mQbCAZ1lx6bgk/WXAssD6nfHZw6jVqqs+qrPrVhb
+	 V9BFASFB3W/GboAhvnGQrPZKEx9wdpkbUAWj5Y323ul+V/QPnN7/ABuCNiujqI8B5ICwBVoA6xLt
+	 ZqjTOG8zM/Q1nFE7V7yEjt4+fOWMh6h5M6jLLJo7u76otdhQ27IT72ulsS28OMZaCy8JW758QKoJ
+	 Xp1UiicxtlqRI2dMzzqjoDWdaHVOQO7MMKE9acx/8ZKYybPagaQ2i02nqnVVVUev/i0e+SNb7cLN
+	 4nCMZfuGNnJ5xMy8a0sFkEkkAppxIGSTYVvoHh8q9D6qF9WS21hkBmrqVSkJW5VHGj+/LILV7Lay
+	 +XQXwiIJBFh1kAkhC1mZ4Jlpw1nSxm8vJesoOSsocBoJfWLLeW3sbuFWF2XSHXy0fthtajU8HpM/
+	 cOPjSdHtevpbCSInKwOSSmXgeAaA2SMIwP9iz30wWLeNUpUY9dhvHIkabxjJ/clIfPUjwFzCCSMo
+	 39DS8MBTqcRBX8pEwPDFNzoU63Z/WqTAV7eOQS/fW31589SbBXO276stzWbMYIuUs8kjR8EIfxy+
+	 kCmsDfENJcvf5fbcmzwtCa3uGZeYPej68gH9mkcC4iBIW8y6s/kjNhrkdKx7halJuIk3sq1eQGv8
+	 iGI33Ze1HRecIPsQCDICCWDxaQ8B4DDqd6ehcWoZ2uLCF0Isf0ofE5bvG4N4Uc1KoMznh0Y+QTC+
+	 2p4IoP
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Lin Huiyi <xinghui79@qq.com>
+To: Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	linux-media@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH] pmdomain: samsung: Fix potential stale domain on probe failure
-Date: Tue,  1 Dec 2026 22:02:14 +0800
-Message-Id: <20261201140214.3318398-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	linux-samsung-soc@vger.kernel.org,
+	Lin Huiyi <xinghui79@qq.com>
+Subject: [PATCH v2] media: exynos4-is: fimc: Fix reading uninitialized plane sizes
+Date: Tue,  1 Dec 2026 23:21:56 +0800
+X-OQ-MSGID: <20261201152156.769873-1-xinghui79@qq.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
+References: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -59,69 +88,213 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa231e9cc0d03a2kunm757488fa487bfb
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSE9NVkNNQhhIQkxLH0pLGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=GHKpuOBVadj0kES1KNaT5SDa8tz3o78nm3vE+1fd+ZLJURHWKFcytwfZXzcDF3NhE3tHo3TZQM+2859MltjS2tY4IYX+FRNN3Umuuc4z90QOCl4fKeEVbND7TxJJNr8hKUKLeLctONoq5lKKAjRjoC6buqrmJruhe/+kF7R5lak=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=HktehUYz9Hwxf4PpnBwS4Ai9Lw9q/UJ39WEeLGlCaZc=;
-	h=date:mime-version:subject:message-id:from;
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+fimc_get_sensor_frame_desc() takes a 'try' argument that selects between
+set_frame_desc() and get_frame_desc(), so a function named after the
+"get" operation also performs the "set" one and two very different
+contracts end up in a single place:
 
-A provider-registration failure releases the managed domain while
-leaving it on the generic power-domain list. Subsequent list traversal
-can access freed memory.
+ - set_frame_desc() lets the sensor adjust the descriptor to its
+   capabilities.  s5c73m3_oif_set_frame_desc(), the only implementation
+   in the tree, sets entry[0].length to a fixed value and derives
+   entry[1].length from the value passed in (max_t(fd->entry[1].length,
+   S5C73M3_EMBEDDED_DATA_MAXLEN)), so the caller has to provide
+   initialised plane sizes.
 
-Remove the domain on that error path and unmap its registers. Also
-handle domain initialization failure before attempting to publish the
-provider.
+ - get_frame_desc() fills the descriptor in completely, so the incoming
+   plane sizes are irrelevant.
 
-Fixes: c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular platform driver")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+set_frame_desc() is therefore the operation computing the layout for a
+requested size, which both TRY_FMT and S_FMT need, while
+get_frame_desc() only reads back what the sensor stored.  The old code
+called the first one for TRY_FMT and the second one for S_FMT, so an
+application that skipped TRY_FMT was handed back the zero-initialised
+descriptor and had no plane sizes to size its buffers from.
+
+fimc_pipeline_validate() additionally calls the helper with try == false
+and passes an uninitialised stack array, yet the pre-fill loop runs
+unconditionally and reads plane_fmt[].sizeimage before the sensor had any
+chance to fill it in.  That is an uninitialised stack read.
+
+Split the helper into fimc_set_sensor_frame_desc() and
+fimc_get_sensor_frame_desc(), drop the 'try' argument from both, and move
+the common validation into fimc_update_plane_sizes().  Only the set
+variant pre-fills the descriptor and it is now used for both TRY_FMT and
+S_FMT, while the get variant hands the sensor an empty descriptor and is
+left with fimc_pipeline_validate().
+
+Changes since v1:
+- Split the helper into separate set and get functions instead of
+  choosing the operation with the 'try' argument, as suggested by Hans
+  Verkuil.  TRY_FMT and S_FMT now both use the set variant, since that is
+  the one computing the layout; the previous version kept the original
+  set/get assignment.
+
+Suggested-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: Lin Huiyi <xinghui79@qq.com>
 ---
- drivers/pmdomain/samsung/exynos-pm-domains.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+Hi Hans,
 
-diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdomain/samsung/exynos-pm-domains.c
-index c8c2ea06e990..07294a12107c 100644
---- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-+++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -139,11 +139,18 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 
- 	on = readl_relaxed(pd->base + 0x4) & pd->local_pwr_cfg;
- 
--	pm_genpd_init(&pd->pd, NULL, !on);
-+	ret = pm_genpd_init(&pd->pd, NULL, !on);
-+	if (ret)
-+		goto unmap;
-+
- 	ret = of_genpd_add_provider_simple(np, &pd->pd);
-+	if (ret) {
-+		pm_genpd_remove(&pd->pd);
-+		goto unmap;
-+	}
- 
--	if (ret == 0 && of_parse_phandle_with_args(np, "power-domains",
--				      "#power-domain-cells", 0, &parent) == 0) {
-+	if (of_parse_phandle_with_args(np, "power-domains",
-+				       "#power-domain-cells", 0, &parent) == 0) {
- 		child.np = np;
- 		child.args_count = 0;
- 
-@@ -156,6 +163,10 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 	}
- 
- 	pm_runtime_enable(dev);
-+	return 0;
-+
-+unmap:
-+	iounmap(pd->base);
- 	return ret;
+thanks for the review.  I split the helper the way you suggested:
+fimc_set_sensor_frame_desc() only calls set_frame_desc() and pre-fills
+the descriptor, fimc_get_sensor_frame_desc() only calls
+get_frame_desc() and hands the sensor an empty descriptor.  The common
+validation moved into fimc_update_plane_sizes(), and both functions lost
+the 'try' argument.
+
+For "call the correct function": TRY_FMT and S_FMT both use
+fimc_set_sensor_frame_desc() now.  set_frame_desc() is the operation that
+computes the layout from the requested size -- s5c73m3_oif_set_frame_desc()
+doesn't touch the hardware, it stores the result in its own state.
+get_frame_desc() only reads that back, and it returns the zero-initialised
+descriptor when S_FMT is called without a preceding TRY_FMT, leaving the
+application without plane sizes to allocate buffers from.  So
+get_frame_desc() is kept for fimc_pipeline_validate(), where reading back
+is exactly what is wanted.
+
+I'm aware this changes S_FMT behaviour when TRY_FMT was skipped, so I'd
+rather flag it explicitly than do it silently.
+
+Testing: I have no Exynos4 hardware, so this is compile-tested only
+(COMPILE_TEST=y, W=1) plus reading the set and get implementations in
+the tree.  Testing on real hardware would be very welcome.
+ .../samsung/exynos4-is/fimc-capture.c         | 89 +++++++++++++------
+ 1 file changed, 64 insertions(+), 25 deletions(-)
+
+diff --git a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+index 8d7e7b1905..8c08875d99 100644
+--- a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
++++ b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+@@ -841,18 +841,48 @@ static int fimc_pipeline_try_format(struct fimc_ctx *ctx,
+ 	return 0;
  }
  
++/*
++ * Validate the frame descriptor returned by the sensor and copy the plane
++ * sizes back to the caller.
++ */
++static int fimc_update_plane_sizes(struct v4l2_subdev *sensor,
++				   struct v4l2_plane_pix_format *plane_fmt,
++				   unsigned int num_planes,
++				   struct v4l2_mbus_frame_desc *fd)
++{
++	int i;
++
++	if (num_planes != fd->num_entries)
++		return -EINVAL;
++
++	for (i = 0; i < num_planes; i++)
++		plane_fmt[i].sizeimage = fd->entry[i].length;
++
++	if (fd->entry[0].length > FIMC_MAX_JPEG_BUF_SIZE) {
++		v4l2_err(sensor->v4l2_dev, "Unsupported buffer size: %u\n",
++			 fd->entry[0].length);
++
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
+ /**
+- * fimc_get_sensor_frame_desc - query the sensor for media bus frame parameters
++ * fimc_set_sensor_frame_desc - negotiate the media bus frame parameters
+  * @sensor: pointer to the sensor subdev
+- * @plane_fmt: provides plane sizes corresponding to the frame layout entries
++ * @plane_fmt: plane sizes the frame layout is derived from, updated in place
+  * @num_planes: number of planes
+- * @try: true to set the frame parameters, false to query only
++ *
++ * The sensor driver may adjust the descriptor to its capabilities, and it may
++ * use the plane sizes passed in to derive the layout, so @plane_fmt has to be
++ * initialised by the caller.
+  *
+  * This function is used by this driver only for compressed/blob data formats.
+  */
+-static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
++static int fimc_set_sensor_frame_desc(struct v4l2_subdev *sensor,
+ 				      struct v4l2_plane_pix_format *plane_fmt,
+-				      unsigned int num_planes, bool try)
++				      unsigned int num_planes)
+ {
+ 	struct v4l2_mbus_frame_desc fd = { };
+ 	int i, ret;
+@@ -862,28 +892,38 @@ static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
+ 		fd.entry[i].length = plane_fmt[i].sizeimage;
+ 
+ 	pad = sensor->entity.num_pads - 1;
+-	if (try)
+-		ret = v4l2_subdev_call(sensor, pad, set_frame_desc, pad, &fd);
+-	else
+-		ret = v4l2_subdev_call(sensor, pad, get_frame_desc, pad, &fd);
+-
++	ret = v4l2_subdev_call(sensor, pad, set_frame_desc, pad, &fd);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	if (num_planes != fd.num_entries)
+-		return -EINVAL;
+-
+-	for (i = 0; i < num_planes; i++)
+-		plane_fmt[i].sizeimage = fd.entry[i].length;
++	return fimc_update_plane_sizes(sensor, plane_fmt, num_planes, &fd);
++}
+ 
+-	if (fd.entry[0].length > FIMC_MAX_JPEG_BUF_SIZE) {
+-		v4l2_err(sensor->v4l2_dev,  "Unsupported buffer size: %u\n",
+-			 fd.entry[0].length);
++/**
++ * fimc_get_sensor_frame_desc - read back the media bus frame parameters
++ * @sensor: pointer to the sensor subdev
++ * @plane_fmt: plane sizes filled in by the sensor, output only
++ * @num_planes: number of planes
++ *
++ * Unlike fimc_set_sensor_frame_desc(), the descriptor is filled in completely
++ * by the sensor, so @plane_fmt does not have to be initialised by the caller.
++ *
++ * This function is used by this driver only for compressed/blob data formats.
++ */
++static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
++				      struct v4l2_plane_pix_format *plane_fmt,
++				      unsigned int num_planes)
++{
++	struct v4l2_mbus_frame_desc fd = { };
++	int ret;
++	int pad;
+ 
+-		return -EINVAL;
+-	}
++	pad = sensor->entity.num_pads - 1;
++	ret = v4l2_subdev_call(sensor, pad, get_frame_desc, pad, &fd);
++	if (ret < 0)
++		return ret;
+ 
+-	return 0;
++	return fimc_update_plane_sizes(sensor, plane_fmt, num_planes, &fd);
+ }
+ 
+ static int fimc_cap_g_fmt_mplane(struct file *file, void *fh,
+@@ -970,8 +1010,8 @@ static int __video_try_or_set_format(struct fimc_dev *fimc,
+ 
+ 		sensor = __fimc_md_get_subdev(ve->pipe, IDX_SENSOR);
+ 		if (sensor)
+-			fimc_get_sensor_frame_desc(sensor, pix->plane_fmt,
+-						   (*out_fmt)->memplanes, try);
++			fimc_set_sensor_frame_desc(sensor, pix->plane_fmt,
++						   (*out_fmt)->memplanes);
+ 		else
+ 			ret = -EPIPE;
+ 
+@@ -1161,8 +1201,7 @@ static int fimc_pipeline_validate(struct fimc_dev *fimc)
+ 			unsigned int i;
+ 
+ 			ret = fimc_get_sensor_frame_desc(sd, plane_fmt,
+-							 frame->fmt->memplanes,
+-							 false);
++							 frame->fmt->memplanes);
+ 			if (ret < 0)
+ 				return -EPIPE;
+ 
+-- 
+2.56.1
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
