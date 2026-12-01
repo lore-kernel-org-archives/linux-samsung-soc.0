@@ -1,68 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118154;
-	b=neUskRtdJ+Bm1G5mBYKv07aqkA5X3++Bjf0UlDeWsToVV+sMGCOWzMtBnzXXN7Rb6uRK
-	 dhsD3HevMdc+VZuZSqgzJhOfTn+hcD32TQV1CINklgJnVem/8gJnQR0qjje8X9R3PSiDp
-	 5BWC1qAGP5Jd0B5K4kH4zh6l6dqkzU1BVzBots7iPbvSAosm5qZwKnqkozno5cRB2WVSu
-	 axupRpIPNzyK0kFnpw/LUHMj2EVadnNHNamQOUjTLVb1e28FFSV9MVjZxSWm8r+zf4mY0
-	 rZtzI5+BiTflM9BUtJZle2Zm16vLTqEzPZX1nkQihQTXpPkq5/NN6hShdWb3JPJwtXw==
+	t=1796122302;
+	b=K2YkNt75Q3iX2u203l6V4pWl7iel+M/ZlPUcQaq68uoWbXHfvIxYZq7B0aBQmBGZCaa4
+	 GIRQZORutUB3G7EKpbGbHpxCkTl4raiRyMeHD3/QulUWK8Q2YmovFJdIkuDKcwQKlRB0+
+	 wstux32xYmnOt1MXVjrkEITNwiibQ4xq44nek8EkHjfSfvhySM5BTi7tB60XzlW12guzx
+	 k2IMXIVcytuh1p5VlQ2yEK0RRYbDziAJet1J3818Tk77enOrpj5SWY4yoDUp6PhjUZqnU
+	 NbrFJ7/+hBUczLA0dnxz4QQdZCijaqtXIlCGsgU+K22+8+IzBdpDZozeVZHA7J60fvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118154;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122302;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tqICkVXQSRhhGjys89mHAdujm05FnpCGCRERI2E6w5E=;
-	b=uLOA4n746rrhkA2duWjs1Wrj3OjFox92AqrKb2V9VZaas3ZnRrLMJxO/ttCPrghfPu/X
-	 NrAX2Cx9uGkNG2wwnCeeccigufhWVvLbnmoHV9OOGfGIRTUgENpn9a23SealiL0Z1WCwI
-	 Pqs5xrhESGlKAq2H37Jo7PkhSs6BTp5mQcvzbmuRSWJDT2ZKE1Nx4ftIFd9OU3vxHzyzm
-	 UKgVGGYBmfHdqhkRLbx6ImtV0D/m4DENVkYIE1WIfHtRE5EgieylqZUWCIVp/Abl9Trww
-	 ykI5sX8xx3WkZEU2qFlM33+C8U8KvpNdk911wkyyyOTehCFT8FgStU0PsckSOORZoQw==
+	bh=IarPqamQ3gHeT98gahZhPmlzX37Unmsx83FvZHgFMTM=;
+	b=GZcAYA6cBXY75G3kVq0PNkC7rjtEoDsl5jtYH/WWJCtnBBq/JwNKVnFFCy5eQTi/+klw
+	 HTvPYB3SuPAhksrqeLIz0Whtc1DvUKOAWFVZp5HKaE+Z9FqCjrBBrS1eNU0cqYtzung5Z
+	 vHYO7sEHqZyA4l/E69m6LFoT/ZIwd3VdSPtI3l6PtJVyXzA5gAWr3uQV8myrpiewcx9jf
+	 MIgRFYVjQQPKYzPQZUyEzb/5bo6MQDp2zYa2M5RCfqh3Ec7y98GIxhXB2l8syWokHyJCc
+	 +V9o/UBE+Mp8Lz58x5FD8eU/GyrzPr1HFi2JaDumuoweGyEa8DurX2g/9+xr8D7JclA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=grimler.se;
-	spf=pass smtp.mailfrom=grimler.se;
-	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R;
-	arc=none smtp.remote-ip=95.215.58.235
-Received: from mta1.migadu.com (out-235.mta1.migadu.com [95.215.58.235])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTDqsF3T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADBD606A327
-	for <linux-samsung-soc@vger.kernel.org>; Tue,  1 Dec 2026 09:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DADBD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02515606A31A;
+	Tue,  1 Dec 2026 10:51:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R
-X-Envelope-To: linux-samsung-soc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gs3WCXp6mTQu7tNAIGyTnp+psB9VLnDZi2g+WXtkRDc=;
- c=simple/simple; d=grimler.se;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796118150; v=1; x=1796722950;
- b=fR0Uxz8RaR7w/Fe4IQhzhcr0G5jMt448OKqteb3PmiWZZQFurdSZo2NyWSF2rd1v0TTaLX1N
- gGiWJZnRo98SryNd8WOTQ72QKWTITIjrZBrUmJiD9K76UWzJaDZw32E3YOETMoMCV/HKGsPobeH
- ivVm0xst+M1sCllBBpcrnbCE=
-X-Envelope-To: linux-samsung-soc@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id df96065ac6f939be;
-	Tue, 01 Dec 2026 09:42:30 +0000
-X-Mizu-Trace-ID: df96065ac6f939be
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 1 Dec 2026 10:42:26 +0100
-From: Henrik Grimler <henrik@grimler.se>
-To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTDqsF3T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ED041F0089A;
+	Tue,  1 Dec 2026 10:51:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122301;
+	bh=IarPqamQ3gHeT98gahZhPmlzX37Unmsx83FvZHgFMTM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OTDqsF3TZWvnB6867bZok3SELcTHTcQYRxsMVaLWWpsf1wFSQuybVxmo2cZxSqRPq
+	 20+3kCL+W5B5D+p3J1Cf2mGvtXiy8jl1n4gcTCmgPiUuzFanhfUpAnIN7kmnQ1rvxK
+	 E1+C56/9Vm7IE5z0L+07ONYZ1Xi1pyHiYY2wTv4MxSAxyNXUMP407ncPjtHUxkuinO
+	 eKKeYoflTzY9WNXrAE1X+AbCoE0ykRkcKP1OGsOtmwjJHP3qNmlD2svfKzmwiX17cx
+	 t7+zo/Armdl6Rj1dd0hpzuFYW+Jc7qfT0zQfCBnmDI2MjgQG7iX0sjWVOwMg1wScQE
+	 AVSmW5myCmNGA==
+Date: Tue, 1 Dec 2026 10:51:30 +0000
+From: Lee Jones <lee@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?D=E1vid_Vir=E1g?= <virag.david003@gmail.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Ajay Kumar <ajaykumar.rs@samsung.com>,
+	Alexey Klimov <alexey.klimov@linaro.org>,
 	Alim Akhtar <alim.akhtar@samsung.com>,
-	Stephen Boyd <sboyd@kernel.org>,
+	Andrew Bresticker <abrestic@chromium.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Brian Masney <bmasney+clk@redhat.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	GyoungBo Min <mingyoungbo@coasia.com>,
+	Hakyeong Kim <hgkim05@coasia.com>,
+	Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>,
+	Jayati Sahu <jayati.sahu@samsung.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for
- 650, 700 and 750 MHz
-Message-ID: <20261201094226.GA817@localhost>
-References: <gab995302678.0.1795335886363@nirvanahyj.com>
+	Jesper Nilsson <jesper.nilsson@axis.com>,
+	Lars Persson <lars.persson@axis.com>, linux-arm-kernel@axis.com,
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Pankaj Dubey <pankaj.dubey@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Raghav Sharma <raghav.s@samsung.com>,
+	Rahul Sharma <rahul.sharma@samsung.com>,
+	Ravi Patel <ravi.patel@samsung.com>,
+	Sachin Kamat <sachin.kamat@linaro.org>,
+	Sam Protsenko <semen.protsenko@linaro.org>,
+	Sathyakam M <sathya@samsung.com>, SeonGu Kang <ksk4725@coasia.com>,
+	Shin Son <shin.son@samsung.com>,
+	Smitha T Murthy <smitha.t@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Sunyeal Hong <sunyeal.hong@samsung.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Tarek Dakhran <t.dakhran@samsung.com>,
+	Thomas Abraham <thomas.ab@samsung.com>,
+	Tomasz Figa <t.figa@samsung.com>,
+	Varada Pavani <v.pavani@samsung.com>
+Subject: Re: [PATCH 00/12] clk: samsung: Fix power-domain, bus clock, and
+ missing PLL sentinel bugs
+Message-ID: <20261201105130.GH90630@joneslee-mac.roam.internal>
+References: <20261127180416.3277544-1-lee@kernel.org>
+ <179610111308.42450.1278226435216362699.b4-ty@b4>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -74,89 +97,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <gab995302678.0.1795335886363@nirvanahyj.com>
+In-Reply-To: <179610111308.42450.1278226435216362699.b4-ty@b4>
 
-Hi Young-Jun,
+On Tue, 01 Dec 2026, Krzysztof Kozlowski wrote:
 
-On Sun, Nov 22, 2026 at 05:24:46PM +0900, Young-Jun Hong wrote:
-> Hi Henrik,
 > 
+> On Fri, 27 Nov 2026 18:03:08 +0000, Lee Jones wrote:
+> > clk: samsung: Fix power-domain, bus clock, and missing PLL sentinel bugs
+> > 
+> > The first two issues were reported by Sashiko; the remaining ten
+> > patches append missing zero sentinels to all remaining Samsung PLL rate
+> > tables, following Krzysztof Kozlowski's request on the Exynos5420 fix.
+> > 
+> > This series is based on krzk/linux next/clk.
+> > 
+> > [...]
 > 
-> Thanks for the review, and sorry for the slow reply.
+> Applied, thanks!
 > 
-> On Fri, Nov 06, 2026 at 03:45:36PM +0100, Henrik Grimler wrote:
-> > What you mean with "using the same P/M/S style as the APLL rows"?
-> 
-> That wording is too loose, sorry. Let me explain how the rows were
-> chosen.
+> [01/12] clk: samsung: exynos5-subcmu: Detach power domain on add failure
+>         https://git.kernel.org/krzk/linux/c/35bcad3721bf4bc8165a1f9346c7f6f28e4ce281
+> [02/12] clk: samsung: exynos-arm64: Do not store ERR_PTR in data->clk
+>         https://git.kernel.org/krzk/linux/c/d809eddb87122780b611a05e3223534198cdd96e
+> [03/12] clk: samsung: artpec8: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/bfdf1f907b6845893448ca0646b2680d234a68fe
+> [04/12] clk: samsung: artpec9: Terminate PLL rate tables with sentinels
+>         https://git.kernel.org/krzk/linux/c/df528ec0a5d5e8bb1c8d5a7e2a5342093223b792
+> [05/12] clk: samsung: exynos5250: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/a630e915b1846ddc80938d192750930d351b81b0
+> [06/12] clk: samsung: exynos5260: Terminate PLL rate tables with sentinels
+>         https://git.kernel.org/krzk/linux/c/927468d80fde959cf529ff69f1746030eafa1d36
+> [07/12] clk: samsung: exynos5410: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/1515365d0a2d44806c93f3256e73bb94aea6d85b
+> [08/12] clk: samsung: exynos7885: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/2eeb088d46d2958e88b4ba835e9c9ee5bb3a6b9e
+> [09/12] clk: samsung: exynos850: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/32769da72fd47a7a8dfb812c89538bf08b8d0487
+> [10/12] clk: samsung: exynos8895: Terminate PLL rate tables with sentinels
+>         https://git.kernel.org/krzk/linux/c/bdf2c06bc5fdd91fbf00b3d4f42ad696fb5d18f8
+> [11/12] clk: samsung: exynosautov920: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/540bbcf0ac8f2c3d167da6d455ea53564749768c
+> [12/12] clk: samsung: fsd: Terminate PLL rate tables with sentinels
+>         https://git.kernel.org/krzk/linux/c/eda1eb4ef988b0bf701c55a7699e868f60f80502
 
-[ ... ]
+Super.  Thank you Krzysztof.
 
-> > Was it tested by a human?
-> 
-> Yes. The code was generated by Claude Code, but I set the direction of
-> the experiments, looked at the results myself, and repeated the runs on
-> my ARTIK 10 board until the results held up.
-> 
-> Some background: I am evaluating the ARTIK 10 (Exynos 5422) as a
-> small compute board. Starting from its factory Fedora image, I moved
-> it to Debian and tuned it for benchmarking, with Claude Code writing
-> most of the scripts and configuration changes. I defined the
-> experiments and how to validate them, analyzed the results myself,
-> and accepted a change only after it reproduced across repeated runs
-> on the board. For this patch, that means the clk_summary readings and
-> the fixed-clock GPU runs described below.
-
-Thanks for explaining.
-
-> > Do you have any references, like vendor kernel sources, to back up
-> > these choices of dividers and scalar?
-> 
-> Not from a vendor kernel for this SoC: the ones I found for the Exynos
-> 5422 (Hardkernel's ODROID-XU3/XU4 3.10 and 6.1 trees) also stop the VPLL
-> table at 600 MHz, and the mainline VPLL table (b92981de92cb, 2019) does
-> not say where its values came from.
-> 
-> The closest reference is in mainline. clk-exynos5260.c (d39e55e06371,
-> Samsung, 2014) has one table that it applies to all pll_2550 PLLs of
-> that SoC, including its G3D_PLL. It contains 700 MHz = 175, 3, 1 (the
-> same row as here), S = 1 rows from 633 to 1200 MHz (VCO 1266 to 2400
-> MHz), and the 1300 and 1500 MHz rows (325, 6, 0 and 250, 4, 0). So a
-> Samsung-written G3D PLL table on the same PLL type already runs the VCO
-> at 1300 to 1500 MHz with S = 1. The vendor 3.10 tree for the 5422 also
-> uses S = 1 on other pll_2550 instances (IPLL 666 MHz = P 4, M 222,
-> S 1; SPLL 800 MHz = P 3, M 200, S 1). I do not have the user manual,
-> so I have not checked the rows against its PLL limits.
-> 
-> On the board, clk_summary reports fout_vpll at 650, 700 and 750 MHz,
-> and GPU throughput follows the clock: between a fixed 600 MHz and a
-> fixed 750 MHz, an OpenCL mad4 loop goes from 31.1 to 38.7 GFLOPS and an
-> fp64 loop from 11.2 to 13.9 GFLOPS (ratio 1.24 for both; 1.25
-> expected).
-> 
-> In v2 I will change the 750 MHz row to 250, 4, 1 (the M/P of the
-> 1500 MHz row of the pll_2550 table): same VCO and output, Fref 6
-> instead of 12 MHz, so all three rows reuse an existing M/P pair. I ran
-> that row on the board: fout_vpll and the GPU clock read 750 MHz, the
-> fixed clock results match the old row (fp64 13.8-14.0 GFLOPS at 750
-> MHz, 11.1 at 600 MHz), and a devfreq run between all OPPs showed no GPU
-> faults. The 650 MHz row (325, 6, 1) passed the same test (fp64 12.0
-> GFLOPS). The v2 changelog also describes the clock path and where the
-> values come from.
-
-In my opinion the values should be backed by some usermanual, or at
-least get some sort of ack from Samsung, to try to ensure the values
-will work in all edge cases. It is great that you have tested it, but
-I do not trust that values generated by an LLM, if it cannot provide
-references.
-
-Best regards,
-Henrik Grimler
-
-> Best regards,
-> YJ
-> 
-> -- 
-> Young-Jun Hong from Hiworks
-
-
+-- 
+Lee Jones
