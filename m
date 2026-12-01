@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101217;
-	b=DdFlF1j7PPTBeOqPq5Qf4vnVVvDyGrX3soy5SASn/1fqjUVt+Wc7KAedau+iAu5AwDM5
-	 XBecNpp/RnH2rr34RKvQ9yn/dIg73w0qkKIGgynuhDrPg2l8earO+kPQqzyrqvFXe57Ep
-	 9dH8JOyGB2eAf1fhN2PSelzjB+Mb0JLvoSJUSBMxI0kn5iGZAboxNQf6mj7yZci94K3SG
-	 rnaGGK9x9chy4CHZgLJJPnsjkl6hEWk2bX8ZpQD3zMMLdx4U6YjLpjstEwUls5glXsa38
-	 TBVxkonXe9Vyg9aVqMBVIaSYezGD/gvErgxqYRuSCyBQJmmumdB9qEcofUwvFVEM+jg==
+	t=1796118154;
+	b=neUskRtdJ+Bm1G5mBYKv07aqkA5X3++Bjf0UlDeWsToVV+sMGCOWzMtBnzXXN7Rb6uRK
+	 dhsD3HevMdc+VZuZSqgzJhOfTn+hcD32TQV1CINklgJnVem/8gJnQR0qjje8X9R3PSiDp
+	 5BWC1qAGP5Jd0B5K4kH4zh6l6dqkzU1BVzBots7iPbvSAosm5qZwKnqkozno5cRB2WVSu
+	 axupRpIPNzyK0kFnpw/LUHMj2EVadnNHNamQOUjTLVb1e28FFSV9MVjZxSWm8r+zf4mY0
+	 rZtzI5+BiTflM9BUtJZle2Zm16vLTqEzPZX1nkQihQTXpPkq5/NN6hShdWb3JPJwtXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101217;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=W952jAAA1mdGisEsKZUvmXPagDHxDZZoXIheGoBiamw=;
-	b=XkZUJKWRC+yltBPzhLIaox4MkzlwAecuY23J98mUE2wcaLSA6eozLA/y6s+/AKROM21l
-	 95H79i7JKxkZeiE5UhbbQDrjKHGFjf5QtaNdpT4oEyz2wT24q3RGVhTsoojWRCWlnc8hO
-	 GgQSeiMmzAMIYf3peyHE2OrIqQjwy+wxcAFYr7LcGis6EFpvLCAF5wuxtz/kMckIdzyhP
-	 SE7SD+dBSQzzNa5JpJENLEqlBZaXIZutpsBTKr5dEcX4s/hfeEjb2zykhwBqCkzBNVz2+
-	 zt66fzmceIDZKYrBx+5XAc5cKFWGla46ank2TeeaWUvlOwFNP9/G0IGbW5xJYLR/4TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118154;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tqICkVXQSRhhGjys89mHAdujm05FnpCGCRERI2E6w5E=;
+	b=uLOA4n746rrhkA2duWjs1Wrj3OjFox92AqrKb2V9VZaas3ZnRrLMJxO/ttCPrghfPu/X
+	 NrAX2Cx9uGkNG2wwnCeeccigufhWVvLbnmoHV9OOGfGIRTUgENpn9a23SealiL0Z1WCwI
+	 Pqs5xrhESGlKAq2H37Jo7PkhSs6BTp5mQcvzbmuRSWJDT2ZKE1Nx4ftIFd9OU3vxHzyzm
+	 UKgVGGYBmfHdqhkRLbx6ImtV0D/m4DENVkYIE1WIfHtRE5EgieylqZUWCIVp/Abl9Trww
+	 ykI5sX8xx3WkZEU2qFlM33+C8U8KvpNdk911wkyyyOTehCFT8FgStU0PsckSOORZoQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyAcNghZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=grimler.se;
+	spf=pass smtp.mailfrom=grimler.se;
+	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R;
+	arc=none smtp.remote-ip=95.215.58.235
+Received: from mta1.migadu.com (out-235.mta1.migadu.com [95.215.58.235])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31356606A31A;
-	Tue,  1 Dec 2026 05:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADBD606A327
+	for <linux-samsung-soc@vger.kernel.org>; Tue,  1 Dec 2026 09:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DADBD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyAcNghZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECAFB1F000C1;
-	Tue,  1 Dec 2026 05:00:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796101216;
-	bh=W952jAAA1mdGisEsKZUvmXPagDHxDZZoXIheGoBiamw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FyAcNghZugYjwLtqZTkB/9mGVN8qgn4J7HOzlPRtIT9qJpLNyBDrrofoPrIyDIg5H
-	 ybJYr3URUw66Tq7wB9UG53uLTNkpmg9rfYQiUxCzyUtFxvspCMbqR8fhlAMlp23MRI
-	 PtATsnb9HGYByoBciKVyPynF86n2iEe5UbRu5kIBQjj4pGKgbhNiKSEczAFZQFSRm0
-	 0KtT2gYBaRAQWxGD7RDpZHmrdz58Z4GaXo7b1XM6m0Bt27dSPjhAUDWTO8q8JUP9Tu
-	 51aLRe5ZV4YUt2jRaAjknvrHXkV3YslvWo/BQuzenLxKKyYp2uPyPOKmF3Z/EGMn/J
-	 X6W6hmMXTcziA==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Linus Walleij <linusw@kernel.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org>
-References: <20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org>
-Subject: Re: [PATCH v2] pinctrl: samsung: keep bus clock enabled
-Message-Id: <179610121199.59657.2239886737034593176.b4-ty@b4>
-Date: Tue, 01 Dec 2026 06:00:11 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R
+X-Envelope-To: linux-samsung-soc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gs3WCXp6mTQu7tNAIGyTnp+psB9VLnDZi2g+WXtkRDc=;
+ c=simple/simple; d=grimler.se;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796118150; v=1; x=1796722950;
+ b=fR0Uxz8RaR7w/Fe4IQhzhcr0G5jMt448OKqteb3PmiWZZQFurdSZo2NyWSF2rd1v0TTaLX1N
+ gGiWJZnRo98SryNd8WOTQ72QKWTITIjrZBrUmJiD9K76UWzJaDZw32E3YOETMoMCV/HKGsPobeH
+ ivVm0xst+M1sCllBBpcrnbCE=
+X-Envelope-To: linux-samsung-soc@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id df96065ac6f939be;
+	Tue, 01 Dec 2026 09:42:30 +0000
+X-Mizu-Trace-ID: df96065ac6f939be
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 1 Dec 2026 10:42:26 +0100
+From: Henrik Grimler <henrik@grimler.se>
+To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for
+ 650, 700 and 750 MHz
+Message-ID: <20261201094226.GA817@localhost>
+References: <gab995302678.0.1795335886363@nirvanahyj.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -66,20 +72,91 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <gab995302678.0.1795335886363@nirvanahyj.com>
 
+Hi Young-Jun,
 
-On Mon, 30 Nov 2026 16:31:31 +0000, André Draszik wrote:
-> pinctrl: samsung: keep bus clock enabled
+On Sun, Nov 22, 2026 at 05:24:46PM +0900, Young-Jun Hong wrote:
+> Hi Henrik,
+> 
+> 
+> Thanks for the review, and sorry for the slow reply.
+> 
+> On Fri, Nov 06, 2026 at 03:45:36PM +0100, Henrik Grimler wrote:
+> > What you mean with "using the same P/M/S style as the APLL rows"?
+> 
+> That wording is too loose, sorry. Let me explain how the rows were
+> chosen.
 
-Applied, thanks!
+[ ... ]
 
-[1/1] pinctrl: samsung: keep bus clock enabled
-      https://git.kernel.org/pinctrl/samsung/c/d795f062a8d693600b8bda45ad820ac39ef2b9e9
+> > Was it tested by a human?
+> 
+> Yes. The code was generated by Claude Code, but I set the direction of
+> the experiments, looked at the results myself, and repeated the runs on
+> my ARTIK 10 board until the results held up.
+> 
+> Some background: I am evaluating the ARTIK 10 (Exynos 5422) as a
+> small compute board. Starting from its factory Fedora image, I moved
+> it to Debian and tuned it for benchmarking, with Claude Code writing
+> most of the scripts and configuration changes. I defined the
+> experiments and how to validate them, analyzed the results myself,
+> and accepted a change only after it reproduced across repeated runs
+> on the board. For this patch, that means the clk_summary readings and
+> the fixed-clock GPU runs described below.
+
+Thanks for explaining.
+
+> > Do you have any references, like vendor kernel sources, to back up
+> > these choices of dividers and scalar?
+> 
+> Not from a vendor kernel for this SoC: the ones I found for the Exynos
+> 5422 (Hardkernel's ODROID-XU3/XU4 3.10 and 6.1 trees) also stop the VPLL
+> table at 600 MHz, and the mainline VPLL table (b92981de92cb, 2019) does
+> not say where its values came from.
+> 
+> The closest reference is in mainline. clk-exynos5260.c (d39e55e06371,
+> Samsung, 2014) has one table that it applies to all pll_2550 PLLs of
+> that SoC, including its G3D_PLL. It contains 700 MHz = 175, 3, 1 (the
+> same row as here), S = 1 rows from 633 to 1200 MHz (VCO 1266 to 2400
+> MHz), and the 1300 and 1500 MHz rows (325, 6, 0 and 250, 4, 0). So a
+> Samsung-written G3D PLL table on the same PLL type already runs the VCO
+> at 1300 to 1500 MHz with S = 1. The vendor 3.10 tree for the 5422 also
+> uses S = 1 on other pll_2550 instances (IPLL 666 MHz = P 4, M 222,
+> S 1; SPLL 800 MHz = P 3, M 200, S 1). I do not have the user manual,
+> so I have not checked the rows against its PLL limits.
+> 
+> On the board, clk_summary reports fout_vpll at 650, 700 and 750 MHz,
+> and GPU throughput follows the clock: between a fixed 600 MHz and a
+> fixed 750 MHz, an OpenCL mad4 loop goes from 31.1 to 38.7 GFLOPS and an
+> fp64 loop from 11.2 to 13.9 GFLOPS (ratio 1.24 for both; 1.25
+> expected).
+> 
+> In v2 I will change the 750 MHz row to 250, 4, 1 (the M/P of the
+> 1500 MHz row of the pll_2550 table): same VCO and output, Fref 6
+> instead of 12 MHz, so all three rows reuse an existing M/P pair. I ran
+> that row on the board: fout_vpll and the GPU clock read 750 MHz, the
+> fixed clock results match the old row (fp64 13.8-14.0 GFLOPS at 750
+> MHz, 11.1 at 600 MHz), and a devfreq run between all OPPs showed no GPU
+> faults. The 650 MHz row (325, 6, 1) passed the same test (fp64 12.0
+> GFLOPS). The v2 changelog also describes the clock path and where the
+> values come from.
+
+In my opinion the values should be backed by some usermanual, or at
+least get some sort of ack from Samsung, to try to ensure the values
+will work in all edge cases. It is great that you have tested it, but
+I do not trust that values generated by an LLM, if it cannot provide
+references.
 
 Best regards,
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Henrik Grimler
+
+> Best regards,
+> YJ
+> 
+> -- 
+> Young-Jun Hong from Hiworks
+
 
