@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079283;
-	b=4CWp5J2v6d/aDA7QkzjztSudvkFsmCrw9r/U8bkQ+a2HoAxxq6k2ZQuIip232rPuQ6Us
-	 BFG8005hewvtNKfQmjeOfkVB201SN4gPBb2b2OestQBiGSHqAL0UtqlP1UsyC8123W2VM
-	 Cd7HI6h47A6yRLfUTnl5gogVXgFQK3urdJLJY0dCrmyjRQu0d2JssaLMqlF+gd/Im13zo
-	 PnqU612NwwaDFwQgWOUl0uAd3BgVYFIT1crn5jxvZmOTKFT7fJe76dyyZ5EI+opBwcbzJ
-	 bjew+Rz81gKU9H/6wChOkpV/ARnB3VRXP5v9AweBxo5NshgVscBRlsw87VXw6peq53Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079283;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=dgYZTpK0NPev4AhLy/Qup1KP4ovTvumfsEHq3Cu8b0Q=;
-	b=TkyQjFeCAl9Dxb/jIDUokmVl4/6DcxtGIMglH3ys69a6nBnxilmdxj2Sn9n0I0EsuHbF
-	 HbhMLjt2gDkqMn//3htoelIVnqRnzU2qOtab2A373/tZNjRsxVdOUbOOin5qPElkYMjAf
-	 ZqdUxtWnOjNwLlX5cH1kl/CmWv3beC4sGw7hY4GFmuyr3cXyWQbI5PHleEsFYtps3/OiF
-	 2nTnqybeQxTZoaK6hXkaar4jtEtKEf08jnkPBThUdyGzSACs3ekalhWX0Wb0yhph8PHeV
-	 xEYcjwpc3oGCfMpBedbMQ2BCn6nKuJNcFQnHjjUmOqdQPSuspJkH+amjXgeF4fuegag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NwA25LpR;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796088766;
+	b=AQYyqela2mzqXitbOLAx8InQD4NBCNNecVgc/XhwC3LLXhC0cvNg6musjbjf4LcY9WkH
+	 gBJgedUu2PYNckYSgP8N2Sshs2TgxIw1bBVvYKDo7KdPBWJy9WqeP87zexSKF1OaKS5ZI
+	 2LZCh7aC5Iy8pLDF9XGgj4HXswaSxh6AcjvYXhBktrZAS+qOGLkuZQk0iYcIi/nnYPti1
+	 aHa53EKFsugazeuIKePqLBlmeUrBBahny7/WIw4YK+57Ozey5kWSRDiSVTZeWfEXx1QtM
+	 3Yi7zNV/NNw5wliiwO3E1S6cJwLkyj/O27iWoYBy/KDQpCPEKkS1J8gy1PyWZVS9Mew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088766;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=;
+	b=jPfOl4wVbVMbVqN13UBr58DlUFXJUryp22PvfEyol7pOkvGk4NBVIDlqWEiRnmlQESp/
+	 VN9suGVnYKLySoLtXHiD5vtC0FzY6/hcxgaaEjt0augkWJ7hVj+k54boNCHefVICYPsn4
+	 4R5zHr2bmqnzPPd4JdRm5N/A376mNFCSKitzd/uW4C0zD3Ir2ZBC1ShXUSoch/p1rnYrG
+	 HBTXvupJrgIVJukUXQmVL1rQlXB4gy1eqnFacAuWvtMuB+LcVU3XO15DehUKHn6ew9cRE
+	 KaWC6tHStGBjRYNHqqCWNCcykVrJWc9I6ZZ4DfDQXeSio0iUzfgFH4poLfnrR/27Iug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysj25MAK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920EB606A31A;
+	Tue,  1 Dec 2026 01:32:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysj25MAK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796088766;
+	b=LULPmq89uHEUilLOeXq8X6j3zTf/eyJg61qcoE4n6TS+lIjlspF/0ebIw9BzaE66H5UD
+	 AmJBu6+d6EporLzswwYZxAc18r7ob5J+aQut6X2jTCgp8ngYQfzgT4YEghoAa4ERzG4gw
+	 fnkV5UW1Ljoa93tQHOW9u/IWZsG1OhVvXnWbDhF+Dbc5G0JvuBrimgI3o/VCb3ZjB5k2H
+	 ILJ+Cs0ikxDtPYZYgpq6puLBkwRtk7pTRZyJfEa2rsW22liuDMFT+kd6vFnxdGELqwTyR
+	 a9rYi7VR4v3mL6QKitCRADNLJXjVRhDGBidKSBsAkwuC7NacZQAZ3AXVH18sFmA1NRA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796088766;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=;
+	b=Z3BRw43kLQoQI5zbmrQpPkgGy3ZJ/fm3YolFklcNuqHg3GdNRbHEr0lfs1ou7JPlmD/t
+	 p4l+9PUwG+KHJej90JkAjY5m9Xw8I6ulDmxcNerQcXnKh1+nXmUiySff13EiAEgaS7xGz
+	 nasVf8OaoBwTiG4kzNbgpoNk1dV05xkE2NuwrebXYG781olQ9afKdGnuXRFTZdKPT6B64
+	 F/rzKKSdD4BizwI1OaICAejbomsBndIYdJC0j1eS+jNdLOLfORtWhKiOBF6ZqSxVt7iqf
+	 6FtEF40yKHUNu90NYHICDb+295ZJuiXPBMIujRRWobOxkOpQbNAq1D7Sj2SE0SaBSBQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D090606A32C
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 22:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D090606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NwA25LpR
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso12785696eec.1
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 30 Nov 2026 14:54:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079283; x=1796684083; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dgYZTpK0NPev4AhLy/Qup1KP4ovTvumfsEHq3Cu8b0Q=;
-        b=NwA25LpRSPjNGotC0H3kdBvRaSV9bB5xsFiqL1rGjbNYH1rh9AIH55YGufdvvWJQ3I
-         Vst/5TOPwWuCTMar3pOTwSR3S2jL2z14zuZidcVPYq4lIlR1Pikxcxvo8v7KzU7IxmnC
-         uuS41JUUVGjuhibG1qvc/GtJUrjzntlGw06eOONwO9LUw6nvP4aSmxI1E8nVaBMkXneT
-         vIVkrCgnas+eChcsNM4fa9Q/AQLus6tFwsjZJu2zzwkbnBb9+fYg4UEEppfYe50HYbmT
-         unWNQ/S/8aHqXEcZ/ovY28qxFQqr63DJRc8BavYURDCWVhRx3peCFYNpDMjh8ncQAw/u
-         nBxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079283; x=1796684083;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dgYZTpK0NPev4AhLy/Qup1KP4ovTvumfsEHq3Cu8b0Q=;
-        b=nTd1z5qxtLs7YmkqNerRzdG5Tq0KLghBXpukNoAqGkJ0+OxgAejZcF/p4gbiFx7RAj
-         P6jX5VSOuXVQbnYtx/JvOZQ2+vgE7dHqeAai7PzSVGjKsh3VskjTR8Mq0P5kCyoiplBU
-         qZTYKWDgHLT+fGQPWFMfCntpgxoAZmIbPr8DeZDepeD8TA0x3DwTufbrfR8EnI2c7R6h
-         Pmw7K1L5LhU5DafNSnCRTm8cAzJDcmAbszt+MBLJ5i1GQwrxfOa4Oj2e0l0O/48HX12g
-         izRRgghGOKNiEiiEoDd6kRdNpQtcJnXYqsaHjQ24B8VKEzUrwo7EqlKYjpJpTu+ApHgC
-         qS8A==
-X-Forwarded-Encrypted: i=1; AL+hErG3tw/y8wzAS/NQGTTayjVIikdm5+CG70/th+MIRGiIMyAOgpicELSokHPcleSWTQCvYBjGU7pRLGEQccj+ZXPVmQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9nHkSWgdoztlpEKJSXdFm0LBdlXqMjBmySMq62z9qk+XzaY7ec
-	o2mpw/FxB4uuljpl1g7SmVl16N5H7HvaR3EirjshgFD5L/qo6ApkumSALuf1VeNU/s5YpRZk4P4
-	UENsJddpq/A==
-X-Received: from dycui28.prod.google.com ([2002:a05:693c:601c:b0:384:8179:4ea5])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:de44:b0:375:c5e1:931d
- with SMTP id 5a478bee46e88-3857073ebabmr34356241eec.25.1796079282216; Mon, 30
- Nov 2026 14:54:42 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:54:21 -0800
-In-Reply-To: <20261130225428.99361-1-irogers@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A76E71F00897;
+	Tue,  1 Dec 2026 01:32:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796088766;
+	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ysj25MAKq8XA3OoFDlZyP63kevuNUU2ZpWVOUA/b3J41ku02OCuRkLSC3GDIszgSO
+	 hheXPjwpmdUSjqzo44kGPyCGnETUX1jHwLngc6bB1KKQ3sViv5I+cbs8lxJG/H2sGn
+	 SetfjnaROUgLS1RyOQcqpBEBt176kMAdDXqUSgnP7vJCa26hxxMWGmglOXSABkh0NF
+	 wSCfJXyFYkcOvRV/Ny0d/Hxpd71UpoGrEIF+hGbxVRsvmUhIcC2aaHaGCepIWtKt56
+	 ar3rGxO28EtDe5xdkiMkHpW22PSsp0kXsO5yAiPnnGfwC7adgRmQXsM+w2JCey+RCA
+	 7880Y2LDMWFxw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 06E264EB3D;
+	Tue,  1 Dec 2026 01:32:45 +0000 (UTC)
+From: Shigeaki Asai via B4 Relay <devnull+y-asai.0816.docomonet.jp@kernel.org>
+Date: Tue, 01 Dec 2026 10:32:28 +0900
+Subject: [PATCH] ARM: dts: exynos: Increase minimal ACLK400_DISP1 frequency
+ on Odroid XU3/XU4
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -78,61 +82,100 @@ List-Subscribe: <mailto:linux-samsung-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130225428.99361-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225428.99361-6-irogers@google.com>
-Subject: [PATCH 05/10] phy: google: usb: Set .owner = THIS_MODULE
-From: Ian Rogers <irogers@google.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Peter Griffin <peter.griffin@linaro.org>, 
-	"=?UTF-8?q?Andr=C3=A9=20Draszik?=" <andre.draszik@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Roy Luo <royluo@google.com>, Joy Chakraborty <joychakr@google.com>, 
-	Naveen Kumar <mnkumar@google.com>, RD Babiera <rdbabiera@google.com>, 
-	Neill Kapron <nkapron@google.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-odroid-aclk400-disp1-v1-1-bb2e79570996@docomonet.jp>
+X-B4-Tracking: v=1; b=H4sIAKsjDmsC/yXMwQ6CMAyA4VchPdtkXYiAr2I8zLVo0TCyqiEhv
+ DsTjt/h/xcwySoGl2qBLD81TWMBnSqIzzA+BJWLwTt/Ju8IE+ekjCG+X7VzyGoTYd02Dbcd9SF
+ 6KOmUpdd5315vh+17HyR+/i9Y1w0leJh6eAAAAA==
+X-Change-ID: 20261201-odroid-aclk400-disp1-4877d891fac2
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Shigeaki Asai <y-asai.0816@docomonet.jp>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796088764; l=2677;
+ i=y-asai.0816@docomonet.jp; s=20261004; h=from:subject:message-id;
+ bh=ygWOzhM6DezHQArYbEN9wXaaC8geZZ2g0J3XCGzyhi0=;
+ b=9bnrB8C23OI8vl7XHX0xYXSDLACipxV8mLZiiF6K7WapU/hhZB1QtZN++D/4TbWc/bR4xSfGX
+ bfT0umjGrdYClQNQJif9Mu+3ljMecwEcv8ExrfeRL5Q6k89QhLbxUeY
+X-Developer-Key: i=y-asai.0816@docomonet.jp; a=ed25519;
+ pk=jkd95ViSn8i/X3oPMHYG1A8mae8IOwOKGE64kzLqC5c=
+X-Endpoint-Received: by B4 Relay for y-asai.0816@docomonet.jp/20261004 with
+ auth_id=1110
+X-Original-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
+Reply-To: y-asai.0816@docomonet.jp
+Content-Transfer-Encoding: 7bit
 
-phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
-the PHY provider module while the PHY is in use, and of_phy_put() calls
-module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
-phy_create() cannot populate ops->owner at runtime, and
-try_module_get(NULL) returns true without incrementing the module
-reference count.
+From: Shigeaki Asai <y-asai.0816@docomonet.jp>
 
-Set .owner = THIS_MODULE in google_usb2_phy_ops and google_usb3_phy_ops,
-found with Clang's require_explicit_initialization attribute.
+ACLK400_DISP1 feeds internal buses of the display subsystem, including
+the Mixer. When it is set to 120MHz, the Mixer cannot handle two XRGB
+planes at FullHD 60Hz: DMA underruns make it read past the configured
+buffer, which causes an IOMMU page fault and a kernel panic:
 
-Fixes: cbce66669c82 ("phy: Add Google Tensor SoC USB PHY driver")
-Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
-Signed-off-by: Ian Rogers <irogers@google.com>
+  exynos-sysmmu 14650000.sysmmu: 14450000.mixer: [READ] PAGE FAULT occurred at 0x22fe9000
+  Kernel panic - not syncing: Unrecoverable System MMU Fault!
+
+devfreq lowers the bus to 120MHz because the Mixer traffic is not
+visible in the PPMU events.
+
+The same change was proposed for exynos5420.dtsi in 2019, and Krzysztof
+agreed to this workaround if a TODO comment explains it, but it was not
+resent. The bus OPP tables are now in exynos5422-odroid-core.dtsi, so
+use 150MHz, derived from the 600MHz DPLL, as the lowest OPP of bus_disp1
+there and add the TODO comment. This affects all boards using that file
+(XU3, XU3 Lite, XU4 and HC1).
+
+Tested on an ODROID-XU4 (Exynos5422) with Kodi on a 7.3.4 kernel
+(LibreELEC), showing the GUI and a video as two FullHD XRGB planes.
+At 120MHz the page fault happened within a minute (within 10 seconds
+with bus_disp1 fixed to 120MHz). At 150MHz it did not happen in about
+10 minutes.
+
+The problem was investigated and this patch was prepared with the help
+of Claude (AI).
+
+Link: https://lore.kernel.org/all/20190319132601.3589-1-m.szyprowski@samsung.com/
+Suggested-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
 ---
- drivers/phy/phy-google-usb.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-index 2acdb2b0e534..b820b1e34ad9 100644
---- a/drivers/phy/phy-google-usb.c
-+++ b/drivers/phy/phy-google-usb.c
-@@ -348,6 +348,7 @@ static int google_usb2_phy_exit(struct phy *_phy)
- static const struct phy_ops google_usb2_phy_ops = {
- 	.init		= google_usb2_phy_init,
- 	.exit		= google_usb2_phy_exit,
-+	.owner		= THIS_MODULE,
- };
+diff --git a/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi b/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
+index 2f5b8602e020..a74d07ac264c 100644
+--- a/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
++++ b/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
+@@ -248,9 +248,15 @@ opp01 {
+ 	bus_disp1_opp_table: opp-table-14 {
+ 		compatible = "operating-points-v2";
  
- static int google_usb3_phy_init(struct phy *_phy)
-@@ -470,6 +471,7 @@ static const struct phy_ops google_usb3_phy_ops = {
- 	.init		= google_usb3_phy_init,
- 	.exit		= google_usb3_phy_exit,
- 	.power_on	= google_usb3_phy_power_on,
-+	.owner		= THIS_MODULE,
- };
- 
- static struct phy *google_usb_phy_xlate(struct device *dev,
--- 
-2.56.1.839.g22a8290db9-goog
+-		/* derived from 600MHz DPLL */
++		/*
++		 * derived from 600MHz DPLL
++		 * TODO: below 150MHz the Mixer cannot handle two XRGB FullHD
++		 * planes at 60Hz, because devfreq does not see the Mixer
++		 * traffic. Remove this once the Mixer requests its bandwidth
++		 * via the interconnect framework.
++		 */
+ 		opp00 {
+-			opp-hz = /bits/ 64 <120000000>;
++			opp-hz = /bits/ 64 <150000000>;
+ 		};
+ 		opp01 {
+ 			opp-hz = /bits/ 64 <200000000>;
+
+---
+base-commit: e8ea0df3106d95bc48a14a275e49946510351cba
+change-id: 20261201-odroid-aclk400-disp1-4877d891fac2
+
+Best regards,
+--  
+Shigeaki Asai <y-asai.0816@docomonet.jp>
+
 
