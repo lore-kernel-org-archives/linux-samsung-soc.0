@@ -1,99 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796211166;
-	b=qc1IT1ypOW7T0W35NCPKp+QpNMV+2x3qfuifffKvHM7bduDYnlB0bmuGtWIeMZcNw2Qz
-	 sPSAjPaZv28GFbtZOGXdZCqWcHWHTWeWGmBVSXZ41AyyyXOTqZjLIONzp+Nm1DTpSLB0e
-	 IiSK/Jg374xRKvDtCof/wSTA+NIo5UzP+5xnS1Wydmwd8Vvo0HPjDFSa3E4mnLGwuU7pl
-	 a1llKH1iPu0VnKs44lyF9kJC8NBZTIevI31i17DiQxTNXHF2zyJ/R8y7YlLaJW1FqSn+1
-	 JVRfJyEDtoWZ13Inb5i0Fic9JLq3ME7WohpomYvcDhqB2AZwy8XHEULYHNNqcGT+0TQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
-	b=BtNHVc3G9CVQ5+uH5+sr/+PsTo4TR1o19VVk1vTKQjbhTvUzjlUnZOxenxcoG7khO6vj
-	 elxZ321p8SI7FaejxM+IyKyx3QemJelpiXLqYs1+F1l8spBqDZ8EU0IEbOjQXs4m62u6f
-	 u0VXvpe1pLf8k16/0QXTHErVSBmaeFUyQcqfDwrTj7uU3xKgPm/dpjK18HKrctQHh3WG1
-	 hcFPmzttPIMhavCYuO5Pj1g54HR9DN0ANuY3Vd4xpFHTaVLQy/a63T4QlpoyuXgmBpGi1
-	 iz/1aAbbeAS1s8NrfQ5lcI94J+BVXgZytJOkmyNU77+wPGRvz3i9VBi754RM7qEL9zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xiSmSXFr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796213783;
+	b=DU0k32VMHLETdBw+sZyjrVzZFktMEjQuM9GJVKNelLidFpnRyIFKiFGLiL6L7/+OHvLW
+	 8bGPyt3kLA4PfLgxpJEDGB7sVHojqZsZtMFiGIWu+guDn7sS82fUkzcvZzmo1zo1I1dn0
+	 FGQirKq1LyaZlnLlcalXSYotw7HNEFZed7V5pZevnMfZjWc00L56PiDs6AoOdWCLCKi/Y
+	 uLi0/XqMI3uZxuHIhMaHVq1SVXrtxgzTuExcKbRcf+AXPsxftm9eKT/O1axiz6Ec6mu/3
+	 24Mq8edjinvq+8rPYqDgyBoOQM3yVmIQvKepalFArOgwIOPcM/GcsGYjeOUGLiJOqTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213783;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
+	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
+	bh=AB8G7cboe2eaTRr9+rFdnymR6B72df4mpYHS48lfXGI=;
+	b=G5t7UiXeDHsY1kW2CUKIz3faQh5ADlzh+RecBi2mtDieWNVKIPas8NM+wkY6wu1AW1D1
+	 xuZnq//FwzDTndOe/G0PtrM7UoUa9u4Qa0/39CemlwfsB41RHQH1x7Xi0L2JF2+R87VYO
+	 it1csxWeFXq4DYNhymPeQuAuOd9YZUUHnnwNWYN1TCkkhtLTelgxBlsB5kaxQcOFOoNNz
+	 c8AaNNnA9yoRbvqas95sMnHGcabbgwLMOwee7HQAEN0QBDmmGYrJdvasI7dmNuCxhOqpG
+	 QcxLcyDD/x6/hQe5YRYqFvI9ftLFvVDPYxqddhObjp2OddzsIPUeCTW1V2TyMry2w1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=KwlIABAw;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCEA606A322
-	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 11:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CCEA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27DD5606A31A
+	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 12:16:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27DD5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xiSmSXFr
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so9395177a12.1
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 02 Dec 2026 03:32:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796211165; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TBT0FDMpV6TWraU1qrsh19G/83SCF4VqVvjCyzK6fGT+S7vRyT/EeTqGHSEqVd6QVA
-         4AyFy6iAwXJ0m55D5V0jb33+67nvwfCyUS4ozUh/GKYpeiKlAWXBlp9fXexSvg17qpYH
-         Z/TMJFTKNMOswarSC/yjy5sruuVb2KnAezN2t6elqRkpLm0kOBBxwyHbKFa7ranbbTt4
-         4IwujcTtjDNOAPfF4ok/+j8CYQXy1852vYk2gN0qJhKDnWHWTekPTGMyh89geqX1SIwG
-         HenTjPlzrXfn9jyBeQZD1UY1uS68fi4eThBXnUY1J8CewJ3yDsGhJFlY8jMgUWMhHO2M
-         bsZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
-        fh=m8Qc0/YmhUXicFJRaGrMAIWl5xR9has4Q2w+yzircrA=;
-        b=bLZ1bBqfZYqmBi7zayGiFz3Xi1ud4xOdEcRAesBfNIsOLtJtNBjYj1K6269nj7bUZz
-         U0JjjNyC6uXv6MXjf/CnxRJ0fK16Z49nSIaYVitARY+TW82EBzi5974YluLzoGQjJc1w
-         HyO5sbH/9JSFARecjnBa9EzIP0ub5mdyiG1Q4WuSeFWn5SF6UIoM21LZ+MXgAfSznEqo
-         2dA9HzsVN2OUpSex+1mlfDhMFlfLhrMBu3bB3D/2zIAF3T5cMLeXPL1q768pmE74Mjn3
-         zWK43KlxsAV12N3DVHn96iTvd4Y34ctMzzzWxZ4xAVdQLYYvCsGT/Dc65usYzoKp8vAE
-         dSeQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796211165; x=1796815965; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
-        b=xiSmSXFro/HLwLzB3JlwqiYXcJg4e15g8NRRi+SmBOLRx/v5kxacfmQ8ldoHJcNpSi
-         9GIlt0R529deeamFvvWY/85BL1YmoM3EPC61QWZ/JpNytiGJ1CaUNZqNYJvmECpQzcpi
-         HiSNjaD78/DpS7yZVkQJI7b6Ld3pspvug6XodDK4Fnh25bK95fpY19d7H/OdSJmR85sV
-         oHgcEdY85K4euiHMKu4WWGLIm5ngY3XWBtRPzRxGyauUsskgG6Tm9BkMBnHX8qDNwAj+
-         Vcly2Tao/SitLviymNmjll80Dns4Zvve8JfWY2U0HNbGCTHUoaoXaQBnGslNaOmKUo7A
-         zyVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796211165; x=1796815965;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
-        b=RgEl74MWL13PhyYplAII6BbKnWIMybY5r0XA6MMJ9Fe86rl9E9o7m0MUOpLqgERWll
-         sQGjJ/tMdEKiVqNzFVNAO2IL5Ik4MidrPFrr9icIOrsLpY3Ibb7yNWU2MgMrlndDufzd
-         O6bt84usuCGZHSi+TsLHDiVzX+BMT/F1LGMwfzPbYz/JBcYWAISpjBRmLUPXXCoS6wWt
-         SEWjt3wnrD+2+uS9nwiGZOroXFAsBNKMGxy20pQqFZm2TEafC8LzmlUI8DtcaI89kMx1
-         OaDL2zwbVaH4/C9KxNI20gu/tm0WAEa7RzJflwS7drmaNdHnXCwC7uOJQpPQ8uyztAdO
-         CSyA==
-X-Forwarded-Encrypted: i=1; AL+hErHFVjGX/6KpDeg2E8qyifkUZ175Ek7Uhmy0MtdFM/BzTdia3CkEV2TAYGwgnhPxQuwAF8LGefKDkapXfi8mvtOh9w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FPolE68gMEqfJV0LUGemAaM080iCszGHpErBcPqTE2qwKWzBl
-	ZeSv8PjpbLZ2AZd/WLVR+3WgFaf/+0nqIyMEPZyAdL3xwo5MyK/eX9lhlx67CvwEFsutfsZhYGt
-	cjrTe8fn0BKVb1bzG9U1miNZ7km/enQ8fMlkMHqXfSw==
-X-Gm-Gg: AZFdTZepmSVvlHRKEznpihzIH+5npR9POmZSQWT5TuuxNBJCTO2RttffEyZLdLHK3K6
-	Lle4/fY5nZUYPsYBk7Xjo9k34KWrQNmGiQ1jyp7jxufFJasgb7vIEccwkbhM0vc5heZ6pbQ6res
-	g/qtG/SE0cLtlOHMSlraSOWBzOSJjDXikW86HLZqL8yt0bNegXxlSLYRr4fj/rwA+ORY+FLIDpY
-	VxV/KEYfGq60i2aqjBppaO52fxJeOC0Gj42Tc/1kXyXpVfPfgCsN/LUj9dGTSi1HaBGBw6TV/OL
-	RNe7VtKAr99yPAgplMJzSXCgYgVLU883KgQw9BhV6zJuP6FGlKINCb2BoOA8mQv9LCHYnQgri9B
-	LmEG3cI5RHhhuIdY2sDVGmVhX6IF9C0i6tj1w0MHau9qRlZg+rQODS5WlBS6y/yAydCFYXRg=
-X-Received: by 2002:a05:6402:2422:b0:6bc:6c6b:350e with SMTP id
- 4fb4d7f45d1cf-6bc6c6b3638mr1007642a12.19.1796211164704; Wed, 02 Dec 2026
- 03:32:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=KwlIABAw
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202121620euoutp0144f67d50c68cacc4aacd54fb38e5ab26~tbuqT4FW71947119471euoutp018
+	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 12:16:20 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202121620euoutp0144f67d50c68cacc4aacd54fb38e5ab26~tbuqT4FW71947119471euoutp018
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796213780;
+	bh=AB8G7cboe2eaTRr9+rFdnymR6B72df4mpYHS48lfXGI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=KwlIABAwW2nfg7CLdXmUdEQ3rZHh2wC0BFP5EkKbApKcFwFdZdjg9S8z3KFv6ZLun
+	 HLwpPH5wTfs0QEJjYFyb7C0gDj9RBvxvtdj1Lf+FvxQn5uOxHFjqa0EVm62BciGdCn
+	 w0Up+TyObHwc0no9XQ9JMClAET+B1Ux3kLid5jqc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202121619eucas1p277135749d8dcc9815830d36b4bb686df~tbupenHer1278212782eucas1p2H;
+	Wed,  2 Dec 2026 12:16:19 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202121618eusmtip259aaa107264732ecd5f38305a173de99~tbuo7Hr0g0594805948eusmtip2S;
+	Wed,  2 Dec 2026 12:16:18 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
+	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>, Bartlomiej Zolnierkiewicz
+	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Ulf Hansson
+	<ulfh@kernel.org>, Peter Zijlstra <peterz@infradead.org>
+Subject: [PATCH 1/4] ARM: exynos: Exit coherency before powering down CPU1
+ in coupled AFTR
+Date: Wed,  2 Dec 2026 13:14:34 +0100
+Message-ID: <20261202121441.1707512-2-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202121441.1707512-1-m.szyprowski@samsung.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -103,66 +75,94 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130225428.99361-1-irogers@google.com> <20261130225428.99361-6-irogers@google.com>
-In-Reply-To: <20261130225428.99361-6-irogers@google.com>
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Wed, 2 Dec 2026 11:32:33 +0000
-X-Gm-Features: Aa3M54pSm28VwOm1mK0wBRDpbKsj1PSTRmhIP6OIaNEZZdTxpiW2WmIpnOz-m3A
-Message-ID: <CADrjBPrJu-yUZgV9M0Cv6Ppbedd=Wcb50Za11TJgxZFPCz8pTg@mail.gmail.com>
-Subject: Re: [PATCH 05/10] phy: google: usb: Set .owner = THIS_MODULE
-To: Ian Rogers <irogers@google.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, 
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Roy Luo <royluo@google.com>, 
-	Joy Chakraborty <joychakr@google.com>, Naveen Kumar <mnkumar@google.com>, 
-	RD Babiera <rdbabiera@google.com>, Neill Kapron <nkapron@google.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261202121619eucas1p277135749d8dcc9815830d36b4bb686df
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202121619eucas1p277135749d8dcc9815830d36b4bb686df
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202121619eucas1p277135749d8dcc9815830d36b4bb686df
+References: <20261202121441.1707512-1-m.szyprowski@samsung.com>
+	<CGME20261202121619eucas1p277135749d8dcc9815830d36b4bb686df@eucas1p2.samsung.com>
 
-On Mon, 30 Nov 2026 at 22:54, Ian Rogers <irogers@google.com> wrote:
->
-> phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
-> the PHY provider module while the PHY is in use, and of_phy_put() calls
-> module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
-> phy_create() cannot populate ops->owner at runtime, and
-> try_module_get(NULL) returns true without incrementing the module
-> reference count.
->
-> Set .owner = THIS_MODULE in google_usb2_phy_ops and google_usb3_phy_ops,
-> found with Clang's require_explicit_initialization attribute.
->
-> Fixes: cbce66669c82 ("phy: Add Google Tensor SoC USB PHY driver")
-> Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
+In the coupled AFTR mode, CPU1 is powered down from exynos_wfi_finisher()
+with the data cache and the SMP coherency still enabled. Between the
+cache flush and the actual power down, dirty cache lines might be migrated
+from CPU0 to the CPU1 L1 cache by the coherency logic. Those lines are then
+lost together with the CPU1 power, what leads to random memory corruption,
+like the following crash observed on Exynos3250 based Rinato board during
+a cpuidle stress test:
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Unable to handle kernel NULL pointer dereference at virtual address 00000010 when read
+...
+PC is at __lock_acquire+0x4c/0x2a14
+LR is at lock_acquire+0x140/0x3d8
+...
+ lock_acquire from _raw_spin_lock+0x38/0x48
+ _raw_spin_lock from pte_offset_map_lock+0x74/0x134
+ pte_offset_map_lock from filemap_map_pages+0x1d4/0xa1c
+ ...
 
->  drivers/phy/phy-google-usb.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-> index 2acdb2b0e534..b820b1e34ad9 100644
-> --- a/drivers/phy/phy-google-usb.c
-> +++ b/drivers/phy/phy-google-usb.c
-> @@ -348,6 +348,7 @@ static int google_usb2_phy_exit(struct phy *_phy)
->  static const struct phy_ops google_usb2_phy_ops = {
->         .init           = google_usb2_phy_init,
->         .exit           = google_usb2_phy_exit,
-> +       .owner          = THIS_MODULE,
->  };
->
->  static int google_usb3_phy_init(struct phy *_phy)
-> @@ -470,6 +471,7 @@ static const struct phy_ops google_usb3_phy_ops = {
->         .init           = google_usb3_phy_init,
->         .exit           = google_usb3_phy_exit,
->         .power_on       = google_usb3_phy_power_on,
-> +       .owner          = THIS_MODULE,
->  };
->
->  static struct phy *google_usb_phy_xlate(struct device *dev,
-> --
-> 2.56.1.839.g22a8290db9-goog
->
+Fix this by disabling the data cache, flushing it and exiting coherency
+with v7_exit_coherency_flush() before entering WFI, like it is already
+done in the CPU hotplug code. Flush all cache levels on Exynos3250 like
+before, while on Exynos4210 flushing L1 is enough, as its L2 is the
+outer PL310 cache. Restore the coherency and data cache if the power down
+is aborted.
+
+Fixes: 712eddf70225 ("cpuidle: exynos: add coupled cpuidle support for exynos4210")
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+---
+ arch/arm/mach-exynos/pm.c | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/mach-exynos/pm.c b/arch/arm/mach-exynos/pm.c
+index 0019d21bff90..6806af6fcb0b 100644
+--- a/arch/arm/mach-exynos/pm.c
++++ b/arch/arm/mach-exynos/pm.c
+@@ -21,6 +21,7 @@
+ #include <asm/smp_scu.h>
+ #include <asm/suspend.h>
+ #include <asm/cacheflush.h>
++#include <asm/cp15.h>
+ 
+ #include "common.h"
+ 
+@@ -278,10 +279,33 @@ static int exynos_cpu0_enter_aftr(void)
+ 
+ static int exynos_wfi_finisher(unsigned long flags)
+ {
++	unsigned int v;
++
++	/*
++	 * Disable D-cache and exit coherency before powering down, otherwise
++	 * dirty cache lines migrated from the other cpu might get lost.
++	 */
+ 	if (soc_is_exynos3250())
+-		flush_cache_all();
++		v7_exit_coherency_flush(all);
++	else
++		v7_exit_coherency_flush(louis);
++
+ 	cpu_do_idle();
+ 
++	/* Power down has been aborted, restore coherency and D-cache */
++	asm volatile(
++	"	mrc	p15, 0, %0, c1, c0, 1\n"
++	"	orr	%0, %0, %2\n"
++	"	mcr	p15, 0, %0, c1, c0, 1\n"
++	"	isb\n"
++	"	mrc	p15, 0, %0, c1, c0, 0\n"
++	"	orr	%0, %0, %1\n"
++	"	mcr	p15, 0, %0, c1, c0, 0\n"
++	"	isb\n"
++	  : "=&r" (v)
++	  : "Ir" (CR_C), "Ir" (0x40)
++	  : "cc");
++
+ 	return -1;
+ }
+ 
+-- 
+2.43.0
+
