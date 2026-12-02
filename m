@@ -1,106 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796169760;
-	b=1z/d9PIfxVK/3v5CKhlhCrzN5GqvNMzSrsuH71htUrYtezDFHIFNjZ6HnM3PJYTsZcKj
-	 LCRHDaNGIMyEJuEIVH3Thgtl0VG3KCIH7KdHCf7cLIKphq8tCzNlXttctviV9jdUD/DsN
-	 +g8zipq4Sk1OCf5EdBE0RvjWxc/umQQNEKCE8rfuVlIKeJI5hYY7CRMeodROMd7wKLM/1
-	 o7bN77PY16G6HT5+mBvJ/v6S6C4mXTjhxUyCUffEG2PRj2ejDX/HqvnUC96q2CVKupdoC
-	 F2tPKMaO1bOqaXpMPv2tX8Qsofmt39mj7LosFUCBM3vhJKoxtATQ0nNpA7ZbCwgX8jQ==
+	t=1796180468;
+	b=zX4zzdzxEoTH6dxnmNROoV27567PtjA33w8E/vabo+xuBt7Y/6jV6kGlssSDOXsJzpUr
+	 zPGgGWMc1fK2+CWTO7mL7hqjjOzNgieQON0lryP733/hqFALAM/qCJU8YR8ZMumaXRqwZ
+	 gKBT5AzycztySvhzlRb1z7RPPJ41aVfAIoHHUGHT6ktawZnKI3zEQW9jXpJ36/rDqqyTO
+	 gKdPM6taj9LJsVZ6L5aAYvcCUMf+FBOqDHseQFVctH5QrWLSoNjs5RF3KtmVZvgfM9F+A
+	 8mASfMGB8mq7JpostBwZXU36zXvKVPouiUPQo9ax2rMizT6NGaem2gJZoKCagYsyqWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796169760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180468;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=qODBKi1tJkeVH+Ezt7URhc6+QmhxgfQ64mJ+J9/+FTE=;
-	b=ZZAfI/5WDeTW4F5YYGKipev2B7cflWqJOydGcKGzTp2Rviup5O2SQtuEWwxo359/jZrX
-	 CjgNqJ703PgRgrexO4QL1ELS/ZN04voR9AjG/2+YZAxsRUjBkNYGtia0l86BUcOnGgES2
-	 /0C12lt6kwWn8rG4Jtmqfa8YjNNs1lHjTeVtB0Wmn1ztst06D8KuT37tAPQiK/Xo+CwIR
-	 tDiZHgV6EfS1P0vlk4VfM4VCgxoGiQlSAMUONQnu66DmhoW+zFv6Ke8S2J71Qn/TLn7TP
-	 GqWa/j5SSK6Gp+rGuaiLKSKtyzaKbtMM6oeSga0EpSBFa1iEayX/sk5CW5J1JdHrWSw==
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TzSV7LNaPQ0p9DaXZMTXkYGWecfyfye0kB700RgTeLo=;
+	b=KuR1yG02dySWTJG/jp76bOfYIsyoebYP0sIj1f9Yv6eYRVFVPYq4SZeIe2oyHO9Zsulr
+	 dU3wHxKu0nGezLqwUMi0yaltUON04XyWHrElevSsvf8lksQcv2xhvgQHVgZUvaplliuho
+	 jbgUbv+hdYqcBCAbNqL+ibadQzaw8meFqMn0mWwEoXczuxfSWTkDUkakvMakvQjCnh5KB
+	 vItqWx8ujGw8jnwHDymqS3kBP2fYJxrRUvoplV9IBTNaCkyRt0xgW7Z1z8NoB3oQI0fXK
+	 bLpF3WUeSuMj1a/yumDpfH7RvTpwGumd0WvZ1zYEECaA3xCE/4e5RGuZhOc4p1TlwhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t7tNIaz2;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Z+tOmYFb;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D585A606A31A
-	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 00:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D585A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F6C606A327
+	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 03:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8F6C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t7tNIaz2
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a3c08d6928so19081682c88.0
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 01 Dec 2026 16:02:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Z+tOmYFb
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c516a194350so49890866b.3
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 01 Dec 2026 19:01:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796169759; x=1796774559; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qODBKi1tJkeVH+Ezt7URhc6+QmhxgfQ64mJ+J9/+FTE=;
-        b=t7tNIaz2zTmcgdiByU8YWS0tM5AahCiTYzCVX8u3Sca7Ay2N2MPLP2bUdawSoLdd72
-         /YAsTKVMd4NhHAutHa8dhwhgvVNWUfK57NcwEW86ChmwwMdIw2XnX25NSDrHwCm4Wd7L
-         aUYBUUnyzXtWFyiSLI//5gez+3WjaKCF8is5lvBL6CptA1XOUrNiUrtR4HYMWjpG/zdC
-         lYhGNraLetWo5iBcd1LkF2K/EFvcqihigrzSYHzkhwBhgfnv6DkCZnCV+kRG80wCKWtv
-         SBmZSN+NnRmeo+HHv59W3Wy/1wW5xqR1zTU7rLJDF8gqZHinMLMWSKIX//nUcubOvA5n
-         OYWQ==
+        d=chromium.org; s=google; t=1796180466; x=1796785266; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TzSV7LNaPQ0p9DaXZMTXkYGWecfyfye0kB700RgTeLo=;
+        b=Z+tOmYFblBquuzu5F0AkOVVngPt0KH9387MpdzrfT5AwLFT9Okak5p2+U6SLwobWtW
+         PNgNxuYU7FAteknojcXZNA9Y8AblP0VErnnTfnfBcvU4mOBgBNHKFYGXqwJ/B6zoJtFg
+         bkuVIVCdX96IwYRwgUzC04cV07P/yrkoPdSH0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796169759; x=1796774559;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qODBKi1tJkeVH+Ezt7URhc6+QmhxgfQ64mJ+J9/+FTE=;
-        b=HAmaPqkS9kisEHgzA0N3oGe4W6g6CN5UVHDhwVYK1fZut3UYBGfDkadv+0RvhR6RmJ
-         /CBt+xqIvxgYC2aaSQtf/Ibse3hYRaW7mkhJemTd50pZIDhM8jabXw5ciaIAs7prJSUK
-         18fCmJUCoSWf6CEoTQl16T2CwBeYEX5FRWahm6OkLheJHmhBA8jr7KWBa4OfRIZdAmSS
-         SSQG3KX/bVAvfQ6uA/FUl0+OBCigFjWzCyePgEpTA0fGnDQF5FQ7iETWPYLe/A2kkT3Z
-         A1nieZngHbZt5szh0KPgrhvuGUrHDniX38r6EFCOH7E10TFvk/5w9COVIn5EZ42cEnSU
-         8N6A==
-X-Forwarded-Encrypted: i=1; AL+hErGpzE6h0cLspFVmBSh2qQLGu71rWI82OyWKqFHrBq44GgDqL9I8mFFtqYkoykIntMzsIt6uGnAOQvb55SVww1epzw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+EiPtgTFa4C2LWWR9wm0a2rivl0f3XzR1BtSiR66MyYJXjfrN9
-	Rb+QS/vbwFzDxzuYSkm8DskBzs6f3vd/o+ddzXHa3ZYZ4gCEiMz9ZmCq
-X-Gm-Gg: AZFdTZf+Uqu/Msh6aBfPqJNHEzZxr3P4w1yXJi4g+4hBMg7ne8GeV6WuTgDfLnDhlZ4
-	j4IQ2XVxbFYDfYjrPDRZ0w6a8FF/3v58aP/GH/Oj5fJxZRmKYdqbuiT2fyORhqjboiC6EpiI852
-	twsWVZIhyU27aR5iyWpTgkM+CUtDtTUWNYP71XyQGPFthS5DfKFlb0TDn6Rjz+q/nhBdBK1FeRI
-	0Z4R9YxKs/uG//TVoY5z1G3FHuEvDw7J+M5YY2yZtEvWnbvHnUzOkNUpk/s4kpJ/xfkjtEWMCvX
-	iC0v653IJYWZ8nkpksu/jXN6HKKDhjz5jqEJYZ0EesdzeLa3jG41npmUcaEEjIzS4ypsAoBU9jm
-	qSRYmqZYklwqpXC1+oNxv8iv7PoO0ZQA5DDVYNnXuZ54sioj6/PyI1UH4uhTXCPRinJ7EyrBits
-	4iR6rQ887/VRvo5LJfiJgxPowvRF9LCk0RM0eBn80szFEJcyBuH7DdtRe4BzQ72OWTBAuJOOGlP
-	OT8VM3vgAT+WM1pExSbASRL12PazXLGAIxCsG5cwGiusTd8sigJMQn4UydvL9EWQ0IImhrPgAuN
-	oSoqTUfIl7xPMG2fn5Q0Fx7UFJujDbW62KVErzAW33rBOznvsvdo1vO0wg7/VBOSUB4N
-X-Received: by 2002:a05:7022:23aa:b0:1b5:23e7:3387 with SMTP id a92af1059eb24-1b55688dd29mr51648768c88.19.1796169758839;
-        Tue, 01 Dec 2026 16:02:38 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:2b2:524a:9b40:57c6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm138711534c88.14.2026.12.01.16.02.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 16:02:38 -0800 (PST)
-Date: Tue, 01 Dec 2026 16:02:37 -0800
-Message-ID: <6bd80b6677d42da1b5916a57081aa8dc@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	patches@opensource.cirrus.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] ARM: s3c: crag6410-module: software node conversion and cleanups
-In-Reply-To: <1499e55b-cc6e-4818-9422-d8939fbc59ff@kernel.org>
-References: <20261027-crag6410-module-swnode-v1-0-2f885799b6ad@gmail.com> <325f9e8691d99808ca84e9b1d30a6718@gmail.com> <1499e55b-cc6e-4818-9422-d8939fbc59ff@kernel.org>
+        d=1e100.net; s=20260707; t=1796180466; x=1796785266;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TzSV7LNaPQ0p9DaXZMTXkYGWecfyfye0kB700RgTeLo=;
+        b=oZHmtpynvmgxJQdSVzRzQWQg/USR38FpBvWi+SgOTGtkF9/I9TCjwsecLaQ7pBwTLU
+         ormzloLtOuLTzciKspN1qV4jRanDYab3jmedpCrpP4zCXskJwgDp328FxvcDYHLTknIP
+         T5ynWro7/3g3wRyx2yydKSNdhUVruKir/Mv2r8fbaPBuCdsVltJYYa5FlcFxkM5O8fjT
+         ptXelACJlPM6W0yeyQElA3u6qCwH2U7bVnp1vDHvlBS2GOGzZRbNVzz1Vy70WClypsvL
+         +M2JGmXPnxUEdIx+Q/LzFwQ/ag5h886b5FgUaA2yu1RLUyUgUhaLWkLpjaxHIEM2reoI
+         a9hw==
+X-Forwarded-Encrypted: i=1; AL+hErFPuGnzhifCeGmQ1FM/RSOYQRxFmB/GtIpvtdiuTwKk8DuwSgz9fJ61HoktaXnsEFy2fzF6Oc1pc+IJZ7UW3lVTWQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vNt/xfRZYrNVz2tEXIqmmmf32esqxdYS5Ib50fOXZbitBLJWE
+	1Qqr8RgZSGqlsmSiVgWsPqgB5UA4kobwtrYw9XACvoS7M65ODMHtgPwk55HRZwEdMARZUNcbgfO
+	IAkqLvg==
+X-Gm-Gg: AZFdTZeOCKZFiP4kFvcI7hrA+gYqtyzVhbQ2w5yL1Ik5negVH1jfhpTUeX4wIr32uqf
+	IhwelzLYC2pCnpilX+NAUyYawYbXqBGsR/Bh7mfkwACsYBBwzt3PCmqJAk9tnAJk3zJ0MZwCXhi
+	dw2aNBiMmgge8Q7yR5gii723fwCX1FQrmpUEFkgCTN9PemJ4/EoD6/mD1PshhzOI+SPOy/hPk9D
+	0KAsxvh3ORoac/6F7KhidGAiso8EiUj+/BiVZrBq0ARmv12va6U+aQxL7kqcd1Jq8FT9qecl4xl
+	AkVRL9Jb3aOFIzQEJqp2I0kY5JvF7yoRNPBFWJp2OJKTuwZ2LG2fOFpUfwiR4TRdN7dMxtrPMCk
+	zrGoO5mkZXsKLMCX9bE4Fx06NE8yU5zjcVMgTi5qWhqSU0QLs6XVV6aFjH8h0doiyLcFO5dP7bE
+	5gy+TQFTh4sw5TAFVMNNmtVMBOidEsPbiGvioTFCYLeNPXSfV0+pRRDVimeBdv6ACE+s1qVxkFc
+	qzM4cHeqa+jyK8anNEknZDjUF4wuYum5Gb+paKCsG7lMDewo1zzZ3aRo4y9vGKHmOf8Hz2PSZ3v
+	czkY/TJMAZGWz5lsMnEaFSM0H72nY/S3B91s1u3/eijHOEgkhWFrzymM9n6i3icnJsA=
+X-Received: by 2002:a17:907:1187:b0:c49:903e:1e19 with SMTP id a640c23a62f3a-c513a8595d0mr2425749566b.26.1796180466274;
+        Tue, 01 Dec 2026 19:01:06 -0800 (PST)
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com. [209.85.221.52])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afec08asm1308729366b.73.2026.12.01.19.01.03
+        for <linux-samsung-soc@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 19:01:03 -0800 (PST)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so7409873f8f.3
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 01 Dec 2026 19:01:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF8x4tTUsiVjhR2KbSFntSteJarkJtTfw6mnZfP+WjubN2i0Gr/jTkPa07SUOX2jm3fErdU5Jse1me/xAUprXCheA==@vger.kernel.org
+X-Received: by 2002:a05:6000:2605:b0:4c1:62a7:175d with SMTP id
+ ffacd0b85a97d-4c162a7180cmr24876380f8f.40.1796180462680; Tue, 01 Dec 2026
+ 19:01:02 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -110,20 +94,46 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+References: <20261201043357.2064027-1-hungen3108@gmail.com> <20261201043357.2064027-2-hungen3108@gmail.com>
+In-Reply-To: <20261201043357.2064027-2-hungen3108@gmail.com>
+From: Doug Anderson <dianders@chromium.org>
+Date: Tue, 1 Dec 2026 19:00:51 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=Xyac+ZVznMehg3L0ZsHpMbHGquT-yC6aZM0F2vFPQ+Ew@mail.gmail.com>
+X-Gm-Features: Aa3M54qW68ASmvg2uutZu5VL4AG80sZWksh2-PxSjHwK5mr7p1lXXFsIVXpSOhQ
+Message-ID: <CAD=FV=Xyac+ZVznMehg3L0ZsHpMbHGquT-yC6aZM0F2vFPQ+Ew@mail.gmail.com>
+Subject: Re: [PATCH 1/2] drm/panel: samsung-s6e3ha2: Ignore DCS errors in disable()
+To: Hsieh Hung-En <hungen3108@gmail.com>
+Cc: neil.armstrong@linaro.org, jesszhan0024@gmail.com, 
+	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, 
+	airlied@gmail.com, simona@ffwll.ch, hoegeun.kwon@samsung.com, 
+	human.hwang@samsung.com, dh09.lee@samsung.com, treding@nvidia.com, 
+	andrzej.hajda@intel.com, dri-devel@lists.freedesktop.org, 
+	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Krzysztof,
+Hi,
 
-On Tue, Dec 01, 2026 at 04:53:58AM +0100, Krzysztof Kozlowski wrote:
-> I think I dropped them from my queue, because they have Sashiko comments
-> which look valid. Did you investigate these reports?
+On Mon, Nov 30, 2026 at 8:34=E2=80=AFPM Hsieh Hung-En <hungen3108@gmail.com=
+> wrote:
+>
+> If s6e3ha2_disable() returns an error from mipi_dsi_dcs_enter_sleep_mode(=
+)
+> or mipi_dsi_dcs_set_display_off(), drm_panel_disable() skips clearing
+> panel->enabled and s6e3ha2_disable() also skips updating
+> bl_dev->props.power. unprepare() still powers the panel off, but the next
+> drm_panel_enable() sees the panel as already enabled and does nothing,
+> leaving the panel dark.
+>
+> Log any DCS command failure, continue with the remaining disable sequence=
+,
+> and always return 0 from s6e3ha2_disable().
+>
+> Fixes: ed29f9426d9b ("drm/panel: Add support for S6E3HA2 panel driver on =
+TM2 board")
+> Signed-off-by: Hsieh Hung-En <hungen3108@gmail.com>
+> ---
+>  drivers/gpu/drm/panel/panel-samsung-s6e3ha2.c | 9 +++++++--
+>  1 file changed, 7 insertions(+), 2 deletions(-)
 
-No, I was not on the Sashiko reply list and have not seen them. I will
-review the reports and fix the issues.
-
-Thanks.
-
--- 
-Dmitry
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
