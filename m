@@ -1,74 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203362;
-	b=2d+gQDUlQeS+IspVHaoLZQowwebGC69tYM3lc15BevzZTMSX39MVFIssyOb6NwmfjZDZ
-	 +2NcFsECgXJlI9lXkAxZx5Ph9Y06iNYuRk1NOvvEMmgO72IG1jwSTO3/ZvS7GeCKQ2HCf
-	 Jc6bBGygEruW9FBmVdvRSUQQO/kUufYZl9Lp03oz+nkPYnOVfk7yOrCwHTeFXQ6UPQYaK
-	 8tSwULmme9il/zjd1y3Xd7AOS5tBvnQJroTRDlnjV3FDLYPTzbc29swf2aGknysB1SiXF
-	 yESMqMMV42dnEMFtTVyYy6NZnqUvDBebGD605eLGop6sgMyaEa7EZnZcpxHMuAMNESA==
+	t=1796204205;
+	b=zM+/puPochY1ixNuOaonqvRDA0ZRfNkYOvnQI4/Sy1qLDg+Zn2l6JP2poer/lTImhA7y
+	 WiQKD82+6vzzklX7WGM0iQcuHm4YUgt+CUSxHL8C6RlSKXzubjQYsoqbU/tmU92+WPDgJ
+	 SizjJvoqHac73RK3dRgEGDKvCqUb6DVcSmvh7GiMxY8evwbWL/dlkojUqZUm3Ong2MFwz
+	 h36rme3yDWJlHhCDjQompQJPC4U+BR+P5IbrNttTwc6b6DVnVkQErlLWd9+TMSXMSqKpg
+	 bU7Ga6qETFmUgdlCAHwGiWHphOo+xRhkvHdu5U354eu+Vk3GXxODS7Neq0kMundXvrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203362;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=iAcL0eBjYWNpnHbWZQ6VO/WAUzmkSRxtC23eokbed8M=;
-	b=mjvpySvOPaaSgIVX2ntrzZofr+9p6aVKGT3Fk8gi1ZZkDg9eU21d6OJ0DIPvQvNazZ90
-	 rdNK/wXoR/Q7qy1XSmcpsShr4QG7tyMRNuF9CtLxb0BQQUCc6839xzPsYpAr25Jqpx0Xa
-	 ZlTKFeIrh+mL1GsVGpBCJgnSubbIVeIwCB3EI75rGoBqHczOP8DfmyMOwLeXx3IIQ0rDK
-	 j2pQydGVDmcYYrc4fvOdYFwIt3atkJk2njTxyxbAEsBEgp+QYCx4/LF4njyRuoKpUGzQz
-	 9B0ImJ9WvelWl+HSMAL8RVcFy+4Im95j0RSekEGprlNwJKlsfAhhM3zMWTU5c/VwyoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=ffveN90mQDvbKkXdzfxn4meO/+OebE9UKH+BnLqjdhs=;
+	b=xK88npMYZM0MmvlnRlX4lg/tr+XDS8NT43xb/r4pn8RIT8LB8jRqEjJw5cp+IchhKdgp
+	 Ot1ZiuEEPrWY9Ze8REqoSmXZSfyyCX+5sRLa7uC7NsUtGZQihikOvJvfF5TY5RBpLpHQR
+	 U7U+kGnzNmAaBRJv/cG91BUwIDFDkC28d4zoaRUeBelpRV3EGAYjIfBQOhnjJJWSOkWfn
+	 M89LELE9wXLo92hbKqow5LWlBXDWnEHznm9dQUnChdaVpYjYQMwgbcmMYX6XSa6YpsFew
+	 FEKff/29KcL4BM6rXlNqHcGq6s2buRrBV+DcaAgGLfo8PwKlCGm6Evyai+PAeo6VB/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bBOC0oNh;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PvGDK3SO;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D11606A327
-	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 09:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D11606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67980606A32C
+	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 09:36:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67980606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bBOC0oNh
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 3348BC01332;
-	Wed,  2 Dec 2026 09:22:51 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 44E086075F;
-	Wed,  2 Dec 2026 09:22:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 07F1111EA147E;
-	Wed, 02 Dec 2026 10:22:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796203359; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=iAcL0eBjYWNpnHbWZQ6VO/WAUzmkSRxtC23eokbed8M=;
-	b=bBOC0oNh36e27l4p3U6rBLpKIdLsm/ucLtpO+mKR92v+vmoCN05Eu0AtlCRiCu/p4/lamv
-	n4IJf8oszwRr6zM4Ac6bnliJjeLuu1HVm7LTFGoBMhIWSZN3NOivFH7X8MXccpqzo1/BKh
-	W3dacKckvHb0ZNey+8qQiH3tN1GGAUBz+xccYFPdVQuMhVUOcfiy4zDwycm+sdAiHCRquX
-	GIYAU9zPMdgwhPairkPhyKQoSRKQAkyzLYg6MlXZl2MGkiUGj0dIaUCcf0vpcXmyLN1LFB
-	x2ZdnMH1uwTis2nVdGIuPGf3yY7twDYpLyGhQcPcu6IsWwndYXTRbf69PoEs2g==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Yige Jiang <yigejiang86@gmail.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <rc-b1-20261110-vc-19-b220c856ecbb@gmail.com>
-References: <rc-b1-20261110-vc-19-b220c856ecbb@gmail.com>
-Subject: Re: [PATCH] drm/exynos: hdmi: put bridge reference on probe
- failure
-Message-Id: <179620335370.894022.18067755472303910799.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:22:33 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PvGDK3SO
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so96956945e9.3
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 02 Dec 2026 01:36:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796204204; x=1796809004; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ffveN90mQDvbKkXdzfxn4meO/+OebE9UKH+BnLqjdhs=;
+        b=PvGDK3SOfJJko7o4YrMmyNNSLrXbURC20BSqxd7fx5DrqB9y9hDPfwe4/JG2ZbMLyy
+         nulr6ktwg6E4lmyLKgSJHbYT1S1a0jLVSyMmQ+z6b0vgRYhwFGwy8JPIbW6KxQG4cVup
+         zzH7g72Ar8MpotTyxzWoKKwwRPy0T6xtKsnYu0quqxJqq93ZJ+VT2lf/QU8AHc+LB1bt
+         Ie0Cv5SlPw58/Q9r7CJ9ACTzD41Bi+o8Jk4BSrFrZKZcEX41fZPFP0CyOB8liEOBaQGp
+         Y/u+KxFY14sC4z7ds+OHRnDArCZyyccvcRfx9vpf057jH+/i1EGdPBd4s+ChZ5z/zi8A
+         5WgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796204204; x=1796809004;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ffveN90mQDvbKkXdzfxn4meO/+OebE9UKH+BnLqjdhs=;
+        b=CEJxk6kkbuktBdi99vzJT76AW4OtzUKHwdyYbbGYKmN3i9snYmaCu380sofqtBFRYm
+         QVnWthNpbdyY4zOiNSGfZUBlbsEgG1Jrq6O9atKrpk7YPQRInwyVFFYYQkEYf0Ik9YON
+         W/IgKk/RYlsiYcTIVvx3KQgeIVEMUTUgi0PRkFDvxKhxPB1xJhsLNbFk+6DNDLzIku7E
+         3MpWPTwmr2Ql2yM/TS8pYvbnyDv2Ir5KNlyQPQPUzrO/HE1r23a4g3v/XjVMU6ow1dti
+         6hYxkv9Ce3Dd1xyjZYGlPTZPDkk8/FnMm+XpqueojKnpRCQBgGSYZxKFU8Q3NGIB0oz+
+         2Sgg==
+X-Forwarded-Encrypted: i=1; AL+hErFGDU9hi2Q3lxAJD7r/d2qxMe1Luk6JDpjmSPG42KphDHpcmPQxamX3u/IHZVvMngntd+lLDyc4ZKjvTZSiowhF/w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9r9u7k0w8DqOlvAh1jpArQhxBOJWULGPkPHKVQ16n1Mpcw6iT/
+	6+GXgw3vP0FcdgrfN23XG4PEmt+AWYY5Q8mDTLUtGGruBedlsdSzFLLzAhwbx+z3x/E=
+X-Gm-Gg: AZFdTZeGofz+OlQ5yOTC767qsNBUYATNSlYnEUTwDNE/eVAan8c2Q/bV0hbK6umbf5H
+	s1l7wQOHeqoFZgETxbTPSV/PUsrNL3i7/xsNlXQwFHKBsywtz0PmzjfZvIgu/+Qln+x2RlAML8U
+	PPudn4oKvEiTvM1jYarE3ZQnBStcmLLOpSZtcfxLIag2K4jge38K9OWNJ/ArUHXNpcfL2Qr+qIw
+	oWCZDbX4RKd2HMcuKjedUuUUvfH8RkYOjdDSkElxaBVoP7hWYh0VwErA6q0EflFZvSBqCUfROjj
+	eSK3EqdGd0OMcgKnQrEq4sa6690PjPvjRLHxu1T2/csAgJVndvN0RR5gY4EW/ZsX3bZCZ+M7SMt
+	HEQV6MXFRK/aGkXaWL7h3VHxn/xcUU27uvOFuWt8DZxlnQIvT+oC82jy6L+vsXkJPLctnpClm/Z
+	4ZO0e13kVq78Qiooy0jgOMSCaoWpdOPSMkWvoGasFIAtp0G7xsxMWaQMwvO4g6EtZGpuhdwtBZs
+	OyoBY0IL0YkxQizOwr2L2r/Coj2G9t2u9n6LvDVg23lopW4gQyWEbC582lVSziIJSl1yBTP7SSj
+	JVDsUlLQShbtE7eHZjL3q8TNYGZ0GuRp9w==
+X-Received: by 2002:a05:600c:154c:b0:4a2:1364:252a with SMTP id 5b1f17b1804b1-4bb887c28a8mr775567185e9.3.1796204203864;
+        Wed, 02 Dec 2026 01:36:43 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cd29a369c1sm2017854f8f.57.2026.12.02.01.36.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:36:43 -0800 (PST)
+Message-ID: <9f5c1c3f0d47629e8d397233ffda1a0b9bf81c5f.camel@linaro.org>
+Subject: Re: [PATCH 05/10] phy: google: usb: Set .owner = THIS_MODULE
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Ian Rogers <irogers@google.com>, Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam	
+ <mani@kernel.org>, Nathan Chancellor <nathan@kernel.org>, 
+	linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Roy Luo <royluo@google.com>, Joy
+ Chakraborty	 <joychakr@google.com>, Naveen Kumar <mnkumar@google.com>, RD
+ Babiera	 <rdbabiera@google.com>, Neill Kapron <nkapron@google.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+Date: Wed, 02 Dec 2026 09:37:01 +0000
+In-Reply-To: <20261130225428.99361-6-irogers@google.com>
+References: <20261130225428.99361-1-irogers@google.com>
+	 <20261130225428.99361-6-irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -78,31 +107,25 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
 
+On Mon, 2026-11-30 at 14:54 -0800, Ian Rogers wrote:
+> phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+> the PHY provider module while the PHY is in use, and of_phy_put() calls
+> module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
+> phy_create() cannot populate ops->owner at runtime, and
+> try_module_get(NULL) returns true without incrementing the module
+> reference count.
+>=20
+> Set .owner =3D THIS_MODULE in google_usb2_phy_ops and google_usb3_phy_ops=
+,
+> found with Clang's require_explicit_initialization attribute.
+>=20
+> Fixes: cbce66669c82 ("phy: Add Google Tensor SoC USB PHY driver")
+> Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB =
+PHY driver")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+> =C2=A0drivers/phy/phy-google-usb.c | 2 ++
+> =C2=A01 file changed, 2 insertions(+)
 
-On Thu, 26 Nov 2026 13:58:53 +0800, Yige Jiang wrote:
-> hdmi_resources_init() ends with hdmi_bridge_init(), which takes a
-> reference on the next bridge with of_drm_find_and_get_bridge(). That
-> reference is only dropped in hdmi_remove(). When hdmi_probe() fails
-> after hdmi_resources_init(), including the -EPROBE_DEFER returns for
-> the DDC adapter, the PHY and the syscon lookups, the reference is
-> leaked, once per failed probe attempt.
-> 
-> [...]
-
-Applied, thanks!
-
-[1/1] drm/exynos: hdmi: put bridge reference on probe failure
-      commit: 766c402ebe98abf355319ee2fbbaf205f8be5814
-
-Best regards,
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
+Reviewed-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
