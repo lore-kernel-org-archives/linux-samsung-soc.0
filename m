@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796208237;
-	b=PRKjsJd/GhA8cXLk2i9mW2m5A+RPtJvoWkU9eRIYQ3O53dsbbNcXfGj00/O/PonAMwGJ
-	 YPb7TIoWiOQJ3FdZuwilnz3fljmg9kpelZ9xmCBqC48bB9XNa3mnemr7nAWeJdD0yjewZ
-	 T1NN7llbVIN0LtzfKT9RJvp4zTVDhGqJy/1aoP9SzBVH+oOq6zvGbvsadOuUdRNSneB6B
-	 fwmqB8yxU7ViqJsRzYycsSXBv1aIPbDbS7FOs26wTvnfqwHTstLcUW9JmvKhCQstwUYCz
-	 5QhF6mSWv73NSpSqM6a3qs4mw7HvOU/9IH1rxsm5+dxNoP8zJiiTOjE9unAM4EjcT7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208237;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bLLuTnimCcZ+4iaZx2JhcONnQmOniI5oqdhClJf1nxU=;
-	b=BHDL3websi2Pqv8/zazxNfgK7cZMwN9Fne+MYZp8Ds+AqLZdvCswTsBokK2XPVxXu/gh
-	 Mfb85ah0//1Ky2Gx4+KzMTX62QPyJavjKDouzloHl63GZQPpL2SkdtLByEAUMsNmfflV0
-	 jY7uOi2BntmhQUqiLfw9F+zjcLffsh4/+Vl7kItJXKpILJUbPtvslDobfhygHvVoSauRl
-	 qsfMxUmsFP2y7yolbsCT5EMICAMQ2rrnB9QFjIG1BintUA9uf+gZz9mcXXux3RXpTYRGN
-	 tTamwE2kIg/LvUcL+IK1WH/+SmzgFVevop2PVROVtGLdVHQesXEwRX2cWcxePa96I5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V5L+AqA1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796208658;
+	b=T0+nGc6stFXDgOuPQxFnVCy4d0Rhuk/2KarcOdo3kmL91LGLCtABaRBMbRAzVkXzNIXS
+	 kIhFni4Bv/irLmbyKeeMK+86oq50eIZZ+8U5ELRgNffE/2vPNeaPu53lJTKckW8yMOvTf
+	 ImefL95WZRac3b5Llctg4E5StAF4Vw6PRP9TvhkeEBW8GAkZXxxytzLiw001mcNbQykEz
+	 +8BhpNqqrUXfD+C+tQCPw8+op4l2mOKh5/pN4kRpJp5gJKw9HJiEEDWGEscP9R4wjhD92
+	 tmnaMG6rSGCsIGLGMWwhQhOvW8oWZheIziQM3o+fyrQ/R3izs4DirEYYUBemlaWEEBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208658;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HW8YPDsn+7MsuDjNH408av6ktiXUVlCeW8ztQ3bN1iU=;
+	b=hNo3PZrUC0b6zFtKQaXT6vJn1JDhO8OGVLjbJWsA6ClpDLUbf0i6C84uk8t6myXd+6t4
+	 f4/hWu0GGMjlH/72AlWgQWgdaN8Pblt8nISn3onUJNmGiQEW+sb8kyAZ7WPZlFnauPzxC
+	 VPxVIWdHmYjPFvofa5NOpyGcieQeXoTbeV/Cl9beWBpmFRyNQdoRUM+YZcAkbQuTqqRzI
+	 LHJNGFdIYhC0UMTnejd8DgoILTIlIrjE2jSFGvq9S1HDY65HTlv7tmv15N5s3UMJu7FoH
+	 Hhomkcd9t02kMhIbhjNnqvsn037oLuUyQmDZT/Opvhuk4sDEit8sxUsSy/BojScuMSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gv/0cCmS";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C6A606A6B1
-	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 10:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C6A606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B98606A339;
+	Wed,  2 Dec 2026 10:50:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V5L+AqA1
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so14913267a12.3
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 02 Dec 2026 02:43:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796208234; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FJMc8iEIrismy8h4H2a7MqmKVCGkscZbjbZe0jC3LjJ2zahaq2ggYx1Hy1bGlqI58Y
-         /aDeovvaSC6GLYpCpxoC7WM9foDuKRhVHpmIFHoSw5rrm0EyRMhG6nVP+vt75FSe7pAI
-         2EH12J9dhyiFdkZoHjdC55alR7jUXBPEkTmY3ffsuVzn505Ll5Y96KYkYGGAS2FKmD6J
-         8Uwy1tCaeaSiiuen/Pu1LaUC1YAMAjybPuyjXzZEh1hz/7hyWPSThauwp3v1g7/M8r2W
-         BjtVs/AXKUnfaySuRfrO15Bsdh6a/Ji2ahuKKkn9hKxNuomGTVRVTHDvwKuiktEPhzSG
-         540Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=bLLuTnimCcZ+4iaZx2JhcONnQmOniI5oqdhClJf1nxU=;
-        fh=d1yiYBhm4nVnYNeHVjRkQk1RJ03WdNzoKyVwohDIY5Q=;
-        b=mClncRSbZFcGoBE6bejSMlZqftsFPZ5/Z6ZYWvdhdtdKSXkK87VUVfryT0MMIqzMiN
-         WWpoXO1fJ4MbDUXywsKpFxYNcPkkSm7DfQUcTBlSMUHNakROcWD243kMnjGsIrvEukPX
-         SvwUGWUFpBm7WseBTfujGsiBlAzOmE7YFkckLtBcOiT5sHSTGslpnRo7wGSRjLIIWUEi
-         VL7DHR0O+MzBLrTh4ocx1UztOhBuRVQpJzlHJ4BnwQoUItR/hIiiGq9j4PYzAE5bFnmU
-         escIybQ7AQ3yLW24tjAms7195seLCvxvA78tSIg86mkqMutL5vH2C5nOQDkVih0QdRO8
-         IMkg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796208234; x=1796813034; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bLLuTnimCcZ+4iaZx2JhcONnQmOniI5oqdhClJf1nxU=;
-        b=V5L+AqA1Obp6HYGkgIX1pecvLrfvW6s8qW9wcWudFnJWVWFMPaZhtOUuu++sbwO6Lm
-         WVI0g1ElyAC3zGXwdfSVf5/dvVV2yE/bPqSJXGvAAdwLPh4BofMykPwJ+jy13+RMnBuO
-         ttn+q4xzTAaJlCBoFT1Kpug7v0hGe6ZgeUJU4/pwki0/gmy/cewKmvxEEdVFIULZCHbm
-         oedUNP82OXJPF1oSF+5KV14fLl4i4SFxKefyPpLeqUUihAv/mFCcxUMnQfU5j/sKEIuW
-         MEDnIpbPQNPow4LJ0I4dxNozM/oYvWDtDao0OwdNTVbcsS0cLSqnv/O3ENsW7qV1u9mZ
-         RQYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796208234; x=1796813034;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bLLuTnimCcZ+4iaZx2JhcONnQmOniI5oqdhClJf1nxU=;
-        b=fOeBPabLF/yr/9JeJaRNcWqUu99DVXyulZsdsm0FoSrchU2Rvu2UvxKdvtzptR5orr
-         2syiX3vznbQ5mLgm5TB2ZoAyWNdh8X+Dj0iNQ/kNyanLVAMci3Tmkq8j36lZOMWMl5Pw
-         hoRuejEMkC+j6s4h3ZdBnhT88YtHJGBdKvQeobIUPxyB+pO4JJMqb378wVtspj2YpAGu
-         tOdNTDpFM9oNNwpUZhiL3C8UtLmj4FwLXiMt/iep89X+kJqK7qwOr+IVM8lfNp/z8b4f
-         GdHKcG84zN4c8q2mnGvtnslPKVwJbK691wldMgL2H8HB3XoCL78cPVGMlqGkVSrDIEEJ
-         QZcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYzxoSvId+dVl2XAvDidUQ5u2JAleDO+d2THTw2yJrRfwT49HwWrc/9oma6EaAFO3kxdlsdNTxz+RyEnhfLADa1w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TRdSCzryVqUVlgtRI+kCSUJ/Nv4IYw+v2iXG+3o4mulN83Tkv
-	+A8nHdU7NYvgX+YQMfdP9uMuMbds6LqRgOOgqkWtsoCVDJiQMeeTlyv2GQi7MAZoJG3UyX4T5tt
-	W+mSXneuj6nNVlJYlUfrDFMTz4R82rssjgwTOfWS1yw==
-X-Gm-Gg: AZFdTZc+HOqZ1UDVKeRfGJIYWPA1GO8oWHd30qq4RBz0ko+5qYAm2YtQS2tqefTjcNY
-	i3ZLuEix1vHvTswJs2u0YNCsckQiWdgkyxs5u5CHB0TN3qDEl1SpZ/0yTktOMoebJQD+yCrNPqk
-	M5urW2lHmMznIEDvYyxim/1RPK8a1o4+1DuvJa9Dpgg7RpA2s3AnsXSBVsfIG3sXXoHuxyhLmoj
-	2LqhmXPIb4CQH5l+fsZ8GTU8NAY+lmtflNKmxJ0/FmzcbNTU04BpmSkZV8fXtKUenSVbxz84myW
-	N64O4xoW+ie0FQv+4Tv2yllRmEsC0ptFFPo+TX1Ht5hG6h0HMg1SuV5OlWxp3kUgALDnKLm5tjd
-	kCaTsXatqX9XjpBiDpEY57Mp39+P1bPGDK98Bi/f/beJqxhtmSDxNDOvI6/6fjn0XAIanCCc=
-X-Received: by 2002:a05:6402:24a3:b0:6bb:3e3f:52ec with SMTP id
- 4fb4d7f45d1cf-6bb3e3f5e7dmr15527341a12.22.1796208234083; Wed, 02 Dec 2026
- 02:43:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gv/0cCmS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6501F00893;
+	Wed,  2 Dec 2026 10:50:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796208658;
+	bh=HW8YPDsn+7MsuDjNH408av6ktiXUVlCeW8ztQ3bN1iU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gv/0cCmSWv7xhBiuMKY+mhbSH84zdq1poFD3kJvOjHDAqcnGFfEptVrvqoK2ERZFd
+	 Td/9+xOnMGq8IpD9UcZ3m/P4EjF7HbkSBwt1ZCOYyeLGlMhfnxxVdtMwiSTIXpTKzM
+	 Px+Y3ImDu+WrqGX3NNkwmONcy9GrYtPxEKv7fEtyEcJkkwZGJsDPk3G43jyvtglis8
+	 o/hNXH7DWN7DiqmCZBD2FPXtty3Opt3TN/LG2epJljDCEjR5cqgSUqFfqva9Qghf5u
+	 YWsHbG0ocYVsO8f6elgGSOLS+BgZiKsK1hBUQjO6ASqYVOwR8YcXSY0ilVV4L6l2Pj
+	 oiRhyVADDDqVw==
+Message-ID: <59bd2ff0-139d-4cde-af78-76d93a949024@kernel.org>
+Date: Wed, 2 Dec 2026 11:50:50 +0100
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -104,125 +51,88 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org>
-In-Reply-To: <20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org>
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Wed, 2 Dec 2026 10:43:40 +0000
-X-Gm-Features: Aa3M54p5Qv6qOQ6oU74Qxaz0LjGu6d2D09uvGvTQO6hcunJTobsX1ahMILiwYMk
-Message-ID: <CADrjBPoYPBB8CZS80xRXHQCfQWPyc1U7wjc9cTx6wqWML6FQeg@mail.gmail.com>
-Subject: Re: [PATCH] phy: phy-google-usb: reset USB3 PHY before init
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, RD Babiera <rdbabiera@google.com>, 
-	Neill Kapron <nkapron@google.com>, Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	linux-phy@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] ARM: s3c: crag6410-module: software node conversion
+ and cleanups
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Russell King <linux@armlinux.org.uk>,
+ Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Charles Keepax <ckeepax@opensource.cirrus.com>,
+ Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ patches@opensource.cirrus.com, linux-arm-kernel@lists.infradead.org,
+ linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261027-crag6410-module-swnode-v1-0-2f885799b6ad@gmail.com>
+ <325f9e8691d99808ca84e9b1d30a6718@gmail.com>
+ <1499e55b-cc6e-4818-9422-d8939fbc59ff@kernel.org>
+ <6bd80b6677d42da1b5916a57081aa8dc@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <6bd80b6677d42da1b5916a57081aa8dc@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 19 Nov 2026 at 10:47, Andr=C3=A9 Draszik <andre.draszik@linaro.org>=
- wrote:
->
-> google_usb3_phy_init() assumes that the PHY is in reset and that the
-> Type-C Assist (TCA) block is in its power-on state. Neither is the
-> case when the driver probes for the first time on Pixel 10, where the
-> boot loader has used USB before: the PHY is out of reset and
-> operational (lane0 phystatus is low right away, whereas it takes about
-> 12ms for a PHY that really was in reset), and the TCA has been
-> switched to USB already (TCA_TCPC reads 0x1).
->
-> When the PHY is initialised in that state, the soft reset of the DWC3
-> controller hangs in about one out of four boots on blazer (Pixel 10
-> Pro, 12 of 50 boots), with DCTL.CSFTRST still set seconds later:
->
->     dwc3-google c400000.usb: DWC3 controller soft reset failed.
->     dwc3-google c400000.usb: error -ETIMEDOUT: failed to initialize core
->
-> In addition, google_usb3_phy_power_on() waits for the TCA to report
-> that the transition to 'no connection' has completed. The TCA starts
-> that transition by itself after a power-on reset (TCA_TCPC resets to a
-> request for it). Without a power-on reset there is no such transition,
-> and the wait only succeeds as long as the event is still pending from
-> earlier. Just asserting the PHY resets before initialising the PHY is
-> therefore not enough: the event was gone in 8 of 32 boots then, and
-> powering on the PHY failed with "PoR->NC transition timeout".
->
-> So, before initialising the PHY:
-> * assert its resets and drop the reference clock request, which is the
->   state google_usb3_phy_exit() leaves the PHY in
-> * clear the TCA's events and request the transition to 'no
->   connection', so that google_usb3_phy_power_on() waits for a
->   transition that this initialisation has caused
->
-> The resets are kept asserted for 1ms. That is the duration that has
-> been tested, not a documented requirement.
->
-> With this, USB came up in 20 of 20 boots on blazer, and in 25 of 25
-> re-probes of the controller (unbind and bind of dwc3-google).
->
-> Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB =
-PHY driver")
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
+On 02/12/2026 01:02, Dmitry Torokhov wrote:
+> Hi Krzysztof,
+> 
+> On Tue, Dec 01, 2026 at 04:53:58AM +0100, Krzysztof Kozlowski wrote:
+>> I think I dropped them from my queue, because they have Sashiko comments
+>> which look valid. Did you investigate these reports?
+> 
+> No, I was not on the Sashiko reply list and have not seen them. I will
+> review the reports and fix the issues.
+> 
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Indeed, I do not see the replies on the lore. I saw these in b4 review,
+so I blindly assumed they were posted on the lists, but it seems I would
+need to add cc-list-entry to sashiko to get this. Apologies for not
+telling about the reports.
 
-> For now, I've not added stable@ as the phy driver only exists since
-> 7.4-rc1. If this patch isn't applied before 7.4 comes out, it'll need
-> the tag.
-> ---
->  drivers/phy/phy-google-usb.c | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
->
-> diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-> index 2acdb2b0e534..4d70b2f1cfe3 100644
-> --- a/drivers/phy/phy-google-usb.c
-> +++ b/drivers/phy/phy-google-usb.c
-> @@ -8,6 +8,7 @@
->  #include <linux/bitfield.h>
->  #include <linux/cleanup.h>
->  #include <linux/clk.h>
-> +#include <linux/delay.h>
->  #include <linux/io.h>
->  #include <linux/iopoll.h>
->  #include <linux/kernel.h>
-> @@ -366,6 +367,25 @@ static int google_usb3_phy_init(struct phy *_phy)
->                 return 0;
->         }
->
-> +       /*
-> +        * The PHY might be running already, e.g. because the boot loader=
- has
-> +        * used USB. Start from the state google_usb3_phy_exit() leaves i=
-t in.
-> +        */
-> +       ret =3D reset_control_bulk_assert(inst->num_rsts, inst->rsts);
-> +       if (ret)
-> +               return ret;
-> +       set_pmgt_ref_clk_req_n(gphy, false);
-> +       usleep_range(1000, 2000);
-> +
-> +       /*
-> +        * Request the transition to 'no connection' the TCA does by itse=
-lf
-> +        * after a power-on reset, and clear the events of what happened
-> +        * before: google_usb3_phy_power_on() waits for it to complete.
-> +        */
-> +       reg =3D readl(gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
-> +       writel(reg, gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
-> +       writel(TCA_TCPC_VALID, gphy->usb3_tca_base + TCA_TCPC_OFFSET);
-> +
->         reg =3D readl(gphy->usb3_tca_base + TCA_CTRLSYNCMODE_CFG1_OFFSET)=
-;
->         reg &=3D ~TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL;
->         reg |=3D FIELD_PREP(TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL,
->
-> ---
-> base-commit: 749a4de370409464cf8501ec5b2451df45c84eb4
-> change-id: 20261119-lga-usbphy-init-a624836eff26
->
-> Best regards,
-> --
-> Andr=C3=A9 Draszik <andre.draszik@linaro.org>
->
+Best regards,
+Krzysztof
