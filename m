@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208658;
-	b=T0+nGc6stFXDgOuPQxFnVCy4d0Rhuk/2KarcOdo3kmL91LGLCtABaRBMbRAzVkXzNIXS
-	 kIhFni4Bv/irLmbyKeeMK+86oq50eIZZ+8U5ELRgNffE/2vPNeaPu53lJTKckW8yMOvTf
-	 ImefL95WZRac3b5Llctg4E5StAF4Vw6PRP9TvhkeEBW8GAkZXxxytzLiw001mcNbQykEz
-	 +8BhpNqqrUXfD+C+tQCPw8+op4l2mOKh5/pN4kRpJp5gJKw9HJiEEDWGEscP9R4wjhD92
-	 tmnaMG6rSGCsIGLGMWwhQhOvW8oWZheIziQM3o+fyrQ/R3izs4DirEYYUBemlaWEEBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208658;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=HW8YPDsn+7MsuDjNH408av6ktiXUVlCeW8ztQ3bN1iU=;
-	b=hNo3PZrUC0b6zFtKQaXT6vJn1JDhO8OGVLjbJWsA6ClpDLUbf0i6C84uk8t6myXd+6t4
-	 f4/hWu0GGMjlH/72AlWgQWgdaN8Pblt8nISn3onUJNmGiQEW+sb8kyAZ7WPZlFnauPzxC
-	 VPxVIWdHmYjPFvofa5NOpyGcieQeXoTbeV/Cl9beWBpmFRyNQdoRUM+YZcAkbQuTqqRzI
-	 LHJNGFdIYhC0UMTnejd8DgoILTIlIrjE2jSFGvq9S1HDY65HTlv7tmv15N5s3UMJu7FoH
-	 Hhomkcd9t02kMhIbhjNnqvsn037oLuUyQmDZT/Opvhuk4sDEit8sxUsSy/BojScuMSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gv/0cCmS";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796211166;
+	b=qc1IT1ypOW7T0W35NCPKp+QpNMV+2x3qfuifffKvHM7bduDYnlB0bmuGtWIeMZcNw2Qz
+	 sPSAjPaZv28GFbtZOGXdZCqWcHWHTWeWGmBVSXZ41AyyyXOTqZjLIONzp+Nm1DTpSLB0e
+	 IiSK/Jg374xRKvDtCof/wSTA+NIo5UzP+5xnS1Wydmwd8Vvo0HPjDFSa3E4mnLGwuU7pl
+	 a1llKH1iPu0VnKs44lyF9kJC8NBZTIevI31i17DiQxTNXHF2zyJ/R8y7YlLaJW1FqSn+1
+	 JVRfJyEDtoWZ13Inb5i0Fic9JLq3ME7WohpomYvcDhqB2AZwy8XHEULYHNNqcGT+0TQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
+	b=BtNHVc3G9CVQ5+uH5+sr/+PsTo4TR1o19VVk1vTKQjbhTvUzjlUnZOxenxcoG7khO6vj
+	 elxZ321p8SI7FaejxM+IyKyx3QemJelpiXLqYs1+F1l8spBqDZ8EU0IEbOjQXs4m62u6f
+	 u0VXvpe1pLf8k16/0QXTHErVSBmaeFUyQcqfDwrTj7uU3xKgPm/dpjK18HKrctQHh3WG1
+	 hcFPmzttPIMhavCYuO5Pj1g54HR9DN0ANuY3Vd4xpFHTaVLQy/a63T4QlpoyuXgmBpGi1
+	 iz/1aAbbeAS1s8NrfQ5lcI94J+BVXgZytJOkmyNU77+wPGRvz3i9VBi754RM7qEL9zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xiSmSXFr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B98606A339;
-	Wed,  2 Dec 2026 10:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCEA606A322
+	for <linux-samsung-soc@vger.kernel.org>; Wed,  2 Dec 2026 11:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CCEA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gv/0cCmS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6501F00893;
-	Wed,  2 Dec 2026 10:50:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208658;
-	bh=HW8YPDsn+7MsuDjNH408av6ktiXUVlCeW8ztQ3bN1iU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gv/0cCmSWv7xhBiuMKY+mhbSH84zdq1poFD3kJvOjHDAqcnGFfEptVrvqoK2ERZFd
-	 Td/9+xOnMGq8IpD9UcZ3m/P4EjF7HbkSBwt1ZCOYyeLGlMhfnxxVdtMwiSTIXpTKzM
-	 Px+Y3ImDu+WrqGX3NNkwmONcy9GrYtPxEKv7fEtyEcJkkwZGJsDPk3G43jyvtglis8
-	 o/hNXH7DWN7DiqmCZBD2FPXtty3Opt3TN/LG2epJljDCEjR5cqgSUqFfqva9Qghf5u
-	 YWsHbG0ocYVsO8f6elgGSOLS+BgZiKsK1hBUQjO6ASqYVOwR8YcXSY0ilVV4L6l2Pj
-	 oiRhyVADDDqVw==
-Message-ID: <59bd2ff0-139d-4cde-af78-76d93a949024@kernel.org>
-Date: Wed, 2 Dec 2026 11:50:50 +0100
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xiSmSXFr
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so9395177a12.1
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 02 Dec 2026 03:32:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796211165; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TBT0FDMpV6TWraU1qrsh19G/83SCF4VqVvjCyzK6fGT+S7vRyT/EeTqGHSEqVd6QVA
+         4AyFy6iAwXJ0m55D5V0jb33+67nvwfCyUS4ozUh/GKYpeiKlAWXBlp9fXexSvg17qpYH
+         Z/TMJFTKNMOswarSC/yjy5sruuVb2KnAezN2t6elqRkpLm0kOBBxwyHbKFa7ranbbTt4
+         4IwujcTtjDNOAPfF4ok/+j8CYQXy1852vYk2gN0qJhKDnWHWTekPTGMyh89geqX1SIwG
+         HenTjPlzrXfn9jyBeQZD1UY1uS68fi4eThBXnUY1J8CewJ3yDsGhJFlY8jMgUWMhHO2M
+         bsZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
+        fh=m8Qc0/YmhUXicFJRaGrMAIWl5xR9has4Q2w+yzircrA=;
+        b=bLZ1bBqfZYqmBi7zayGiFz3Xi1ud4xOdEcRAesBfNIsOLtJtNBjYj1K6269nj7bUZz
+         U0JjjNyC6uXv6MXjf/CnxRJ0fK16Z49nSIaYVitARY+TW82EBzi5974YluLzoGQjJc1w
+         HyO5sbH/9JSFARecjnBa9EzIP0ub5mdyiG1Q4WuSeFWn5SF6UIoM21LZ+MXgAfSznEqo
+         2dA9HzsVN2OUpSex+1mlfDhMFlfLhrMBu3bB3D/2zIAF3T5cMLeXPL1q768pmE74Mjn3
+         zWK43KlxsAV12N3DVHn96iTvd4Y34ctMzzzWxZ4xAVdQLYYvCsGT/Dc65usYzoKp8vAE
+         dSeQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796211165; x=1796815965; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
+        b=xiSmSXFro/HLwLzB3JlwqiYXcJg4e15g8NRRi+SmBOLRx/v5kxacfmQ8ldoHJcNpSi
+         9GIlt0R529deeamFvvWY/85BL1YmoM3EPC61QWZ/JpNytiGJ1CaUNZqNYJvmECpQzcpi
+         HiSNjaD78/DpS7yZVkQJI7b6Ld3pspvug6XodDK4Fnh25bK95fpY19d7H/OdSJmR85sV
+         oHgcEdY85K4euiHMKu4WWGLIm5ngY3XWBtRPzRxGyauUsskgG6Tm9BkMBnHX8qDNwAj+
+         Vcly2Tao/SitLviymNmjll80Dns4Zvve8JfWY2U0HNbGCTHUoaoXaQBnGslNaOmKUo7A
+         zyVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796211165; x=1796815965;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
+        b=RgEl74MWL13PhyYplAII6BbKnWIMybY5r0XA6MMJ9Fe86rl9E9o7m0MUOpLqgERWll
+         sQGjJ/tMdEKiVqNzFVNAO2IL5Ik4MidrPFrr9icIOrsLpY3Ibb7yNWU2MgMrlndDufzd
+         O6bt84usuCGZHSi+TsLHDiVzX+BMT/F1LGMwfzPbYz/JBcYWAISpjBRmLUPXXCoS6wWt
+         SEWjt3wnrD+2+uS9nwiGZOroXFAsBNKMGxy20pQqFZm2TEafC8LzmlUI8DtcaI89kMx1
+         OaDL2zwbVaH4/C9KxNI20gu/tm0WAEa7RzJflwS7drmaNdHnXCwC7uOJQpPQ8uyztAdO
+         CSyA==
+X-Forwarded-Encrypted: i=1; AL+hErHFVjGX/6KpDeg2E8qyifkUZ175Ek7Uhmy0MtdFM/BzTdia3CkEV2TAYGwgnhPxQuwAF8LGefKDkapXfi8mvtOh9w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FPolE68gMEqfJV0LUGemAaM080iCszGHpErBcPqTE2qwKWzBl
+	ZeSv8PjpbLZ2AZd/WLVR+3WgFaf/+0nqIyMEPZyAdL3xwo5MyK/eX9lhlx67CvwEFsutfsZhYGt
+	cjrTe8fn0BKVb1bzG9U1miNZ7km/enQ8fMlkMHqXfSw==
+X-Gm-Gg: AZFdTZepmSVvlHRKEznpihzIH+5npR9POmZSQWT5TuuxNBJCTO2RttffEyZLdLHK3K6
+	Lle4/fY5nZUYPsYBk7Xjo9k34KWrQNmGiQ1jyp7jxufFJasgb7vIEccwkbhM0vc5heZ6pbQ6res
+	g/qtG/SE0cLtlOHMSlraSOWBzOSJjDXikW86HLZqL8yt0bNegXxlSLYRr4fj/rwA+ORY+FLIDpY
+	VxV/KEYfGq60i2aqjBppaO52fxJeOC0Gj42Tc/1kXyXpVfPfgCsN/LUj9dGTSi1HaBGBw6TV/OL
+	RNe7VtKAr99yPAgplMJzSXCgYgVLU883KgQw9BhV6zJuP6FGlKINCb2BoOA8mQv9LCHYnQgri9B
+	LmEG3cI5RHhhuIdY2sDVGmVhX6IF9C0i6tj1w0MHau9qRlZg+rQODS5WlBS6y/yAydCFYXRg=
+X-Received: by 2002:a05:6402:2422:b0:6bc:6c6b:350e with SMTP id
+ 4fb4d7f45d1cf-6bc6c6b3638mr1007642a12.19.1796211164704; Wed, 02 Dec 2026
+ 03:32:44 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -51,88 +103,66 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] ARM: s3c: crag6410-module: software node conversion
- and cleanups
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Russell King <linux@armlinux.org.uk>,
- Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Charles Keepax <ckeepax@opensource.cirrus.com>,
- Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- patches@opensource.cirrus.com, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261027-crag6410-module-swnode-v1-0-2f885799b6ad@gmail.com>
- <325f9e8691d99808ca84e9b1d30a6718@gmail.com>
- <1499e55b-cc6e-4818-9422-d8939fbc59ff@kernel.org>
- <6bd80b6677d42da1b5916a57081aa8dc@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <6bd80b6677d42da1b5916a57081aa8dc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261130225428.99361-1-irogers@google.com> <20261130225428.99361-6-irogers@google.com>
+In-Reply-To: <20261130225428.99361-6-irogers@google.com>
+From: Peter Griffin <peter.griffin@linaro.org>
+Date: Wed, 2 Dec 2026 11:32:33 +0000
+X-Gm-Features: Aa3M54pSm28VwOm1mK0wBRDpbKsj1PSTRmhIP6OIaNEZZdTxpiW2WmIpnOz-m3A
+Message-ID: <CADrjBPrJu-yUZgV9M0Cv6Ppbedd=Wcb50Za11TJgxZFPCz8pTg@mail.gmail.com>
+Subject: Re: [PATCH 05/10] phy: google: usb: Set .owner = THIS_MODULE
+To: Ian Rogers <irogers@google.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Roy Luo <royluo@google.com>, 
+	Joy Chakraborty <joychakr@google.com>, Naveen Kumar <mnkumar@google.com>, 
+	RD Babiera <rdbabiera@google.com>, Neill Kapron <nkapron@google.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 02/12/2026 01:02, Dmitry Torokhov wrote:
-> Hi Krzysztof,
-> 
-> On Tue, Dec 01, 2026 at 04:53:58AM +0100, Krzysztof Kozlowski wrote:
->> I think I dropped them from my queue, because they have Sashiko comments
->> which look valid. Did you investigate these reports?
-> 
-> No, I was not on the Sashiko reply list and have not seen them. I will
-> review the reports and fix the issues.
-> 
+On Mon, 30 Nov 2026 at 22:54, Ian Rogers <irogers@google.com> wrote:
+>
+> phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+> the PHY provider module while the PHY is in use, and of_phy_put() calls
+> module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
+> phy_create() cannot populate ops->owner at runtime, and
+> try_module_get(NULL) returns true without incrementing the module
+> reference count.
+>
+> Set .owner = THIS_MODULE in google_usb2_phy_ops and google_usb3_phy_ops,
+> found with Clang's require_explicit_initialization attribute.
+>
+> Fixes: cbce66669c82 ("phy: Add Google Tensor SoC USB PHY driver")
+> Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
 
-Indeed, I do not see the replies on the lore. I saw these in b4 review,
-so I blindly assumed they were posted on the lists, but it seems I would
-need to add cc-list-entry to sashiko to get this. Apologies for not
-telling about the reports.
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 
-Best regards,
-Krzysztof
+>  drivers/phy/phy-google-usb.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
+> index 2acdb2b0e534..b820b1e34ad9 100644
+> --- a/drivers/phy/phy-google-usb.c
+> +++ b/drivers/phy/phy-google-usb.c
+> @@ -348,6 +348,7 @@ static int google_usb2_phy_exit(struct phy *_phy)
+>  static const struct phy_ops google_usb2_phy_ops = {
+>         .init           = google_usb2_phy_init,
+>         .exit           = google_usb2_phy_exit,
+> +       .owner          = THIS_MODULE,
+>  };
+>
+>  static int google_usb3_phy_init(struct phy *_phy)
+> @@ -470,6 +471,7 @@ static const struct phy_ops google_usb3_phy_ops = {
+>         .init           = google_usb3_phy_init,
+>         .exit           = google_usb3_phy_exit,
+>         .power_on       = google_usb3_phy_power_on,
+> +       .owner          = THIS_MODULE,
+>  };
+>
+>  static struct phy *google_usb_phy_xlate(struct device *dev,
+> --
+> 2.56.1.839.g22a8290db9-goog
+>
