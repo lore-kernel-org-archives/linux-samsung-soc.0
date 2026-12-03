@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796338233;
-	b=ITXOvmDR1zZd4dgfvsMz+pfNZBxouYJmXBD07JOLJwwMOB27zYCB0HOG75bmc6yFpke4
-	 llr98iGu/5Bhk8od1bInOL+G03fB9KiwB9oKQiFpqSor55r/1zEc0zAyopzrSa1P5Ktvz
-	 QX4lG6jiDlOzSIAF91EzjihBLzqxysWg5WOE0JFg9/5JyC0P7tPzXXvj0Df6ZygpjzFJ+
-	 oliUdtorXwWR5pYu9wIQHknm0dJZooiYJJ0MWuMIvhJ9dobLWFDskd4s+XQPLHFBq9fuI
-	 pFbP0PSuDOe/l6FJz/Wh/AG330Nv8OIOb5v3cx/4WA+tu32OxuYfSXJ9WLFFz5+foGA==
+	b=kkwdEqXZoAGDl9GO+UtlfTjLqO+2rC/J2THLoVmnrRLDCeJmg0Ahdg07JfJGjMxB8VjS
+	 M358Ey1ks7Q8baBgmHDP3D0xKdvL2Jhx/Oy4UpcUnyue9rIrIZIJN8/X1Ofjq2Zo4Bty2
+	 4OXtNClRj7XS8J/PwBceuJuKMgxaQ1Zj0duBoSYnhuT9rrMO8BJ8CrhK4jAoRSwEQPKvW
+	 7K/8TE++yb3S9lJesprpo21f9fdiFA4TJo8tPzwUeOoLveSP+5YT18FP+/W/Vsc6qFftd
+	 jL4R8OxIAZFpe5l8k4Bg04PZoTGdOekLvfLJfXXugT8ocKfmk9UPGLjWluAbn3IAcxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796338233;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
 	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
 	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=AB8G7cboe2eaTRr9+rFdnymR6B72df4mpYHS48lfXGI=;
-	b=YVLdU6I6OmwuGJdu/dglTiBXXq0HtolTEPIVhfo3ZWEoptUMAFPNdhfXeCtnPiklBgLK
-	 gJPoSQ0H7HWcD1js9o5WokPj7CiTX8zAAU6BcPZsJ6/E94TgXCuPHngngzAaB4g1IU+SH
-	 AoqWjyg+j9lzrg6egvlg6H3rpeGEaP//rnJugDpKBT3YF/iCZOzeL6ignT5upjTB/a8Ar
-	 sjloDRI9lmm1K+15SAKScUm5pTvXJ22/J0alizDKzC02MnUdfcBWa7lYfe7xedpEUiGvQ
-	 Mh4COBat4sCTB+0RtGSftX2lfyMdOhvlJQtUZhOPpgEW9E8y69B1ytYm6R7vT3GA51Q==
+	bh=+6eFl9VN1CYDPT20EVBP/thyBmXkXhIWire9smx522A=;
+	b=y3m20XC+1htL4LAgNpM9HiLM1rjYT/3cKDXvYzaXZj3QipgFVhOhe3mMvhJtusRnEBnQ
+	 3TBG+qHHKqYKppKiNP1kCK6Q74v4a/GS1/F5/XGnFfStv4NTiSuwJHL9QRyz6jf2lVtE0
+	 hFKplLwuE1KK9bRD/2T9iwsRS7m5R/YAx3JGBJ7AR/ziTpxc6SyZrbfda99SygHejR9eU
+	 DcvbTqsfmaMSZD600Prg5StR7mhSmKAIvGoiMB1QOaAWPpjv6wNnolaGAcEoGmdzhjg7y
+	 RcQbTurV380mix9cxsbOOfrhX6RQAQkhsANIIlsZweqbY8W2DCmRWbN3+qmXxZ4AWSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DZPJbUpm;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=bfvHJght;
 	arc=none smtp.remote-ip=210.118.77.11
 Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D41606A32C
-	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 22:50:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D41606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC7D606A332
+	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 22:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC7D606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DZPJbUpm
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261203225030euoutp01ef434af67d55aa830b2c5bf0ce3915a7~t4BplVmHZ2468324683euoutp01R
-	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 22:50:30 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261203225030euoutp01ef434af67d55aa830b2c5bf0ce3915a7~t4BplVmHZ2468324683euoutp01R
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=bfvHJght
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261203225031euoutp01186f1999141c098462f023052e891787~t4BqNI2hO2848528485euoutp01G
+	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 22:50:31 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261203225031euoutp01186f1999141c098462f023052e891787~t4BqNI2hO2848528485euoutp01G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796338230;
-	bh=AB8G7cboe2eaTRr9+rFdnymR6B72df4mpYHS48lfXGI=;
+	s=mail20170921; t=1796338231;
+	bh=+6eFl9VN1CYDPT20EVBP/thyBmXkXhIWire9smx522A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DZPJbUpmqSklk191U49560PCti1CuS7UuAgqRkLSZU15gjWQhnYrQr8P8dQNNrw40
-	 AIsqqYJuqma/9rsHgTwVA7Nc3Ph3KZZ+hWHvsl0ebwhM+9lZ6OCIZ4trEiQxTfT9Qp
-	 TbQYuPGy+rTuqBgjAeZgG3CjNhKoNo0NTN/T7etU=
+	b=bfvHJght7VDf545joI23eFfbTus6x3NhoT3CzNG/aRyHzO8SF77SU/SX5JgT2kDjs
+	 0Pqjq/uhsgbSs5IiC4y3NsIcBdmJHHeBYExeBzQo+zncKXJousgQMqclPUZCkBlEpA
+	 TW1uumovyc839xTBQ1+wDD7XnGVflcBMYEPvy8dI=
 Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858~t4Bo7GJfg2576425764eucas1p2d;
-	Thu,  3 Dec 2026 22:50:29 +0000 (GMT)
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203225030eucas1p168111b528e9ce66f49badc0765efbd54~t4BpnZAva2454024540eucas1p1O;
+	Thu,  3 Dec 2026 22:50:30 +0000 (GMT)
 Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
 	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203225029eusmtip1018c78a6f9b946acd1a3f2b5fd759d2f~t4BoVLk-P3226132261eusmtip1_;
-	Thu,  3 Dec 2026 22:50:28 +0000 (GMT)
+	20261203225029eusmtip16444e7571a12631ac5952e4ae90edc9f~t4BpAh82R3226132261eusmtip1-;
+	Thu,  3 Dec 2026 22:50:29 +0000 (GMT)
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
@@ -61,10 +61,10 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
 	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker
 	<frederic@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
 	<peterz@infradead.org>
-Subject: [PATCH v2 1/4] ARM: exynos: Exit coherency before powering down
- CPU1 in coupled AFTR
-Date: Thu,  3 Dec 2026 23:50:08 +0100
-Message-ID: <20261203225013.4186872-2-m.szyprowski@samsung.com>
+Subject: [PATCH v2 2/4] ARM: exynos: Preserve ARM core options across
+ suspend
+Date: Thu,  3 Dec 2026 23:50:09 +0100
+Message-ID: <20261203225013.4186872-3-m.szyprowski@samsung.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203225013.4186872-1-m.szyprowski@samsung.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
@@ -77,92 +77,78 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858
+X-CMS-MailID: 20261203225030eucas1p168111b528e9ce66f49badc0765efbd54
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858
+X-RootMTR: 20261203225030eucas1p168111b528e9ce66f49badc0765efbd54
 X-EPHeader: CA
-X-CMS-RootMailID: 20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858
+X-CMS-RootMailID: 20261203225030eucas1p168111b528e9ce66f49badc0765efbd54
 References: <20261203225013.4186872-1-m.szyprowski@samsung.com>
-	<CGME20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858@eucas1p2.samsung.com>
+	<CGME20261203225030eucas1p168111b528e9ce66f49badc0765efbd54@eucas1p1.samsung.com>
 
-In the coupled AFTR mode, CPU1 is powered down from exynos_wfi_finisher()
-with the data cache and the SMP coherency still enabled. Between the
-cache flush and the actual power down, dirty cache lines might be migrated
-from CPU0 to the CPU1 L1 cache by the coherency logic. Those lines are then
-lost together with the CPU1 power, what leads to random memory corruption,
-like the following crash observed on Exynos3250 based Rinato board during
-a cpuidle stress test:
+Exynos4210 loses the ARM_CORE_OPTION registers for secondary CPUs during
+system sleep. This clears the USE_STANDBYWFI and USE_STANDBYWFE bits and
+prevents coupled AFTR idle from working after resume.
 
-Unable to handle kernel NULL pointer dereference at virtual address 00000010 when read
-...
-PC is at __lock_acquire+0x4c/0x2a14
-LR is at lock_acquire+0x140/0x3d8
-...
- lock_acquire from _raw_spin_lock+0x38/0x48
- _raw_spin_lock from pte_offset_map_lock+0x74/0x134
- pte_offset_map_lock from filemap_map_pages+0x1d4/0xa1c
- ...
-
-Fix this by disabling the data cache, flushing it and exiting coherency
-with v7_exit_coherency_flush() before entering WFI, like it is already
-done in the CPU hotplug code. Flush all cache levels on Exynos3250 like
-before, while on Exynos4210 flushing L1 is enough, as its L2 is the
-outer PL310 cache. Restore the coherency and data cache if the power down
-is aborted.
+Save the option registers for all possible CPUs before suspend and restore
+them on resume so coupled cpuidle remains operational after system
+suspend/resume cycle.
 
 Fixes: 712eddf70225 ("cpuidle: exynos: add coupled cpuidle support for exynos4210")
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- arch/arm/mach-exynos/pm.c | 26 +++++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ arch/arm/mach-exynos/suspend.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/arch/arm/mach-exynos/pm.c b/arch/arm/mach-exynos/pm.c
-index 0019d21bff90..6806af6fcb0b 100644
---- a/arch/arm/mach-exynos/pm.c
-+++ b/arch/arm/mach-exynos/pm.c
-@@ -21,6 +21,7 @@
- #include <asm/smp_scu.h>
- #include <asm/suspend.h>
- #include <asm/cacheflush.h>
-+#include <asm/cp15.h>
- 
- #include "common.h"
- 
-@@ -278,10 +279,33 @@ static int exynos_cpu0_enter_aftr(void)
- 
- static int exynos_wfi_finisher(unsigned long flags)
- {
-+	unsigned int v;
-+
-+	/*
-+	 * Disable D-cache and exit coherency before powering down, otherwise
-+	 * dirty cache lines migrated from the other cpu might get lost.
-+	 */
- 	if (soc_is_exynos3250())
--		flush_cache_all();
-+		v7_exit_coherency_flush(all);
-+	else
-+		v7_exit_coherency_flush(louis);
-+
- 	cpu_do_idle();
- 
-+	/* Power down has been aborted, restore coherency and D-cache */
-+	asm volatile(
-+	"	mrc	p15, 0, %0, c1, c0, 1\n"
-+	"	orr	%0, %0, %2\n"
-+	"	mcr	p15, 0, %0, c1, c0, 1\n"
-+	"	isb\n"
-+	"	mrc	p15, 0, %0, c1, c0, 0\n"
-+	"	orr	%0, %0, %1\n"
-+	"	mcr	p15, 0, %0, c1, c0, 0\n"
-+	"	isb\n"
-+	  : "=&r" (v)
-+	  : "Ir" (CR_C), "Ir" (0x40)
-+	  : "cc");
-+
- 	return -1;
+diff --git a/arch/arm/mach-exynos/suspend.c b/arch/arm/mach-exynos/suspend.c
+index 22d723553f62..6a436c64020a 100644
+--- a/arch/arm/mach-exynos/suspend.c
++++ b/arch/arm/mach-exynos/suspend.c
+@@ -375,9 +375,36 @@ static void exynos5420_pm_prepare(void)
+ 	pmu_raw_writel(tmp, EXYNOS5420_PSGEN_OPTION);
  }
+ 
++/*
++ * The ARM_CORE_OPTION registers of the secondary CPUs are not retained
++ * across the system sleep on Exynos4210. The coupled AFTR mode relies on
++ * the USE_STANDBYWFI and USE_STANDBYWFE bits set there, so save and restore
++ * them.
++ */
++static u32 exynos_core_option[CONFIG_NR_CPUS];
++
++static void exynos_pm_save_core_option(void)
++{
++	unsigned int i;
++
++	for (i = 0; i < num_possible_cpus(); i++)
++		exynos_core_option[i] =
++			pmu_raw_readl(EXYNOS_ARM_CORE_OPTION(i));
++}
++
++static void exynos_pm_restore_core_option(void)
++{
++	unsigned int i;
++
++	for (i = 0; i < num_possible_cpus(); i++)
++		pmu_raw_writel(exynos_core_option[i],
++			       EXYNOS_ARM_CORE_OPTION(i));
++}
+ 
+ static int exynos_pm_suspend(void *data)
+ {
++	exynos_pm_save_core_option();
++
+ 	exynos_pm_central_suspend();
+ 
+ 	/* Setting SEQ_OPTION register */
+@@ -412,6 +439,8 @@ static void exynos_pm_resume(void *data)
+ {
+ 	u32 cpuid = read_cpuid_part();
+ 
++	exynos_pm_restore_core_option();
++
+ 	if (exynos_pm_central_resume())
+ 		goto early_wakeup;
  
 -- 
 2.43.0
