@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311548;
-	b=BPfz9iwgGhXSTTu7dVM45vlJP90dZGw6X1LgP/edyIUiLUcyXGwbS9u5f00Egk9O+IDF
-	 no06BUeqdntbqZXw0GiGZHDtdlL9o5LqljkZlR1ljrr+3RfvrBLS6ND2f+7akQWEoB4i6
-	 K4CDT5185ASQHxH2hLiJFVzKI+56FsdZblegCMtdg2YRdO1s0pH9JC7MGYNI4x2YkA5cH
-	 jCql9+UI7VbPqmeKEeLyUGXLKYfAGl8rtMoBhag5EUTa/NddcfySQu8Yjz2YGbOxNhm7T
-	 /6c6dbV8urajcATvsjMUjGfNS6FVzLeH+yzJ89lu+XdLWKNCkdUinPPeSQTs8qOhYWg==
+	t=1796311552;
+	b=z/3oa7ineOy7kNPIJ3AstJiKlC4Hy9PyCj46j6Cdi0XOf/4x/TJoSZObb93ELWGO/rqm
+	 BCKaiQe82+olj3zSU8hb9dtmQ6f33cUCLhys4gYhD8zsMYTYn4PdnKfPFQt1KMYxGtAZE
+	 rBO9M8mWz0d/BAD4WnNUcJnixEgtSNDsB4JwMFhHdZ+x9NjOL0CwmpHNkYW8EJcqNad81
+	 f1/tN6jipnWYe7xaml7gUQMzHiyfDzsiA9/SgNbvYvz0MAVt8A7XQLtI3j9AMeBxD1XLN
+	 rKN6XJoqlf7dPsHZQBd50XOwpt58tWjkhrMUUXT+8MG4eCBtDt/FznFW2YaCmrh0vmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=vqTyRtIlysX0G1B47PKk5CU2zOzpbZiNCjvi31351F4=;
-	b=N8gJAsXAeHlM2W1mvESwnQhkoO+F5qwHiGKO0KTBujaQZGBj4cOxnAiR0UfUjaz1QxzZ
-	 sVxJO8hxXE2v4DCIMNx/5KA8cb5E1ZGkdbA00ALuHcm/GiX+jALidCFAvH7GUbpWOLOie
-	 JMuQKivb/YWQCDIlmg36zevA6cJzlISHHyy3DeXH2kS3TiHhULMpXSMeBTtlJ5aa+wx/V
-	 iDzZMaxYA7om+hAP1iDXDuIWidLgEv6xH1rKE10evWdDMnSvpJi36hgdkZzCpb+1AFF/w
-	 hEy+sdaxa6RoGL2YpsiF9OWHgiPkyejPwmOHJlc9IqsQL7YBTQVV3z4+cmg9fEg1PxQ==
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Type:Content-Transfer-Encoding;
+	bh=zB1zvGlIkdV4TBDBxHWVkN/a46xn10GyNDCpp3aGgS8=;
+	b=FtcIEk2IQHbDtOz86CqM6nNUbdkR1cD+lh2xTznJPFR1C0QpJ7kForwElpoutBiNQ2iJ
+	 ULeytobtgDk19F5XxO66Vb0yws79oJIzdFbs3QNIztGfUZsdEYcUDCwSmstUBwYacGcJp
+	 gxoR7ZpIHSixCM4v6Nxz5lzGodskx0acukNO6iMl425bZyeQAqkVd8frzRaH9AbpYsvV/
+	 MUE7zi0wE0jSuUebIC2MdL0RAbY/5jhttVa1GIBHuVFCQwLTELSM399CtTLtsVU9pcJcZ
+	 Omi7VW4WuIM5SDBr5kmLYkYZkHRMqmnmJNmfQTAXk/3+0m0r3M9k08KYfYVJlR3EArw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBuQNEzz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arJwgNHA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EE8606A322;
-	Thu,  3 Dec 2026 15:25:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E39606A681;
+	Thu,  3 Dec 2026 15:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBuQNEzz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3F41F00893;
-	Thu,  3 Dec 2026 15:25:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arJwgNHA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849571F00893;
+	Thu,  3 Dec 2026 15:25:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311547;
-	bh=vqTyRtIlysX0G1B47PKk5CU2zOzpbZiNCjvi31351F4=;
-	h=From:To:Cc:Subject:Date;
-	b=oBuQNEzzfzdhrgGuVmBA/mqDPM5std+z1Ai6fpga8TLvNfr9eSO6JfUsHTPVboq+L
-	 NgOJrcOGrk1WD/UJJHmBRffgnMSANd9sAN3ykXYl4sYaWbYiifEF1R6ya6YytVbixQ
-	 FUTPBURbmVyPPB4NZ5mFXLRp7G9HvA/gUE7c4WnDri9f/tTk1Qz4157LAeJa7GpYF0
-	 rdrifakw3EUX+0j/BMGJlnipU4tP7eZOv8kiis2KbkMS0DmN/49CGDrwCGgQNn/Kcy
-	 FHWeUC2rAyHoDxvAsP5081yGcDJUAiYX7tMaqIG4t1pA9LkrH9j5dVdyDgFOsuyVsa
-	 j66xjZZ2xBUYg==
+	s=k20260515; t=1796311551;
+	bh=zB1zvGlIkdV4TBDBxHWVkN/a46xn10GyNDCpp3aGgS8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=arJwgNHAy961dI8W5DBQEV91TuylVFEFa3iNcaD/yjtf8xpEnfq31TitEI2rpD8Jy
+	 xrsoHo+pJn0Tm21diay4G4RYVRyW1x9URH/BSg4Fi9iEXEurwg9rfP+jPSIJL91EJm
+	 jHTkxk8TBSWemMFZAEV5eL8xy85U4nZA1cSyiocIRF0bkaVhFQfZQHmjNDPAotxRxq
+	 tXfSPJ2GQkXNqTqFDTbPBUGZFKQPflTNcZL9O7t8v9LX8NosZEaoMj0zbXl0G+7HXa
+	 AeNJYmrHMfWcOZheDDAgHRB5tfgmluuDNbfzaRd02vBLitPdDsGP4v1BaZ1JmdgkxR
+	 cSMh3CmDs4wyw==
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: soc@lists.linux.dev
 Cc: Krzysztof Kozlowski <krzk@kernel.org>,
@@ -48,10 +48,12 @@ Cc: Krzysztof Kozlowski <krzk@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 1/3] samsung: drivers for v7.5
-Date: Thu,  3 Dec 2026 16:25:35 +0100
-Message-ID: <20261203152537.145637-4-krzk@kernel.org>
+Subject: [GIT PULL 2/3] arm64: dts: samsung: for v7.5
+Date: Thu,  3 Dec 2026 16:25:36 +0100
+Message-ID: <20261203152537.145637-5-krzk@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203152537.145637-4-krzk@kernel.org>
+References: <20261203152537.145637-4-krzk@kernel.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -61,8 +63,9 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1315; i=krzk@kernel.org; h=from:subject; bh=SQOymlbz54bLsMkajsSZrTeoj5y1KEa6+b84Kv8KeZY=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrEYnxkSoSNQ6XGffPsTT0E+aW4ury9EVnjP3+E 9Vp5+apgNmJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxGJ8QAKCRDBN2bmhouD 1441EACDBqqYoM/+m4vqUXlgrLUe8iXm4cQSsc9c1R7GODreXtQHXjCbdJoE4FcMIBM6E6sotX2 wbfH+Iqti+wj0HKSvNxBLUTGSaACiQrtzLi9DEUGAazDLRVOPILZnrUPnq9e0sFBSEj/DQp+6HO bIxQxHhktuKqSoearc/3oQDZe0nPMU0agamQNY4iGnUeqaGD9KZNTD0ips7lZ8AqbitIrj3QVUo 1iJ+HMKrfRAKBf42GP9/SuDe/PdlEAE4jsWSdY4uTNUSHb1kjxRkcrjIiieMwvzwNUbM0wQwY6/ 4+L/tbY7H1MsWL+vjeIKAsOxIJ5QFxQIPEQY+paDB7IQinboQaY+F4nFFPXZWaGT7Mptvtw1K7k hbDwMigfs8Ge2BtgK5Ul/DntYp6GymmhdTu74z5S4F0P42ZHESlC0xIENnZz2kaIfr1cGqLw5LT x3IvUUd/ILvHUVHSfwTqpQWV8qA0FIfJfDzmoQGQPPtpOSQmrCUh2sI+5r3N+fEbP1Fkq5ZVe3H uuXRxopZMAWQ2cbHcjmywyEaS5FUXTe5ORmgMUvT4eADazK4860neGHH4L+UO84slGuX+Y65A/b TieVIFxaPRTN99fz04UbkjlpN/vudgHLxEBZjL9J0RHNR0+3Pkr5YQadIz9UukmzGKdj7Fw5i3w cf4GmJaiBB+s4LQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3130; i=krzk@kernel.org; h=from:subject; bh=Fzby9rEeTbjwC28jYcc2fXOC5FkHmNYyVxdai7RccwM=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrEYnye3zOAotpI0kA2ppsekC4AdWX7qgn/dWkO NH/fwnDH0SJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxGJ8gAKCRDBN2bmhouD 14uWD/9ywfmxnl0S/S9U6KI45U5Vs5bDqHNpoEi1P4Xbt+7tPxc4vHJx2v28hXry/JSPebYO3hG T86oYDXqAzQgKF8g2fz3VL6r6FtdSfoWd3XGsLlb/kgMSlcV/StInQDDiQ1UVTZQUO7qz+rtMEC xQfZlHyAuJBSCM1xe5n1CHxeoPjdPrDgdpKOC5Az4fkAdEyW1PKO8A/IIxBa4ntvEtmmld1gNfh 8jzgdskkoji8juyODJi+C0ncrdseR3qwy+M52il1he58j0cdzHx9XlmI9GYYBBxAmnK7selXC3P jSilA2ijI3QdTaAop+qNdMr6TL2IMFf0yqBNHyKlRqS45PSMQNBE48KXin9gO8nzHAvdl1f+DsR xRYPhvNUb1q7KwF5JJAhVkzmOfla99/xlZOkbNkYNk4pGc7ihNy7pq2hUOqIUG4bWWL5p2WZ1Xn p0fDMF9nsu/hp9lzpOKba9Imx0jFTSTkUzCxEi15k9mgzUhZA9/PMODlZNkMtZx2goRnfbgjU2B BYpnM8pw7ZkHW3lgPE4Q9FKo6v1BxlSE5BecV6V73EK1lvP/QyDxKOF1tPwr+GeSUO81A+gTmpY oCBEfOiUyWZqaSwXFicKd6wPrWQg+hCvGUO+ZVDh5zeTKZHaTQNN6Tca2OQZbDzZvAiieZ3Xos+ qccCGEapvMfDXdw==
 X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
@@ -71,30 +74,70 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-drivers-7.5
+  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-dt64-7.5
 
-for you to fetch changes up to 45c8e9469b692b45920d2a238003a5f8362b05ac:
+for you to fetch changes up to 9fc107eb98607171cc06f6a0cc429c73ed285e33:
 
-  firmware: samsung: acpm: Don't use pdev after putting it in acpm_get_by_node() (2026-11-26 08:20:41 +0100)
-
-----------------------------------------------------------------
-Samsung SoC drivers for v7.5
-
-1. Document compatibles for syscon/sysreg on Exynos8855.
-2. Correct error path in firmare ACPM driver interface exposed to other
-   drivers.
+  arm64: dts: exynos: gs101-pixel-common: add BC1.2 completion time (2026-11-29 11:29:47 +0100)
 
 ----------------------------------------------------------------
-Alim Akhtar (1):
-      dt-bindings: soc: samsung: Exynos8855 SYSREG compatibles
+Samsung DTS ARM64 changes for v7.5
 
-Krzysztof Kozlowski (1):
-      .get_maintainer.ignore: Add Krzysztof Kozlowski
+1. New boards: Samsung Galaxy Tab A 10.1 (Exynos7885), Samsung Galaxy
+   A20e SM-A202F (Exynos7885), Samsung Galaxy Note8 SM-N950N
+   (Exynos8895).
 
-Suyuan Wang (1):
-      firmware: samsung: acpm: Don't use pdev after putting it in acpm_get_by_node()
+2. Google GS101: Add thermal management.
 
- .get_maintainer.ignore                                            | 1 +
- .../devicetree/bindings/soc/samsung/samsung,exynos-sysreg.yaml    | 8 ++++++++
- drivers/firmware/samsung/exynos-acpm.c                            | 2 +-
- 3 files changed, 10 insertions(+), 1 deletion(-)
+3. Exynos850: Add ADC.
+
+4. A few improvements here and there.
+
+----------------------------------------------------------------
+Alexey Klimov (2):
+      arm64: dts: exynos850: add ADC node
+      arm64: dts: exynos850-e850-96: add soc thermistor node
+
+Amit Sunil Dhamne (1):
+      arm64: dts: exynos: gs101-pixel-common: add USB-C PD timer and revision properties
+
+André Draszik (2):
+      arm64: dts: exynos: gs101-oriole:: Revert "arm64: dts: exynos: gs101-oriole: add pd-disable and typec-power-opmode"
+      arm64: dts: exynos: gs101-pixel-common: add BC1.2 completion time
+
+Geert Uytterhoeven (1):
+      arm64: dts: exynos: gs101: Drop CPU masks from GICv3 PPI interrupts
+
+Henri Ommer (2):
+      dt-bindings: arm: samsung: samsung-boards: Add Samsung a20e
+      arm64: exynos: Add support for Samsung Galaxy A20e
+
+Sam Protsenko (1):
+      arm64: dts: exynos: Drop deprecated regmap from reboot node
+
+Trần Trung Nhân (2):
+      dt-bindings: arm: samsung: Document greatlte board binding
+      arm64: dts: exynos: Add initial support for Samsung Galaxy Note8
+
+Tudor Ambarus (1):
+      arm64: dts: exynos: gs101: Add thermal management unit
+
+Umer Uddin (2):
+      dt-bindings: arm: samsung: samsung-boards: Add bindings for SM-T515 board
+      arm64: exynos: Add initial support for Samsung Galaxy Tab A 10.1 (2019, 4G)
+
+ .../bindings/arm/samsung/samsung-boards.yaml       |   3 +
+ arch/arm64/boot/dts/exynos/Makefile                |   3 +
+ arch/arm64/boot/dts/exynos/exynos7885-a20e.dts     | 123 +++++++++++++++++++
+ .../arm64/boot/dts/exynos/exynos7885-gta3xllte.dts | 129 +++++++++++++++++++
+ arch/arm64/boot/dts/exynos/exynos850-e850-96.dts   |  22 ++++
+ arch/arm64/boot/dts/exynos/exynos850.dtsi          |  12 +-
+ arch/arm64/boot/dts/exynos/exynos8895-greatlte.dts | 124 +++++++++++++++++++
+ .../boot/dts/exynos/google/gs101-pixel-common.dtsi |  12 +-
+ arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi   | 136 +++++++++++++++++++++
+ arch/arm64/boot/dts/exynos/google/gs101.dtsi       |  28 ++++-
+ 10 files changed, 580 insertions(+), 12 deletions(-)
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos7885-a20e.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos7885-gta3xllte.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos8895-greatlte.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
