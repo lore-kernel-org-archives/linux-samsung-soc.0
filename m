@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311555;
-	b=n4fuQfjHT5KhS27xPGNA96DZawEZeXDGScSBhwatURBAQmhpz6fwXee5IBVSqoA4iquq
-	 J+mr8p07/SF0zQmhbvG6/kppcDctIC2ZiMKAEIrtT+aNieylF8Lr3xBKLjJaapW/pf1Y6
-	 wO7zfl7eXA+ZdSk7G6zbK+6x0OUoMevV62wbSrR8+FhDWMBiBpCGI5Qe4GbB9Wp30fIZV
-	 NyWkARC9H5nEZHroVc4WdJ9F/FCzCUEZTZEPD6nLzKY0P1jkHVNIBlzWLa/MB10zLOD9f
-	 efE6igHOqifJbXXuNky/bTtC/xz8227nb/uaedgU3OUfm/R78tgXTnpwczD2SXJQGRg==
+	t=1796323518;
+	b=FrX7fsmlm46ycv3gZtNWu+XNsnPrkxEctgxkCQ5O5EjjYQBpmd3bJmcvgM2HPmlgRiuk
+	 VFTO9CZxCmJ6n7e8EVV396x0+UIyJcH0MenjiE9Pf58zxtcOr4wXj2LmuxNTiGTwhW6gW
+	 bQoUcbzkA7qZ3tDsgss1NazRDW6QhK46FD3cDEexG4TTb8LQEHnySwlF3YCIp6nsYhNKW
+	 9IELlu5B9DilJOhI9v0jyhK2WZpxZDN/P5znw0aehwjuWIPzhpYc8b5FcUZWN9O1axYMD
+	 rE1JR8OvuzOaARDxZc5aLB1zh6SoJXOrpfsLwAY+zopV098LX0gGxkZi1fW9dj5GfbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311555;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=dS+jB3RjAkpqygfi9NSZv0lKYIv0X63V1Hf0FmlAmqs=;
-	b=Pr43Vb5Xok/u62k7Fvjhzj9nprhDTEIT9SCMhZrSx6wIEjURFG2rESuJMb5tfD9UCGOg
-	 Hk5Bz6lmogOTWKoE5RRj0IVUOap00FkatN9NDxTSq07WeKnSvyzvbiPAuh9D7/Dr3THPJ
-	 pw5eGUsqnPNaexwIEXRL5Iyc5NdXJun2EWnYvRI3gTmcQKaD8553nTtX6umoE+f4vXfes
-	 TPJBQtvzUWSg2gZhOOwVFZtnc8u7qRsbZBoOazs33gebtyjTWMYVg88c1efIpiXvqfZHV
-	 2szVNY0gfydLNR818nds+xH7CxjbIfBZQFceVTCN0xORn6GsfrzZZLUZKeEnbxrlWYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323518;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=PPO9gItCcjO2ynjuy/e2djnos9+GCHSKcmvA6MqRq1M=;
+	b=ZJ7r6lrtQt+wHheIQghoNV6iiliJHKB9CmjMRr/3AQj61+UmEYp4j908pAJ4M5GrtZvv
+	 X65gIupyytZhcWK+QSEHCR+NDfkFCwOdJNrr8uGwnUM3X2X3aVM8oaknbVSYgWtp7bJON
+	 m0z3pgEM57CA9y0StA7KeXKWHPqBbQ8Eaa8fcq6OwtNOcdaXNX+HY7LZoJ26XJrTNfkeb
+	 EDaGohTm9RUtiyOUyAeI03jmFwwyWBSmoy1jGYAeOm7T6CMnOEkqP6QGDUW4rCY89gwWr
+	 WsqHAq0/KeOJpl0vAxm9KWe4Y2cfhKzjj7BxJHnOu6Hw6HdVVdVwSaljmSRYkwGCQ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpktGYx5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WuOOFxTJ;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B04E606A69A;
-	Thu,  3 Dec 2026 15:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DBA8606A334
+	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 18:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DBA8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpktGYx5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AA381F00893;
-	Thu,  3 Dec 2026 15:25:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311555;
-	bh=dS+jB3RjAkpqygfi9NSZv0lKYIv0X63V1Hf0FmlAmqs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XpktGYx5SOvWdtUNqFt87IAHo4JEiNsNKK/oXm2XSIdo2sEwdN3QFK8tNEvV2ZWiO
-	 zvr9mGt5c1YJ7eojPzpJw/8uGNgeVpoxqZNomr/X1mmQoumkrFYUq+PGhgGuPwFycL
-	 ru5Yg9Z8vxliBgWimKNKVpDVnreA/vXH7I8toEE7eoZpHX/CKVXmkN8ngLBC6ALaCl
-	 VWpeh40vqtZvGj/mCOs4A6dmIn5zrhqmLawmD5NzXRSeME7miwoIotOKHb78ertrEr
-	 Y6MGrtSPAa+4aUVu4MiUDnMBALUsS74hLWvqdKNoCXiHdkYkRqDzggaghIzIfeEGI0
-	 3z4S+XvsTZpCQ==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: soc@lists.linux.dev
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 3/3] ARM: dts: samsung: for v7.5
-Date: Thu,  3 Dec 2026 16:25:37 +0100
-Message-ID: <20261203152537.145637-6-krzk@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203152537.145637-4-krzk@kernel.org>
-References: <20261203152537.145637-4-krzk@kernel.org>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WuOOFxTJ
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261203184514euoutp02d78f311e25b26ca57b21566c135995a3~t0rgaZmS11281112811euoutp02U
+	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 18:45:14 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261203184514euoutp02d78f311e25b26ca57b21566c135995a3~t0rgaZmS11281112811euoutp02U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796323514;
+	bh=PPO9gItCcjO2ynjuy/e2djnos9+GCHSKcmvA6MqRq1M=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=WuOOFxTJT42uYMmu0hKH4jMr3pfyKdW1+5dJ64P4UYdf4mJmksR5GEIXdF/0SFsrC
+	 oF4MiFCL5o04ak2aEF1RuD0Dshd7yLoC+62XA6iql3nSvN16eWzSZ2jkUCaErlVcbE
+	 x9CqLcl6gaf3rAZIEH/9i4VyUZ2SfnE4xfny2lVE=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203184514eucas1p113643e184154391c39542c4e74fc1961~t0rgGeyod0965609656eucas1p1p;
+	Thu,  3 Dec 2026 18:45:14 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203184513eusmtip171fedabf0f019ef77e3a31c651cc74c9~t0rfdZC6K1421214212eusmtip1i;
+	Thu,  3 Dec 2026 18:45:13 +0000 (GMT)
+Message-ID: <90028113-6fd6-4418-89e8-0bf31f52bfeb@samsung.com>
+Date: Thu, 3 Dec 2026 19:45:12 +0100
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -63,73 +64,72 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3293; i=krzk@kernel.org; h=from:subject; bh=ZC+36MFpzohuu82QhZYXgkQXsvOolXo9H7Awb5B669w=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrEYnz6OoF4pATvf9+i2tnf7WP4nMi4CGRY9xTH xTmN9IlTRiJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxGJ8wAKCRDBN2bmhouD 1yDEEACJACj8yailxYo9m59X2F5AI8AnXBbGjUQIQX3NbzXTX/d7U/VdW4m8ct/5jgjT8nyW+pd IZ1BVe6l0y4tuf+VTVvmYP/xcV/RpAnK7TE19C3VETr+8Zn8UHmKNd0qwH2sl3smT8NZUc13hud 2gWWcoa0EvNYVki3d7j8kK0c3dJ1E9XEo1kExJkL6KlWUwosYPc2ccIf+d9783zaWIVml/NSeXb rRxzDdwxokIyBphtyyoMg76CsK5uUPeyXOsb2BJo5scQmcXn6yAOq0tQD9SxSCyvFjCy/vS5FXH m7e9X+GdQUgIqQeMymopQwpE7h5ZOU/T1XAV0DlxlY3Nk3SIj8H/WVnrTrERj78di7jIC3W9KoF OVaNSldwsV4ZSec/0Yq/5+GjRNBnXIfgwV72CvUazcfdikW5rst/pkoogSW9CKhAPPNldb8ZOxN QvPTWKmM7oZx/Wt8uvP8ux4n3UFWBKV5mxldKd6v1A2OBDrXhtO0al+SZ3gPPOhcCdQtouqdKtt EBkZiJYmqlROgHm8UO9urOb6TjAoG9yxY77i6Q7pj/naJK5Kp7acGv9mGsC7n6KsTNONfo5PCrR RwrWfJ2pHMKxKipMWFz615H2oCrzct7GqclrgXRTanZ9qbzk4jmAgS+w9trDsf/ab/OaUbnl1fZ D4I5jBkmblhAVwA==
-X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 0/4] Fix long-standing issues in legacy exynos-cpuidle
+ driver
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org, Peter
+	Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>, "Rafael J. Wysocki"
+	<rafael@kernel.org>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, Ingo
+	Molnar <mingo@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <179631088120.143244.7683291099266424970.b4-review@b4>
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203184514eucas1p113643e184154391c39542c4e74fc1961
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202121618eucas1p2d1f36e8de70cfab72cea9ce1171d8939
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202121618eucas1p2d1f36e8de70cfab72cea9ce1171d8939
+References: <CGME20261202121618eucas1p2d1f36e8de70cfab72cea9ce1171d8939@eucas1p2.samsung.com>
+	<20261202121441.1707512-1-m.szyprowski@samsung.com>
+	<179631088120.143244.7683291099266424970.b4-review@b4>
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On 03.12.2026 16:14, Krzysztof Kozlowski wrote:
+>> I had some spare LLM tokens to burn, so I decided to investigate the
+>> long-standing issues in the legacy Exynos CPU-idle code. This patchset
+>> is a result of that. Most issues were related to the Exynos AFTR (ARM
+>> Off, Top Running) handling. They lead to random memory corruption,
+>> crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
+>> Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
+>> in CPU hotplug tests and after a system suspend/resume cycle.
+>>
+>> Patch #1 fixes the coupled AFTR mode (Exynos3250 and Exynos4210). There
+>> CPU1 was powered down while its data cache and SMP coherency were still
+>> enabled, so dirty cache lines migrated to it were lost.
+>>
+>> Patch #2 restores the ARM_CORE_OPTION registers of the secondary CPUs after
+>> system suspend on Exynos4210. Without this the coupled AFTR mode stops
+>> working after resume.
+>>
+>> Patch #3 fixes the non-coupled AFTR mode (Exynos4212, Exynos4412 and
+>> Exynos5250). Checking num_online_cpus() is not enough to know that the
+>> other cores are really powered down during CPU hotplug, so the patch checks
+>> their power state in the PMU before entering AFTR.
+>>
+>> Patch #4 fixes the 'RCU not watching' warnings. These have been triggered
+>> since cpu_pm_enter()/cpu_pm_exit() stopped handling RCU on their own. The
+>> patch marks the AFTR states with CPUIDLE_FLAG_RCU_IDLE and calls
+>> ct_cpuidle_enter()/ct_cpuidle_exit() only around cpu_suspend().
+>>
+>> The patches are ordered to ease backporting to the stable kernels.
+>> Patches #1-#3 fix issues that go back to v4.x and don't depend on the
+>> RCU idle rework, so they apply to all the maintained stable trees. Patch
+>> #4 fixes an issue introduced in v6.3, so it comes last and is needed
+>> only in v6.3+ trees.
+>>
+> Unless I missed something, patch #4 is independent of the rest, so
+> should not be squashed here as it will go via separate tree.
+It depends on the changes from the third patch (won't apply without them).
+I can rework it to be independent from it, but then there will be merge
+conflict with the third patch, as they both touches almost same 2 lines.
+IMHO it is much easier to apply all this together.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-dt-7.5
-
-for you to fetch changes up to 601999d004ea467bac8f29196df8af296b08564a:
-
-  ARM: dts: samsung: exynos4412-trats2: exclude memory used by secure firmware (2026-11-26 08:15:48 +0100)
-
-----------------------------------------------------------------
-Samsung DTS ARM changes for v7.5
-
-1. Bigger DTS style cleanup from Henrik Grimler.
-
-2. New Exynos4412-based board: Hardkernel ODROID-U2, older variant of
-   already upstreamed U3 board.
-
-3. Correct Trats2 memory range, so suspend and resume do not interfere
-   with secure firmware.
-
-----------------------------------------------------------------
-Henrik Grimler (17):
-      ARM: dts: samsung: exynos4: add or remove empty lines
-      ARM: dts: samsung: exynos4: order *-names properties
-      ARM: dts: samsung: exynos4: sort all properties
-      ARM: dts: samsung: exynos4-cpu-thermal: fix indentation and sort
-      ARM: dts: samsung: exynos4210: sort nodes by address
-      ARM: dts: samsung: exynos4210: add or remove empty lines
-      ARM: dts: samsung: exynos4210: sort all properties
-      ARM: dts: samsung: exynos4210: use operating-points-v2
-      ARM: dts: samsung: exynos4210: align all multiline properties
-      ARM: dts: samsung: exynos4210-pinctrl: align all continued lines
-      ARM: dts: samsung: exynos4210-i9100: sort properties
-      ARM: dts: samsung: exynos4210-trats: sort properties
-      ARM: dts: samsung: exynos4210-origen: sort properties
-      ARM: dts: samsung: exynos4210-universal_c210: sort properties
-      ARM: dts: samsung: exynos4210-smdkv310: sort properties
-      ARM: dts: samsung: exynos4210-smdkv310: sort child nodes
-      ARM: dts: samsung: exynos4210-universal_c210: fix alignments
-
-Josef Schlehofer (2):
-      dt-bindings: arm: samsung: Add Hardkernel ODROID-U2
-      ARM: dts: samsung: Add Hardkernel ODROID-U2
-
-Marek Szyprowski (1):
-      ARM: dts: samsung: exynos4412-trats2: exclude memory used by secure firmware
-
- .../bindings/arm/samsung/samsung-boards.yaml       |   1 +
- arch/arm/boot/dts/samsung/Makefile                 |   1 +
- arch/arm/boot/dts/samsung/exynos4-cpu-thermal.dtsi |  72 ++++----
- arch/arm/boot/dts/samsung/exynos4.dtsi             | 187 ++++++++++++++-------
- arch/arm/boot/dts/samsung/exynos4210-i9100.dts     | 125 +++++++-------
- arch/arm/boot/dts/samsung/exynos4210-origen.dts    |  30 ++--
- arch/arm/boot/dts/samsung/exynos4210-pinctrl.dtsi  |  42 ++---
- arch/arm/boot/dts/samsung/exynos4210-smdkv310.dts  |  61 ++++---
- arch/arm/boot/dts/samsung/exynos4210-trats.dts     |  60 ++++---
- .../boot/dts/samsung/exynos4210-universal_c210.dts | 118 +++++++------
- arch/arm/boot/dts/samsung/exynos4210.dtsi          | 179 +++++++++++++-------
- .../boot/dts/samsung/exynos4412-odroid-common.dtsi |   6 +-
- arch/arm/boot/dts/samsung/exynos4412-odroidu2.dts  |  41 +++++
- arch/arm/boot/dts/samsung/exynos4412-trats2.dts    |   2 +-
- 14 files changed, 570 insertions(+), 355 deletions(-)
- create mode 100644 arch/arm/boot/dts/samsung/exynos4412-odroidu2.dts
