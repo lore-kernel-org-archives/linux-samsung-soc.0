@@ -1,81 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310785;
-	b=SaEioV0G7r3uDeO4T/m9xKvZxTxTktaDtC+QIE2F1odV0Dul+6/FexDDkfFbJKH08u6l
-	 CtUt+CG1SpMRNU6J46vYSO3ATF6l5F+joiccCvxBM0QeSh8silJLDgZ2r0GZz0+0GLv4k
-	 qSmWzht2h8fHUw3GDECx8e2LlLIADMduDTStSS2JjQ6lRSv1cJZKfcppdeTw5Z9dNPqGc
-	 GtCQekg0og7hnWULjDLGD4WpWtmfdZ5kTZ8jZPFUWUsFu1NSyTRxhAHuFgjRRqT50Z+ib
-	 payDb4luNmTSMPOfv9FkqELEjpNmIZxQm8IayyxxFOUgy4UqHTKvwmFFgc2risbeR4A==
+	t=1796310887;
+	b=mURpjeTg+cOFOBpfExeGXREO+c1qyGBhsn69Kg7GdwuT+vDsM9Sq6hBY5x8RhZmmfPE3
+	 uAQbLnknVtljAvcOK9mOoXV7jYB0ciHUucf4RiXEtCZ5uHygzTUB0euhqaSddlERcws45
+	 W/efS9m2njzSK8NCDd2bdinHwdVILmw2UKX7wZ3mQPzd5ZjZ7QWAOblnGvAADFPWmrGNA
+	 Kn2HUwiT4Shhk+PArwNoGTpqkaWVr7bmI0hSLtcC9nXyEtQ4BVLVRp6sxukNKLeVhlMlU
+	 kh8KY+KUTap5nqkwiE0TyyQLYy8j8BiYrEjzHc9zJ4FB/4PrsJIihCH5yZbB5aiSI5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310785;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:
-	 X-Hop-Count:X-CMS-RootMailID:References;
-	bh=7khDgVk4tNRziNMY5QAGkKQIuiGOralDj9PnWbNKwrk=;
-	b=Lr4wUjS2agW6uv6eiLmPLNp4WAArLM/RyGiLu/hoROBgEBRxisseJzzc3J4eymSQt21o
-	 XMpCVutsHrsdDnnMaxjv9TqAOxUwm6bmJMpN/MnFMyP3cxTuvQ64/efAB1LHwdZ5K9YwN
-	 gPIcWwUwjMAz/CtNKW8plM2ODSQ4UyvjqlvtDmRWX/UE0mMeplMo2Ok8o2W/l/bSOP7hz
-	 F5OzySEaur8Bt3YTCXUqgaE23OC2rtruZ1L7FyQYR/dIN96oKxW/diWeQPusNIh6Kr1vV
-	 59SQBbroDMk1fLFfOGf0n4BCQAyoOepVx0TXyeYLMo3rXxQ5n4M+My42BtlMAngfsIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310887;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=Z/kgr5hPgBdPxK4dKHdInv/D6xyisddrmfWjFNDpMTo=;
+	b=AO7ujB+78i/07YOuPuHnf+lRS/3MNB/pJYRmW+b3YA6cvn9TT2G8wn+YQM8sUy5OHeQZ
+	 djnCGa9qbK6Yo6ztBo8y4HUgCrfcSM7uSS94bxLm3xpS3kv8RudkgwOYA6EzpF1x9bQpB
+	 W7sA+VYB2cDhtDhvscFo3xBDNkzij+UjwsHVtCJLiIJAFwV/3cKZFsmsT5KIvtlyZ5a2L
+	 PKqvoIscPtuhtmn60xj1bz1lmwLXtFRxmZtJYvTISZy1amu3s50RMGiDttApsZGGRXCas
+	 ttIeE9MMhquEDkJrtDmR0d5Vr4JvrNDp/252m4VEfWuyB4QHni0+KJuIsl7Qs0nh7SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kezRDVR7;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0QI7eNI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F20606A32F
-	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 15:13:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F20606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967BE606A32D;
+	Thu,  3 Dec 2026 15:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kezRDVR7
-Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261203151303epoutp0403d1d51458f3f35cd91976bac08e49d9~txyPgLhyG3194531945epoutp04-
-	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 15:13:03 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261203151303epoutp0403d1d51458f3f35cd91976bac08e49d9~txyPgLhyG3194531945epoutp04-
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796310783;
-	bh=7khDgVk4tNRziNMY5QAGkKQIuiGOralDj9PnWbNKwrk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kezRDVR7oooDaaGJx9BGUPrqSVCu4y6/sV+Kf+/wAIdz7h/eqPqq1snoNEHqjprf/
-	 BFRM7egTZnqpoN8eUjBoPt/BLx/GNrzUpvwj0R3++8O1K4hGLtPq7owTlofXAYQuCJ
-	 i9hbOHVnugVs/R9Kb2re51pQznprtEWYYyG3gwXs=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261203151302epcas5p111b1101ad1854ffd8f6e17bc40e43568~txyOns3xq2111321113epcas5p11;
-	Thu,  3 Dec 2026 15:13:02 +0000 (GMT)
-Received: from epcpadp2new (unknown [182.195.40.142]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jgJ6629p1z3hhT7; Thu,  3 Dec
-	2026 15:13:02 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae~txhEH1aRi0583205832epcas5p3u;
-	Thu,  3 Dec 2026 14:53:22 +0000 (GMT)
-Received: from bose.samsungds.net (unknown [107.108.83.9]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145319epsmtip1b3bb6116806d21626a0e848e2e14db7c~txhBPy-OG3161331613epsmtip1R;
-	Thu,  3 Dec 2026 14:53:19 +0000 (GMT)
-From: Raghav Sharma <raghav.s@samsung.com>
-To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
-	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	conor+dt@kernel.org, raghav.s@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
-	pokala.reddy@samsung.com, Krzysztof Kozlowski
-	<krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v4 04/14] dt-bindings: clock: exynos8855: add usb clock
- definitions
-Date: Thu,  3 Dec 2026 20:40:36 +0530
-Message-Id: <1653986196.21796310782299.JavaMail.epsvc@epcpadp2new>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203151046.1562399-1-raghav.s@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0QI7eNI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45921F000C1;
+	Thu,  3 Dec 2026 15:14:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310887;
+	bh=Z/kgr5hPgBdPxK4dKHdInv/D6xyisddrmfWjFNDpMTo=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=E0QI7eNI0c1WsiS4GXsmnBthMiK0JZf04SKDXwSGkC/9hhTnZex5grtyaFvy6SUcR
+	 ennIRKbEqIFMj+dj7IL7Bb0EvTTpZ3JEUDkfwnxSlKXTZ4vh3CfQJa7Mv10U89UBmP
+	 ezlnzGCJxTwNsklGrq7errT+TtAw5AUqjr54iLqDQygD0K9x8cVBPWcKtJyI5WtVDM
+	 /Q7sU6RdSOC99Xl3gaW7J0l3fV3Hi4EAP/V8mWusytS9QuR9G0UR0GFZUUxX6mGlGZ
+	 xcC45WV38xgZW8JM380Zp8viapcSKFkq9jPuvsF9E6vJE3khEwElkQPL7S6u8/wTzq
+	 VHcrbbw7o7gsA==
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -85,100 +49,68 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae
-X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-X-Hop-Count: 3
-X-CMS-RootMailID: 20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae
-References: <20261203151046.1562399-1-raghav.s@samsung.com>
-	<CGME20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae@epcas5p3.samsung.com>
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 0/4] Fix long-standing issues in legacy exynos-cpuidle
+ driver
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ Ingo Molnar <mingo@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ Peter Zijlstra <peterz@infradead.org>
+In-Reply-To: <20261202121441.1707512-1-m.szyprowski@samsung.com>
+References: <CGME20261202121618eucas1p2d1f36e8de70cfab72cea9ce1171d8939@eucas1p2.samsung.com>
+ <20261202121441.1707512-1-m.szyprowski@samsung.com>
+Date: Thu, 03 Dec 2026 16:14:41 +0100
+Message-Id: <179631088120.143244.7683291099266424970.b4-review@b4>
+X-Mailer: b4 0.17-dev
 
-Add device tree clock binding definitions for CMU_USB
+> Hi All,
+> 
+> I had some spare LLM tokens to burn, so I decided to investigate the
+> long-standing issues in the legacy Exynos CPU-idle code. This patchset
+> is a result of that. Most issues were related to the Exynos AFTR (ARM
+> Off, Top Running) handling. They lead to random memory corruption,
+> crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
+> Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
+> in CPU hotplug tests and after a system suspend/resume cycle.
+> 
+> Patch #1 fixes the coupled AFTR mode (Exynos3250 and Exynos4210). There
+> CPU1 was powered down while its data cache and SMP coherency were still
+> enabled, so dirty cache lines migrated to it were lost.
+> 
+> Patch #2 restores the ARM_CORE_OPTION registers of the secondary CPUs after
+> system suspend on Exynos4210. Without this the coupled AFTR mode stops
+> working after resume.
+> 
+> Patch #3 fixes the non-coupled AFTR mode (Exynos4212, Exynos4412 and
+> Exynos5250). Checking num_online_cpus() is not enough to know that the
+> other cores are really powered down during CPU hotplug, so the patch checks
+> their power state in the PMU before entering AFTR.
+> 
+> Patch #4 fixes the 'RCU not watching' warnings. These have been triggered
+> since cpu_pm_enter()/cpu_pm_exit() stopped handling RCU on their own. The
+> patch marks the AFTR states with CPUIDLE_FLAG_RCU_IDLE and calls
+> ct_cpuidle_enter()/ct_cpuidle_exit() only around cpu_suspend().
+> 
+> The patches are ordered to ease backporting to the stable kernels.
+> Patches #1-#3 fix issues that go back to v4.x and don't depend on the
+> RCU idle rework, so they apply to all the maintained stable trees. Patch
+> #4 fixes an issue introduced in v6.3, so it comes last and is needed
+> only in v6.3+ trees.
+> 
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
-Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
----
- .../clock/samsung,exynos8855-clock.yaml       | 21 ++++++++++++++++++
- .../dt-bindings/clock/samsung,exynos8855.h    | 22 +++++++++++++++++++
- 2 files changed, 43 insertions(+)
+Unless I missed something, patch #4 is independent of the rest, so
+should not be squashed here as it will go via separate tree.
 
-diff --git a/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-index 21928235d131..c68a64eb35c5 100644
---- a/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-+++ b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-@@ -32,6 +32,7 @@ properties:
-       - samsung,exynos8855-cmu-peric
-       - samsung,exynos8855-cmu-peris
-       - samsung,exynos8855-cmu-top
-+      - samsung,exynos8855-cmu-usb
- 
-   clocks:
-     minItems: 1
-@@ -143,6 +144,26 @@ allOf:
-       required:
-         - samsung,sysreg
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: samsung,exynos8855-cmu-usb
-+
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: External reference clock (76.8 MHz)
-+            - description: CMU_USB NOC clock (from CMU_TOP)
-+            - description: CMU_USB USB20DRD clock (from CMU_TOP)
-+
-+        clock-names:
-+          items:
-+            - const: oscclk
-+            - const: bus
-+            - const: usb20drd
-+
- required:
-   - compatible
-   - "#clock-cells"
-diff --git a/include/dt-bindings/clock/samsung,exynos8855.h b/include/dt-bindings/clock/samsung,exynos8855.h
-index 164d93de4654..b14e6d36bffb 100644
---- a/include/dt-bindings/clock/samsung,exynos8855.h
-+++ b/include/dt-bindings/clock/samsung,exynos8855.h
-@@ -371,4 +371,26 @@
- #define CLK_GOUT_HSI_UFS_EMBD_IPCLKPORT_I_FMP_CLK 15
- #define CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI       16
- 
-+/* CMU_USB */
-+#define CLK_MOUT_USB_NOC_USER              1
-+#define CLK_MOUT_USB_USB20DRD              2
-+#define CLK_MOUT_USB_USB20DRD_USER         3
-+#define CLK_DOUT_USB_NOC_DIV3              4
-+#define CLK_GOUT_USB_CMU_USB_PCLK          5
-+#define CLK_GOUT_USB_SYSREG_USB_PCLK       6
-+#define CLK_GOUT_USB_D_TZPC_USB_IPCLKPORT_PCLK   7
-+#define CLK_GOUT_USB_PPMU_D_USB_IPCLKPORT_ACLK   8
-+#define CLK_GOUT_USB_PPMU_D_USB_IPCLKPORT_PCLK   9
-+#define CLK_GOUT_USB_S2MPU_S0_PMMU0_USB_IPCLKPORT_CLK 10
-+#define CLK_GOUT_USB_S2MPU_S0_USB_IPCLKPORT_CLK  11
-+#define CLK_GOUT_USB_S2PC_USB_IPCLKPORT_PCLK     12
-+#define CLK_GOUT_USB_SPC_USB_IPCLKPORT_PCLK      13
-+#define CLK_GOUT_USB_URAM_IPCLKPORT_ACLK         14
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_EUSB_CTRL_PCLK 15
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USBLINK_ACLK 16
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USBSUBCTL_APB_PCLK 17
-+#define CLK_GOUT_USB_AS_APB_EUSBPHY_USB_IPCLKPORT_PCLKM 18
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_EUSB_APB_CLK 19
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USB20DRD_REF_CLK_40 20
-+
- #endif /* _DT_BINDINGS_CLOCK_EXYNOS8855_H */
+Best regards,
+Krzysztof
+
 -- 
-2.34.1
-
-
+Krzysztof Kozlowski <krzk@kernel.org>
