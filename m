@@ -1,84 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326743;
-	b=MOYkHGH9RNxpsNKysWc1lZDuou+TIg8OgRgaXXVZybTKFBd1C4K+mEohG71okMMNkbKR
-	 nzBfBYi8S+OSUVOTHljRYk9B5xxqSO5Wz5/j4WARte48sG1CaoxMj4wfE4TvjJ52nWoPu
-	 Z1IV+FT8FbuBWd5q5l3TrBLgj0aH8nK9jIYu+wgkvhBnLI3bdMKr6n1xPfStXAfjz3Jhv
-	 sR0J7+5eWOYAjjKWAchoFveJPqgWDevhiPiQENmHjPvbfXTbwm3aqwE0pv19T2WUT/u1S
-	 GLwiJdXuGfBFnBCG7IrK94XsEmOJsUvebC8Nd3++9uJdi0l6deBIkIrj/WBO3+Bk2yw==
+	t=1796338233;
+	b=ITXOvmDR1zZd4dgfvsMz+pfNZBxouYJmXBD07JOLJwwMOB27zYCB0HOG75bmc6yFpke4
+	 llr98iGu/5Bhk8od1bInOL+G03fB9KiwB9oKQiFpqSor55r/1zEc0zAyopzrSa1P5Ktvz
+	 QX4lG6jiDlOzSIAF91EzjihBLzqxysWg5WOE0JFg9/5JyC0P7tPzXXvj0Df6ZygpjzFJ+
+	 oliUdtorXwWR5pYu9wIQHknm0dJZooiYJJ0MWuMIvhJ9dobLWFDskd4s+XQPLHFBq9fuI
+	 pFbP0PSuDOe/l6FJz/Wh/AG330Nv8OIOb5v3cx/4WA+tu32OxuYfSXJ9WLFFz5+foGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326743;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
-	b=guU+ZTPflWM6Uhe6vvZZowWvdVe3BUHZ/5DUrR7tH6UkrBp0WA6s3DQDicLzLkDCFHgv
-	 zV2+8yJ/1udioNZl5HjYPRKEOpgCU1jUZUVu2Y6Ycp3U+8xQHOQyy9xbRtLNrCxU7HPS9
-	 Gt8Bf7Qu00e8tNGSAwXHXm0G4WhA7uWE7EtJgVCIUx9bApD+oiV890JnH8AjGK0n5NpKx
-	 ixsXfOmryMh9A5ApCHf2ZTi85T/1cc0sJQatptvZ+n8qADBQ9HHbQjfdY2D/c4nszYcnw
-	 L46iyvQILjuMeXX1j/Ifj9Jg0ubbYm+a4yqWqhJfQt8gh0ffKsP9hB3zJMINtjbRrOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338233;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
+	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
+	bh=AB8G7cboe2eaTRr9+rFdnymR6B72df4mpYHS48lfXGI=;
+	b=YVLdU6I6OmwuGJdu/dglTiBXXq0HtolTEPIVhfo3ZWEoptUMAFPNdhfXeCtnPiklBgLK
+	 gJPoSQ0H7HWcD1js9o5WokPj7CiTX8zAAU6BcPZsJ6/E94TgXCuPHngngzAaB4g1IU+SH
+	 AoqWjyg+j9lzrg6egvlg6H3rpeGEaP//rnJugDpKBT3YF/iCZOzeL6ignT5upjTB/a8Ar
+	 sjloDRI9lmm1K+15SAKScUm5pTvXJ22/J0alizDKzC02MnUdfcBWa7lYfe7xedpEUiGvQ
+	 Mh4COBat4sCTB+0RtGSftX2lfyMdOhvlJQtUZhOPpgEW9E8y69B1ytYm6R7vT3GA51Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lineageos.org;
-	spf=pass smtp.mailfrom=fe-bounces.lineageos.org;
-	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=pkwUvH2V;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=USsGN0W2;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DZPJbUpm;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F9360A3825
-	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 19:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F9360A3825
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lineageos.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lineageos.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D41606A32C
+	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 22:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D41606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=pkwUvH2V;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=USsGN0W2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lineageos.org;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-2eefaa527c;
- t=1796326735; bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
- b=pkwUvH2Vsm+UM70f/yvqxmbfhSjCfSdZU4jWZal+JMRGjENattXCTNsEn92q16ym426V2NrMD
- JgYWwuKKkMDUwFKYBETqtFAfCczQPT3SWXlYHTAq+JNSJoW7q+L65eSaa51M0ajl0HQQxodn6EQ
- 9B7KQInJKNjQbipYqxwXD2c=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1796326735; bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
- b=USsGN0W2YkUK1xMPbn7obW0UnD7phir8ptgrZnmVrLfX8KMoEOz3r5JMsL7QUg6NerQvZk1Fa
- UjQmgOvXDzoXNc3+3cKsfsR931A21A5DRNt5flqhXkXvsdYH60DvWNsWaeKKYIpPVmmXiRuLGVG
- E2azrt5X1sFDKwgHdR0FHOc=
-CFBL-Feedback-ID: 6b11c54eee74d5a95bc02f23:f5f62bd6a9ee61428cc923cce34b9956
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b11c54eee74d5a95bc02f23
-X-Forward-Email-Sender: rfc822; tturner@lineageos.org,
- smtp.forwardemail.net, 121.127.44.73
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Thomas Turner <tturner@lineageos.org>
-To: semen.protsenko@linaro.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peter.griffin@linaro.org
-Cc: alim.akhtar@samsung.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tturner@lineageos.org,
-	alexey.klimov@linaro.org,
-	phone-devel@vger.kernel.org
-Subject: [PATCH] arm64: dts: exynos850-a217f: Move ramoops past the debug snapshot header
-Date: Thu,  3 Dec 2026 19:38:48 +0000
-Message-ID: <20261203193848.2516002-1-tturner@lineageos.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DZPJbUpm
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261203225030euoutp01ef434af67d55aa830b2c5bf0ce3915a7~t4BplVmHZ2468324683euoutp01R
+	for <linux-samsung-soc@vger.kernel.org>; Thu,  3 Dec 2026 22:50:30 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261203225030euoutp01ef434af67d55aa830b2c5bf0ce3915a7~t4BplVmHZ2468324683euoutp01R
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796338230;
+	bh=AB8G7cboe2eaTRr9+rFdnymR6B72df4mpYHS48lfXGI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=DZPJbUpmqSklk191U49560PCti1CuS7UuAgqRkLSZU15gjWQhnYrQr8P8dQNNrw40
+	 AIsqqYJuqma/9rsHgTwVA7Nc3Ph3KZZ+hWHvsl0ebwhM+9lZ6OCIZ4trEiQxTfT9Qp
+	 TbQYuPGy+rTuqBgjAeZgG3CjNhKoNo0NTN/T7etU=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858~t4Bo7GJfg2576425764eucas1p2d;
+	Thu,  3 Dec 2026 22:50:29 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203225029eusmtip1018c78a6f9b946acd1a3f2b5fd759d2f~t4BoVLk-P3226132261eusmtip1_;
+	Thu,  3 Dec 2026 22:50:28 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
+	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>, Bartlomiej Zolnierkiewicz
+	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker
+	<frederic@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>
+Subject: [PATCH v2 1/4] ARM: exynos: Exit coherency before powering down
+ CPU1 in coupled AFTR
+Date: Thu,  3 Dec 2026 23:50:08 +0100
+Message-ID: <20261203225013.4186872-2-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203225013.4186872-1-m.szyprowski@samsung.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -89,37 +77,93 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858
+X-EPHeader: CA
+X-CMS-RootMailID: 20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858
+References: <20261203225013.4186872-1-m.szyprowski@samsung.com>
+	<CGME20261203225029eucas1p2c4b355b547fc9e2970f706534d5ce858@eucas1p2.samsung.com>
 
-The ramoops region at 0xf0000000 was coming back empty after a reset,
-as S-Boot keeps its debug snapshot header there and reinitialises that
-memory on every boot.
+In the coupled AFTR mode, CPU1 is powered down from exynos_wfi_finisher()
+with the data cache and the SMP coherency still enabled. Between the
+cache flush and the actual power down, dirty cache lines might be migrated
+from CPU0 to the CPU1 L1 cache by the coherency logic. Those lines are then
+lost together with the CPU1 power, what leads to random memory corruption,
+like the following crash observed on Exynos3250 based Rinato board during
+a cpuidle stress test:
 
-The vendor kernel places its kernel log area right after the header, at
-0xf0010000, and that range is preserved across resets, so move the
-ramoops region there.
+Unable to handle kernel NULL pointer dereference at virtual address 00000010 when read
+...
+PC is at __lock_acquire+0x4c/0x2a14
+LR is at lock_acquire+0x140/0x3d8
+...
+ lock_acquire from _raw_spin_lock+0x38/0x48
+ _raw_spin_lock from pte_offset_map_lock+0x74/0x134
+ pte_offset_map_lock from filemap_map_pages+0x1d4/0xa1c
+ ...
 
-Fixes: 3836879a69ff ("arm64: dts: exynos: Add initial support for Samsung Galaxy A21s (SM-A217F)")
-Signed-off-by: Thomas Turner <tturner@lineageos.org>
+Fix this by disabling the data cache, flushing it and exiting coherency
+with v7_exit_coherency_flush() before entering WFI, like it is already
+done in the CPU hotplug code. Flush all cache levels on Exynos3250 like
+before, while on Exynos4210 flushing L1 is enough, as its L2 is the
+outer PL310 cache. Restore the coherency and data cache if the power down
+is aborted.
+
+Fixes: 712eddf70225 ("cpuidle: exynos: add coupled cpuidle support for exynos4210")
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- arch/arm64/boot/dts/exynos/exynos850-a217f.dts | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/arm/mach-exynos/pm.c | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/exynos/exynos850-a217f.dts b/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-index b5b66c015e1e..774995e66034 100644
---- a/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-+++ b/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-@@ -86,9 +86,9 @@ reserved-memory {
- 		#address-cells = <2>;
- 		#size-cells = <1>;
+diff --git a/arch/arm/mach-exynos/pm.c b/arch/arm/mach-exynos/pm.c
+index 0019d21bff90..6806af6fcb0b 100644
+--- a/arch/arm/mach-exynos/pm.c
++++ b/arch/arm/mach-exynos/pm.c
+@@ -21,6 +21,7 @@
+ #include <asm/smp_scu.h>
+ #include <asm/suspend.h>
+ #include <asm/cacheflush.h>
++#include <asm/cp15.h>
  
--		ramoops@f0000000 {
-+		ramoops@f0010000 {
- 			compatible = "ramoops";
--			reg = <0x0 0xf0000000 0x200000>;
-+			reg = <0x0 0xf0010000 0x200000>;
- 			record-size = <0x20000>;
- 			console-size = <0x20000>;
- 			ftrace-size = <0x100000>;
+ #include "common.h"
+ 
+@@ -278,10 +279,33 @@ static int exynos_cpu0_enter_aftr(void)
+ 
+ static int exynos_wfi_finisher(unsigned long flags)
+ {
++	unsigned int v;
++
++	/*
++	 * Disable D-cache and exit coherency before powering down, otherwise
++	 * dirty cache lines migrated from the other cpu might get lost.
++	 */
+ 	if (soc_is_exynos3250())
+-		flush_cache_all();
++		v7_exit_coherency_flush(all);
++	else
++		v7_exit_coherency_flush(louis);
++
+ 	cpu_do_idle();
+ 
++	/* Power down has been aborted, restore coherency and D-cache */
++	asm volatile(
++	"	mrc	p15, 0, %0, c1, c0, 1\n"
++	"	orr	%0, %0, %2\n"
++	"	mcr	p15, 0, %0, c1, c0, 1\n"
++	"	isb\n"
++	"	mrc	p15, 0, %0, c1, c0, 0\n"
++	"	orr	%0, %0, %1\n"
++	"	mcr	p15, 0, %0, c1, c0, 0\n"
++	"	isb\n"
++	  : "=&r" (v)
++	  : "Ir" (CR_C), "Ir" (0x40)
++	  : "cc");
++
+ 	return -1;
+ }
+ 
 -- 
-2.47.3
+2.43.0
 
