@@ -1,61 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393156;
-	b=HRI9TsgQy+rtIz0NN6hv6xJhXATvdSrgu84uwYoYuLcraOhDIHpk5NjGrm1HoGRnrkOc
-	 ipOR+bwCQ5u3cSK7XhR2yurPiZ+54EG/POniR5TpSynSsHv6qflyuEq7b9n4VF/PHuOoa
-	 KmPFty0zFy9rr81HIIvS0NZ2OLPHdEJpere+FqcOfvEvgBhSylH+o2BXrmynM2Bthjd3r
-	 3vDKQ2x6vnxq2l7rUnRX9vVXmueYb75UJLeVvAGNohxEJZCqelGwwuWRPUsd6Ha/0oNZu
-	 P+sFC7ym2spiBpO/WOA6K8CL21Pflt3dUPwJ8OtRPDyZarKEvr1jkqDM6wEZgAZ3LAQ==
+	t=1796395321;
+	b=J5yDMEwLj8exH9hHmebPP4KGwDuje4slohG8PKuJBfI3akyEc25KATeGPqkFNS6qc0MT
+	 cBp/JGOMvXp2UH4sXlt/eU5JTG5a84VJ2j4yKih+fnQEOz47L8PynBsHvXSDXxxD1icsF
+	 /US1ALJW+4SOrmjpC/l127IWXTiIx9SwLkQgLhtFhrANdXyHq9CSDMJnAHdep71+zP8u5
+	 fdH75J3ZzdFUBRLzcaT4RpiIypxSSYlmNZcJw5qCRYSXESBtiJeURv9tcdA0410R4H3S0
+	 5OOc0nBjy0LNYpib3IVjOLGdc+qifUBIesP3Mb9UPSjxnStdodsySrh0UTcXmnnQpow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395321;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gyQ01an3MhMjYXICpdmD1PTiIoILGjgdOqRXCbTjYA0=;
-	b=Iw2605diQHC0fSvtfdt8aDcU83U/9w4r2A6afdZSg0Wslv8cqlT/9VrtmGKGsq/BoGhf
-	 h+U3xEKMHyBoCUazWpTNvoaUZmKM3Jb2IXCfQkMfFFqtG1EaK9BS0gHepTSLXEcw8wCTb
-	 x+MbsouzuaBlFsg/8v+HIyMkqtMYAUDwP5zgqcGU/3/crhdJreRPB1J3BBtXE85gc4vIp
-	 NCt27RYYq2P3+ylOXGgWEH3F6+V/GsoBMdrlcBwhtJJ7VM9cfSrLje1cZ5QPrvHY3/3SF
-	 JmU/F25sOLEd7/yVsuHhol6WRUw25ILPnqe8YpHUWujUyu3UmcBhe3+XwOzw8cXdRnA==
+	bh=j5b1YJ5M0wk88aIK/7j5CENsPv2J+HXtC9RXqMUjElE=;
+	b=P85qovy8oQuYzIKhZoLAZb6C90jrTg6preOfagRWe9Dc46Q5H/SLGnKF8NKmubeLqXwf
+	 kiVzlZk9iJa5qhdrHozV5xV9vo6tRlhvtGlKb/QAo6B6JCMlabvWV4tJPz3Pddq5T+MQ+
+	 5PDwTuC0iSh2kmqYCCJZBB1uuATN+YH40iTbGRSw5gLwgRk0/PxUdtLbd/vajT2kZ2EP/
+	 yugbSNnN3kS6oa7WLBNxsoG0OylMKyczsFv4THZXWcWxekcVYyod8wgy2gCIRWoVR4i55
+	 OLSagRUnthDTC7QTC82ueuMdeSbs7H0cic5C2+1UEbxBycF55+uETcWSFvlzrR1Aw3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrPmgfmd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ys3drU0p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA883606A333;
-	Fri,  4 Dec 2026 14:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41550606A322;
+	Fri,  4 Dec 2026 14:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrPmgfmd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7932E1F00931;
-	Fri,  4 Dec 2026 14:05:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ys3drU0p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A711F000C2;
+	Fri,  4 Dec 2026 14:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393156;
-	bh=gyQ01an3MhMjYXICpdmD1PTiIoILGjgdOqRXCbTjYA0=;
+	s=k20260515; t=1796395320;
+	bh=j5b1YJ5M0wk88aIK/7j5CENsPv2J+HXtC9RXqMUjElE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JrPmgfmdLTNE+PvFcuAqVWhP7HWyXNAmfAu+W5PFOv4TnwY5grlSgjrzbtJAVtut0
-	 vfsS7C4z33qSyZniK57d3MorelgX0ERa9tUKi7DNa0voIeWFaqdgsQkidj7nGCtOyS
-	 R08Q0Uy5EwiSgHXUZntBRoH/aNmnh4IIUX18uWpgZMejSKwgGFW+dM7jKb3MAW2oFV
-	 d24WHJgPkf6jKcmqha84OsOp8rTHw7/n2fxbZIawmB7f+EOUFXkI4a5kvpE8Jbxyd3
-	 zsmigPDHGRHeJpJNoUwT5mAsR3MWm9S4vEM4BI/kvjPt04a56baW2dlY05Wq/V7se6
-	 w4s0+giF8wiKw==
-Date: Fri, 4 Dec 2026 08:05:55 -0600
+	b=Ys3drU0pYr4+dihnjbcIRyx+jSkXWkOm6Dq0WuqNzDpvW4SgF/tQr0KY+OGCGUdBv
+	 g9KxXs0pcTctYKlsfuDv/hVGCy0cg33G+9Ia9jqwtVo5HWBVwbARB7RoIRBJt9gNZi
+	 7J+HHd9Sl8TjaOa23pR2hPFHAe0NwspZY5iws2NiwMh2w76NjFGQsOnQRbbW9SuDqI
+	 9UfyT4n+/Tjpi0Syc9OIJHiYlmC79qG2oK0hDemABWMwx1h4/qBPb3AjI9TrXda2Xo
+	 VG4K7SVuNuY8XSvDAgsuXLBe8sngqVcTUpMuSDGkciPMjp8pyepKFx6hbrOCsi1rZN
+	 +APHgXMVvJNZA==
+Date: Fri, 4 Dec 2026 08:41:58 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: David Virag <virag.david003@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Stanley Jhu <chu.stanley@gmail.com>,
+	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
 	linux-arm-kernel@lists.infradead.org,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Chaotian Jing <chaotian.jing@mediatek.com>,
+	Bean Huo <beanhuo@micron.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
+	linux-renesas-soc@vger.kernel.org,
+	Peter Wang <peter.wang@mediatek.com>, Frank Li <Frank.Li@nxp.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Pedro Sousa <pedrom.sousa@synopsys.com>, devicetree@vger.kernel.org,
+	Bart Van Assche <bvanassche@acm.org>,
+	linux-rockchip@lists.infradead.org, eballetb@redhat.com,
+	clizzi@redhat.com, Orson Zhai <orsonzhai@gmail.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Ajay Neeli <ajay.neeli@amd.com>, NXP S32 Linux Team <s32@nxp.com>,
+	linux-arm-msm@vger.kernel.org, aruizrui@redhat.com,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH v3 2/5] dt-bindings: usb: samsung,exynos-dwc3: Add
- Exynos7885 support
-Message-ID: <179639315477.2795845.674689062692338961.robh@kernel.org>
-References: <20261125145458.2594179-1-virag.david003@gmail.com>
- <20261125145458.2594179-3-virag.david003@gmail.com>
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	imx@lists.linux.dev, echanude@redhat.com,
+	Can Guo <quic_cang@quicinc.com>,
+	Asutosh Das <quic_asutoshd@quicinc.com>,
+	linux-mediatek@lists.infradead.org, linux-scsi@vger.kernel.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	linux-samsung-soc@vger.kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Subject: Re: [PATCH v12 12/14] dt-bindings: ufs: Add NXP S32N79 UFS host
+ controller
+Message-ID: <179639531781.3204317.13424141813347096987.robh@kernel.org>
+References: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
+ <20261204-b4-ufs-s32n7-v12-12-4cf32fc871a0@oss.nxp.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -67,25 +91,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125145458.2594179-3-virag.david003@gmail.com>
+In-Reply-To: <20261204-b4-ufs-s32n7-v12-12-4cf32fc871a0@oss.nxp.com>
 
 
-On Wed, 25 Nov 2026 15:54:53 +0100, David Virag wrote:
-> Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse the
-> existing Exynos glue layer. It is also compatible with the Exynos850
-> variant. Document Exynos7885 compatible.
+On Fri, 04 Dec 2026 09:35:21 +0100, Larisa Grigore wrote:
+> Document the UFS host controller on the NXP S32N79 SoC.
 > 
-> Signed-off-by: David Virag <virag.david003@gmail.com>
+> The controller has a single functional clock, "core", whose rate is set
+> by the clock provider and is not scaled.
+> 
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
 > ---
-> Changes in v2:
->  - Use samsung,exynos850-dwusb3 fallback compatible
-> 
-> Changes in v3:
->  - Use an enum with the exynos990 entry to keep the exynos850-compatible
->    entries together and keep code clean.
-> 
->  .../devicetree/bindings/usb/samsung,exynos-dwc3.yaml          | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+>  .../devicetree/bindings/ufs/nxp,s32n79-ufshc.yaml  | 55 ++++++++++++++++++++++
+>  1 file changed, 55 insertions(+)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
