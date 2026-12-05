@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479836;
-	b=NIXmP1f0ZYt4k+Obmo+1jRqNx8U3+BNV70fdeUlukJ96jbxTpbTWz8yELNOLQzc3SyVG
-	 QHK2jFRUbAbkQe9a/YwOWWiBWPW/Uw9ynTzdKOPPclwbZwY9WEdsDNuSpjsVgz6iJt17O
-	 o0mOugSt1cwN1e1siRr7SmSAcvh9Nqaichi+KibmeByCfCXRH/D2bd9tR8OuloUqklKfD
-	 cOFXq3fvutPfBf+KhfE+CBEwFJPUeO29fEjMQYRYaJ49CQqVmRo9QQNyj9QRFd9Lt8q+V
-	 tpeQBYqP0FWgZ2w35Zn89tzz+gG4CSp4ss3QmBOPrMiEj/0RYdbDE8eQnVxlI3baclA==
+	t=1796489049;
+	b=hUgwYKa9GQ3vECExm33i5Htq3hECR1mgJt84lXyHoaLOQ1o9UhdhZRjF9OWeWUsJo40L
+	 3+jZcN+KkPTzhGI03MRoaB7cIGSSqczRQBWZIX/9MeiIZmXjIdqIuOkLc+CnqNugG5s4s
+	 WALbm6SrSUnnGSf3NRKUDvSCjfaxKsozEnuyEmBQXBID9Cso3T2I0dWbYtVtIRBk8PAA8
+	 4vGvGN1N5uUaRLBUQM8/XMp2qqIEIX8fi+B2B+9xja3XEwrKtD3PRQtH9YWGA5YysNT5s
+	 WmuWB6nMFSGhP9JJ8eS784UtyM2zuUv4CHABz7ZUSDZikil678SG209ji/DfX0AYvag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479836;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eifqGpyaL2tYrUFo9BfUC0etVAUzIZ00Jr9pi+diijk=;
-	b=b95jd0Q6nrD2752FghCutwPGH24A9aaIsnSwNU8S3Id6RfT0NIgmtTJXseEbztBl75DJ
-	 pV0VEJCLy3DesxQoJfje7pycxxh25sOnyWu5IXU5hP73g3ORXEHeBY7BAmWIjt7RH031z
-	 +7sHOfHsVN47JTaZSnRhwbEQMg1ig6bV6iUPrx+7e7RutcewgXrzdK+N7t621d3rhIS+z
-	 YLWzvLstMxXQ1uVJU/1alzz0ZQLKT2KwH/Yza9sQ2MDl64pZdP4aidgbkMCd3lHaSIno4
-	 gGvmERQejIt4qP1THRTUEuQzRfE+PzzNuZAeZOc9QLZzWtEC0AmaS+oreLGaI7L71rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489049;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=;
+	b=laefja11whwG/8Rzz0vwOZnwOrRcrapH4VWsWEt7JM6gTk5Mk3LQ46z7aNQOdn0fUZtI
+	 BClJqnKQQcoCSaheW/TKQCkNirVnSUk0ZHqf3tsQvfo/nO/1R/SuVFIXKVoEK7j2rajMm
+	 zyfQY170RwJpo/08D7UERcghqOvhDtfq9bdwVrP6MrCFdVnNd4NSHURz8vE7YdeVvMWKt
+	 BJgjNn5pp0XLgmy6nSBgXkXp27RMNP4DFTAPm8flb3Z2MR8NKsT3qBGv01Q+3wc7+6IvT
+	 vn5x1dkLSHcdB6maSZVQpW6whmhiCG4NrjyAbcMrbPMUfCOrSs40IFzpwKUdO+kbiMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9RS5Cwh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T1/L3KLB";
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AD3606A322;
-	Sat,  5 Dec 2026 14:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F440606A32F
+	for <linux-samsung-soc@vger.kernel.org>; Sat,  5 Dec 2026 16:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F440606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9RS5Cwh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDE941F00936;
-	Sat,  5 Dec 2026 14:10:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796479835;
-	bh=eifqGpyaL2tYrUFo9BfUC0etVAUzIZ00Jr9pi+diijk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=I9RS5CwhMNIQxxfGf28oM6wOVXCSB4Sx592GDjSY721TKQnSIqS5yxyrx/qt163w8
-	 kGtMbgd58r8PRjup7aoQEvgMjrQzY42pGf38P9KwWPY0b4LwW3yWCd/5H+ymYaQTKc
-	 y7AFcijwWUKV4PNoxJB37wqKOs24/QZBCmoDqNkNPE7NOs+Jmft3/bFVE1IhlKib/F
-	 MI3nXmuDEYt9ZKwDLdUTJaPKRBmEZrXqOKhM9fTvzrCyW4viyDKEG9GPCHLLf89G40
-	 h8fngLwCZwk5bMAjCNPykiVgC1OOD+OWmMJKciJHtyV+hLpjzXPjGuukRwxdz0LLaF
-	 Q7RugnHHiPnNw==
-Message-ID: <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
-Date: Sat, 5 Dec 2026 15:10:12 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1/L3KLB
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so21574935e9.1
+        for <linux-samsung-soc@vger.kernel.org>; Sat, 05 Dec 2026 08:44:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796489047; x=1797093847; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=;
+        b=T1/L3KLBZJupdGoYkljXDfDMKhCfT38FGUqSQR/3QX3tzMa4SBhgV3x9kwflzdibmr
+         ANYTrDstIqcbYXtAIV2C9eJt0UKR06xO3OCgQRwxY9JvsRo+FPFhyQPiV7D8NaEyBiDi
+         97ozrnaxewmv2CSH0CazWY7CLUCObQ5w1YYCfBQhOag8n/xxBdOCdI/S9pg3wU/+mNmp
+         36JgVpYwv93VfSKDtaNOsjhDYOXGHaxJjEacBTJ0hbcm7ROn8jhGkzCVK1SP9xxx6vDk
+         0au1cf7t6vD10N8YymFFJW7JDk5DXdW9YYjKSZa7U9K0cY/8oa+EP19722LXIRNAxtZC
+         81XQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796489047; x=1797093847;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=;
+        b=i+/KO/E0Oylb0xarEUG/i28DWpzoJMc72lgwZCWvsu10gnvjAEQCyXP3nTKatFVlpS
+         prkr1ysD+fj/x23vcAwKRbdQ4d4sfERcdIsLbAqcm/XbVhJKu4UkUGGpK9GQRGFifjWt
+         TSDJUg3gRn9SqmtymsM0uqT0bws0iPFII0V3ntgXItgyp9UQScqrhtMnV2ciyuqbp3bl
+         /+jKoA5i3/cEy0mMPpzuszIs9y3cvZftEVZbJosH8y0gXfk8hy4MEYc/j2gqM4emvyrp
+         ZNxRxsZowCp3t7ipr5ELqlyink709HkOHcHfaoy2swVN9Q+v1vH+c3gfKYXC4UdLeP1Y
+         9PIQ==
+X-Forwarded-Encrypted: i=1; AL+hErH9aZymAUBikw35bk+MX9hXvb3NtuZf7x06VzJ7w3lXxaWOvtFvZggoMRnbTLSIMdp0nkwQVJYJaK3iMnsZPSoE8g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sttDL9kRy1EhmsjA8Sudro1i6Ixn9GIW+vjnKnP2Ulp0SSRaC
+	Qwr6m0Dl0gihveHqBOu6ryAD0vOhn7DVOyaG5Cbpcd3kyk+67VXNfsvb
+X-Gm-Gg: AZFdTZeuhKwuxwjTVUBXqd3iFPyS95Lb0rv07YyFENK1suTUL6r/jQUqvQYn9MDjJnw
+	WvkNwScCfTfI3eE1IFtPInAJIH9gFgjXhHxZ2KAUty1G8p7vQH17mmuHsDhUVH4V/kyd+lV5bU6
+	IklMiXCbTNbBJEiLfZ20VXdY5y2P9Etq/Pc5F9t3UN9Y3z0PVfpE66xbaTglLSkGAPgYhlRvdW+
+	OnKOTnHYU8KiLADAULQbmtOMr6CpCp+5EKeC8e0YgyNo0mQzTgAM6EEHP+P4ofVAJv7CNXZfSCZ
+	6cpN7mTtgJo2oOFOlRYmGo7R8DE05lwJr8MX9/7atzLvq6QPqm+E7HlZM5zPtjYybTdAg5H57jn
+	yCg+Bbu3k/Npf67jNtB85irh1OkHDeiWfuCFS8oPpadcvk3Gff4OYhGjfsRwe7vsk7NzlFthbcm
+	WP+wH8rRmn8ArjtfSi9tkoIYbv8PwvWLlBVNClBZ+PnjZCi27lBKEbpdOE39otHbr2ulinDTnKC
+	dUfEEYuxie1wwVT7g29j+8DMhXMSVetB4PDdDNRN0BrevsvYi2Jg6fH9vOxcWGVkZdJdCEDeET0
+	j+9hb7eNQMAFAnonVHaJAZVWdwgIcSfNEicdITUDfDWzviV6rtB8l6AuvacNFImWRSlhXedaouy
+	O4GUK5COOVtjzrnO2QQsZ2CK+Ea0H
+X-Received: by 2002:a05:600c:4e52:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bbeb8512bemr117873085e9.3.1796489046769;
+        Sat, 05 Dec 2026 08:44:06 -0800 (PST)
+Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8e3fsm12698313f8f.42.2026.12.05.08.44.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 08:44:06 -0800 (PST)
+Message-ID: <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
+Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
+From: David Virag <virag.david003@gmail.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>, Wim Van Sebroeck
+	 <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Alim Akhtar	 <alim.akhtar@samsung.com>, Umer
+ Uddin <umer.uddin@mentallysanemainliners.org>, 
+	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+Date: Sat, 05 Dec 2026 17:44:05 +0100
+In-Reply-To: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -51,106 +106,89 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700
- and 750 MHz
-To: Young-Jun Hong <nirvanah@nirvanahyj.com>,
- Henrik Grimler <henrik@grimler.se>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261201094226.GA817@localhost>
- <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 05/12/2026 14:43, Young-Jun Hong wrote:
-> Like the APLL and KPLL that use `exynos5420_pll2550x_24mhz_tbl`,
-> the VPLL is also registered as a `pll_2550` PLL, so the output rate
-> is derived from the same formula:
-> 
->     Fout = 24 MHz * M / (P * 2^S)
-> 
-> The registers were also rechecked on my ARTIK 10 board. The VPLL
-> register values matched the table entries (325,6,1 / 175,3,1 /
-> 250,4,1), all three configurations reported PLL lock, and 1200 GPU
-> OPP transitions under load completed without a lock loss or GPU fault.
-> I reviewed these results, but I agree that this is still evidence from
-> a single board.
-> 
-> For context, I previously worked on products based on the ARTIK 10
-> platform, although I was not involved in Exynos clock or PLL design
-> and I do not have access to internal documentation today. The
-> references above are therefore limited to the public kernel sources
-> and measurements from my board.
-> 
-> LinkedIn:
-> https://www.linkedin.com/in/young-jun-hong-09101922/
-> 
-> Given the lack of a public user manual, I would appreciate input from
-> the Samsung maintainers on whether VCO frequencies of 1300, 1400 and
-> 1500 MHz with these settings are considered valid for VPLL on
-> Exynos5420/5422.
-> 
-> I will hold v2 until there is feedback from the Samsung side.
+On Fri, 2026-12-04 at 18:48 +0100, Paul Menzel wrote:
+> The Exynos7885 has the usual Samsung watchdog at 0x10060000,
+> controlled
+> through the PMU like on Exynos7, but with bit 24 in DISABLE_WDT,
+> MASK_WDT_RESET and RST_STAT. Add the compatible, the driver variant
+> and
+> the SoC node (disabled).
+>=20
+> The values come from Samsung=E2=80=99s kernel source for the SM-T510 (Lin=
+ux
+> 4.4) [1]: the samsung,exynos8-wdt variant of s3c2410_wdt.c, which the
+> SoC uses, with mask and reset status bit 24 [2], and the watchdog
+> node
+> of the SoC device tree [3].
+>=20
+> Patches 1 and 2 are for the watchdog tree, patch 3 for the Samsung
+> SoC
+> tree.
+>=20
+> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with a
+> board device tree that enables the node (not upstream yet =E2=80=93 it is
+> meant
+> to share a dtsi with the SM-T515, exynos7885-gta3xllte): the timer
+> runs
+> and is petted through /dev/watchdog, an unexpected close resets the
+> SoC
+> after the 60 s margin, and RST_STAT bit 24 shows the watchdog reset
+> in
+> the next boot. dt_binding_check, and dtbs_check of the Exynos7885
+> boards with the node enabled, report nothing.
+>=20
+> I found no other work on this watchdog on the lists.
+>=20
+> Claude Code (claude-opus-5-5) helped with this series: it looked up
+> the
+> values in Samsung=E2=80=99s kernel source and device tree for the SM-T510=
+,
+> wrote the changes and commit messages, ran the checks, and ran the
+> tests
+> on the tablet. Each patch carries a note saying so.
+>=20
+> [1]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/tree/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d
+> [2]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d/drivers/watchdog/s3c2410_wdt.c#L181-L200
+> [3]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885=
+.dts#L1976-L1984
+>=20
+> Paul Menzel (3):
+> =C2=A0 dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
+> =C2=A0 watchdog: s3c2410_wdt: Add Exynos7885 support
+> =C2=A0 arm64: dts: exynos: exynos7885: Add the watchdog
+>=20
+> =C2=A0.../devicetree/bindings/watchdog/samsung-wdt.yaml=C2=A0=C2=A0=C2=A0=
+ |=C2=A0 4 +++-
+> =C2=A0arch/arm64/boot/dts/exynos/exynos7885.dtsi=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 11
+> +++++++++++
+> =C2=A0drivers/watchdog/s3c2410_wdt.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 | 12
+> ++++++++++++
+> =C2=A03 files changed, 26 insertions(+), 1 deletion(-)
+>=20
+>=20
+> base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
 
-I have no clue and I also assume there were different bins, I think,
-which could explain missing some frequencies. This should be compared
-also with vendor kernel for Odroid XU3 and XU4. And with older designs
-as well, because this is Exynos5420 as well and vendor kernel clearly
-limits MPLL at 600 MHz (e.g. arch/arm/mach-exynos/clock-exynos5420.c
-from Galaxy SM T800 vendor dump)
+For the whole set:
+
+Exynos7885 has two watchdogs. The other one is present at 0x10050000
+like on the Exynos850. The IRQ I haven't tested but I suspect it to be
+232. As for the PMU registers, I currently have no information.
+
+This is the reason I haven't submitted WDT patches so far, as the other
+WDT is kind of undocumented currently.
+
+If information on this gets discovered, then at least the DT bindings
+will probably be wrong, as samsung,cluster-index will be needed.
 
 Best regards,
-Krzysztof
+David
