@@ -1,104 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796495193;
-	b=pNYiQL5rIF91L8PPahA3Yv4oK9gkuOoyY+cqIqU0/zWviqgfXxZ85cIeZR+ca8HkQxsu
-	 9o7cFrHRe7ZiEZie/fITEIC/JAdMhnZxHWrLtm2rwAfAMzkOpVDskWtZDtimf4eoT7wXk
-	 QFUKp5cHXycEGVOFyiQlbO3Az//LSrY0//UPbjCLtPBRA6A/QA46TSgmvRS72e0dfhF25
-	 cIOUXEHl94C7Bdii26N2sMtFRWJj3fJInqv1yShYRfMbgcv0g+CM+EmYbKddjx6ECPUL8
-	 axCcqZnNmM3qWWTts7hZkUwdaDRfuHFIOg3jfyNv9U6oorqiUJYCDY/FsPxKXWzvemA==
+	t=1796495480;
+	b=B3uhtD2+OriaOTMw8OuDA7Qlovtg0rrTKIC6fuenHkoCi9gCKWpjDfb4nGnJNnQFphHP
+	 Fy0po2MRP9X7V2HpFIjVcO0MZbfbyoIjJe7lQOIkxR4T+PzD89LHnosrCjRqAsXxlN3vV
+	 oDdNJuSj0IPmQ8iOYpy6yFYC+VQYThb5qWnCr2aYmOEC22J3ud8825L7j+22fnXO6aSZP
+	 LD93zpCAqZCeiM9LGKmFNZ9E7EuBBgo0lKMijyB/eWhW/o7Vp+2ES8EU2mZ+BOpvEx3Ym
+	 Mjah3idtO29FRrBTsgkoUWNh3XLZoIi729CIArEK3ME0gyIcUStkXAhspUPOWeSRflw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495193;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=1kToNPrmVzq6t2jm2Ly2SuBBx1h3KTs8rXlYZf4iaPQ=;
-	b=wdUdDaaevzSue0CdVgVoiGAM84h4ZsF5Jxikw8n3XsjN4w6rkv4a5vIqqN4BBZAG71Ix
-	 r4WRxvAtLkE16zaqQZXTfGsnF5vTlEPA75Uu9BlavFixOEKAdHumIiwz+ck/ZJQ/N9TpV
-	 aIN2E+BPsEe6TO3r6i5+qJHeVsWgikTHuOm3rs+JLpwJZj8MU2t/r0v65Nf6cehXSwADx
-	 YZ4pvkM0Lp2zwW7llE3nABAxp1ZGZv+tB9jMPRQ9IXOAGOXFB2sr1PPrJxCF0hom7zB0+
-	 UW4Sab0zCY3y6Mcdk0irJ1ttV0FiBPYpc/FejSbi9Rj31G5nuEDfn3W5QGSGUkQYzYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796495480;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=08pfY37q5WB/vETGsZS7qAB/UjKrI7CN/T54AeWFGK8=;
+	b=DSVpuTOS0qBZX9ggLd500vum2O9JhC8fYDuYZyjWhN1e3KYtEdooz8LV9rjsrxrMkYd+
+	 wYl0aKrvqpt6qMxdR8NLuJYmvMgzHg/6xUyiTd9eH+4184hO5HklK8dnz5EFcYf/s9BxT
+	 3957dvy7aNeMmnDuVRAs5ILOsfgXdhlp+PaNabYSCIo/DfKxET6i6zxfflkiPXXiG00kT
+	 lEMbUpFbp6SwRZWS6PCo2uhCzri3C0CVVoCjD6xoEdXnj1Ik+r+6c6IFZL3A/JhJZRwgZ
+	 hLR+JPAUX52N9WpY0Vm9G5l8bd5KQga5Mis3jVwsLioFoxgcCS9cf2joWGKOhZjEutA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QA/+PeNX";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=CBwF3w+y;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79F3606A32F
-	for <linux-samsung-soc@vger.kernel.org>; Sat,  5 Dec 2026 18:26:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79F3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9888B606A334
+	for <linux-samsung-soc@vger.kernel.org>; Sat,  5 Dec 2026 18:31:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9888B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QA/+PeNX
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso1858152f8f.2
-        for <linux-samsung-soc@vger.kernel.org>; Sat, 05 Dec 2026 10:26:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796495191; x=1797099991; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=1kToNPrmVzq6t2jm2Ly2SuBBx1h3KTs8rXlYZf4iaPQ=;
-        b=QA/+PeNX9ECG0ZNVhgEs8UneQ97iYQ+UTLLI3ODv/xe8a24xXMfuvG/uvhiDG1QRjK
-         DM5k9tDVvCyrsk6nhAopDbJ1BeA3+WW7RBjUxEvUmNWSe7CYhM+cypCXt6MBff7LIDgU
-         1+gCaS7SuydBXoyn5EF9XxGEjqCoKOmZKBQ0PcfC78vzvymiOUCQr0ecbTjmdb8ajk94
-         XmkZ2hF9b24mXwZg/5x4sgE7yy42adgZ5BLAJX/9hxX9frKuLRJg/C/HWFL+mlM+wCGV
-         n6+sBDldWcmyYi4W6grCqLbv98s0ziLzNAABXMCbx68ieo1M7OZwD2R4w5zPus9q4TuF
-         iAGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796495191; x=1797099991;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1kToNPrmVzq6t2jm2Ly2SuBBx1h3KTs8rXlYZf4iaPQ=;
-        b=k2qxltm15gOn00It7E157Bowrc/lJH1FpBeD/+YnGx9lRC2w6ysiWg3hYBntadDqDo
-         ytsgjbNe+h2J9cNZlSD3BHVx7fYTreag5v/ZRFY2FkfbBE0YHVH3UmYpghjezOe2Ibnb
-         xg0go/Mxn9FTvWgGUPa+cumcNXekrIvOSO92wqbF0D6dkgUSfW8tmeZKQEiygxRNthbD
-         PP/vchG8oeFYOqcq7KjRoaauEpWRqeZpBB/3i4RE3TtPg2Rjhm5zYtfCUaFjyDFU3ieF
-         lc8H0yCTFc9rxYBubDrjGED1TZgfAkKxS1w41m/NOMgJZKrFgdyUFAbZ9p6H14M/R/3D
-         mVug==
-X-Forwarded-Encrypted: i=1; AL+hErHgh5z/nw2pg5GDLXIsvnthpz7+kPzrQv6igF+7d/MpJZlDCCGIbvxefw2NyPFQIl3os/GGvbX5Vv6brbzSi0g2+Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKDPpR7EDujqi94ItnLBkuzxkEAdF+Sf3nyobBeK7mewSI40KP
-	m1e1VTdUv2k2t24SuCvncNkH+RfOYOCCWUStY3fwu42mfeZ97Cpixotm
-X-Gm-Gg: AZFdTZezXUFuFuiCOKHNVdOCPAwq8pNWxlz8hEAPdxHHUZVjMCsRmBTBC9/j70V8qpr
-	t6McxY+gkaaJ2WtRYbbZbQyJA6NomKT/caJejJcE0ppkNUUKSGwweSVuMdxEj9Spu9tWkcmnzbK
-	mxY0i8FyiAarkVvJyHhrAsTGeJGn7CKGY8q1RC602zH7OMAB+CTb52IvvBUUZpARGQydYkWkNS4
-	FyU1mIp2qciRStIjC4MG9o/n2XLZC/MgepbBA0zC13iv9+32HgrFljBsdmdxYZJdUb+MBZO50rm
-	Ol4TbQm2bIq64aHD9VL95/YIMLkWVhOZH4HDau3LETKwlWBXtFQ4BMCr1BPPOJvg3xGa0ZDYEjq
-	VnaAc9SEN+G4ojX1JpEUD+zRXq1OUdCsa8ym0JavemIX5HO7aNpLp2TyTdYF9o2QKNSmmGsBd/v
-	3QoLwLPbZIBJMqWcq3L1KPnY8V7v+SYyqpJVLiBggcazk/fHFpiyUSCYqPvFJo4mJKbKIQQxu0K
-	z1gTwqXIg6SXYNyAL07Vlw3VvNJD/6JCh3xKItizivyfFfXU5AuBDHMfhajzoLlwzKy20HVq9BF
-	UWacIvEQeqs1bUw4PRJ56Z8mTP6ZPy0Sr5RWmY4xiGV3XgLbiQedlouTA60qXcKE3oKIy3q+BoC
-	4FWTsaZ4XvxGTmtSviCXpk+npYnyxP0PhYYZIu1ANS9XgCi2T7A==
-X-Received: by 2002:a05:6000:609:b0:4a5:33ad:8724 with SMTP id ffacd0b85a97d-4d1dd3af2eamr12263782f8f.0.1796495191049;
-        Sat, 05 Dec 2026 10:26:31 -0800 (PST)
-Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b54sm11124038f8f.17.2026.12.05.10.26.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 10:26:30 -0800 (PST)
-Message-ID: <7f802c3616cbb958f3f0442df9b9eb5f375a49e5.camel@gmail.com>
-Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
-From: David Virag <virag.david003@gmail.com>
-To: Guenter Roeck <linux@roeck-us.net>, Paul Menzel <pmenzel@molgen.mpg.de>,
-  Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Peter Griffin
- <peter.griffin@linaro.org>, Alim Akhtar	 <alim.akhtar@samsung.com>, Umer
- Uddin <umer.uddin@mentallysanemainliners.org>, 
-	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-Date: Sat, 05 Dec 2026 19:26:29 +0100
-In-Reply-To: <9255c16e-0f61-49d6-97c2-a2cc5a3bb59d@roeck-us.net>
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
-	 <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
-	 <9255c16e-0f61-49d6-97c2-a2cc5a3bb59d@roeck-us.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=CBwF3w+y
+Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
+	by cmsmtp with ESMTPS
+	id Zt1vxIpiryb4YZuXYxa3Ll; Sat, 05 Dec 2026 18:31:20 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZuXXx6iNYxnYNZuXYxfsAk; Sat, 05 Dec 2026 18:31:20 +0000
+X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b145878
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=CttbX9XdZd3LcGbO2NoA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=08pfY37q5WB/vETGsZS7qAB/UjKrI7CN/T54AeWFGK8=; b=CBwF3w+yvAmX
+	x+TKIeOHB0dBn8HOM6rCZqIwnUV++ztfpKNHmPfBt/UBM5Jf9HJLIziwka9yG7HFpCSDjt8yQd1/H
+	6rTVUICEIYXradBE3VDJDv+fm2QntPrbDeA/twshyZiky5VRyfMhMJmPNYuk2hXMJD/+ZOTUUlc1g
+	OzqB7prMJynkp5orScCJJN9UahAmgKj6sKMti4Eipo49UNBBqY0khUqCZqSm9jDU+KKMVCI7KGrgb
+	R03YrehcybhEJEVEAuSS46anp6hhJRdO1kg879Nk/8J0NK1nACLVTPuezD7b2wa7eZi/htlqk27G5
+	LyMBmwBK3rxivKnADIVViQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51546)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZuXW-00000000tKK-0kWd;
+	Sun, 06 Dec 2026 00:01:18 +0530
+Message-ID: <a3cd3927-b7af-4477-8c89-466428169a5d@roeck-us.net>
+Date: Sat, 5 Dec 2026 10:31:16 -0800
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -108,133 +76,117 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
+To: David Virag <virag.david003@gmail.com>,
+ Paul Menzel <pmenzel@molgen.mpg.de>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+ linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+ <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
+ <bdc6ed3c39f191be3c9a53dac54d3cc258cfcb0f.camel@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <bdc6ed3c39f191be3c9a53dac54d3cc258cfcb0f.camel@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZuXW-00000000tKK-0kWd
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51546
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 23
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfAmsQhtjjl0imJ/OHSjXiWi5738GwEufjGjBcO/Y6iNLm9WgMsLy+Ka8Zw5ufojlAwAJJ3WsA/Wl6/DuUozpbD9Upz0fo/hFgphW/U9Oqqf1/X2NyS+t
+ 4pg9SXm36pPXFaNLCFccM8DcJ6Vr5RxFDpbzDni8i3crOecwy55Z9tqOiw8eAd0ldPLfg4LBrUp6K03caT3xWgGdrOqmFk6GysjkBa4v6BAQHSBckBAGo0ma
 
-On Sat, 2026-12-05 at 10:08 -0800, Guenter Roeck wrote:
-> Hi,
->=20
-> On 12/5/26 08:44, David Virag wrote:
-> > On Fri, 2026-12-04 at 18:48 +0100, Paul Menzel wrote:
-> > > The Exynos7885 has the usual Samsung watchdog at 0x10060000,
-> > > controlled
-> > > through the PMU like on Exynos7, but with bit 24 in DISABLE_WDT,
-> > > MASK_WDT_RESET and RST_STAT. Add the compatible, the driver
-> > > variant
-> > > and
-> > > the SoC node (disabled).
-> > >=20
-> > > The values come from Samsung=E2=80=99s kernel source for the SM-T510
-> > > (Linux
-> > > 4.4) [1]: the samsung,exynos8-wdt variant of s3c2410_wdt.c, which
-> > > the
-> > > SoC uses, with mask and reset status bit 24 [2], and the watchdog
-> > > node
-> > > of the SoC device tree [3].
-> > >=20
-> > > Patches 1 and 2 are for the watchdog tree, patch 3 for the
-> > > Samsung
-> > > SoC
-> > > tree.
-> > >=20
-> > > Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510)
-> > > with a
-> > > board device tree that enables the node (not upstream yet =E2=80=93 i=
-t is
-> > > meant
-> > > to share a dtsi with the SM-T515, exynos7885-gta3xllte): the
-> > > timer
-> > > runs
-> > > and is petted through /dev/watchdog, an unexpected close resets
-> > > the
-> > > SoC
-> > > after the 60 s margin, and RST_STAT bit 24 shows the watchdog
-> > > reset
-> > > in
-> > > the next boot. dt_binding_check, and dtbs_check of the Exynos7885
-> > > boards with the node enabled, report nothing.
-> > >=20
-> > > I found no other work on this watchdog on the lists.
-> > >=20
-> > > Claude Code (claude-opus-5-5) helped with this series: it looked
-> > > up
-> > > the
-> > > values in Samsung=E2=80=99s kernel source and device tree for the SM-
-> > > T510,
-> > > wrote the changes and commit messages, ran the checks, and ran
-> > > the
-> > > tests
-> > > on the tablet. Each patch carries a note saying so.
-> > >=20
-> > > [1]:
-> > > https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/tree/00e4=
-b9481434f9b0b644925a9bb2feaf3940219d
-> > > [2]:
-> > > https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4=
-b9481434f9b0b644925a9bb2feaf3940219d/drivers/watchdog/s3c2410_wdt.c#L181-L2=
-00
-> > > [3]:
-> > > https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4=
-b9481434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos=
-7885.dts#L1976-L1984
-> > >=20
-> > > Paul Menzel (3):
-> > > =C2=A0=C2=A0 dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compa=
-tible
-> > > =C2=A0=C2=A0 watchdog: s3c2410_wdt: Add Exynos7885 support
-> > > =C2=A0=C2=A0 arm64: dts: exynos: exynos7885: Add the watchdog
-> > >=20
-> > > =C2=A0=C2=A0.../devicetree/bindings/watchdog/samsung-wdt.yaml=C2=A0=
-=C2=A0=C2=A0 |=C2=A0 4 +++-
-> > > =C2=A0=C2=A0arch/arm64/boot/dts/exynos/exynos7885.dtsi=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 11
-> > > +++++++++++
-> > > =C2=A0=C2=A0drivers/watchdog/s3c2410_wdt.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 12
-> > > ++++++++++++
-> > > =C2=A0=C2=A03 files changed, 26 insertions(+), 1 deletion(-)
-> > >=20
-> > >=20
-> > > base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
-> >=20
-> > For the whole set:
-> >=20
-> > Exynos7885 has two watchdogs. The other one is present at
-> > 0x10050000
-> > like on the Exynos850. The IRQ I haven't tested but I suspect it to
-> > be
-> > 232. As for the PMU registers, I currently have no information.
-> >=20
-> > This is the reason I haven't submitted WDT patches so far, as the
-> > other
-> > WDT is kind of undocumented currently.
-> >=20
-> > If information on this gets discovered, then at least the DT
-> > bindings
-> > will probably be wrong, as samsung,cluster-index will be needed.
-> >=20
-> Sorry, I don't immediately see the point you are trying to make.
-> Does the existence of another watchdog in the hardware in any way
-> prevent, impact, or even influence adding support for _this_ watchdog
-> ?
+Hi David,
 
-Kind of.. The DT bindings for multi-watchdog Exynos SoCs have a
-samsung,cluster-index property, that is there so that the driver can
-differentiate between the two (since it has to due to the PMU
-registers).
+On 12/5/26 10:22, David Virag wrote:
+...
+>> For the whole set:
+>>
+>> Exynos7885 has two watchdogs. The other one is present at 0x10050000
+>> like on the Exynos850. The IRQ I haven't tested but I suspect it to
+>> be
+>> 232. As for the PMU registers, I currently have no information.
+>>
+>> This is the reason I haven't submitted WDT patches so far, as the
+>> other
+>> WDT is kind of undocumented currently.
+>>
+>> If information on this gets discovered, then at least the DT bindings
+>> will probably be wrong, as samsung,cluster-index will be needed.
+> 
+> Update: From manual testing on jackpotlte, I can confirm that the IRQ
+> is 232, and the PMU registers are the same, but use bit 23 for the
+> other WDT (both rst_stat_bt and mask_bit). The other WDT is perfectly
+> functional.
+> 
 
-This set (as I understand) instead describes the DT bindings to not
-have this value, which is a mistake, since it has an other WDT, and I
-have now tested it to be 100% functional. Without that property, it
-will be more of a mess to add support for the other WDT, since
-requiring it later on would break the old DTS.
+Sashiko mentioned the same. As I mentioned in the other e-mail,
+I don't think this is my call to make. I'll leave the decision how
+to proceed to Paul.
 
-Of course, the driver can be made backwards compatible and so on, but
-why go through all that trouble when we can just do everything properly
-from the beginning?
+Thanks,
+Guenter
 
->=20
-> Thanks,
-> Guenter
-
-Best regards,
-David
