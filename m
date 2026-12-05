@@ -1,73 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.254.168.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478232;
-	b=J7/Ju1Kgr+BYxP5zTGCrjYyOCWnOsx8fswPEMxA0LRo3FK3QPfLk7kpMfyb78NO6agx+
-	 AcD6gVtP6aEqJ2HXo41k+tH3sbbLBuk2lTWaNMoPBZFHrXCWPsUVhoBg5sdyUO3mnd27V
-	 oXl8B5OfYw6vQLhnRO8PbrAVwcCiNfsyeMwkqpfVND87rSZq12psoeQU6bqlkqRI/JZq6
-	 Hw9ZQZfvOezwUxNaniaLfsr7hUQ7Zsau2CaDKsOhdDnDJ8K9P4yJQe3aAcxL9w3yBaAeo
-	 XGxIjAdHa83B3nauvKrvAWq2Oy3p1JPjzL9yrj9DJjW7IljYTRDF/eVic0V8Mf37caA==
+	t=1796479836;
+	b=NIXmP1f0ZYt4k+Obmo+1jRqNx8U3+BNV70fdeUlukJ96jbxTpbTWz8yELNOLQzc3SyVG
+	 QHK2jFRUbAbkQe9a/YwOWWiBWPW/Uw9ynTzdKOPPclwbZwY9WEdsDNuSpjsVgz6iJt17O
+	 o0mOugSt1cwN1e1siRr7SmSAcvh9Nqaichi+KibmeByCfCXRH/D2bd9tR8OuloUqklKfD
+	 cOFXq3fvutPfBf+KhfE+CBEwFJPUeO29fEjMQYRYaJ49CQqVmRo9QQNyj9QRFd9Lt8q+V
+	 tpeQBYqP0FWgZ2w35Zn89tzz+gG4CSp4ss3QmBOPrMiEj/0RYdbDE8eQnVxlI3baclA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478232;
-	h=DMARC-Filter:Received:Received:Received:X-Authinfo:
-	 X-Hiworks-Remote-IP:X-Hiworks-User:X-MailFrom-INFO:Received:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Aw2Nfbs+ntbeEMmDaafL8ehnzABOKGM77IezV3lfuQI=;
-	b=NScodUJpV0qTv3B5ERnYrhxTkxZk7EjEdGqlK2o3rgDanrs9jG46d0ioWzyYNFaQNeMQ
-	 5Ze5Edv5wIRblBFn+kMQpdJMtQPnuAaZTgxuMrhe22gas211sygw7bJ73S8T2eeoWgehs
-	 qAe7IBF0LX8Pxkr9H9RgWkqHYo5vuI2iZbmoXV3rKB6Q5vzlQdqg5XTMmIzGKJ2epIzAv
-	 szvIFIjj6OEok7ettimaHHYb92mDwngh7pJ5Hytx7aQoh/fywUd9c20uvmnP/mcwlrI7m
-	 0P3SJ3DhJPcSkH8HXwmi3ve0sPcLJr85sqfsgyNwINinSvycHXTjoXoEsUanaKaYdYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479836;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eifqGpyaL2tYrUFo9BfUC0etVAUzIZ00Jr9pi+diijk=;
+	b=b95jd0Q6nrD2752FghCutwPGH24A9aaIsnSwNU8S3Id6RfT0NIgmtTJXseEbztBl75DJ
+	 pV0VEJCLy3DesxQoJfje7pycxxh25sOnyWu5IXU5hP73g3ORXEHeBY7BAmWIjt7RH031z
+	 +7sHOfHsVN47JTaZSnRhwbEQMg1ig6bV6iUPrx+7e7RutcewgXrzdK+N7t621d3rhIS+z
+	 YLWzvLstMxXQ1uVJU/1alzz0ZQLKT2KwH/Yza9sQ2MDl64pZdP4aidgbkMCd3lHaSIno4
+	 gGvmERQejIt4qP1THRTUEuQzRfE+PzzNuZAeZOc9QLZzWtEC0AmaS+oreLGaI7L71rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=nirvanahyj.com;
-	spf=pass smtp.mailfrom=nirvanahyj.com;
-	arc=none smtp.remote-ip=121.254.168.203
-Received: from smtp4.hiworks.co.kr (smtp4.hiworks.co.kr [121.254.168.203])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9RS5Cwh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AD8606A33B
-	for <linux-samsung-soc@vger.kernel.org>; Sat,  5 Dec 2026 13:43:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03AD8606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nirvanahyj.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nirvanahyj.com
-Received: from hi-smtp-node2 (unknown [172.18.0.2])
-	by smtp4.hiworks.co.kr (Postfix) with ESMTPS id 4jhV270DYnzfp11V
-	for <linux-samsung-soc@vger.kernel.org>; Sat,  5 Dec 2026 22:43:43 +0900 (KST)
-Received: from hi-smtp-node2 (unknown [192.168.71.87])
-	by hi-smtp-node2 (Postfix) with ESMTP id 4jhV266wnwzQLN7J
-	for <linux-samsung-soc@vger.kernel.org>; Sat,  5 Dec 2026 22:43:42 +0900 (KST)
-Received: from hi-total-node2 (amphora-3294b420-308a-4b9e-8a1d-bf25580dae1f.openstack.gabia.io)
- 	by hi-smtp-node2 with ESMTP id vsiticmrc634boff;
- 	Sat, 05 Dec 2026 22:43:42 +0900 (KST)
-X-Authinfo: HIWORKS SMTP authenticated <nirvanah@nirvanahyj.com|114.203.237.180|nirvanah@nirvanahyj.com|261205224342_6643571495>
-X-Hiworks-Remote-IP: 114.203.237.180
-X-Hiworks-User: (SASL_USER) nirvanah@nirvanahyj.com
-X-MailFrom-INFO: <country_code:KR|rbl_level:0>
-Received: from localhost.localdomain (unknown [114.203.237.180])
-	(Authenticated sender: nirvanah@nirvanahyj.com)
-	by hi-total-node2 (Postfix) with ESMTPSA id 4jhV2535WfzSqQry;
-	Sat,  5 Dec 2026 22:43:41 +0900 (KST)
-From: Young-Jun Hong <nirvanah@nirvanahyj.com>
-To: Henrik Grimler <henrik@grimler.se>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-samsung-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700 and 750 MHz
-Date: Sat,  5 Dec 2026 22:43:40 +0900
-Message-ID: <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201094226.GA817@localhost>
-References: <20261201094226.GA817@localhost>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AD3606A322;
+	Sat,  5 Dec 2026 14:10:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9RS5Cwh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDE941F00936;
+	Sat,  5 Dec 2026 14:10:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796479835;
+	bh=eifqGpyaL2tYrUFo9BfUC0etVAUzIZ00Jr9pi+diijk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=I9RS5CwhMNIQxxfGf28oM6wOVXCSB4Sx592GDjSY721TKQnSIqS5yxyrx/qt163w8
+	 kGtMbgd58r8PRjup7aoQEvgMjrQzY42pGf38P9KwWPY0b4LwW3yWCd/5H+ymYaQTKc
+	 y7AFcijwWUKV4PNoxJB37wqKOs24/QZBCmoDqNkNPE7NOs+Jmft3/bFVE1IhlKib/F
+	 MI3nXmuDEYt9ZKwDLdUTJaPKRBmEZrXqOKhM9fTvzrCyW4viyDKEG9GPCHLLf89G40
+	 h8fngLwCZwk5bMAjCNPykiVgC1OOD+OWmMJKciJHtyV+hLpjzXPjGuukRwxdz0LLaF
+	 Q7RugnHHiPnNw==
+Message-ID: <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
+Date: Sat, 5 Dec 2026 15:10:12 +0100
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -77,63 +51,106 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700
+ and 750 MHz
+To: Young-Jun Hong <nirvanah@nirvanahyj.com>,
+ Henrik Grimler <henrik@grimler.se>
+Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
+ Chanwoo Choi <cw00.choi@samsung.com>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261201094226.GA817@localhost>
+ <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-From: Young-Jun Hong <young.j.hong@kaist.ac.kr>
+On 05/12/2026 14:43, Young-Jun Hong wrote:
+> Like the APLL and KPLL that use `exynos5420_pll2550x_24mhz_tbl`,
+> the VPLL is also registered as a `pll_2550` PLL, so the output rate
+> is derived from the same formula:
+> 
+>     Fout = 24 MHz * M / (P * 2^S)
+> 
+> The registers were also rechecked on my ARTIK 10 board. The VPLL
+> register values matched the table entries (325,6,1 / 175,3,1 /
+> 250,4,1), all three configurations reported PLL lock, and 1200 GPU
+> OPP transitions under load completed without a lock loss or GPU fault.
+> I reviewed these results, but I agree that this is still evidence from
+> a single board.
+> 
+> For context, I previously worked on products based on the ARTIK 10
+> platform, although I was not involved in Exynos clock or PLL design
+> and I do not have access to internal documentation today. The
+> references above are therefore limited to the public kernel sources
+> and measurements from my board.
+> 
+> LinkedIn:
+> https://www.linkedin.com/in/young-jun-hong-09101922/
+> 
+> Given the lack of a public user manual, I would appreciate input from
+> the Samsung maintainers on whether VCO frequencies of 1300, 1400 and
+> 1500 MHz with these settings are considered valid for VPLL on
+> Exynos5420/5422.
+> 
+> I will hold v2 until there is feedback from the Samsung side.
 
-Hi Henrik,
+I have no clue and I also assume there were different bins, I think,
+which could explain missing some frequencies. This should be compared
+also with vendor kernel for Odroid XU3 and XU4. And with older designs
+as well, because this is Exynos5420 as well and vendor kernel clearly
+limits MPLL at 600 MHz (e.g. arch/arm/mach-exynos/clock-exynos5420.c
+from Galaxy SM T800 vendor dump)
 
-Thanks for the feedback.
-
-You asked for either a reference or a Samsung ACK for the divider and
-multiplier choices.
-
-I do not have access to an Exynos5420/5422 user manual that documents
-the valid VPLL operating range, and I do not currently have a Samsung
-ACK for these settings.
-
-The values are not new numbers. Each M/P pair comes from an existing
-Samsung PLL row already present in the same file, with only the divider
-stage being adjusted where needed (the 700 MHz row is identical).
-
-Specifically:
-
-- 650 MHz uses the same M/P pair as the existing 1300 MHz PLL entry
-  (325, 6, 0), changing only S from 0 to 1.
-- 700 MHz uses the same values as the existing 700 MHz entry
-  (175, 3, 1).
-- 750 MHz uses the same M/P pair as the existing 1500 MHz PLL entry
-  (250, 4, 0), again changing only S from 0 to 1.
-
-Like the APLL and KPLL that use `exynos5420_pll2550x_24mhz_tbl`,
-the VPLL is also registered as a `pll_2550` PLL, so the output rate
-is derived from the same formula:
-
-    Fout = 24 MHz * M / (P * 2^S)
-
-The registers were also rechecked on my ARTIK 10 board. The VPLL
-register values matched the table entries (325,6,1 / 175,3,1 /
-250,4,1), all three configurations reported PLL lock, and 1200 GPU
-OPP transitions under load completed without a lock loss or GPU fault.
-I reviewed these results, but I agree that this is still evidence from
-a single board.
-
-For context, I previously worked on products based on the ARTIK 10
-platform, although I was not involved in Exynos clock or PLL design
-and I do not have access to internal documentation today. The
-references above are therefore limited to the public kernel sources
-and measurements from my board.
-
-LinkedIn:
-https://www.linkedin.com/in/young-jun-hong-09101922/
-
-Given the lack of a public user manual, I would appreciate input from
-the Samsung maintainers on whether VCO frequencies of 1300, 1400 and
-1500 MHz with these settings are considered valid for VPLL on
-Exynos5420/5422.
-
-I will hold v2 until there is feedback from the Samsung side.
-
-Best Regards,
-YJ
+Best regards,
+Krzysztof
