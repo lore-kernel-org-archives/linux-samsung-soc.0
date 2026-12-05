@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796495480;
-	b=B3uhtD2+OriaOTMw8OuDA7Qlovtg0rrTKIC6fuenHkoCi9gCKWpjDfb4nGnJNnQFphHP
-	 Fy0po2MRP9X7V2HpFIjVcO0MZbfbyoIjJe7lQOIkxR4T+PzD89LHnosrCjRqAsXxlN3vV
-	 oDdNJuSj0IPmQ8iOYpy6yFYC+VQYThb5qWnCr2aYmOEC22J3ud8825L7j+22fnXO6aSZP
-	 LD93zpCAqZCeiM9LGKmFNZ9E7EuBBgo0lKMijyB/eWhW/o7Vp+2ES8EU2mZ+BOpvEx3Ym
-	 Mjah3idtO29FRrBTsgkoUWNh3XLZoIi729CIArEK3ME0gyIcUStkXAhspUPOWeSRflw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495480;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=08pfY37q5WB/vETGsZS7qAB/UjKrI7CN/T54AeWFGK8=;
-	b=DSVpuTOS0qBZX9ggLd500vum2O9JhC8fYDuYZyjWhN1e3KYtEdooz8LV9rjsrxrMkYd+
-	 wYl0aKrvqpt6qMxdR8NLuJYmvMgzHg/6xUyiTd9eH+4184hO5HklK8dnz5EFcYf/s9BxT
-	 3957dvy7aNeMmnDuVRAs5ILOsfgXdhlp+PaNabYSCIo/DfKxET6i6zxfflkiPXXiG00kT
-	 lEMbUpFbp6SwRZWS6PCo2uhCzri3C0CVVoCjD6xoEdXnj1Ik+r+6c6IFZL3A/JhJZRwgZ
-	 hLR+JPAUX52N9WpY0Vm9G5l8bd5KQga5Mis3jVwsLioFoxgcCS9cf2joWGKOhZjEutA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=CBwF3w+y;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796514288;
+	b=JZtefLi4GhhDnoWOzTTsjSEzvs8Gp+biveb55NnD9VIWciQ1B6wU0XwdTNtfUlKCLd2C
+	 iAaxpQYyMpV/pXE/XBdrdPVJqS/so4gXZGKBNT3eOiuy01g+kpMVaHyOEgxKMM+nLYlQI
+	 WfeBxBKIviazFxG7XrUnZGJ/I1pOq5y+rHJu6yB0QSFG6FBv6qN6sqV6YQWnwMPTeEVGI
+	 rKVTYi5F47QWObK/Xz4ms9eptYrKYisPIe4ZtjWeRXY2W+dTtOWZwg5d3a2hxH4JF7E5l
+	 rFvxBEv2e0Fv+I7/vvijTkZY1G//2yoZfcaxNmAwoTQF8kkK7SEV3ZPrv39XUY8tCXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514288;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/1+auuJCdpwQAYlFw5PB0FHiX0nhgf34DYYvZQ4qXOg=;
+	b=f6jJJx9+GWFN59IBW0sWv3B0sYKuf9j5nYpUGghK8k1lmOujkWQR1oruN8jL1UMpmn/5
+	 LZU3P4NUObcfYI6r2JAxZ3BfJ/zvTZ8XSUgsDNReQXv0wqwlJMOr5gWnmO3+GiXaf//GL
+	 uGfhMg2zlIe/e6xXvBHC07Fti2bcuR+QBDwae2kQUcN3FArRyPK+Xwvfr6R5twek6TY/2
+	 lWF4tVGwjf6ThqWGKDfDVTq5dMo/V8Ixg36/ie/lUgCIaggCHg7VatOraRNr4OjlCla6d
+	 Vffniy2OefYNQ1HpzCIU8V881ARBXn2XxX+LZSW1GDyyX0T9vo8NijkFo3yZHNJRbiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFlwXe9k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9888B606A334
-	for <linux-samsung-soc@vger.kernel.org>; Sat,  5 Dec 2026 18:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9888B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1983E606A31F;
+	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=CBwF3w+y
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
-	by cmsmtp with ESMTPS
-	id Zt1vxIpiryb4YZuXYxa3Ll; Sat, 05 Dec 2026 18:31:20 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZuXXx6iNYxnYNZuXYxfsAk; Sat, 05 Dec 2026 18:31:20 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b145878
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=CttbX9XdZd3LcGbO2NoA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=08pfY37q5WB/vETGsZS7qAB/UjKrI7CN/T54AeWFGK8=; b=CBwF3w+yvAmX
-	x+TKIeOHB0dBn8HOM6rCZqIwnUV++ztfpKNHmPfBt/UBM5Jf9HJLIziwka9yG7HFpCSDjt8yQd1/H
-	6rTVUICEIYXradBE3VDJDv+fm2QntPrbDeA/twshyZiky5VRyfMhMJmPNYuk2hXMJD/+ZOTUUlc1g
-	OzqB7prMJynkp5orScCJJN9UahAmgKj6sKMti4Eipo49UNBBqY0khUqCZqSm9jDU+KKMVCI7KGrgb
-	R03YrehcybhEJEVEAuSS46anp6hhJRdO1kg879Nk/8J0NK1nACLVTPuezD7b2wa7eZi/htlqk27G5
-	LyMBmwBK3rxivKnADIVViQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51546)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZuXW-00000000tKK-0kWd;
-	Sun, 06 Dec 2026 00:01:18 +0530
-Message-ID: <a3cd3927-b7af-4477-8c89-466428169a5d@roeck-us.net>
-Date: Sat, 5 Dec 2026 10:31:16 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFlwXe9k
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796514287;
+	b=c5etz7njOCwW9euFFVocBHM9aCJztSMGfggVmtM+MVNvydxTWKny4KuzJe1fGzTfaA4M
+	 Fm/9c5idx8HSG8xdKBfm4Ziro9yXKjnwsjTSrQ+6sYgbUWvbq9+cAKCHFD+8dfjfW8UXc
+	 V9amFmjKSkooqykQMjo4w0HmJJVKfWtKMiLxHB74tlmxzDAijI78rm8dt+BdOH4F/VHnh
+	 KeheupKOdK5GwkU8NKoyqVTfJdka9+FsQV0k4Axt2gNuqPA1xAxBF//8Gf2icE+cCEQez
+	 uOvQFw31QZsRsNQ+l2nac8+rMxyr/DlbQ1r4MUiQyUu1biI6LfAOFBZMfFed2P/f3GA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796514287;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/1+auuJCdpwQAYlFw5PB0FHiX0nhgf34DYYvZQ4qXOg=;
+	b=GMOGUEaKiReWkqAKTK+cthGjwB0AMWH/niZyOeAlSCkDaoksUfC9rhiNQdEmI8BFAWW3
+	 9XDuGF2DDVkqpdkWik8WLouDKKXQNULZGtiOH8z3mNDz7+7D/FDNiEtWursdxxHJ4rD8j
+	 avo6hZmtDKb9+r2BS7Yab6JNfzO7dfOnVY6s+v5ejsVoxsMSonDkKYNkZBmwN+GaEo25r
+	 f0p2dIneBXqLNR04Xv8DsQI2Gogc2Iyns+K4+xf7hOFSXTc251etiuywkOdpIqIG5TST2
+	 qmL1bJqv72FqFevfMC8GP68KmQF0jo+B+Gz9e7mKAYPl5qA+iOcQ8VET4R6O6OVV/JQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 087AF1F00936;
+	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796514287;
+	bh=/1+auuJCdpwQAYlFw5PB0FHiX0nhgf34DYYvZQ4qXOg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=SFlwXe9kNb0kg3b/FyIdcgZq8l7QIdGhiA0PN1aKf9/vfgBhtq0U66ehGIKHNAmgD
+	 S+xsTIF4d6oHtGuRTuQMfEyQbJQSX3FTN/OAQvxH2UssL3/ryPg+MX3wXaKh/4uLxw
+	 go7zXQBt6Vs1m/xoLUR+om5W/Ibf9Xu2gFZsVxqe2p4R6wMQw2kHP3ZZutW/vP8cP4
+	 i4965as/2Hz/Sh3lYfS8x9aqWucXW0BDeDxiGvWzPlIDoEYhQTU6NpGPlLohK4bhyu
+	 +NBnJpAdiRdl5e0bYc8aau3MXB3K0HTG6cJEP7AO+4eZEwlD0QrK+f4dtbAJB00oLX
+	 n+wBUmdnQak8w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 587CC50505;
+	Sat,  5 Dec 2026 23:44:46 +0000 (UTC)
+From: Alexandre Marquet via B4 Relay <devnull+tb.a-marquet.fr@kernel.org>
+Subject: [PATCH v2 0/4] DRM Google Nexus 10 display support
+Date: Sun, 06 Dec 2026 00:44:24 +0100
+Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -76,117 +83,124 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
-To: David Virag <virag.david003@gmail.com>,
- Paul Menzel <pmenzel@molgen.mpg.de>,
- Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Peter Griffin
- <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Umer Uddin <umer.uddin@mentallysanemainliners.org>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
- <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
- <bdc6ed3c39f191be3c9a53dac54d3cc258cfcb0f.camel@gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <bdc6ed3c39f191be3c9a53dac54d3cc258cfcb0f.camel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZuXW-00000000tKK-0kWd
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51546
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 23
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfAmsQhtjjl0imJ/OHSjXiWi5738GwEufjGjBcO/Y6iNLm9WgMsLy+Ka8Zw5ufojlAwAJJ3WsA/Wl6/DuUozpbD9Upz0fo/hFgphW/U9Oqqf1/X2NyS+t
- 4pg9SXm36pPXFaNLCFccM8DcJ6Vr5RxFDpbzDni8i3crOecwy55Z9tqOiw8eAd0ldPLfg4LBrUp6K03caT3xWgGdrOqmFk6GysjkBa4v6BAQHSBckBAGo0ma
+X-B4-Tracking: v=1; b=H4sIANihFGsC/32NSw6CMBQAr0K69pl+RNSV9zAs+nmVmlC0H4Ih3
+ N2CcetyksnMTCIGh5FcqpkEHF10gy/AdxXRnfR3BGcKE075kVEuwIQeehc1eJwS9NInCTJPKkd
+ oVK2oNWdJxYmUwDOgddMWv7Vfjlk9UKe1uBqdi2kI7+0+stX7jZp/o5EBBSEPtRba1oKZqyxCe
+ GVMextIuyzLBz4XDIXZAAAA
+X-Change-ID: 20261023-drm-misc-next-manta-auxbus-7b5b0fd9a038
+To: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
+ Inki Dae <daeinki@gmail.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Douglas Anderson <dianders@chromium.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ Lukas Timmermann <linux@timmermann.space>, 
+ Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
+ Nikita Zhandarovich <n.zhandarovich@fintech.ru>, 
+ Alexandre Marquet <tb@a-marquet.fr>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=3280;
+ i=tb@a-marquet.fr; s=20261023; h=from:subject:message-id;
+ bh=+ke+DSmnAtJkPa5efhciC6JxLVWkxsZilovEyOAN6LQ=;
+ b=+/I1efluoiQ+ix7AnMlui1bKPDUDhB7jMAMltXdNl2qT/e4KarzV1l8oHdGItnQV3eO9db2Gl
+ WTgY17pPgR9AO5APJlIySJmIR9ooNn8SIUtJHPxjDWnaHa2DsrHgIzg
+X-Developer-Key: i=tb@a-marquet.fr; a=ed25519;
+ pk=zVRSO6FDK46rqmeA2GuzAhM24eFlUq1QpmXi9/KCFyk=
+X-Endpoint-Received: by B4 Relay for tb@a-marquet.fr/20261023 with
+ auth_id=1334
+X-Original-From: Alexandre Marquet <tb@a-marquet.fr>
+Reply-To: tb@a-marquet.fr
 
-Hi David,
+This series proposes to add an entry in panel_edp for the panel used in
+the Google Nexus 10, as well as two modifications in analogix_dp and
+exynos_dp, which allow to effectively enable the use of DP AUX channel
+on the platform.
 
-On 12/5/26 10:22, David Virag wrote:
-...
->> For the whole set:
->>
->> Exynos7885 has two watchdogs. The other one is present at 0x10050000
->> like on the Exynos850. The IRQ I haven't tested but I suspect it to
->> be
->> 232. As for the PMU registers, I currently have no information.
->>
->> This is the reason I haven't submitted WDT patches so far, as the
->> other
->> WDT is kind of undocumented currently.
->>
->> If information on this gets discovered, then at least the DT bindings
->> will probably be wrong, as samsung,cluster-index will be needed.
-> 
-> Update: From manual testing on jackpotlte, I can confirm that the IRQ
-> is 232, and the PMU registers are the same, but use bit 23 for the
-> other WDT (both rst_stat_bt and mask_bit). The other WDT is perfectly
-> functional.
-> 
+Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
+---
+This is v2 of the series submitted on 2026-10-27 [2], containing only
+the DRM patches (analogix_dp, exynos_dp, panel_edp) that were separated
+from the original display support series [1].
 
-Sashiko mentioned the same. As I mentioned in the other e-mail,
-I don't think this is my call to make. I'll leave the decision how
-to proceed to Paul.
+Changes in v2:
+- PATCH 1/4: Release DP_INC_BG if needed, and make sure not to change
+  the current behaviour of analogix_dp_set_analog_power_down() when
+  called with ANALOG_TOTAL.
+- PATCH 2/4: Fix typos in commit message, better description of the
+  changes.
+- PATCH 3/4 (new): put the various panel_delay in panel_edp in lexical
+  order
+- PATCH 4/4 (was 3/3 in v1): - Fix typo in the commit message.
+			     - Add and use a new panel_delay
+			       delay_200_500_e97.
+			     - Document the source and reasoning for the
+			       display timings in the commit message
 
-Thanks,
-Guenter
+Please note that a functionally equivalent (and better described)
+version of PATCH 2/4 can be found in [3].
+
+[1] https://lore.kernel.org/all/20260423-manta-display-v1-0-196f80c5673a@timmermann.space/
+[2] https://patch.msgid.link/20261027-drm-misc-next-manta-auxbus-v1-0-3a45c3cf531d@a-marquet.fr
+[3] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+
+To: Andrzej Hajda <andrzej.hajda@intel.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Robert Foss <rfoss@kernel.org>
+To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
+To: Jonas Karlman <jonas@kwiboo.se>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Jingoo Han <jingoohan1@gmail.com>
+To: Inki Dae <inki.dae@samsung.com>
+To: Seung-Woo Kim <sw0312.kim@samsung.com>
+To: Kyungmin Park <kyungmin.park@samsung.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+To: Peter Griffin <peter.griffin@linaro.org>
+To: Alim Akhtar <alim.akhtar@samsung.com>
+To: Douglas Anderson <dianders@chromium.org>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-samsung-soc@vger.kernel.org
+
+---
+Alexandre Marquet (4):
+      drm/bridge: analogix_dp: deassert DP_PHY_PD on power-on for exynos
+      drm/exynos: exynos_dp: change poweron/off to encoder enable/disable
+      drm/panel-edp: put panel delays in lexical order
+      drm/panel-edp: Add SEC LTL101DL02-002 panel
+
+ drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c |  84 +++++++------
+ drivers/gpu/drm/exynos/exynos_dp.c                |  40 ++-----
+ drivers/gpu/drm/panel/panel-edp.c                 | 138 ++++++++++++----------
+ 3 files changed, 132 insertions(+), 130 deletions(-)
+---
+base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
+change-id: 20261023-drm-misc-next-manta-auxbus-7b5b0fd9a038
+
+Best regards,
+--  
+Alexandre Marquet <tb@a-marquet.fr>
+
 
