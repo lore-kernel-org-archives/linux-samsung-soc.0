@@ -1,66 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796516111;
-	b=e4JEXs/wuqtYwgynY0RUC6EHjg5SZ41s27N+8aylZ5y5NmeJCVPv7o074hrzXT9Am4+/
-	 gJItV/e3WX8HQqfhBvgDoJcbVFBUMivfJ+I1EFA+6omSGac7DooVWYw7yIQTynSQ0Q6FG
-	 KhQz9KancCJHz78RFyc80JIWIE4v+1QKtB10Vht5LBJI04IoaESjSohXpGACpX/A9YMJh
-	 xkmfS0JuZpcOzMDhIVWKHWZ2AzsU7tj4PK5QXtvlpPklZr4jZNCLAHWRyzOdAD1aIKIco
-	 Rlwm0P9yvOSXpbga8cxYqGsJ/jmk2fkQR37l7YFLqVudLzj6OIE2tyajlAKe+PQC5DQ==
+	t=1796524946;
+	b=mYLxoxKg6wPt67Lw5SRJHVOlfwlPhkJH1NLSEYJRtov4nAMR/xEPB31KkphGE0d3jr3K
+	 837TMQbjcfTRBXo3uq3mV0uEmFYPDzZd8koS5NMrRoecw7tBWFTwa7v15C5RBv/R8D5QA
+	 89W2fkeM2ZCQ0HhvcqCdyFR8lPqoh6Z0862P6XJMe66nJC/V//nPhQXml86d8W/jNGYCc
+	 Q/6xw/vFfYtzkne9nIRMC11quZCXdng1IK8Oyb3b5hvrZa0c82YpMnNzfMWLgJxBbONeB
+	 XqIkd7TvdGpnKK0uGn8slXB3oVckG3b7f3OVcudSeijYF1+ximDdgIbItkuvGgxWw3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796516111;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-GND-Sasl:X-GND-Score:
-	 X-GND-Cause:X-GND-State;
-	bh=At93Iwhp9mXVix3A6cE0124ymtVjoUWrJu19/db/7zk=;
-	b=sBwP0X/hVUnduxxxxoM3fXvlmk9uAMbxVctqLpHHtA0tX10DAhHpcZ2fMKXga0LKhAeN
-	 KuSS9QyrIYr92aE/Y4eB/2SFqnOJaee3ErOkPHSxUudJ2b1AHbHGi2TtAlHoAB2Enwnln
-	 c37+4cyIkBzzw8s5BpbIOouh/gvPajfjKb/l2jRnpqZMDzxy7AQbKGtPH2EgW3CJg5U64
-	 e1vwaDrofhWgDZXogq+bVxeJa+jMzNyp9pMvM17c/NY7SQWosI3u33yCOXJMgwRN78SP7
-	 Snmf1X176bJObShY0YabqEDdp6dlUD/k0cH+RrnS/TYhlBzfu1s/zJbBf1onkpi4Duw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524946;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=nvmAOExIJRZ0t7ZhnIEr4X6DCf7pbc7CSw9hSov42Rw=;
+	b=GgwTZ8hIxQ4J2n5aumFA/PZaMfv3LGx+eldGmdks7mlBPy7P6FoH3Ocli3Ep8+1BPYso
+	 Hp4Fhbmv+le/RHAaH4InU5TOky66mWUCrNSw2W+lM6oKw8uPv2FDwY4w1l+0gNyMks20N
+	 5FrJMOIsw/Kv/f8aKuPTZBHfjs+tOH7TeUb0QLkBM19oCRzOaBfb9gzrQhLl6SlTgicU0
+	 a3HnSj7XDmsEvwoAUeiFT1zHJCCZ5iB6ECX6B6iHiZY7Bs351ubLktAEFS/UihS1FZ9Pb
+	 dsM3+Yy3kJ2tlYRZ1A9//5rbeBdBRSLRobWK24ZwK4tO7ApqFdJsLRM8v7Wa4FHtLAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a-marquet.fr;
-	spf=pass smtp.mailfrom=a-marquet.fr;
-	dkim=pass header.d=a-marquet.fr header.i=@a-marquet.fr header.a=rsa-sha256 header.s=gm1 header.b=P153ttzA;
-	arc=none smtp.remote-ip=217.70.183.196
-Received: from relay4-d.mail.gandi.net (relay4-d.mail.gandi.net [217.70.183.196])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hFxZbaVB;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4E1606A322
-	for <linux-samsung-soc@vger.kernel.org>; Sun,  6 Dec 2026 00:15:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD4E1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=a-marquet.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a-marquet.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CDC606A321
+	for <linux-samsung-soc@vger.kernel.org>; Sun,  6 Dec 2026 02:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65CDC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a-marquet.fr header.i=@a-marquet.fr header.a=rsa-sha256 header.s=gm1 header.b=P153ttzA
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 34BA33EC5A;
-	Sun,  6 Dec 2026 00:15:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a-marquet.fr;
-	s=gm1; t=1796516102;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=At93Iwhp9mXVix3A6cE0124ymtVjoUWrJu19/db/7zk=;
-	b=P153ttzAYMgCfdoVwFzWY0oQglzZ4VZ8CuPbvjobZGl/80M+u0+G5eS1Fy67m6bcj8lJ5G
-	PaNBl1B54ATKnse7RLkYu4nz6brDxvSxqKH7TbDDcISvBUQh7dShxuQIV0I6s7GOhkFBsN
-	tTApDa716eEj7sJXC5ZOTzJ3iLE4YwcWDL4hXr3G2yu9rmiI1cHtpgeVrNmWSJdConp3px
-	fZjintSV8pjI+twfHzmJjNw+II3ugAbsW/veRfhYE3cwH0fiyBfy/eThFrfMOAE9fBXE+g
-	7JpDSQSk7EB1lVFu50hHBhTzlQRo+Wq8++M6LQqVzN8F+3EhIe1oP5+TpjZvpA==
-Date: Sun, 6 Dec 2026 01:14:56 +0100
-From: Alexandre Marquet <tb@a-marquet.fr>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org,
-	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Subject: Re: [PATCH] drm/exynos: dp: Enable pipe clock from encoder
- enable/disable callbacks
-Message-ID: <axSpANDNaU8AEHuq@laptop-218>
-References: <CGME20261119223849eucas1p1ead1f9ecc9bab76245a4cb6cb91d8e00@eucas1p1.samsung.com>
- <20261119223843.3694307-1-m.szyprowski@samsung.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hFxZbaVB
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so17080495e9.3
+        for <linux-samsung-soc@vger.kernel.org>; Sat, 05 Dec 2026 18:42:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796524944; x=1797129744; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nvmAOExIJRZ0t7ZhnIEr4X6DCf7pbc7CSw9hSov42Rw=;
+        b=hFxZbaVBpMp0vnmYRASlCimdgQuyCKhvD3keFpoYE0if+5Pj9fHD4jEPPFQ5g85tpJ
+         ywjSYx1d/aZswm28E2kRXZyTWU2UrEX5lIeT4KMfWfzXwOO7094evJ1IXSvGmk9qmaw1
+         hKHwHaQffJE+lPD+X35CAkKUBsIIlPRmh192Fh/YJyY/2FwJK18IqYK31hUWfZbB7Xgd
+         ZSI64MHVGXvqrWjx20oXG1Yln0wctR9kY/brBEsfZSlF8oanE3fMOpGklOcO7o62fZZP
+         VdbUtBW8Ehp7vFNGRe4eEpzegbhJH5sOwCcALpm3JFD7qy5+j23s/4wj8mcbgNDPnMU6
+         vKKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796524944; x=1797129744;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nvmAOExIJRZ0t7ZhnIEr4X6DCf7pbc7CSw9hSov42Rw=;
+        b=kHnV6S8usQp4rRBak0YQ1ieYE8C1ocZ/Y8vPyZKy0MdbK37wUll7GQINROymxNtzcL
+         SsQCXNCUmAhGzFjZ66ry4ZCg132UQ3tDJjQUaT+GjLOKQhHsOYRSGt8oYISvv1Wsg4Rs
+         l8AYez4q0phzLhgKA06ROD1JtTWelCAQWvvhp3b7Sh+1vE334aZpb01aOCu+BkRfhn4E
+         LJJoukUjEr2RYtm15p7qolCL1nC3OdOc9Wa2yZLQY67+SMA/gWXHnVRbBGAIxUNO8UFG
+         c1NvnafKsRF1VZ3I9cIaDT2x9+5yQTnB5yibRzu3+IprG/UCXM74Ph+8m1dQIkkpPf6J
+         jPHg==
+X-Forwarded-Encrypted: i=1; AL+hErGE4/qroRl9KW2XuWUfdqvAWUBpqq/6sBrv3K2KYd+J7uwuDy3S7m9pwzSbzQhXdtyVdi+XwsZKQGEOpisbsdi4sw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/O677foEGit7/MMGc2tAWJQWXU4ok5oadQ6MYK7PXjpaxRA92d
+	nMro/4UMd8BjHy5YypNe7hZYMZLN39q97XcyaTmIg0sXT1DPdaFZxEqbwzJ+9vWaD4w=
+X-Gm-Gg: AZFdTZdytRvWCQM5mUu2pcXkItyzNzVZeeoaIj6uo69sDszwGhuZDjM4OT2vybq4vXG
+	S4I8LFSS/ppc3Ul+71zPV4UmIxhk2rLwD580ZcwLzdSzpl+gYASVxHLi4Cp0EvT2sNx7pDYroUh
+	/W+LhbpsyApDQ/xKpCNXMPoh9LftFMB0r9snfe7V2vQ6Nx/CHdxKY2wUc983hMCZxUFW71hq5oe
+	zNJSfbFpaNGjLsG2Xbvs0x7A8tRYoddQrF9zwx1bDQPQ3dumKrLRR7h1ncA5dw+ArOXukyszX+c
+	ub5XVWxXB08ytomrml5Voa/jCQC9SCOPAYS+sR5xklebT+VgwpueLGJS9JNM3nWlKTG4/RvYa6t
+	wNyNC+gXUO8Dln8uV4gi8jXHqrvKy7OVp1xern6bks4ORVLjjYsM4aR3s4e28yhi5CWuawf+rop
+	cDHp1kj44ZJNYgb4geOiUhpeFWw6ZfJLY1P9PB8fJMsRyiQNToBo3erFKGwL4WV8Ao+wRNDlXY4
+	LWalBdWUPXw7b1Vu9nr8/qHJ8Zl9PD6/xhv/sgrXfU4qrEWVAzfKIdVWQ5LChjOPjNx+btTeaU1
+	QZYWiHq3EsLGRF1xA5cRh2rDHyMsUBEOOHUK1E4bBsZ3Dm9uZAbUWaJhuyT2xLlDn8aLbjBN+8B
+	tLuniR7SkAN6cwVq6u+dRishm3+qxZ6w3u3ac0VbEZrR+M+WQBERFcKE2vDm/mhLXRNhabmQrSw
+	lwVVrlxtfQ/5zeCc+WjRsll944cNWq
+X-Received: by 2002:a05:600c:4712:b0:4bb:e561:ddb6 with SMTP id 5b1f17b1804b1-4bbeb8bcf78mr138852535e9.6.1796524943660;
+        Sat, 05 Dec 2026 18:42:23 -0800 (PST)
+Received: from [127.0.1.1] (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf1703f80sm72773515e9.1.2026.12.05.18.42.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 18:42:22 -0800 (PST)
+From: Alexey Klimov <alexey.klimov@linaro.org>
+Subject: [PATCH RFC 0/2] clk: introduce CLK_GET_RATE_RECALC_ANCESTORS flag
+ for firmware-controlled clocks
+Date: Sun, 06 Dec 2026 02:42:10 +0000
+Message-Id: <20261206-e850_acpm_clks_unstale-v1-0-3eda94959b0b@linaro.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -70,156 +94,81 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261119223843.3694307-1-m.szyprowski@samsung.com>
-X-GND-Sasl: tb@a-marquet.fr
-X-GND-Score: -100
-X-GND-Cause: dmFkZTEjj7Uj/g92UCQa0QVDu2tb5lC8DNe3I2sxJjFJkxAezsvZBIVDh7BVI63sYXhx/G2yQkt6wZm+2g9R9ypXLlkkmYqwRGoMpZFZ6qi63J8Z0tdrIvCTW7j4fK+9aUMEcLCW7ybH0EsJO4f7oCsCphsUb/zjBWVBtVvfMnzIUaZNujaMUqe/8PPJBXhPFH0WofQxc4mmWF1POq8lO8oDaVGbBtnSaWXVCsgbNGopdPtWF9snbwTjdGQ/ce0S4Mc2ymrq2EC1ci3aQ/QmmpgPg0W4l3M9ma6TDQHOLw2izo3iEGxPn//kb0ONa7DiW45p2Gsa+pWZYG53s++C7T+YzmOEL0EJG6jrrLF/inIweO3ZHyoUPY0k0w1BOd0+mShjhM74kfVOLUQ9/4/zB2iLz7YrwTXpupxi/bbPeCpSTm0bOi9b3BAmhN1gkqthOw/1K7fLUzoSu5UlKaoxIgkTbXyfGp0SREFZa173lcovJm60p3wIggwu7ALlVwC6CwMsw7Gt9BZWJnPrCdljSjpvS5ODrOm7l9M4XPKEYi8lXxSymRCO7kdNu86z3lbJ2d1X+Cd5irgG0QUT1R6BLm4ArJgtd2WRlu0Q97lOruGmLgiKXnR2PcSl1nyHsdyNbAkO9IgGY9bdjAUnzVMZrx2mXT2gCBIUlw9now7qMKb7fV6GEw
-X-GND-State: clean
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwMT3VQLU4P4xOSC3PjknOzi+NK84pLEnFTdRAtT4yTzVONEc8skJaD
+ mgqLUtMwKsMHRSkFuzkqxtbUANDbML20AAAA=
+X-Change-ID: 20261204-e850_acpm_clks_unstale-a853b7e3a79b
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Sam Protsenko <joe.skb7@gmail.com>, 
+ Thomas Turner <tturner@lineageos.org>, linux-clk@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, 
+ "Claude Opus 5.5" <noreply@anthropic.com>
+X-Mailer: b4 0.14.3
 
-Le Thu, Nov 19, 2026 at 11:38:42PM +0100, Marek Szyprowski a écrit :
-> The FIMD -> DP video (pipe) clock is switched from the analogix_dp
-> runtime PM callbacks through plat_data->power_on()/power_off(). This
-> only works if the DP device runtime suspends while the encoder is still
-> attached to the CRTC, i.e. synchronously from the bridge disable path,
-> and runtime resumes from the bridge enable path. Otherwise power_off()
-> bails out with -EPERM because encoder->crtc is already NULL, the FIMD
-> driver keeps its cached dp_clk_enabled state set, and after FIMD loses
-> power during system suspend the clock is never enabled again. Enabling
-> the bridge on resume then fails on Exynos5250 Snow:
-> 
->   exynos-dp 145b0000.dp-controller: Timeout of slave video streamclk ok
->   exynos-dp 145b0000.dp-controller: unable to config video
->   [drm:analogix_dp_bridge_atomic_enable [analogix_dp]] *ERROR* dp commit error, ret = -110
->   exynos-dp 145b0000.dp-controller: failed to set bridge, retry: 0
->   ...
->   exynos-dp 145b0000.dp-controller: too many times retry set bridge, give it up
-> 
-> This happens whenever the DP device stays runtime active across the
-> display disable, for example when runtime PM is blocked by writing "on"
-> to its power/control sysfs attribute. Since commit f2b556e3dad6 ("PM:
-> runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
-> it also happens by default, because pm_runtime_put_sync() in the bridge
-> disable path now only schedules an autosuspend after the 100ms delay and
-> the device is runtime suspended only later by
-> pm_runtime_force_suspend().
-> 
-> Tie the pipe clock to the display state instead of the DP device power
-> state: enable it from the encoder .enable callback and disable it from
-> the encoder .disable callback. The atomic helpers call them after the
-> CRTC is enabled and before the bridge enable, and after the bridge
-> disable and before the CRTC disable, so the FIMD is active, the clock
-> is running when the analogix DP configures the video input, and
-> encoder->crtc is valid in both cases. This also matches the other Exynos
-> DRM drivers, which switch the pipe clock from their enable/disable
-> callbacks.
-> 
-> Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to bridge directory")
-> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
-> Closes: https://lore.kernel.org/all/av9AkwQDhB7O4wgl@google.com/
-> Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-> ---
-> This patch has been developed with LLM assistance and have been tested
-> on the real Exynos5250-based Snow Chromebook device.
-> 
-> Best regards
-> Marek Szyprowski, PhD
-> Samsung R&D Institute Poland
+On Exynos850 the ACPM clocks are registered as children of the CMU clocks,
+because the ACPM firmware has no rate read call, and ->recalc_rate() is
+currently implemented to return the parent rate.
+The rate of the parent chain is changed behind the clock framework's back:
+the ACPM firmware reprograms the PLL on a set_rate request,
+Initially the problem was described here:
+https://lore.kernel.org/linux-samsung-soc/DLAZXSNZK6QC.1VFAX37XCXBOV@linaro.org/
+Then was discussed again after submitting acpm enablement patches for
+exynos850.
 
-Tested-by: Alexandre Marquet <tb@a-marquet.fr>
+This is an attempt to solve it by adding CLK_GET_RATE_RECALC_ANCESTORS
+flag that forces rate updates up the tree.
 
-Works fine on Google Nexus 10 (using this patch as a drop-in replacement
-for PATCH 2/4 of [1].
+CLK_GET_RATE_NOCACHE only recalculates the clock itself from the cached
+rate of its parent, so clk_get_rate() on the ACPM clocks keeps returning
+the boot rate, and clk_set_rate() can drop a request because of the stale
+cached rate.
 
-[1] https://lore.kernel.org/all/20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr/
+Downstream kernel implements the get_rate() meachanism by reading hw
+registers of CMU block directly and then matching the values to the entry
+in some table that contains PLL rate for such set of values. The current
+thinking process is that caching the last rate requested from the firmware
+in the driver is not an option, since the ACPM may not set the requested
+rate and, it is also expected that for DVFS clocks the thermal hw block
+can change the rate without a request to firmware (the latter needs a
+bit of testing to confirm though).
 
-> ---
->  drivers/gpu/drm/exynos/exynos_dp.c | 41 +++++++-----------------------
->  1 file changed, 9 insertions(+), 32 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
-> index 4db7400c8a23..8beae1132dfa 100644
-> --- a/drivers/gpu/drm/exynos/exynos_dp.c
-> +++ b/drivers/gpu/drm/exynos/exynos_dp.c
-> @@ -32,8 +32,6 @@
->  
->  #include "exynos_drm_crtc.h"
->  
-> -#define to_dp(nm)	container_of(nm, struct exynos_dp_device, nm)
-> -
->  struct exynos_dp_device {
->  	struct drm_encoder         encoder;
->  	struct drm_device          *drm_dev;
-> @@ -43,39 +41,20 @@ struct exynos_dp_device {
->  	struct analogix_dp_plat_data plat_data;
->  };
->  
-> -static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *plat_data,
-> -				bool enable)
-> -{
-> -	struct exynos_dp_device *dp = to_dp(plat_data);
-> -	struct drm_encoder *encoder = &dp->encoder;
-> -
-> -	if (!encoder->crtc)
-> -		return -EPERM;
-> -
-> -	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
-> -
-> -	return 0;
-> -}
-> -
-> -static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
-> -{
-> -	return exynos_dp_crtc_clock_enable(plat_data, true);
-> -}
-> -
-> -static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
-> -{
-> -	return exynos_dp_crtc_clock_enable(plat_data, false);
-> -}
-> -
->  static void exynos_dp_mode_set(struct drm_encoder *encoder,
->  			       struct drm_display_mode *mode,
->  			       struct drm_display_mode *adjusted_mode)
->  {
->  }
->  
-> -static void exynos_dp_nop(struct drm_encoder *encoder)
-> +static void exynos_dp_enable(struct drm_encoder *encoder)
-> +{
-> +	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), true);
-> +}
-> +
-> +static void exynos_dp_disable(struct drm_encoder *encoder)
->  {
-> -	/* do nothing */
-> +	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), false);
->  }
->  
->  static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
-> @@ -84,8 +63,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
->  
->  static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_funcs = {
->  	.mode_set = exynos_dp_mode_set,
-> -	.enable = exynos_dp_nop,
-> -	.disable = exynos_dp_nop,
-> +	.enable = exynos_dp_enable,
-> +	.disable = exynos_dp_disable,
->  };
->  
->  static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
-> @@ -170,8 +149,6 @@ static int exynos_dp_probe(struct platform_device *pdev)
->  
->  	/* The remote port can be either a panel or a bridge */
->  	dp->plat_data.dev_type = EXYNOS_DP;
-> -	dp->plat_data.power_on = exynos_dp_poweron;
-> -	dp->plat_data.power_off = exynos_dp_poweroff;
->  	dp->plat_data.ops = &exynos_dp_ops;
->  
->  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
-> -- 
-> 2.43.0
-> 
-> 
+First commit adds a CLK_GET_RATE_RECALC_ANCESTORS flag. For a clock with
+that flag, the framework re-reads the rates of all its ancestors from the
+root down when the rate is read or set. The subtree of the topmost ancestor
+whose rate changed is recalculated, so that siblings stay consistent.
+Existing CLK_GET_RATE_NOCACHE users are not meant to be affected.
+
+Second commit uses the flag for the Exynos850 ACPM clocks.
+
+Explicit clk_recalc_ancestors() call was considered instead of a flag but
+seems there are no good places to call it. The TMU changes are asynchronous
+and the consumers like cpufreq or devfreq are generic.
+
+Signed-off-by: Alexey Klimov <alexey.klimov@linaro.org>
+---
+Alexey Klimov (2):
+      clk: add CLK_GET_RATE_RECALC_ANCESTORS flag
+      clk: samsung: acpm: recalculate parent chain rates on Exynos850
+
+ drivers/clk/clk.c              |  82 ++++++++++++++--
+ drivers/clk/clk_test.c         | 217 +++++++++++++++++++++++++++++++++++++++++
+ drivers/clk/samsung/clk-acpm.c |   8 +-
+ include/linux/clk-provider.h   |   5 +
+ 4 files changed, 304 insertions(+), 8 deletions(-)
+---
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+change-id: 20261204-e850_acpm_clks_unstale-a853b7e3a79b
+
+Best regards,
+-- 
+Alexey Klimov <alexey.klimov@linaro.org>
+
