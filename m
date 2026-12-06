@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796514288;
-	b=2JlgToLmpJ6R+nsdrInp/7nOYI/5fGwD/XsrUDclASCg3j3I9HhKs8c8396Us33rSCMz
-	 ARyYbnUHifGRc64LWMZsR1nmzIrCayEVdPrnhB+w5GKHb+Z97lpKnPy256QUWZscbvtxw
-	 hP4N5kLGmaflaX3vzHtvnIU3Og4AgEmkQFK2YdeNMOknuQ2piF8qrx2r2LTRA5Ps1oNaR
-	 66aRBNOj0PVH1gcCk9W+F01rL01D12pVRM9g9jZPLwU3ya5jkvTafNg6WthnKMLSJQnjU
-	 5f4ZHQfMf1P921ysmTY/dHsvkFD1LG+WzxWKcVFUnDMSjXh6tlST3xJplNDgPAvoWHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514288;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nVapfII4LGSXpFNGhc0hi1Z90Z+JkHHGxOOAw3d5Tbg=;
-	b=IXAiU4ZY6YmnQ6se5COagoaMURuZik+N9aI2IAvDeAWi74Rp0BVImOOnbfj5V46rMJri
-	 3HTInLUsqvPNCdEqaq8w7HaM3HLRjAcqgw/RzlYpyZJMyAgNHE1MnDweB3xibKcTUGZ5Q
-	 j4/fnIhzO3v4Uvqsr/OEtbjhxVnK9FUxDfutUYKVgb7GXLZz3MUPJZSxCiYGTV5B9Ny1j
-	 8dvnuRNEh4ju4YgtnYs1yrYk8TOHtaUcYWy8ey0K9IJ16FozthuV5QKSrqEjM8V3OSfHx
-	 xnFYvbbJCf0LBIUiLPK1Mi8aTUaMtII7oF6rGK+lBIJLqdpC0sRkd1+WXFR0EUxE7+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCsBs+4Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F97606A338;
-	Sat,  5 Dec 2026 23:44:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCsBs+4Q
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796514288;
-	b=rneVFYDz+ToqjID6IMl+LWI0k87T7boir/svkHQurU5P4Yvpf83ShhpEuuE2B9MqLKK8
-	 Gxwt5KP73EY9afcC1O8h/WOl8ADq3Bx/72ZNhue7rR3GQPRUS0yKhnvl4hKh4CiyvRDrM
-	 EpDcxN/xceJ2IhRspR3IsYI9MrSw2QZ3dhUTAQg59Kv0g1txjjUooqQpPRqleHJB1JKAl
-	 1EAvYF511PGurFnhW05+dHfPRLMm/97d+cHrUXMX3pT/FXUpz3Tu6mDpw3eXm+x4PWI9H
-	 sV2U7N2pHVV8Um9t/oy6qanTjkYYOWjxkTudvCtv/UZtrscsOJCeJo68HqfQYg8fB1g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796514288;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nVapfII4LGSXpFNGhc0hi1Z90Z+JkHHGxOOAw3d5Tbg=;
-	b=VXNS7JnCzVzoV5NUXaKgXBLUGarSteAUgrG1f9FLGiznB5XeYpjm1DYU+p970vw3Zhyq
-	 kcyShx7Ue8HArI3lT/jE9YBe4Q0hefpdvbU66Y5C4+DJ5inyzVUYfoGbJv53UWABikEgE
-	 9vBBqSZN7dRF2dZojyUOhM2bsh79yFFPt390rvTg0dWDorlyEvGiaak6ZO34deuJxtpRR
-	 TAqq2z/9hBbgjcgzyFOip9kYBlnIfJtjfcVFSZEkI4saAf8ZabaAKoIYIW9mNVHn6BrE0
-	 dqYggdliipq0BMbVVregc9OoBzHiwo6TyyrUXx8r2HWybSIqlYgmBfEJy75VNAwYX4Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796516111;
+	b=e4JEXs/wuqtYwgynY0RUC6EHjg5SZ41s27N+8aylZ5y5NmeJCVPv7o074hrzXT9Am4+/
+	 gJItV/e3WX8HQqfhBvgDoJcbVFBUMivfJ+I1EFA+6omSGac7DooVWYw7yIQTynSQ0Q6FG
+	 KhQz9KancCJHz78RFyc80JIWIE4v+1QKtB10Vht5LBJI04IoaESjSohXpGACpX/A9YMJh
+	 xkmfS0JuZpcOzMDhIVWKHWZ2AzsU7tj4PK5QXtvlpPklZr4jZNCLAHWRyzOdAD1aIKIco
+	 Rlwm0P9yvOSXpbga8cxYqGsJ/jmk2fkQR37l7YFLqVudLzj6OIE2tyajlAKe+PQC5DQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796516111;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-GND-Sasl:X-GND-Score:
+	 X-GND-Cause:X-GND-State;
+	bh=At93Iwhp9mXVix3A6cE0124ymtVjoUWrJu19/db/7zk=;
+	b=sBwP0X/hVUnduxxxxoM3fXvlmk9uAMbxVctqLpHHtA0tX10DAhHpcZ2fMKXga0LKhAeN
+	 KuSS9QyrIYr92aE/Y4eB/2SFqnOJaee3ErOkPHSxUudJ2b1AHbHGi2TtAlHoAB2Enwnln
+	 c37+4cyIkBzzw8s5BpbIOouh/gvPajfjKb/l2jRnpqZMDzxy7AQbKGtPH2EgW3CJg5U64
+	 e1vwaDrofhWgDZXogq+bVxeJa+jMzNyp9pMvM17c/NY7SQWosI3u33yCOXJMgwRN78SP7
+	 Snmf1X176bJObShY0YabqEDdp6dlUD/k0cH+RrnS/TYhlBzfu1s/zJbBf1onkpi4Duw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=a-marquet.fr;
+	spf=pass smtp.mailfrom=a-marquet.fr;
+	dkim=pass header.d=a-marquet.fr header.i=@a-marquet.fr header.a=rsa-sha256 header.s=gm1 header.b=P153ttzA;
+	arc=none smtp.remote-ip=217.70.183.196
+Received: from relay4-d.mail.gandi.net (relay4-d.mail.gandi.net [217.70.183.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5C62D1F00A10;
-	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796514288;
-	bh=nVapfII4LGSXpFNGhc0hi1Z90Z+JkHHGxOOAw3d5Tbg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jCsBs+4QsJz8BPzVVf611m0/p5sgpbXwokgc0CRmOkt6BUb5aXYkOiYWkv1zeftjl
-	 uoVyruj6AbLZG+lzeyMiSNQ2sYdrbzhAmRWhclYw9acL4dk6w5B32M577BBE4zdBbX
-	 yt5xUYjfz2i6fP9u9J0Ww7Zr6tSMP7YNcxtrHZLMPvmpSZE1fknpDs2/N4U5+QNf9I
-	 79IIcFqhtcLd5vggp+b5eopGnI3eDhhKRKfEDASIcH1CAYf0xv3tjqSFaYPdCeCw5K
-	 O9MpMp34RvzUYhSRAGXEvheqDVEBDfxcaZyGj+ZVeF7rJy4AhBCJ/JycvfMm1Fyw5F
-	 19etk2nGOm6fA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D91CF50509;
-	Sat,  5 Dec 2026 23:44:46 +0000 (UTC)
-From: Alexandre Marquet via B4 Relay <devnull+tb.a-marquet.fr@kernel.org>
-Date: Sun, 06 Dec 2026 00:44:26 +0100
-Subject: [PATCH v2 2/4] drm/exynos: exynos_dp: change poweron/off to
- encoder enable/disable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4E1606A322
+	for <linux-samsung-soc@vger.kernel.org>; Sun,  6 Dec 2026 00:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD4E1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=a-marquet.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a-marquet.fr
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=a-marquet.fr header.i=@a-marquet.fr header.a=rsa-sha256 header.s=gm1 header.b=P153ttzA
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 34BA33EC5A;
+	Sun,  6 Dec 2026 00:15:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a-marquet.fr;
+	s=gm1; t=1796516102;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=At93Iwhp9mXVix3A6cE0124ymtVjoUWrJu19/db/7zk=;
+	b=P153ttzAYMgCfdoVwFzWY0oQglzZ4VZ8CuPbvjobZGl/80M+u0+G5eS1Fy67m6bcj8lJ5G
+	PaNBl1B54ATKnse7RLkYu4nz6brDxvSxqKH7TbDDcISvBUQh7dShxuQIV0I6s7GOhkFBsN
+	tTApDa716eEj7sJXC5ZOTzJ3iLE4YwcWDL4hXr3G2yu9rmiI1cHtpgeVrNmWSJdConp3px
+	fZjintSV8pjI+twfHzmJjNw+II3ugAbsW/veRfhYE3cwH0fiyBfy/eThFrfMOAE9fBXE+g
+	7JpDSQSk7EB1lVFu50hHBhTzlQRo+Wq8++M6LQqVzN8F+3EhIe1oP5+TpjZvpA==
+Date: Sun, 6 Dec 2026 01:14:56 +0100
+From: Alexandre Marquet <tb@a-marquet.fr>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org,
+	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>
+Subject: Re: [PATCH] drm/exynos: dp: Enable pipe clock from encoder
+ enable/disable callbacks
+Message-ID: <axSpANDNaU8AEHuq@laptop-218>
+References: <CGME20261119223849eucas1p1ead1f9ecc9bab76245a4cb6cb91d8e00@eucas1p1.samsung.com>
+ <20261119223843.3694307-1-m.szyprowski@samsung.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -83,142 +70,156 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr>
-References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
-In-Reply-To: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
-To: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
- Inki Dae <daeinki@gmail.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Douglas Anderson <dianders@chromium.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- Lukas Timmermann <linux@timmermann.space>, 
- Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
- Nikita Zhandarovich <n.zhandarovich@fintech.ru>, 
- Alexandre Marquet <tb@a-marquet.fr>, 
- Marek Szyprowski <m.szyprowski@samsung.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=3404;
- i=tb@a-marquet.fr; s=20261023; h=from:subject:message-id;
- bh=0Z+R+nkOPc/CAhriP1wyNpnQD4IUHKLcZnhLfampdNk=;
- b=GfCxS2xwXlDOzs/Uc0SUl9f6rGlGn1yF2gMoTOT5G6dUU65og2STBhwFf/frj9J9xILuxwNYW
- T1cQBFBhqi/C9MQG900LEG0eQb6hKetNkrew/4248mmSdaoNWUIG9sn
-X-Developer-Key: i=tb@a-marquet.fr; a=ed25519;
- pk=zVRSO6FDK46rqmeA2GuzAhM24eFlUq1QpmXi9/KCFyk=
-X-Endpoint-Received: by B4 Relay for tb@a-marquet.fr/20261023 with
- auth_id=1334
-X-Original-From: Alexandre Marquet <tb@a-marquet.fr>
-Reply-To: tb@a-marquet.fr
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261119223843.3694307-1-m.szyprowski@samsung.com>
+X-GND-Sasl: tb@a-marquet.fr
+X-GND-Score: -100
+X-GND-Cause: dmFkZTEjj7Uj/g92UCQa0QVDu2tb5lC8DNe3I2sxJjFJkxAezsvZBIVDh7BVI63sYXhx/G2yQkt6wZm+2g9R9ypXLlkkmYqwRGoMpZFZ6qi63J8Z0tdrIvCTW7j4fK+9aUMEcLCW7ybH0EsJO4f7oCsCphsUb/zjBWVBtVvfMnzIUaZNujaMUqe/8PPJBXhPFH0WofQxc4mmWF1POq8lO8oDaVGbBtnSaWXVCsgbNGopdPtWF9snbwTjdGQ/ce0S4Mc2ymrq2EC1ci3aQ/QmmpgPg0W4l3M9ma6TDQHOLw2izo3iEGxPn//kb0ONa7DiW45p2Gsa+pWZYG53s++C7T+YzmOEL0EJG6jrrLF/inIweO3ZHyoUPY0k0w1BOd0+mShjhM74kfVOLUQ9/4/zB2iLz7YrwTXpupxi/bbPeCpSTm0bOi9b3BAmhN1gkqthOw/1K7fLUzoSu5UlKaoxIgkTbXyfGp0SREFZa173lcovJm60p3wIggwu7ALlVwC6CwMsw7Gt9BZWJnPrCdljSjpvS5ODrOm7l9M4XPKEYi8lXxSymRCO7kdNu86z3lbJ2d1X+Cd5irgG0QUT1R6BLm4ArJgtd2WRlu0Q97lOruGmLgiKXnR2PcSl1nyHsdyNbAkO9IgGY9bdjAUnzVMZrx2mXT2gCBIUlw9now7qMKb7fV6GEw
+X-GND-State: clean
 
-From: Alexandre Marquet <tb@a-marquet.fr>
+Le Thu, Nov 19, 2026 at 11:38:42PM +0100, Marek Szyprowski a écrit :
+> The FIMD -> DP video (pipe) clock is switched from the analogix_dp
+> runtime PM callbacks through plat_data->power_on()/power_off(). This
+> only works if the DP device runtime suspends while the encoder is still
+> attached to the CRTC, i.e. synchronously from the bridge disable path,
+> and runtime resumes from the bridge enable path. Otherwise power_off()
+> bails out with -EPERM because encoder->crtc is already NULL, the FIMD
+> driver keeps its cached dp_clk_enabled state set, and after FIMD loses
+> power during system suspend the clock is never enabled again. Enabling
+> the bridge on resume then fails on Exynos5250 Snow:
+> 
+>   exynos-dp 145b0000.dp-controller: Timeout of slave video streamclk ok
+>   exynos-dp 145b0000.dp-controller: unable to config video
+>   [drm:analogix_dp_bridge_atomic_enable [analogix_dp]] *ERROR* dp commit error, ret = -110
+>   exynos-dp 145b0000.dp-controller: failed to set bridge, retry: 0
+>   ...
+>   exynos-dp 145b0000.dp-controller: too many times retry set bridge, give it up
+> 
+> This happens whenever the DP device stays runtime active across the
+> display disable, for example when runtime PM is blocked by writing "on"
+> to its power/control sysfs attribute. Since commit f2b556e3dad6 ("PM:
+> runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
+> it also happens by default, because pm_runtime_put_sync() in the bridge
+> disable path now only schedules an autosuspend after the 100ms delay and
+> the device is runtime suspended only later by
+> pm_runtime_force_suspend().
+> 
+> Tie the pipe clock to the display state instead of the DP device power
+> state: enable it from the encoder .enable callback and disable it from
+> the encoder .disable callback. The atomic helpers call them after the
+> CRTC is enabled and before the bridge enable, and after the bridge
+> disable and before the CRTC disable, so the FIMD is active, the clock
+> is running when the analogix DP configures the video input, and
+> encoder->crtc is valid in both cases. This also matches the other Exynos
+> DRM drivers, which switch the pipe clock from their enable/disable
+> callbacks.
+> 
+> Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to bridge directory")
+> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
+> Closes: https://lore.kernel.org/all/av9AkwQDhB7O4wgl@google.com/
+> Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+> ---
+> This patch has been developed with LLM assistance and have been tested
+> on the real Exynos5250-based Snow Chromebook device.
+> 
+> Best regards
+> Marek Szyprowski, PhD
+> Samsung R&D Institute Poland
 
-Current functions exynos_dp_poweron()/exynos_dp_poweroff(), that
-supposedly powers on/off the device, actually only enable the encoder
-clock. This causes issues where poweron() calls fail silently in
-analogix_dp_probe(), leading in some cases to a state where the encoder
-is never enabled but the rest of the driver assumes that it is.
+Tested-by: Alexandre Marquet <tb@a-marquet.fr>
 
-This commit fixes the issue by moving the code enabling/disabling
-encoder clocks from the analogix DP bridge platform data, to the DRM
-encoder funcs struct (exynos_dp_encoder_helper_funcs).
+Works fine on Google Nexus 10 (using this patch as a drop-in replacement
+for PATCH 2/4 of [1].
 
-Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
-Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
----
- drivers/gpu/drm/exynos/exynos_dp.c | 40 +++++++++++++-------------------------
- 1 file changed, 13 insertions(+), 27 deletions(-)
+[1] https://lore.kernel.org/all/20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr/
 
-diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
-index 4db7400c8a232..e6c43bd0018ea 100644
---- a/drivers/gpu/drm/exynos/exynos_dp.c
-+++ b/drivers/gpu/drm/exynos/exynos_dp.c
-@@ -43,39 +43,27 @@ struct exynos_dp_device {
- 	struct analogix_dp_plat_data plat_data;
- };
- 
--static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *plat_data,
--				bool enable)
--{
--	struct exynos_dp_device *dp = to_dp(plat_data);
--	struct drm_encoder *encoder = &dp->encoder;
--
--	if (!encoder->crtc)
--		return -EPERM;
--
--	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
--
--	return 0;
--}
--
--static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
-+static void exynos_dp_mode_set(struct drm_encoder *encoder,
-+			       struct drm_display_mode *mode,
-+			       struct drm_display_mode *adjusted_mode)
- {
--	return exynos_dp_crtc_clock_enable(plat_data, true);
- }
- 
--static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
-+static void exynos_dp_crtc_clock_enable(struct drm_encoder *encoder,
-+					bool enable)
- {
--	return exynos_dp_crtc_clock_enable(plat_data, false);
-+	if (encoder->crtc)
-+		exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
- }
- 
--static void exynos_dp_mode_set(struct drm_encoder *encoder,
--			       struct drm_display_mode *mode,
--			       struct drm_display_mode *adjusted_mode)
-+static void exynos_dp_enable(struct drm_encoder *encoder)
- {
-+	exynos_dp_crtc_clock_enable(encoder, true);
- }
- 
--static void exynos_dp_nop(struct drm_encoder *encoder)
-+static void exynos_dp_disable(struct drm_encoder *encoder)
- {
--	/* do nothing */
-+	exynos_dp_crtc_clock_enable(encoder, false);
- }
- 
- static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
-@@ -84,8 +72,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
- 
- static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_funcs = {
- 	.mode_set = exynos_dp_mode_set,
--	.enable = exynos_dp_nop,
--	.disable = exynos_dp_nop,
-+	.enable = exynos_dp_enable,
-+	.disable = exynos_dp_disable,
- };
- 
- static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
-@@ -170,8 +158,6 @@ static int exynos_dp_probe(struct platform_device *pdev)
- 
- 	/* The remote port can be either a panel or a bridge */
- 	dp->plat_data.dev_type = EXYNOS_DP;
--	dp->plat_data.power_on = exynos_dp_poweron;
--	dp->plat_data.power_off = exynos_dp_poweroff;
- 	dp->plat_data.ops = &exynos_dp_ops;
- 
- 	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
-
--- 
-2.43.0
-
-
+> ---
+>  drivers/gpu/drm/exynos/exynos_dp.c | 41 +++++++-----------------------
+>  1 file changed, 9 insertions(+), 32 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
+> index 4db7400c8a23..8beae1132dfa 100644
+> --- a/drivers/gpu/drm/exynos/exynos_dp.c
+> +++ b/drivers/gpu/drm/exynos/exynos_dp.c
+> @@ -32,8 +32,6 @@
+>  
+>  #include "exynos_drm_crtc.h"
+>  
+> -#define to_dp(nm)	container_of(nm, struct exynos_dp_device, nm)
+> -
+>  struct exynos_dp_device {
+>  	struct drm_encoder         encoder;
+>  	struct drm_device          *drm_dev;
+> @@ -43,39 +41,20 @@ struct exynos_dp_device {
+>  	struct analogix_dp_plat_data plat_data;
+>  };
+>  
+> -static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *plat_data,
+> -				bool enable)
+> -{
+> -	struct exynos_dp_device *dp = to_dp(plat_data);
+> -	struct drm_encoder *encoder = &dp->encoder;
+> -
+> -	if (!encoder->crtc)
+> -		return -EPERM;
+> -
+> -	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
+> -
+> -	return 0;
+> -}
+> -
+> -static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
+> -{
+> -	return exynos_dp_crtc_clock_enable(plat_data, true);
+> -}
+> -
+> -static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
+> -{
+> -	return exynos_dp_crtc_clock_enable(plat_data, false);
+> -}
+> -
+>  static void exynos_dp_mode_set(struct drm_encoder *encoder,
+>  			       struct drm_display_mode *mode,
+>  			       struct drm_display_mode *adjusted_mode)
+>  {
+>  }
+>  
+> -static void exynos_dp_nop(struct drm_encoder *encoder)
+> +static void exynos_dp_enable(struct drm_encoder *encoder)
+> +{
+> +	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), true);
+> +}
+> +
+> +static void exynos_dp_disable(struct drm_encoder *encoder)
+>  {
+> -	/* do nothing */
+> +	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), false);
+>  }
+>  
+>  static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
+> @@ -84,8 +63,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
+>  
+>  static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_funcs = {
+>  	.mode_set = exynos_dp_mode_set,
+> -	.enable = exynos_dp_nop,
+> -	.disable = exynos_dp_nop,
+> +	.enable = exynos_dp_enable,
+> +	.disable = exynos_dp_disable,
+>  };
+>  
+>  static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
+> @@ -170,8 +149,6 @@ static int exynos_dp_probe(struct platform_device *pdev)
+>  
+>  	/* The remote port can be either a panel or a bridge */
+>  	dp->plat_data.dev_type = EXYNOS_DP;
+> -	dp->plat_data.power_on = exynos_dp_poweron;
+> -	dp->plat_data.power_off = exynos_dp_poweroff;
+>  	dp->plat_data.ops = &exynos_dp_ops;
+>  
+>  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
+> -- 
+> 2.43.0
+> 
+> 
