@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661064;
-	b=JXvRN2UHvUyPHUcja1ck3+0S8oCEP8sPfiI6xk0wm2v8BqDshh3/ZdfOA3mruwp21E37
-	 mEFa57D13l7glW+WWcfBhjJ+pb9N7hd3oM7kubhHIaOCAIwHhrNWa68i1vN7iKYJX9ZPt
-	 bs52wpJCFX9n56WKOsXsiAwrtItSQ4D7MUx8mDArg2/ZGbfUQDYTX/7/Pna8wcF2hu26j
-	 P3zgZJw4aK+iRXUwBaGHxDNc6V/D59qrxbv3oRa1aX6SRCO80Ma44f974Q8aJ2q9ydqJc
-	 +Xkmsh7DmklSaQQlnrSPVzYATdipqrK6MlcircAKBuk9fHxcLvFulym08EQsbJnTZnQ==
+	t=1796661671;
+	b=5TWHYIx0dHRkqfqq4NZ3TOEjJuQux2NhiXdGjL2PkAECrAV++qf6BP4qU5yQt27DA25C
+	 9wCXOsLeVdB7a8ucYErNoPKs/ppCubBzdnc2DEptdgIHRj1iLdbP7zgSAjhLV2WzdMiHo
+	 IuzWMqS8ofsbmBE+cckRkZCecucEE7o0zCdsBsGziZ2w6YFdLvJNH96xtP3Ky3JWgAzu6
+	 snThj7C6H0g9oQGM/x8fbhuW4/1y8vBuPm7zOdvMXbQFlZyGEPIuvUyg+TSXN6lBa0owb
+	 rF+VrBeYrD+ZglVqi3FITqke4MFS7x6lzEZ633p9dlBYtr2L4G2gh15Oc8p+bQI04fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661064;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=6G2I3D4FNYrbJQHxbCnOIwdpWWwSRkOFRmSTDjY2o+A=;
-	b=coXJnSwrmZpxrOAcR0VS3PpENt8/4OfSRw2nILv1hyqrv7vtk+ED6nPnSIrThP7Z7AJw
-	 Jrz4RIYsCSGSEHKs5zZZ3d4TF6LnPasDrD/tiyUMRsauD0bvl9Q1bfHPPR4QXbhzm+AFQ
-	 r447Y032jxERWcsjKPqnp5Oth31kcFsOqAzg5zO/1CaCxHp/OYaBtAEduRTvLDF92kvQ/
-	 6rL3iiY23CNpn3OeOJoNcpdOulgglEKYl3NEyv26gUOGtHsK5SZ8vbCee9QxeifdKbyVp
-	 ZMJeVreCHSYo/o2Dy1Yz4J1iR+l6UWcULrH8xLPD+oSMkgS0lB7uFEhYdGK4vK7hcsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661671;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2BHA4eD2mm+3xM6GRsCh2Em4Apk6oVvwq/eW2OXb5Kw=;
+	b=O5WzMNzWw2A7I2luO5zNmC+PsJ41VJf/cbrjpRPqmaC8nu0qOWEIO9jUblBTMdIHVCIV
+	 lEUWfX+iWU5BGlsfusvm7HjIeAA3YvNNig0t4/YofreatdkCNXZL9uTqQY2Vp+QSZTZ1x
+	 AmWrE/WPypu1nHx2OQg4A2+FbleemUDYKTY36NUDw7iGCH4q3M2nbDC/QyuQDL60oWeT+
+	 5i8UeKivfMLYgIpxKgbsE3omjTJ5d0+sCcI2elbvbE3sWjXQyyQ61cC4uGmcrYnFR+XP8
+	 g0G+6DihLQH+XJr0bTzQathGDjdK2dyJESKXFFpYrbPOjE7Ra96Ta97e80Wd3jtnorw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxohkppt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGqDdnJ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FD2606A31D;
-	Mon,  7 Dec 2026 16:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2637606A31D;
+	Mon,  7 Dec 2026 16:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxohkppt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E121F0093B;
-	Mon,  7 Dec 2026 16:31:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGqDdnJ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525941F00936;
+	Mon,  7 Dec 2026 16:40:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661063;
-	bh=6G2I3D4FNYrbJQHxbCnOIwdpWWwSRkOFRmSTDjY2o+A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Cxohkppty/+7+gwsxsmREFSBDt0XzHo6YFCO4qxbwKpUvo4yJ2F/zW3vdtWRn3F6G
-	 7phBc9O7j4TJB3SUtA2/OvSuqUDG68J5POlhP3RJUZwYyMXxIZuuChfkcn3Twcb0kD
-	 2RO9OIIovTJ+e6yp8nDjTRC7cmQ/dcqa44Pr2JZd2kMjEJ9CLhrs7harkLQiRgb5Ag
-	 ohujweRPpGiEl6n7OV8GrDfB8UF/sJhE/pb9Njn1Fw6nBnHLavgYL+Dvw/xSbuFyVb
-	 5W3Mvribx1kAwxi5QqWBm/F2HJkMTri7nT2wbOhliOP3ZJsyTpGlI2k5ciKKZFSKQg
-	 EXkFH1Kc6aHSA==
-Date: Mon, 7 Dec 2026 11:31:01 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>, linux-clk@vger.kernel.org,
-	Sylwester Nawrocki <snawrocki@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [GIT PULL] clk: samsung: improvements for v7.5
-Message-ID: <axbfRcZbylapnPYo@x1g10>
-References: <20261207050942.576027-2-krzk@kernel.org>
+	s=k20260515; t=1796661670;
+	bh=2BHA4eD2mm+3xM6GRsCh2Em4Apk6oVvwq/eW2OXb5Kw=;
+	h=From:Subject:Date:To:Cc;
+	b=FGqDdnJ7tboZqj/ptFuzGCqGLVfAm6gcshCFn86UrXUd5De8J5gsfNixlR7eOnH7w
+	 NTiF6SVwYdU0hsjAZr59wjbtldmIG6UDp/3ED3v6SX8pRGiXsiZ7IiMg2ECLFdKo5+
+	 qUwvx/QZDS/exuxe9pqxqHNkhPGOEKuVwY82a4sZRuynaaKk60n8K9uY3M5qpWqJ5D
+	 5A3FMR1Mos6fI5VctRG6vij26njkSCXiYU3imnah9aOCWdys+3couooKSPqdXfAJJx
+	 ymTdSN79CmU3s5CHydmBIJK6wTqEhZWFC6nXnr5AQ+9ofHjspCoyKYU49T58dRmFDo
+	 yev+iq3De4ROg==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Subject: [RFT PATCH 00/19] Associate some clocks with a device
+Date: Mon, 07 Dec 2026 17:40:37 +0100
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -63,68 +53,158 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207050942.576027-2-krzk@kernel.org>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrBswY9Xaq5QidRx1akgkUSmId
+ 2/U5Vv8v0FgLxzgmWzgeZUgzkboWwI0fGzPStpowBQLjWmpZjcJKTJjTYPzXNvFmJZXVXUlYpN
+ lj/yuIdaT505+5/n1vhyW5ss0HzvY9z8EJH/6ewAAAA==
+X-Change-ID: 20261207-topic-clk_chore_nulldev-9f722b338541
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ Tan Siewert <tan.siewert@9elements.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Taichi Sugaya <sugaya.taichi@socionext.com>, 
+ Takao Orito <orito.takao@socionext.com>, 
+ =?utf-8?q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
+ Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
+ Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
+ Martin Tuma <martin.tuma@digiteqautomotive.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
+ Mengyuan Lou <mengyuanlou@net-swift.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Linus Walleij <linusw@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>
+Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev, 
+ netdev@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=5134;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=gK9z+tDwgaNFrQL0bsHjmn7ckJVX8meHspFzB8sHyuU=;
+ b=eJidIXuoAdIdthauNP3X9QgcqDCcUyxN392kgWCN6UfBEImtHnZcyfjHoqKlDonhqG0QyBSFJ
+ XlD2gZrzBHqDKA+Mk5oyCnDy8kYv5JgAqGj0GseIm/Xtpou9372R4Ql
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-On Mon, Dec 07, 2026 at 06:09:42AM +0100, Krzysztof Kozlowski wrote:
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-> 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-> 
-> are available in the Git repository at:
-> 
->   https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-clk-7.5
-> 
-> for you to fetch changes up to eda1eb4ef988b0bf701c55a7699e868f60f80502:
-> 
->   clk: samsung: fsd: Terminate PLL rate tables with sentinels (2026-12-01 05:57:43 +0100)
-> 
-> ----------------------------------------------------------------
-> Samsung SoC clock drivers changes for v7.5
-> 
-> 1. Several fixes for old issue of missing sentinel in PLL rate tables.
->    These were present in almost every driver and went unnoticed for
->    several years.  New drivers also copied the pattern.
-> 
-> 2. Reduce boilerplate with subsys_platform_driver_probe().
-> 
-> ----------------------------------------------------------------
-> Brian Masney (1):
->       clk: samsung: exynos3250: convert to subsys_platform_driver_probe()
-> 
-> Lee Jones (13):
->       clk: samsung: exynos5420: Terminate PLL rate tables with sentinels
->       clk: samsung: exynos5-subcmu: Detach power domain on add failure
->       clk: samsung: exynos-arm64: Do not store ERR_PTR in data->clk
->       clk: samsung: artpec8: Terminate PLL rate table with sentinel
->       clk: samsung: artpec9: Terminate PLL rate tables with sentinels
->       clk: samsung: exynos5250: Terminate PLL rate table with sentinel
->       clk: samsung: exynos5260: Terminate PLL rate tables with sentinels
->       clk: samsung: exynos5410: Terminate PLL rate table with sentinel
->       clk: samsung: exynos7885: Terminate PLL rate table with sentinel
->       clk: samsung: exynos850: Terminate PLL rate table with sentinel
->       clk: samsung: exynos8895: Terminate PLL rate tables with sentinels
->       clk: samsung: exynosautov920: Terminate PLL rate table with sentinel
->       clk: samsung: fsd: Terminate PLL rate tables with sentinels
-> 
->  drivers/clk/samsung/clk-artpec8.c        |  1 +
->  drivers/clk/samsung/clk-artpec9.c        |  3 +++
->  drivers/clk/samsung/clk-exynos-arm64.c   | 26 +++++++++++++++++---------
->  drivers/clk/samsung/clk-exynos3250.c     |  8 ++------
->  drivers/clk/samsung/clk-exynos5-subcmu.c |  9 ++++++---
->  drivers/clk/samsung/clk-exynos5250.c     |  1 +
->  drivers/clk/samsung/clk-exynos5260.c     |  2 ++
->  drivers/clk/samsung/clk-exynos5410.c     |  1 +
->  drivers/clk/samsung/clk-exynos5420.c     |  4 ++++
->  drivers/clk/samsung/clk-exynos7885.c     |  1 +
->  drivers/clk/samsung/clk-exynos850.c      |  1 +
->  drivers/clk/samsung/clk-exynos8895.c     |  5 +++++
->  drivers/clk/samsung/clk-exynosautov920.c |  1 +
->  drivers/clk/samsung/clk-fsd.c            |  6 ++++++
->  14 files changed, 51 insertions(+), 18 deletions(-)
+Ideally, all clocks within the CCF would be associated with a device.
+I asked an LLM to scout the tree and find any low-hanging fruits and
+massaged the output a little.
 
-Pulled into clk-next
+Quite obviously not tested on HW, I expect sashiko to have some
+concerns..
 
-Brian
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+---
+Konrad Dybcio (19):
+      ACPI: LPSS: Pass struct device * in clock registration
+      clk: aspeed: Pass struct device * in clock registration
+      clk: bm1880: Pass struct device * in clock registration
+      clk: gemini: Pass struct device * in clock registration
+      clk: mediatek: Pass struct device * in clock registration
+      clk: milbeaut: Pass struct device * in clock registration
+      clk: mmp: Pass struct device * in clock registration
+      clk: mvebu: Pass struct device * in clock registration
+      clk: visconti: Pass struct device * in clock registration
+      clk: x86: Pass struct device * in clock registration
+      clk: imx: Pass struct device * in clock registration
+      media: mgb4: Pass struct device * in clock registration
+      mfd: intel-lpss: Pass struct device * in clock registration
+      net: txgbe: Pass struct device * in clock registration
+      pinctrl: tegra: Pass struct device * in clock registration
+      clk: renesas: Pass struct device * in clock registration
+      clk: samsung: Pass struct device * in clock registration
+      soc: tegra: Pass struct device * in clock registration
+      soc: ti: Pass struct device * in clock registration
+
+ drivers/acpi/x86/lpss.c                        |  8 +--
+ drivers/clk/aspeed/clk-aspeed.c                | 16 +++---
+ drivers/clk/aspeed/clk-aspeed.h                |  4 +-
+ drivers/clk/clk-bm1880.c                       | 72 ++++++++++++++------------
+ drivers/clk/clk-gemini.c                       | 19 +++----
+ drivers/clk/clk-milbeaut.c                     | 27 +++++-----
+ drivers/clk/imx/clk-composite-93.c             | 10 ++--
+ drivers/clk/imx/clk-frac-pll.c                 |  7 ++-
+ drivers/clk/imx/clk-fracn-gppll.c              | 18 +++----
+ drivers/clk/imx/clk-imx8mm.c                   | 24 ++++++---
+ drivers/clk/imx/clk-imx8mn.c                   | 24 ++++++---
+ drivers/clk/imx/clk-imx8mp.c                   | 30 +++++++----
+ drivers/clk/imx/clk-imx8mq.c                   | 28 ++++++----
+ drivers/clk/imx/clk-imx8qxp.c                  | 21 +++++---
+ drivers/clk/imx/clk-imx93.c                    | 12 +++--
+ drivers/clk/imx/clk-scu.c                      |  8 +--
+ drivers/clk/imx/clk-scu.h                      | 27 +++++-----
+ drivers/clk/imx/clk-sscg-pll.c                 |  4 +-
+ drivers/clk/imx/clk.h                          | 20 +++----
+ drivers/clk/mediatek/clk-apmixed.c             |  7 +--
+ drivers/clk/mediatek/clk-mt6765.c              |  4 +-
+ drivers/clk/mediatek/clk-mt6795-apmixedsys.c   |  2 +-
+ drivers/clk/mediatek/clk-mt7629.c              |  4 +-
+ drivers/clk/mediatek/clk-mt8173-apmixedsys.c   |  2 +-
+ drivers/clk/mediatek/clk-mt8188-topckgen.c     |  4 +-
+ drivers/clk/mediatek/clk-mt8195-topckgen.c     |  4 +-
+ drivers/clk/mediatek/clk-mt8196-vlpckgen.c     |  2 +-
+ drivers/clk/mediatek/clk-mtk.c                 | 14 ++---
+ drivers/clk/mediatek/clk-mtk.h                 | 11 ++--
+ drivers/clk/mmp/clk-apbc.c                     |  6 +--
+ drivers/clk/mmp/clk-pxa1908-apbc.c             | 11 ++--
+ drivers/clk/mmp/clk-pxa1908-apmu.c             | 11 ++--
+ drivers/clk/mmp/clk.h                          |  2 +-
+ drivers/clk/mvebu/ap806-system-controller.c    |  4 +-
+ drivers/clk/mvebu/armada-37xx-tbg.c            |  2 +-
+ drivers/clk/mvebu/armada-37xx-xtal.c           | 10 +---
+ drivers/clk/mvebu/cp110-system-controller.c    | 21 ++++----
+ drivers/clk/renesas/r7s9210-cpg-mssr.c         |  2 +-
+ drivers/clk/renesas/r8a77970-cpg-mssr.c        |  2 +-
+ drivers/clk/renesas/r9a06g032-clocks.c         | 12 +++--
+ drivers/clk/renesas/rcar-gen2-cpg.c            |  4 +-
+ drivers/clk/renesas/rcar-gen3-cpg.c            |  4 +-
+ drivers/clk/renesas/rcar-gen4-cpg.c            |  4 +-
+ drivers/clk/renesas/renesas-cpg-mssr.c         |  6 +--
+ drivers/clk/samsung/clk-cpu.c                  |  2 +-
+ drivers/clk/samsung/clk-exynos-clkout.c        |  2 +-
+ drivers/clk/samsung/clk-s5pv210-audss.c        | 45 ++++++++--------
+ drivers/clk/visconti/clkc-tmpv770x.c           | 14 ++---
+ drivers/clk/x86/clk-cgu.c                      | 12 ++---
+ drivers/clk/x86/clk-fch.c                      | 21 ++++----
+ drivers/media/pci/mgb4/mgb4_core.c             |  2 +-
+ drivers/mfd/intel-lpss.c                       | 11 ++--
+ drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c |  2 +-
+ drivers/pinctrl/tegra/pinctrl-tegra20.c        | 13 ++---
+ drivers/soc/tegra/pmc.c                        |  4 +-
+ drivers/soc/ti/pruss.c                         |  2 +-
+ 56 files changed, 366 insertions(+), 298 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-topic-clk_chore_nulldev-9f722b338541
+
+Best regards,
+--  
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
