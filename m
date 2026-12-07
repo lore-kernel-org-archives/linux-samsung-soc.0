@@ -1,89 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662398;
-	b=JiFMIt24nESau+I5j0Aq5UJOheq8h2j+LbgFpRUsKN6HtOhcna2uE5jJnFM3tZr2VM+N
-	 FWcwG/SpxjlmSZH4xMIwRtQXckCmUOv1sz16LSDxp6PIAa+98M4Ll1Fq/sV/eKgCeEcPM
-	 7L8hIdp/riQ1NpHSQOzg9Dydeb0W8nWj6cEMNtmuuJEAFYxQ7JFBIiU5kWgt+uBq0EWfB
-	 iD1UhsBuL7BI6C6lGloSDW1dafGdUKdpc4NqcLaGqtZlC98snzf+fDxyN4+SZ7O2BSUrk
-	 HfePAsilS4Ck0QPykYerktqt2zNbgE3xXiuQMTw7GfJjCWn1FBEIMbdVfn8WENXHr9A==
+	t=1796663072;
+	b=g61WkT+uXaMU3L4BRF0EO4P/+tsIlh1Av7L0667lUPEsih8f+elFr9RIlkwfSqlvyT+s
+	 r+g0NO0qZMDe+4/8UMMoLJDOTAjJD6RzLRtIKqIVDHZ6LFQ+ZK380USC+6J9wqVHo1jb1
+	 5AfiNBQ95mjUQkZEvbIYVIBh0EJaMAiAhvV//NItI2orjNc11akrZhs5pGHny3yN2ffMZ
+	 EtrQijPRCvlighbbBp1YhXcqx4BNBYAiwqJTg3KrMQMAbQ+EqNKswlRHoNh3BE2HiZAN0
+	 kGGrX3CQzXRzvGs9Bk1nBZ7NfzCyVjPFv0qApxc1BcSEf1uPlD3H/lgQnz70U/a1IXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662398;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-	b=2tW6fjhE4ENt3/GEOAi1AGI53GLw65AMO2/+L0YuPtzLrfxKaALzeV8+ZQ3lGAg6Faxc
-	 21nalLBCYM/Q3XDiC9XMiukpx0mCu6UwBBUrTTuUcXJoa5YEQHnYitrKyMtS5c0kuCO2p
-	 RLjoll7lCOgoQMv4yMF7ON4bgPlG0vlZDhYRUHiVEJYOFRSoCFMN7Ba4opIARwBIi8vmC
-	 F5bMZT4YkNuNezKB20tJP3hbObenTQlSnsIDfKE7g7J37v45TdsjrujKsyZLQlrzI3XXt
-	 kpeFck5DOU2ozIENKXYK4RpUNJxCE54ncfBY1TCP2+fhmBg0+h9uyxnVnNn8UTAYtHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663072;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
+	b=SXwdRZsFuZTQIZJRVqMY1GVF23lC8JG6N+n/vm8NrtxbAqGdCeumu1RC87C9EQh3bZWz
+	 IZu//NLUv8qhgyuZ0HA0rTiNxqEmtwdMgRcLAdmgzVgBnFQEX+sxu88J9xlC0lG0i2MEM
+	 APvmlv4JTy3jLLmB9hro+RlPVL1MsXmWCL9Mal68ty+orNyajecUp56zAZn1qXKSLmZP9
+	 LECAuBPqdeAg3ETqtezThc9Yrzn41aXC08sOZCQ+TI2QOYoa9lfeSFsaUdR2z9dR+O5Am
+	 o1icCV0FSfLltQ/5BwL6y6JAQZEep+UF9s+Xir7vECg0fJZBNZXe9SczvBlsv8l07sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bx9boGUF;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Tr/LTw7f";
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A4E60A261A
-	for <linux-samsung-soc@vger.kernel.org>; Mon,  7 Dec 2026 16:53:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5A4E60A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14D8606A321;
+	Mon,  7 Dec 2026 17:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14D8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bx9boGUF
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so4439388a12.2
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 07 Dec 2026 08:53:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tr/LTw7f
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796662396; x=1797267196; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-        b=bx9boGUFBM1Xu3D513wBnkR+ND+gRNH56+zVQNe8+LA6CyBCz13I7yVVs53q80dQZt
-         OmRQVFXnjYTFa54GAM8BTbQwvv17f77zlHvJ3yDHEwliI57IFhcFXSPhPFX1YLfcHQiE
-         WWycjUW9AgvPUd1BIxzoKbHt0msGsGzHyzzQekx5Y6TO0YKIGK0cNq5FdrwZxKoIycfl
-         MaZ7v8NMAvJ5X/lO9b3REn9USQwOKCEPqe3gTRIKhOp2gRfCYAqf+1qZHMxOz+1EbDvp
-         6KKeF3mdUxghfVlP++STqp17zuUCR8yIc2w2Lz59HSI/3IUr4pbEwr0xuUHazTgVI/us
-         g4/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662396; x=1797267196;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-        b=hxfqGmb0G9+hRr61jr/UvDAHLIbK5HVTH5qBtj+fZReUJNo5JPD3vFmsaipbeFaoHW
-         C46Mj+kaYu4fB/9qw4ICovZk5R5TvGtb/EihgGXDOE0nFIgmgXfjihEUMfa32IKG2Uzh
-         dTAab1pU5GIi89AQ/d9qfr1cuS/F2agBuoFxAFb7jYm0x1irxLYFO+cPvBEyW+d6Zx2J
-         4hSl5m+fkZVHglsAJXDDSY7zNUMwT38kFoF2sgyLP/sRe9bJFRhVOVT2qQh5vJH9ur/0
-         T13VZ8fIWS3SbFLhyku6tVMlQIZTSXSmv3i6dnQs2GUxylRGSK2snd5KmRLbTYBP2haA
-         ixxw==
-X-Forwarded-Encrypted: i=1; AL+hErECy03tLu9Tl3ah9WlA0FaklHO2BsjjyOpC6EZgK1hLSNFN7WFOMz7JeQ4mypZHHkoiX8fWka2VYUGWWHwcElBArg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnOzbx3VfpR+djxijwTIFEsDpH9XQRhU0v/nWag8nUZrMkCd+Q
-	bUGjV1JXDFIWWzX3u5m4i7xMV+HTyShhE+3LVDatWSHj7CUfWFfkWQHe6iJi1xuOpyZJx0BC5/r
-	B4J8sfXS19Q==
-X-Gm-Gg: AZFdTZc9Jp1jqosI7TS+i/bMDOdUAcyC3ioYDrcalQcOQxWU0gGDnRI3np77IKLpMXG
-	rZRFBRyxhDDEI+rXaBUGgo0oSOOLn6qfEzMrDngiOjv0eLgiS1EJsUf91EyGfc14CCW0X9jCrRU
-	HgW06rzGpScgh9PMZcGZf509MO5qeMTwMd7c+/WqZP0YtTgqxulrGRAlv7Okw4MKvAPfYNqzuI2
-	svQj6QZVkJt9w3ENRjaXbLM+6dPS+jjHIXTQ5ld5zcFjNkVweT3SuPcRMrxx2PmHJHLIl1fJx/6
-	+9pHAbGkD0XJjdkqTztj6QgULY44tt9nlf4wtFDbcc0kKSuyAofjwbMj9rfzGEo6XmEvdEtwzf5
-	rr1xAJ1SYmVglMs71IIFTWd0HYDBvOUs3+s+wGrZDDBoA4dn//37oCMq61LHQr1y7wo6h5KcqZB
-	emOm5gZDhhHAUg2YFBChzHvUza1oyYSYEnrCXBhCvz7Bioqk082Bbx+JXvvoleM7zrUzj7fXNln
-	TxUpE+16B08QQSqNrqDKA7pzxSNoaBSoKkT55UlI1cuYSeS108JnBMI84qqjKx8asYAiaQJLbl/
-	/n8/J6gD5hSIvTmennJ/aX/l6IJq99TOuOCeJTLb083MCO/n/EJHyhKgImfrJIjaMDJLbwOkPM9
-	2RQ40++T8geSjfRZ+0g==
-X-Received: by 2002:a05:6402:4515:b0:6b6:f5b0:88b3 with SMTP id 4fb4d7f45d1cf-6bcc04e3f0amr6369682a12.3.1796662396411;
-        Mon, 07 Dec 2026 08:53:16 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:53:16 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 07 Dec 2026 16:53:07 +0000
-Subject: [PATCH v3 7/7] thermal/drivers/samsung: acpm-tmu: add .get_trend()
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796663072; x=1828199072;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
+  b=Tr/LTw7fqd82q3c8RkqhEUfoW5S8NY4GvZBSkQSADUjvsS3QziE/b26u
+   YS23qO80IIwpXkNAHypFRDmGlOsaOlvNdZbfN9lvx+qKK5hCxf/mBthsn
+   OHm/XJcWC+0rVWieFW9KO+8/brdxc5JkqJBxPdX2hkJXkEVSYQS/iAHJo
+   j4P4JZXa1dp6x3JHslk79NIN9uo9ibmmyVaxDilSSLNa7P19gOEPzz2aG
+   M+SyCjKwEvs2kryQaKfQ4E6KdiQV4V6O0FFS6++uxwJpUC00067X7C86a
+   5FCaGkfN34Iz3tywFp9M0KZxBYXwFIHozdm2HsLU7vTrFBMM/zm1XCVpO
+   w==;
+X-CSE-ConnectionGUID: 63IHNrd9SzuJapXsgz3yFw==
+X-CSE-MsgGUID: xmbp3Wq0SQCmvPV2Oh/dvw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5587225"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5587225"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:30 -0800
+X-CSE-ConnectionGUID: NfqFSi6kTQC/tRPKcqbcGQ==
+X-CSE-MsgGUID: MVyeJrdgR1ChdIW+ElPIHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14855967"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:17 -0800
+Date: Mon, 7 Dec 2026 19:04:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Taichi Sugaya <sugaya.taichi@socionext.com>,
+	Takao Orito <orito.takao@socionext.com>,
+	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Martin Tuma <martin.tuma@digiteqautomotive.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
+	Mengyuan Lou <mengyuanlou@net-swift.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-media@vger.kernel.org,
+	mfd@lists.linux.dev, netdev@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH RFT 13/19] mfd: intel-lpss: Pass struct device * in clock
+ registration
+Message-ID: <axbnD3-T2KRrQ0m6@ashevche-desk.local>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -93,126 +128,23 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-While a passive trip of a CPU zone is crossed, the falling comparator
-is parked and the thermal core only samples the zone at its passive
-polling period and when the zone reaches high. Because cluster
-temperatures swing by 15 K or more within 15 ms (heating under load or
-hardware-throttling at the hot trip), the core's two-sample trend lags
-the zone and step_wise lets the big cluster run into the hot trip,
-where the hardware throttles it.
+On Mon, Dec 07, 2026 at 05:40:50PM +0100, Konrad Dybcio wrote:
+> 
+> Clock registration functions allow the clocks to be associated with
+> their provider, e.g. to track their runtime PM state. Pass the nearby
+> struct device ptr to enable that.
 
-Add .get_trend() to report rising at or above the trip and dropping
-below it, caching the last .get_temp() reading under tz->lock.
-
-Pixel 6, non-debug kernel, 250 ms polling, one boot, 2 to 3 runs per
-cell, measured without
-"thermal/drivers/samsung: acpm-tmu: honour low if unpolled". That patch
-never arms the falling comparator with the trips used here, so it does
-not change these runs. Columns are TMU interrupts, peak temperature of
-the big cluster zone and the throughput of a busy loop on the two
-Cortex-X1 cores in million iterations per second.
-
-Both Cortex-X1 cores loaded for 8 s:
-
-          step_wise                    power_allocator
-  before  85-232 101-102 °C 0.87-1.10  28 82-83 °C 0.50-0.51
-  after   4-6    98-100 °C  1.03-1.06  28 83-85 °C 0.46-0.49
-
-All eight cores loaded for 60 s under step_wise:
-
-  before  3700-4450 104-105 °C 0.64-0.66
-  after   9-95      100-101 °C 0.72-0.77
-
-"arm64: dts: exynos: gs101: tune CPU thermal zones" tunes DT polling and
-sustainable-power for power_allocator.
-
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- drivers/thermal/samsung/acpm-tmu.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
-index 6331bec60b43..c6dd81d529cb 100644
---- a/drivers/thermal/samsung/acpm-tmu.c
-+++ b/drivers/thermal/samsung/acpm-tmu.c
-@@ -80,9 +80,10 @@ struct acpm_tmu_sensor {
- 	enum thermal_device_mode mode;
- 	bool enabled;
- 	int fall_low; /* -INT_MAX while FALL[0] is parked */
--	/* Last requested window, protected by the thermal zone lock */
-+	/* Protected by the thermal zone lock */
- 	int low;
- 	int high;
-+	int temp;
- };
- 
- struct acpm_tmu_priv {
-@@ -235,6 +236,26 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- 		return ret;
- 
- 	*temp = acpm_temp * MILLIDEGREE_PER_DEGREE;
-+	sensor->temp = *temp;
-+
-+	return 0;
-+}
-+
-+static int acpm_tmu_get_trend(struct thermal_zone_device *tz,
-+			      const struct thermal_trip *trip,
-+			      enum thermal_trend *trend)
-+{
-+	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
-+
-+	if (sensor->temp == THERMAL_TEMP_INVALID)
-+		return -EINVAL;
-+
-+	/*
-+	 * Cluster temperatures swing faster than polling can track, so a
-+	 * two-sample delta is unreliable.
-+	 */
-+	*trend = sensor->temp >= trip->temperature ? THERMAL_TREND_RAISING :
-+						      THERMAL_TREND_DROPPING;
- 
- 	return 0;
- }
-@@ -444,6 +465,7 @@ static int acpm_tmu_change_mode(struct thermal_zone_device *tz,
- static const struct thermal_zone_device_ops acpm_tmu_sensor_ops = {
- 	.change_mode = acpm_tmu_change_mode,
- 	.get_temp = acpm_tmu_get_temp,
-+	.get_trend = acpm_tmu_get_trend,
- 	.set_trips = acpm_tmu_set_trips,
- 	.set_trip_temp = acpm_tmu_set_trip_temp,
- };
-@@ -624,6 +646,7 @@ static int acpm_tmu_probe(struct platform_device *pdev)
- 		sensor->fall_low = -INT_MAX;
- 		sensor->low = -INT_MAX;
- 		sensor->high = INT_MAX;
-+		sensor->temp = THERMAL_TEMP_INVALID;
- 
- 		tzd = devm_thermal_of_zone_register(dev, i, sensor,
- 						    &acpm_tmu_sensor_ops);
+lpss->dev is physical device, so this looks correct to me.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
 -- 
-2.56.1.915.g69d5ec7298-goog
+With Best Regards,
+Andy Shevchenko
+
 
