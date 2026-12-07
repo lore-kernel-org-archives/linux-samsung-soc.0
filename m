@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641329;
-	b=a9jFNCiQp09/fGPVcondZRM9ubEFjdb9GQO6zM268YSXu9NKqA2ZPXpe0mI0FMaZvolf
-	 k+VT4GTvo6+a/HzUjr3vNw4TYzDCz2iTyfoW+AKjAV3OZBynj3MF4P1FB96IO421nerNR
-	 6mAdV9YNXt/0aTPUfWEVrONytTxWL5pDKqowNw8hqKlVNk2dx2AssoKbTQ07LRUbInzpJ
-	 2Xi2Bw2/z4htBoGRuWtjFp6/F2Y5mFIwTywlCU39PFrChq0LVIR6PQ3Ucttw7qTqcB1jz
-	 f1j9ZF9EKeyUxKuzAAtbNX/gTlnGG7jNk+pwHuKIeFzoS9u4PDBoF5TBLUz4CJ+c6bQ==
+	t=1796661064;
+	b=JXvRN2UHvUyPHUcja1ck3+0S8oCEP8sPfiI6xk0wm2v8BqDshh3/ZdfOA3mruwp21E37
+	 mEFa57D13l7glW+WWcfBhjJ+pb9N7hd3oM7kubhHIaOCAIwHhrNWa68i1vN7iKYJX9ZPt
+	 bs52wpJCFX9n56WKOsXsiAwrtItSQ4D7MUx8mDArg2/ZGbfUQDYTX/7/Pna8wcF2hu26j
+	 P3zgZJw4aK+iRXUwBaGHxDNc6V/D59qrxbv3oRa1aX6SRCO80Ma44f974Q8aJ2q9ydqJc
+	 +Xkmsh7DmklSaQQlnrSPVzYATdipqrK6MlcircAKBuk9fHxcLvFulym08EQsbJnTZnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641329;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=80wam7NVKgH3O2F9cshM67R6DyozoJjvMXzF6HQQCyw=;
-	b=bKETzFOOQ7UVgx9OArOETy+JPcJZ8Qzl98SmuSLy/gGBFN2diwJxZSoaRQ2A8ooDrRjj
-	 +9FcGvRxZe8/HDrGVi0hzEavCN7w/GEDUq7K9wQvw0e//K5g1e5p+XwRJXowyctZsM7/c
-	 fzXyPCTo1WbO/XXHZSGRu3sN7NOM1TOXcNjzZ39I14ERejzwT1ux0oBCdTivG4fgj3pgW
-	 17EpkIkrTJ/3h8VG+9uTTiGYuJoSSWWs5ed/OPzrjYs1pQQPjJUTpXwh4L6M67lDQycU7
-	 3X5iecnzxBvdn3TvLk4JiqPAJfDFUBrBARcerjDX60iiIXGsmEN7QQD5Hm9EJXS3RsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661064;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=6G2I3D4FNYrbJQHxbCnOIwdpWWwSRkOFRmSTDjY2o+A=;
+	b=coXJnSwrmZpxrOAcR0VS3PpENt8/4OfSRw2nILv1hyqrv7vtk+ED6nPnSIrThP7Z7AJw
+	 Jrz4RIYsCSGSEHKs5zZZ3d4TF6LnPasDrD/tiyUMRsauD0bvl9Q1bfHPPR4QXbhzm+AFQ
+	 r447Y032jxERWcsjKPqnp5Oth31kcFsOqAzg5zO/1CaCxHp/OYaBtAEduRTvLDF92kvQ/
+	 6rL3iiY23CNpn3OeOJoNcpdOulgglEKYl3NEyv26gUOGtHsK5SZ8vbCee9QxeifdKbyVp
+	 ZMJeVreCHSYo/o2Dy1Yz4J1iR+l6UWcULrH8xLPD+oSMkgS0lB7uFEhYdGK4vK7hcsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DHWB3wIc;
-	arc=none smtp.remote-ip=103.209.128.120
-Received: from mail-m128120.netease.com (mail-m128120.netease.com [103.209.128.120])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxohkppt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D24D606A6BF;
-	Mon,  7 Dec 2026 11:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D24D606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FD2606A31D;
+	Mon,  7 Dec 2026 16:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DHWB3wIc
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700072a26;
-	Mon, 7 Dec 2026 19:01:56 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cxohkppt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E121F0093B;
+	Mon,  7 Dec 2026 16:31:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796661063;
+	bh=6G2I3D4FNYrbJQHxbCnOIwdpWWwSRkOFRmSTDjY2o+A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Cxohkppty/+7+gwsxsmREFSBDt0XzHo6YFCO4qxbwKpUvo4yJ2F/zW3vdtWRn3F6G
+	 7phBc9O7j4TJB3SUtA2/OvSuqUDG68J5POlhP3RJUZwYyMXxIZuuChfkcn3Twcb0kD
+	 2RO9OIIovTJ+e6yp8nDjTRC7cmQ/dcqa44Pr2JZd2kMjEJ9CLhrs7harkLQiRgb5Ag
+	 ohujweRPpGiEl6n7OV8GrDfB8UF/sJhE/pb9Njn1Fw6nBnHLavgYL+Dvw/xSbuFyVb
+	 5W3Mvribx1kAwxi5QqWBm/F2HJkMTri7nT2wbOhliOP3ZJsyTpGlI2k5ciKKZFSKQg
+	 EXkFH1Kc6aHSA==
+Date: Mon, 7 Dec 2026 11:31:01 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>, linux-clk@vger.kernel.org,
+	Sylwester Nawrocki <snawrocki@kernel.org>,
 	Alim Akhtar <alim.akhtar@samsung.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Andy Yan <andyshrk@163.com>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
+	Peter Griffin <peter.griffin@linaro.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 21/21] MAINTAINERS: Add entry for Analogix DP controller bridge
-Date: Mon,  7 Dec 2026 19:01:12 +0800
-Message-Id: <20261207110112.2487420-22-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
-References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
+	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [GIT PULL] clk: samsung: improvements for v7.5
+Message-ID: <axbfRcZbylapnPYo@x1g10>
+References: <20261207050942.576027-2-krzk@kernel.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -81,49 +63,68 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2502adff703a8kunm797fa635245f7b
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHksaVklNTE8ZSx1LHR0aGlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DHWB3wIcTvUtZnM9H5kKjgaFJWkR885rCX81QNGa+4jQlmxfQT6Ve8w8wAj0l/FdVcKxqnzVIc/RCm5w9BzonDbH4YBCZrFtemm5W/g8AHv8ZIHniJwmHW01Fv5bcDkPSu44eSB9hFxdkN5GDEjFH9ImNJDNB2ep+ZEoDcuvJgw=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=80wam7NVKgH3O2F9cshM67R6DyozoJjvMXzF6HQQCyw=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207050942.576027-2-krzk@kernel.org>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-Add a MAINTAINERS entry for the Analogix DP controller bridge, covering
-the core bridge driver, its register helpers, the public header and the
-DT binding, so that get_maintainer.pl routes related patches correctly.
+On Mon, Dec 07, 2026 at 06:09:42AM +0100, Krzysztof Kozlowski wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-clk-7.5
+> 
+> for you to fetch changes up to eda1eb4ef988b0bf701c55a7699e868f60f80502:
+> 
+>   clk: samsung: fsd: Terminate PLL rate tables with sentinels (2026-12-01 05:57:43 +0100)
+> 
+> ----------------------------------------------------------------
+> Samsung SoC clock drivers changes for v7.5
+> 
+> 1. Several fixes for old issue of missing sentinel in PLL rate tables.
+>    These were present in almost every driver and went unnoticed for
+>    several years.  New drivers also copied the pattern.
+> 
+> 2. Reduce boilerplate with subsys_platform_driver_probe().
+> 
+> ----------------------------------------------------------------
+> Brian Masney (1):
+>       clk: samsung: exynos3250: convert to subsys_platform_driver_probe()
+> 
+> Lee Jones (13):
+>       clk: samsung: exynos5420: Terminate PLL rate tables with sentinels
+>       clk: samsung: exynos5-subcmu: Detach power domain on add failure
+>       clk: samsung: exynos-arm64: Do not store ERR_PTR in data->clk
+>       clk: samsung: artpec8: Terminate PLL rate table with sentinel
+>       clk: samsung: artpec9: Terminate PLL rate tables with sentinels
+>       clk: samsung: exynos5250: Terminate PLL rate table with sentinel
+>       clk: samsung: exynos5260: Terminate PLL rate tables with sentinels
+>       clk: samsung: exynos5410: Terminate PLL rate table with sentinel
+>       clk: samsung: exynos7885: Terminate PLL rate table with sentinel
+>       clk: samsung: exynos850: Terminate PLL rate table with sentinel
+>       clk: samsung: exynos8895: Terminate PLL rate tables with sentinels
+>       clk: samsung: exynosautov920: Terminate PLL rate table with sentinel
+>       clk: samsung: fsd: Terminate PLL rate tables with sentinels
+> 
+>  drivers/clk/samsung/clk-artpec8.c        |  1 +
+>  drivers/clk/samsung/clk-artpec9.c        |  3 +++
+>  drivers/clk/samsung/clk-exynos-arm64.c   | 26 +++++++++++++++++---------
+>  drivers/clk/samsung/clk-exynos3250.c     |  8 ++------
+>  drivers/clk/samsung/clk-exynos5-subcmu.c |  9 ++++++---
+>  drivers/clk/samsung/clk-exynos5250.c     |  1 +
+>  drivers/clk/samsung/clk-exynos5260.c     |  2 ++
+>  drivers/clk/samsung/clk-exynos5410.c     |  1 +
+>  drivers/clk/samsung/clk-exynos5420.c     |  4 ++++
+>  drivers/clk/samsung/clk-exynos7885.c     |  1 +
+>  drivers/clk/samsung/clk-exynos850.c      |  1 +
+>  drivers/clk/samsung/clk-exynos8895.c     |  5 +++++
+>  drivers/clk/samsung/clk-exynosautov920.c |  1 +
+>  drivers/clk/samsung/clk-fsd.c            |  6 ++++++
+>  14 files changed, 51 insertions(+), 18 deletions(-)
 
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
----
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Pulled into clk-next
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 95a897dee61b..fc839f2cfebf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8237,6 +8237,17 @@ S:	Supported
- T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
- F:	drivers/gpu/drm/sun4i/sun8i*
- 
-+DRM DRIVER FOR ANALOGIX DISPLAYPORT BRIDGE
-+M:	Damon Ding <damon.ding@rock-chips.com>
-+L:	dri-devel@lists.freedesktop.org
-+S:	Maintained
-+T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
-+F:	Documentation/devicetree/bindings/display/bridge/analogix,dp.yaml
-+F:	drivers/gpu/drm/bridge/analogix/Kconfig
-+F:	drivers/gpu/drm/bridge/analogix/Makefile
-+F:	drivers/gpu/drm/bridge/analogix/analogix_dp_*
-+F:	include/drm/bridge/analogix_dp.h
-+
- DRM DRIVER FOR APPLE TOUCH BARS
- M:	Aun-Ali Zaidi <admin@kodeit.net>
- M:	Aditya Garg <aditya.garg@linux.dev>
--- 
-2.34.1
-
+Brian
