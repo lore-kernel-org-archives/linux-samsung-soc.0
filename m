@@ -1,67 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.203
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626880;
-	b=rWu+beiAIsbzpFThilcYZMis+2nGBAuybzKc/vq34qvsgyOJocGerpvPggTIClF2UE0m
-	 /pJJg68rxR2bTTEGqyD+KAIGucqVXi4+PtfpPfcAiUKPi8zTdwxoaGu7VSqhV+W+4nr+C
-	 mIyaH7XkH5jvZUbvjmB3Umnhselc4uAMrxu9U2ZD1qjGAFqKQOzM/iBNk/6bbsnhi1fr5
-	 Iv3oAOyV0tYXHquNzDsVAVhMTvi6zOdfRoZi/yiT876369kWW1Od+FTgNGbvsf2Sxfdgf
-	 fYquvhOldVcup5ihBb/P6N0MpOzk/UwEJHphxBauxi/PYXw8W20tPklKl4Kwgy5WR4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626880;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4m4/zDrN+3OfjjgixOAlqrG9fzOzjys9RX7KnS23Sb8=;
-	b=5KoS2wuWkmKcCQhUJhjHHtn/T/4TR2KV6edeb6jsw/x4/7BfoHrgme7Si8Wv5QGfWrI3
-	 uhgsUXdxnUy4gr+1D/WWKmiQzEkcyn3hWwaZmjh7VrYuCtniX+YKVpVyF3NU60NvXiGyu
-	 wsLIdYIkvtIhtEG7NpR0dU9BDCExzPYwZLdXRbW9R79K8YIKWdZdGZuW89h5+34Hlom2L
-	 qCNqOSWrQ+k3IpAW2j2hbN2Cdl+vPGuX3p9KAj6yPy+OPGwDvl3ezH9j/xu+XueB6T5jG
-	 +/uk2XnRiCiYhdAbiy1QpMJokwrlr6JQEuOy+R4u6HB63KWHoJWOaZnB9qLfqyoBnVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=grimler.se;
-	spf=pass smtp.mailfrom=grimler.se;
-	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=ASnayqWL;
-	arc=none smtp.remote-ip=95.215.58.203
-Received: from mta1.migadu.com (out-203.mta1.migadu.com [95.215.58.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796632674;
+	b=mS1cw7K8z/sxzMYOLfVC4JYr1mIOx2wAmO5O9eY5czJH4G6r9X6hkDZ9WqQudA2x5ZXS
+	 uHWkX11xCcj8yQi1YZc0sgtmxPkxqH0X+nfey9YlC7CXuUsNzAIN3guXhbPbMCmfIo1r/
+	 slf6oGuWDlq7KNwIeyBE6Akuf/kbtb0ZizsR0Ezk/lZKMIBG1kzxSl+tf8argmPKauodE
+	 R7y4r+QhDuE9v9SoCvfkbOgA1Evkp7ErAn2psuDf7Xz3Vu2vdnjWXE+a6AuNNSbL81t0u
+	 7SlY/RxWJPEm1O2YRkPZTxAIk68EpLLTpc7ht8uVFnCN1D0Ce+zPPiesKK+isoG7nMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632674;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+SVRCCOLbhuH7ovL803YehQ/1NzVYLpLWHs5mjxWWa0=;
+	b=HGgFqts8BTPzsRT7wACRktobM0KBsO8mfDxQocFoPry1DCQ2d5uFeykM5FsXmIOxBqQ4
+	 eQ0eHUmLGqDK+5pUwhRNDVSNHhktwFffA3RhN/Vk8lcCsxW1knLnrYsBiO3zbEe3X4pNg
+	 3i8v5Bb51Ress4U+pmn84aPMHEzjfJzHRfPJ0kdvDig6Blghp6vTi7jC0Ix0tZ8ptIeZ5
+	 Y2SWyjNDQ0dcbSbIezmFEJcnuc/OeFkXK2KV1C6A4IRfo/m/c4Ixtqj1wWnqOgUQbCMAa
+	 WFMFyt4FDgB5X71kf/5JnBgPjwDjVKM5fj7kNzsV34qu2Q+iu4gBXXwXLRAB5NiCg7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=axis.com;
+	spf=pass smtp.mailfrom=axis.com;
+	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=b4TCrqkc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.36
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012036.outbound.protection.outlook.com [52.101.66.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B059606A31F
-	for <linux-samsung-soc@vger.kernel.org>; Mon,  7 Dec 2026 07:01:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B059606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A97606A321;
+	Mon,  7 Dec 2026 08:37:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A97606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=ASnayqWL
-X-Envelope-To: linux-samsung-soc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6UftrOGE5qMkDabUZURl/8YvssUMKC1B1Tore5pQlxc=;
- c=simple/simple; d=grimler.se;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796626876; v=1; x=1797231676;
- b=ASnayqWLWhTjqOhFLGvAScna/zpLIO5c1GzelNOtY62UKPIP2bhJ6Nz/grn1ZCtd6TYuMWtc
- tmwTrffpslcJonVFn7xEw4yMimoYa9GGP/XW9rEzdOBJKukrOi3GHCH7NbuhxkuBHcs2cqfv7uL
- Q/gkWz+yAyVxLw5txg+Pp6Hw=
-X-Envelope-To: linux-samsung-soc@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 0ce2c4235d41bcb1;
-	Mon, 07 Dec 2026 07:01:15 +0000
-X-Mizu-Trace-ID: 0ce2c4235d41bcb1
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 08:01:12 +0100
-From: Henrik Grimler <henrik@grimler.se>
-To: Lukas Timmermann <foss@timmermann.space>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] clk: samsung: exynos5250: Ignore trustzone clocks
-Message-ID: <20261207070112.GA19324@localhost>
-References: <20261128-exynos5250-clk-tzpc-fix-v1-1-fb0d9ba7b2fa@timmermann.space>
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=b4TCrqkc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ue07cVlWlEIsa0ckAjbeGHsDlitt4n9vR43ysTL+l+T6cTJzP8ArTgmkmN7sRN+4M85JBAWAqN2NuKHe/h2l7RFgLEtvCx3ZOe/52Lj86jLXmGTzTR66p6u52EgNBlHnoUcZWhoKve3QoUJcL2n+qlKmdz+pGk7I6iMDY4Ias0W6MIQGoBLmI8VBGkuV5xY5B/q1LrcyMls/O31U+cIxxphNIxSXEN3u6GuocmaO4JsFCD+S6Z3DPFKP8+uVvTt+avxXv06XPx1TrXOks7mgZs1jJYU2w2AnMQknSnlv8nxNFalvGuU3HiHHpqHjQiRBcA/OQ+kK6JL+fGFb4S6scQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+SVRCCOLbhuH7ovL803YehQ/1NzVYLpLWHs5mjxWWa0=;
+ b=Cv5iqpnccxlWWhmZVWJJUwtsCapwdRSyKeHTZAC0Q+zSFhU8u+E+tN5QYc83xWAn32jpnpvi5KhYLLmrW273/R+lRqxxKl4S1t1VQVQFKBZPw+mOpjc+E251jYJhKwpMhfYSgVLEtfKpqGWjMd+s3pX1JyjSHnCTF+lAjWaFRPhlm6qy9/3lc4H4jw4UfADAPP7Lp/7MgdUP5LqMCKElKjeQKllm6zZkHK6eNHXFEQBbHHpvKKO+WPzvf89iZHsKW046lkVYQKC+QAWykzXtp3BRb/0cmjbQCRg1BOwVdTNrm9VJ47iZYQDA/6mRUUGkAdWInFjb6A/6Q6KbAVgHvA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
+ dkim=pass header.d=axis.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+SVRCCOLbhuH7ovL803YehQ/1NzVYLpLWHs5mjxWWa0=;
+ b=b4TCrqkcVOxs4m6D+SjzVOaNt2Rn2vqCmZ4ykwqKJmznzzzYVG78WNF+uD29ZlHO52gFCjDcU0ZtCWlPKvxflGWnF3z1bAQ5X9q5u9mWuOq+a4HSPo4T5TM0YYC2RQ96VxaXjOSjszQo5K8jn6jrq4TLn/OWTTiIdjnAx0stwsk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axis.com;
+Received: from PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
+ by GVXPR02MB11039.eurprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
+ 2026 08:37:47 +0000
+Received: from PR3PR02MB6107.eurprd02.prod.outlook.com
+ ([fe80::d5ff:af3e:123b:3865]) by PR3PR02MB6107.eurprd02.prod.outlook.com
+ ([fe80::d5ff:af3e:123b:3865%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 08:37:47 +0000
+From: Henrik Grimler <henrik.grimler@axis.com>
+Date: Mon, 07 Dec 2026 09:36:15 +0100
+Subject: [PATCH 02/22] ARM: dts: samsung: exynos3250: fix alignment of
+ multiline properties
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-exynos-arm-cleanup2-v1-2-d703c6e16ec3@grimler.se>
+References: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
+In-Reply-To: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: kernel@axis.com, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Henrik Grimler <henrik.grimler@axis.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1006; i=henrik@grimler.se;
+ h=from:subject:message-id; bh=eC3RxQg9v+Y5ga7aOCK8zPm5GFFesVD2Ltl4wZIBJR0=;
+ b=owEBbQGS/pANAwAKAbAHbkkLcWFrAcsmYgBrFnAWqsIGIUMyu0tDP6giAUBWmbLY2gRVE3onh
+ 1zkRGuML6+JATMEAAEKAB0WIQQsfymul4kfZBmp4s2wB25JC3FhawUCaxZwFgAKCRCwB25JC3Fh
+ a3fKB/9SBY881F+3RV9uu9sm6kwQdZm/JFo8DdBSI/XpoqsCNg3abk5/JqkWTM1GRhJl1u2RlS6
+ UXXxtZTAAGhIXVa1TPa3tfMR/HRj5yfhq6Q/p3bKR41IMC9uo/VrOJmaut1JlVfbYDpqBpDT9ao
+ QnF/sH72tFI8C3yVhA7SHikMkZy+djQaDuBQneri4rnPlKsiIfEKOhSlOef8qVkMiVCoWF+gD5E
+ LoEz1eq3wg8KUlF3hTg65rdLEWgaG/BXdvOYXWwXF/M/ZEHjpw3IcWBFrQL0VFqjieaAmUD976i
+ qbYdb0/V8yZn6MwCExYtC75+YvYOQzdFx512C/aJ9zT3xybj
+X-Developer-Key: i=henrik@grimler.se; a=openpgp;
+ fpr=2C7F29AE97891F6419A9E2CDB0076E490B71616B
+X-ClientProxiedBy: GV2PEPF00048091.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:158:400::467) To PR3PR02MB6107.eurprd02.prod.outlook.com
+ (2603:10a6:102:69::13)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -71,82 +111,98 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128-exynos5250-clk-tzpc-fix-v1-1-fb0d9ba7b2fa@timmermann.space>
+X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|GVXPR02MB11039:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 96356370-d9db-4489-9a8d-d422ad1ae788
+request-id: 85fff1a6-085f-4f37-ed6c-08df543d5ef1
+X-MS-Office365-Filtering-Correlation-Id: 85fff1a6-085f-4f37-ed6c-08df543d5ef1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|7416014|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	dJJQW89tI/eQB2gas9gcbIR0z5swvvY5O3rTwwRpzg7VfsFmScU4V5WJdVjuZjN7a4JJ6uGxdBBjytziRcN+58YvVoybvdfrb5td9pYz9Gls3m6aHb+4sbw7eWPo5pwV+o6EiThUrA6hllHsFFcK5kXOx+iMRP5HIM6wFYXyXMJOEf9+emVEGsPAbO8r1WK9k31ZJESL1UFaOb3OJAvEKiwlCtDPyoOcPFbsMY5N579gllhMi4AN4qTjI9dncHJg6SYwMNVDkGOxWTsDXb+aGO0agcMTZKIoxYu//ZwYlmsWxy6zwydFpxo291iKoo2ow9Ixs5VDANNfmTj2KUebKKeLlKri7zwCfPrHH43HjuQ3uZiwQYirB0hOko6Ljft63Ju1ITd313u7RceO+1akdHtxkBiGW3o9KV841BKrih4S+6PSNgSxscbC6wMHv6qUCxdiscrX779szrOa+U9gUOpViZs1y0yuWnpsNUbz0aSm9VFR7Qv7oXEWOXwcOEbDMbLcHy/TWJohyLmj63upCw8qvOCl8RZakFn3W+Mgkj2qwlrQodMPWdJmRIzcYqCwX4rxlICciOSiZ9RwgmFFjIf87bzN6C6l8FZOX1s5PEVUq3OKeaBigqPGn8nNytAPT/e4FecJqJjnIXwRHVTf6n/SImDfd3icrP4J6R1O07o=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(7416014)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WG9VV1o3WUhtQUNESzFDTFd1MnYxek9IRXRTbGlxaEp2OG9nSEZ5MzFCL1hk?=
+ =?utf-8?B?elRhTm52cG55Yy9qeG9aRU1oTE5QdDNSTEtOb1g2YVIrZW9nbkpMM1l5dVpq?=
+ =?utf-8?B?Q0Ezay9SeXBScnI3WTdwMEdSRmM5OTMzMTFNbEdGc01qY2RzMUs4dWpQd0NN?=
+ =?utf-8?B?bHJVMm9MUzVZbFYraW9EQnJBaW5UcjRtNG9ORGF1RTkxV0ZFMytHdFRhQUJB?=
+ =?utf-8?B?K3dUWGR5a21ZZFRmeEJKQUIzTTFpbVRFNGh5VmNGWG9oZEt2NnJqL2lhVHN0?=
+ =?utf-8?B?UmdHQSthMjd4dGp5NlZxbGR3Z2x2Y204REZRWmFBT1JERjV2dU5OQjdtbVhB?=
+ =?utf-8?B?YU90SGNYaFhCSkZ3dXJLQ3BUMVNhNkx5KysvSmJWcjVtZ252UEJ3Ykt2R2w1?=
+ =?utf-8?B?OGhwa0xnc29CSncxRFI1dHRhRFFobmVoQzFSSUtVbWxRaDRrRHBrSjVkWVh5?=
+ =?utf-8?B?bnhHTEJjTHpXaGpMY280M29mRy84ZTRES2k5VHk1QlFpTWNHRkJWN2Fjb2d6?=
+ =?utf-8?B?QU1Zbk5QbkE0bHVITzdWbEh3TXd4L0k4QVVodWZHdFZOeGRJRFlrUld5bTVV?=
+ =?utf-8?B?ZzkyMUxvVmtBVUJ3RUpCa2FpK2YwRVR3SmRoOGdlVzVITGY4ZGhobkJYV1lX?=
+ =?utf-8?B?TUpaYkZWNW1EVCtlSmdWeWdjbjVjS0lpZlVvZE44dkdRTHVJRzRRREVEOGUy?=
+ =?utf-8?B?TmJzSTVzRVZIenpiL3FaZUs2OW93NStORlM3SFVadFFLRVVzOU1RT0ZMTEUv?=
+ =?utf-8?B?NHRoQUF0Ujk3UHpVZ3dSSklNRDdDb0l1MTJCUWFGRlBLR2FucW1wWExES2VO?=
+ =?utf-8?B?em9HWmpjUDNCRXh3V1RheWVoeGdlWGpldHVtWG9lS3hpZ05nQkY4eFBmaCtM?=
+ =?utf-8?B?UUxrWlJRNGpkUzViUUJ5RDRueDBkTGZWZHdmenRjM2NPMW5MQlFJWkxDaUpN?=
+ =?utf-8?B?VURYWlpCb0szeS9jWkFseFFaZEJlVDZZczhPM0UzQ04xTGRUaTJoeWV1anpB?=
+ =?utf-8?B?ektaQUVBaGl0dEN4a2lYVFRZQkNTMW1aL2hiMGpjZGxwZ0lja3R5YzBKTDdI?=
+ =?utf-8?B?U3N3SEJ6clgxMUlFMVZXQThVRG5GK3ZxWENza0diMzNsZnBZalYxaG41dXlT?=
+ =?utf-8?B?Y2cxa1VlR0dCd0xpS3ZCMlB1STFYWjJ3VTc0S1VzSDhrL1hYUWZ2Q0Y1aXQz?=
+ =?utf-8?B?QnJzeWIxM3dsN1NWcGwwTk1yNW5SM0FYQ2tHRWlOcnRlYW44eFFvOW9DZ3VP?=
+ =?utf-8?B?blVFUHQvYzFvYjFHK1VpZEtEL1FIRkdZM0p6THpwOW53RllLVGJ1WmVJdXFG?=
+ =?utf-8?B?VUNadmthRnZVaEhYQVo1ZEI0MGNQYitpSm9jQWRFNmV3UkRGakVmd3pocHBU?=
+ =?utf-8?B?TGVmc0FnbnJMMGNNQXVBbGdBQmtkSkJiT0dEZ2prOHFnQ1c0V1pOV2YyOWU5?=
+ =?utf-8?B?Zk11bm9EY3dMcStuTXRNRW5FTHF6MnBLdFhPaDJLamV6ZGl3SitYUGtsZUtk?=
+ =?utf-8?B?MGRyTzlFMnhWTXRuY3VTM2dCZWZJSzdhQ1huSFBCVXFNTzNOK3hORVBSTlpJ?=
+ =?utf-8?B?UmpUaVIyUFVIU3JzRDZ4ejVGM1FxYlpGSFNYVC9iZXFRdWR2U2Ywb0dkWmk4?=
+ =?utf-8?B?ZndQVEk1eEZLZXRLMVNBVFo3anBrUkg5VWFBTUxneGd6ZUVDYWY1Tks3Z3Z0?=
+ =?utf-8?B?RHZuZE5yYkJLNmZLWUVrQlJtZjlFQzVRa09KR2EzaFN6ZnZHVmVrVUZWYUhz?=
+ =?utf-8?B?VGM0c1FUcHB0RCtiMHhzYUs3VjhEVDV0RnlLTFY4TCtUQTM3eFF0cjFST2Q5?=
+ =?utf-8?B?TThMZlV0WWk3VW9RR2swOXR1S09nTUZWaElPSWtZWE44R284SXYxK2tndHhk?=
+ =?utf-8?B?VVoyQVVaYmpqYVMrbWdwSE4zM1BaMUdxaUFKTkNXckdOdlgvcldIQi91MmpD?=
+ =?utf-8?B?bUhrWk16aXNIUFdIdEx0bDBMRDVTZU5pL2U2bUY4RXpjSVY3aThaK0hOaTRy?=
+ =?utf-8?B?MFNQUFFQR2dHU0hZampLeHpIMklwb0k0MytHZnNSSDVwckhPMml4RU14a3FS?=
+ =?utf-8?B?SFFCSjUyemJFSWx5VjVDSVhEM3NCaXhuREdpZGMxVUJsekp4a3ZxWnJsZ1dI?=
+ =?utf-8?B?NytCYnNYUEw2bDhVMnFOQ2V1em9sMXRPRTJLZ083V0paY2JDWTRSajZLUmxm?=
+ =?utf-8?B?UGw4SDJlQjErQ3BuMXRCY0F1amorOUp0VFZFeGhKQ3MrT2l1MTRYVC9za0Vy?=
+ =?utf-8?B?c1gzclB1WUR1YWRpdUlld0JDdzU0eVJ5UW1TR2YxWEZVTkNiVDlQWStrL3Mr?=
+ =?utf-8?B?OFZVZHZEY1dZZmxZV2orVi9OVWZCZW1KRDJ1YVg0M3NzdXpFTjM2UT09?=
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 85fff1a6-085f-4f37-ed6c-08df543d5ef1
+X-MS-Exchange-CrossTenant-AuthSource: PR3PR02MB6107.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:37:47.5027
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /aqwo9wnlPzFOYfxZqGCI/Ln8n/H2STBjx3ZBm+ySwTiLsrhlA1t9hAd57Op7hxG1Aj8F41dxOGc8BP8QKR3Eg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR02MB11039
 
-Hi Lukas,
+Properties that span multiple lines should be aligned with " or
+<. Update the nodes where applicable.
 
-On Sat, Nov 28, 2026 at 04:00:14PM +0100, Lukas Timmermann wrote:
-> Add flags to keep the trustzone related clocks enabled on exynos5250
-> devices during suspend. This fixes a crash for manta boards when trying
-> to suspend to ram.
+Fixes dt-check-style from continuation-lines warnings like:
 
-Could you please add information about the crash to the commit
-message? Did the error(s) happen occasionally on suspend, or every
-time?
+  samsung/exynos3250.dtsi:472: [continuation-alignment] continuation should align to column 39 (to the value under <)
 
-Have you investigated whether all 10 clocks are necessary to fix your
-errors?
+Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
+---
+ arch/arm/boot/dts/samsung/exynos3250.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Best regards,
-Henrik Grimler
+diff --git a/arch/arm/boot/dts/samsung/exynos3250.dtsi b/arch/arm/boot/dts/samsung/exynos3250.dtsi
+index cc7acb679736..43e2d179804f 100644
+--- a/arch/arm/boot/dts/samsung/exynos3250.dtsi
++++ b/arch/arm/boot/dts/samsung/exynos3250.dtsi
+@@ -469,7 +469,7 @@ gic: interrupt-controller@10481000 {
+ 			      <0x10484000 0x2000>,
+ 			      <0x10486000 0x2000>;
+ 			interrupts = <GIC_PPI 9
+-					(GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
++				      (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
+ 		};
+ 
+ 		timer@10050000 {
 
-> This fix is based on the exynos5433 clock driver.
-> 
-> Signed-off-by: Lukas Timmermann <foss@timmermann.space>
-> ---
->  drivers/clk/samsung/clk-exynos5250.c | 30 ++++++++++++++++++++----------
->  1 file changed, 20 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/clk/samsung/clk-exynos5250.c b/drivers/clk/samsung/clk-exynos5250.c
-> index 802300c945a9..3bf0876bbb2d 100644
-> --- a/drivers/clk/samsung/clk-exynos5250.c
-> +++ b/drivers/clk/samsung/clk-exynos5250.c
-> @@ -614,16 +614,26 @@ static const struct samsung_gate_clock exynos5250_gate_clks[] __initconst = {
->  			GATE_IP_PERIS, 4, CLK_IGNORE_UNUSED, 0),
->  	GATE(CLK_CMU_MEM, "cmu_mem", "div_aclk66",
->  			GATE_IP_PERIS, 5, CLK_IGNORE_UNUSED, 0),
-> -	GATE(CLK_TZPC0, "tzpc0", "div_aclk66", GATE_IP_PERIS, 6, 0, 0),
-> -	GATE(CLK_TZPC1, "tzpc1", "div_aclk66", GATE_IP_PERIS, 7, 0, 0),
-> -	GATE(CLK_TZPC2, "tzpc2", "div_aclk66", GATE_IP_PERIS, 8, 0, 0),
-> -	GATE(CLK_TZPC3, "tzpc3", "div_aclk66", GATE_IP_PERIS, 9, 0, 0),
-> -	GATE(CLK_TZPC4, "tzpc4", "div_aclk66", GATE_IP_PERIS, 10, 0, 0),
-> -	GATE(CLK_TZPC5, "tzpc5", "div_aclk66", GATE_IP_PERIS, 11, 0, 0),
-> -	GATE(CLK_TZPC6, "tzpc6", "div_aclk66", GATE_IP_PERIS, 12, 0, 0),
-> -	GATE(CLK_TZPC7, "tzpc7", "div_aclk66", GATE_IP_PERIS, 13, 0, 0),
-> -	GATE(CLK_TZPC8, "tzpc8", "div_aclk66", GATE_IP_PERIS, 14, 0, 0),
-> -	GATE(CLK_TZPC9, "tzpc9", "div_aclk66", GATE_IP_PERIS, 15, 0, 0),
-> +	GATE(CLK_TZPC0, "tzpc0", "div_aclk66", GATE_IP_PERIS, 6,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC1, "tzpc1", "div_aclk66", GATE_IP_PERIS, 7,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC2, "tzpc2", "div_aclk66", GATE_IP_PERIS, 8,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC3, "tzpc3", "div_aclk66", GATE_IP_PERIS, 9,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC4, "tzpc4", "div_aclk66", GATE_IP_PERIS, 10,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC5, "tzpc5", "div_aclk66", GATE_IP_PERIS, 11,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC6, "tzpc6", "div_aclk66", GATE_IP_PERIS, 12,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC7, "tzpc7", "div_aclk66", GATE_IP_PERIS, 13,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC8, "tzpc8", "div_aclk66", GATE_IP_PERIS, 14,
-> +			CLK_IGNORE_UNUSED, 0),
-> +	GATE(CLK_TZPC9, "tzpc9", "div_aclk66", GATE_IP_PERIS, 15,
-> +			CLK_IGNORE_UNUSED, 0),
->  	GATE(CLK_HDMI_CEC, "hdmi_cec", "div_aclk66", GATE_IP_PERIS, 16, 0, 0),
->  	GATE(CLK_MCT, "mct", "div_aclk66", GATE_IP_PERIS, 18, 0, 0),
->  	GATE(CLK_WDT, "wdt", "div_aclk66", GATE_IP_PERIS, 19, 0, 0),
-> 
-> ---
-> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-> change-id: 20261128-exynos5250-clk-tzpc-fix-b55da723eee7
-> 
-> Best regards,
-> --  
-> Lukas Timmermann <foss@timmermann.space>
-> 
-> 
+-- 
+2.43.0
+
