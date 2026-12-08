@@ -1,89 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749678;
-	b=0zoeUIXd7TVB1SYCh7JWYuGIjxf6hQABBXfNGOpcllH1WQhis6IZytyswsJ4zTEhK3EI
-	 vypppS8B1WraJ0CR9EbK31KUhT9J6sRJRh4LMzL/9sXcMoCZbQztmuyJsRSPlsvmNRnsZ
-	 WnmLxLs20Xz5BlKw+obVbJJ2Wiuq2HX+4Ye9lED+KS05vzSWEBILTeFAmAnH4UNIMHxOU
-	 i3m2DK2GqiX1O/z/BsazLLWiZa0qFjDNhkTnKe4k+2gAJLohbD8ATRW13ORInsjWqPfJE
-	 1B0BJ2toG3EOpJua2DSnjXOcIWE6JnrlDX00QmN4CdQAlItYwtYhsn5+hOWFEKVFadg==
+	t=1796751101;
+	b=AQxTQDR+MAJXJf9RZO1aGiy1/XYP5lmn0xWwCpgKxzV4x6b+LuiGuiSDsV16l42RN8CD
+	 3MzbOHqt8wk8Wip8pGuWc+KrQ8Fj9HYfPgajz4VDRXrJaJ+5qmlFB0Fdh6pupG2Im4aOk
+	 zLaF+vCsHU3V9u3WyH2o46NEAvksY7Wo1pR1esGaLXfm5FBQvZyd0bYKAgAq5xsR3scBU
+	 5jRp3/w2AnniuhlIoxY+mo5TfzBSC781ASV535BkFxrRh++U1aAWxJ4qtVT0Ss1N4oOzF
+	 GfV+ya7GM5o9VVNjYf855ncqhpu7y/jT/sSqN1XRvtwhqaLK4VEYZO76fdhjYhdk7pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749678;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=3ZjnA5Ro/JSOrfp4gCKplrEfGIH2IMPqZT+mFRFX/UY=;
-	b=ebcVfw70ZoJ8ya4bEXDwRj66JgG5IqTiX3D6ZsQubTBqWwgHORBEk0yd7armt82aCQrS
-	 cMMhUEOqNo8StBOoBB4wIqDLM31oN3VoTszBncwOo0sY/B4UrOC0HDv4rZkH33AIvNCeu
-	 UxchKfnxzGPkiXOEQiTglu70bKG+BNXtf6ErBRbQPv6muPPVqTDupJMD8zBm6NlWQlb9r
-	 F24WOwWmbPmXp4SRyrhl0RQXVsNHEnC7Vf7LwT/n+tmLGCYm0Tj6V0Vl+G+9XoCPVosLT
-	 /nBQlCQQoLKwbtiAYAiFxYPeuIh3G3flh4mkpp9pYOSnBkULEmNodMQFWHcQGZb6gwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751101;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=L3Zi8pNFpSzLi9MnaaKWpf2dcFVhzRHDTd6f3zZqQw0=;
+	b=jA96eZRauujKMEdAAu6hgcpzk+Cr90nsruZZdYNnmm/n+0UbXuPW7F5AVhHOrEA+VjnB
+	 i4Rm+pf3sMnh+n8pytPI0y+7aVCnWtaUUoA6DdBIIxofvd9d8cGXmQiXkpUeKms3Lm3tT
+	 fHrIT1fA7QEVfL/6gfctKtXPNvQSG/qEJ/X9jTaIUUXbvBAIExAp50LN0DE9HexUKk9RB
+	 MmM/VuM/LSqj6m548V2u6M3eTPOG159NzqZUalipSfBmYcodYofTqlQ2+zDmcaJ6XOg8h
+	 xqxB7y42XXWCMxurHxyQBVC15jha86XSlS2nJ7B/MRlUZinYV+gQyUvLuwfsBaYMs0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Q0IvnoMJ;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C83D606A31D
-	for <linux-samsung-soc@vger.kernel.org>; Tue,  8 Dec 2026 17:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C83D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NKdh3yys;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A718D606A333;
+	Tue,  8 Dec 2026 17:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A718D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Q0IvnoMJ
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5272b99fabso433460166b.2
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 08 Dec 2026 09:07:57 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NKdh3yys
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796749676; x=1797354476; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ZjnA5Ro/JSOrfp4gCKplrEfGIH2IMPqZT+mFRFX/UY=;
-        b=Q0IvnoMJPPgu0ZrtWllzWoi8ygNVB5+PYueVWUzrs4ssjvm4x0E5rKyRTgau75LMjp
-         63VpGL47R4rmOnOiyCb8ah/dlZREIcQn7lb+nUUxptcbx2Kud8bBmY+zVQ4AhvV7+I2v
-         W3PrwCK2Q1R19VCunLJSLujYNNM97nBAPOpx4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749676; x=1797354476;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3ZjnA5Ro/JSOrfp4gCKplrEfGIH2IMPqZT+mFRFX/UY=;
-        b=iP6nHS8D8CKmS0lQqw7JIJ4tCP5g0Xclh5ec/6FSOkpS37jwbl8SvngXW9G8gFQ06f
-         qabwuK8O0muhiKHlxhkpa41DvnLak/z9Ny/HdZ9kF1OP9+/LZvVBtrcN7pVrSRSCALcD
-         So4DJ2+Ae8gUPb3PaC4KvjpWamk12nDOkxffOPTNqKB1DO86FCYOhjs0YgU6u3lCkEnE
-         r3Rm/ukmF1LShzv22+RJ1CXPznkvQDzF49OVT5Jrdc1acRXFcukCzHrTlnazGmj74+Md
-         +oDZT0ugTf+bmZSMzcfCmdrBdigJRLmLumnlfYYGPcSJts6g0NmYxu+Ncefqpnlwe9yG
-         zPZg==
-X-Forwarded-Encrypted: i=1; AL+hErGyLILaWZ3R8Du/MmDAj5xYCnsF4JnABtPlaJyQJzfoZnX2hxaz/S2CM/mbP7j0iyGssUYYePAJfigGUr+eHMPjOQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WEk1f5NooAerlyMCe9FH/YsKkrOkp84Px69zRfZgXJ4hWo8rZ
-	1kNcWqWt86ln8eFimd9nr3yuMtzVfSiKAHDXhVp4V+zEmF0XM5N/DLZvetiuJbqYqcMmozNF/9J
-	KDvun1iD9
-X-Gm-Gg: AZFdTZf2CwdOn/F295BfEPb21ulIb/Cwjhqecp2zcXawLgvDFqll5pWNBbKQwGQLkJf
-	jVFSh/qxzWT0obc7yxgnjdoobNLF4et98g3RVKIf847Dw/heGW5/agrrZVLWIvFdDluqc+r987T
-	N1kHKKbzTkoBkcIK6Xuryw7uz3fzIcChejJbEvuWW1WMpxN0uc7QSQkO8VHVYjrxzivOzX7nDwR
-	rkorjv3YjC6K9RE7IRiC112jkQeQCNuJA3fdWUDb0fubIrO87yT2trjtTtEMxSLIkkBeaHkm/BS
-	cY5uMaFy+ybYzk9F6E12mc+9WkXdX5iMtfA6K05PLeOolWCdYwyTw42fGqHb0XLBOuO59/EAcl3
-	CDmvAlvafp1k7ileehDloSWYdntabisDq2vgNTosY5SZcqGjdcye6cFVyCp7Vv215czlNwnpdZ7
-	Fi03+oUMr+Iir5VBnvMo9CDyRfV7BLj2IgXgXsDFD5GIXSnLXNV+flixwP95Yd4QJIx/cCkfLfs
-	sjBwCGehB77KgQSOc1gBeTKFTpo/+wHx3QarIovhqkvmZJQ/nd6q07kUT9ZcOlOUQTgzGsKxS86
-	bTghhy5OrOuV9BhJmgM5RRJx76Ep5FbVOzkBcFVUHIhSgB/BvJ35IjVB/zV6sb9YXhc=
-X-Received: by 2002:a17:906:a894:b0:c55:455d:18d1 with SMTP id a640c23a62f3a-c55961d110dmr11891266b.35.1796749676420;
-        Tue, 08 Dec 2026 09:07:56 -0800 (PST)
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com. [209.85.221.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55799900c5sm93301566b.13.2026.12.08.09.07.55
-        for <linux-samsung-soc@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 09:07:55 -0800 (PST)
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a358881793so59699f8f.0
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 08 Dec 2026 09:07:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE1euK88YtJVVQyqWpYhsNISiSpmN44yIDKQD5Jg4Xd6Cv0wERviXpn5RED9+6lmzfZPtubE1gcISWTTTz8kIXZZQ==@vger.kernel.org
-X-Received: by 2002:a05:6000:18a4:b0:48f:bcbf:26fc with SMTP id
- ffacd0b85a97d-4d1ecced498mr30253774f8f.53.1796749674039; Tue, 08 Dec 2026
- 09:07:54 -0800 (PST)
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=L3Zi8
+	pNFpSzLi9MnaaKWpf2dcFVhzRHDTd6f3zZqQw0=; b=NKdh3yyskREIkJUVxrv/d
+	etxGaxO84fNuYTic6KrMx5N5eZzd3HRwXYo6667lc+DY93GDyQxM2QZdyV2d8IUJ
+	Ea9GRXHOOe0JcpecNzcd6t+93U+8KMfdcKYnaLDdP3jzFIYHetGpccaf4Qws+u+W
+	PzLzStW9/JaguySen7mBdI=
+Received: from jbt.. (unknown [59.66.217.180])
+	by web4 (Coremail) with SMTP id ywQGZQD3uAbmPhhrYxWVAg--.1554S3;
+	Wed, 09 Dec 2026 01:31:31 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: stable@vger.kernel.org
+Cc: =?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Mark Brown <broonie@kernel.org>,
+	linux-samsung-soc@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: [PATCH 6.12.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
+Date: Wed,  9 Dec 2026 01:31:12 +0800
+Message-ID: <20261208173114.589411-2-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -93,220 +59,120 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207221902.1761867-1-dianders@chromium.org>
- <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid> <14ece239-497a-49ce-8d95-d789432aa142@linaro.org>
-In-Reply-To: <14ece239-497a-49ce-8d95-d789432aa142@linaro.org>
-From: Doug Anderson <dianders@chromium.org>
-Date: Tue, 8 Dec 2026 09:07:42 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p2T5SZhAn7Allkfx8RJTsypZH-y76L5PP-Ms6yZN_hcYJ5QijOApscEwk
-Message-ID: <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
-Subject: Re: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba
- mailbox bindings
-To: Tudor Ambarus <tudor.ambarus@linaro.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Lucas Wei <lucaswei@google.com>, 
-	Joonwon Kang <joonwonkang@google.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Subhash Jadavani <sjadavani@google.com>, Peter Griffin <peter.griffin@linaro.org>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	Brian Norris <briannorris@chromium.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-samsung-soc@vger.kernel.org, Juan Yescas <jyescas@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQD3uAbmPhhrYxWVAg--.1554S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxCF1kWFy7JrWrJr45Ww45KFg_yoWrXrW5pF
+	s8uFW2yr4jyr10krW7Ca4xK3WfKa1Dt39rCryxWw4S9Fy5tFyrXryvkryq9F1kAFWvyF1j
+	yFWDAayxJFZ8Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUml14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
+	x26xkF7I0E14v26r1Y6r1xM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
+	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
+	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
+	C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8MxAIw28IcxkI7VAKI48JMxC20s02
+	6xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_Jr
+	I_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v2
+	6r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj4
+	0_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8
+	JbIYCTnIWIevJa73UjIFyTuYvjfUbHUqUUUUU
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQUPDGsX0WR7WQAFsp
 
-Hi,
+In mainline (v7.0+), commit 5b3c95739d67 ("regulator: s2mps11: update node
+parsing (allow -supply properties)") refactored s2mps11 to let the
+regulator core handle DT parsing, dropping rdata and of_regulator_match().
+Because that refactoring is a large feature change unsuitable for stable
+backporting, this is a minimal stable-only fix for 6.12.y.
 
-On Tue, Dec 8, 2026 at 8:05 AM Tudor Ambarus <tudor.ambarus@linaro.org> wrote:
->
-> > +  The "host" of an MBA instance has full access to everything in the MBA
-> > +  instance. It can access its own private set of "host" MBA registers, the
-> > +  "global" MBA registers, and all of the "client" MBA registers.
->
-> would it worth to specify that the global registers are read only?
+In s2mps11_pmic_probe(), rdata is allocated with kcalloc() + __free(kfree)
+and passed to s2mps11_pmic_dt_parse() -> of_regulator_match().
+of_regulator_match() registers devm_of_regulator_put_matches(), which
+stores the raw matches pointer (rdata) without copying the array. However,
+__free(kfree) frees rdata as soon as s2mps11_pmic_probe() returns.
 
-Yes, clarifying that makes sense. In hardware, almost all of the global
-registers are read-only identification and configuration registers
-(version, mailbox count, per-mailbox buffer sizes, etc.); there is a
-clock-gating override register in the global space as well, though
-clients only ever read from this region. I'll clarify in the description
-that the global registers are read-only from the client's perspective
-and expose hardware configuration.
+When devres_release_all() later runs -- on probe failure or device
+unbind -- devm_of_regulator_put_matches() iterates over the freed rdata
+array and calls of_node_put() on stale pointers, causing a slab
+use-after-free. Observed on 6.18.y (which shares the same kcalloc() +
+__free(kfree) probe implementation):
 
+  BUG: KASAN: slab-use-after-free in devm_of_regulator_put_matches+0x107/0x130
+  Read of size 8 at addr 000000006177a018 by task kworker/u4:1/16
 
-> > +properties:
-> > +  compatible:
-> > +    const: google,lga-mailbox-array
-> > +
-> > +  reg:
-> > +    items:
-> > +      - description: Host registers (not accessible to client)
->
-> why an AP-inaccessible host region is described?
+  Call Trace:
+   devm_of_regulator_put_matches+0x107/0x130
+   devres_release_all+0x194/0x2b0
+   device_unbind_cleanup+0x1a/0x240
+   really_probe+0x4ac/0x720
 
-Originally this was forward-looking: in newer SoCs the global register
-space goes away completely, leaving only the host and client spaces, and
-I thought keeping the host region in `reg` was needed so the MBA node
-would still have a unit address.
+  Allocated by task 16:
+   __kmalloc_noprof+0x187/0x3e0
+   s2mps11_pmic_probe+0x293/0xc20
+   platform_probe+0xaf/0x160
 
-Reconsidering it after your question, dropping the host region makes
-more sense:
-1. Even on Laguna, the GSA MBA instance puts the host behind a dedicated
-   isolated APB port, so its host registers aren't even mapped into the
-   AP's address space (the AP only sees global at 0x0e000000 and clients
-   starting at 0x0e010000).
-2. For future SoCs without a global region, omitting `reg` on the parent
-   and keeping a non-empty `ranges` still gives the MBA node a valid
-   unit address from the parent-bus address in `ranges` (matching
-   existing bindings like `samsung,exynos-dwc3.yaml`).
+  Freed by task 16:
+   kfree+0xe7/0x3d0
+   s2mps11_pmic_probe+0x666/0xc20
+   platform_probe+0xaf/0x160
 
-Since these bindings explicitly describe the MBA from a single client's
-point of view, I'll drop the host region from `reg` in v4 so `reg` only
-describes the global registers.
+This is the same lifetime bug fixed for max20086 in commit 6b0cd72757c6
+("regulator: max20086: fix invalid memory access").
 
+Fix this by allocating rdata with devm_kcalloc() instead of kcalloc() +
+__free(kfree) and dropping the unused <linux/cleanup.h> include. Because
+rdata is added to devres before of_regulator_match(), LIFO teardown
+ensures devm_of_regulator_put_matches() runs before rdata is freed.
 
-> > +      - description: Global registers
->
-> if both items stay, maybe add reg-names too?
+The identical UAF was reproduced and verified fixed on 6.18.y under
+ARCH=um with CONFIG_KASAN=y on both probe failure and normal device
+unbind paths.
 
-With the host region dropped, `reg` only has a single entry
-(`maxItems: 1`) for the global registers, so `reg-names` won't be
-needed.
+Fixes: 13b3fde808ed ("regulator: core: Use devres for releasing of_regulator_match of_nodes")
+Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+---
+Separate patches are sent for all active pre-v7.0 LTS branches
+(6.18.y, 6.12.y, 6.6.y, 6.1.y). Verified for clean apply on 6.12.y
+only (not separately build/runtime-tested).
 
+AI tools assisted in analysis and drafting the local KUnit reproducer;
+the fix and the 6.18.y KASAN verification were manually reviewed and
+run by the author.
 
-> > +  ranges: true
->
-> ranges: true allows any number of entries. A maxItems: 1 would document the
-> single client region
+ drivers/regulator/s2mps11.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Sounds good, I'll change `ranges` to `maxItems: 1` in v4.
+diff --git a/drivers/regulator/s2mps11.c b/drivers/regulator/s2mps11.c
+index 7dcf92a..efcf0ff 100644
+--- a/drivers/regulator/s2mps11.c
++++ b/drivers/regulator/s2mps11.c
+@@ -4,7 +4,6 @@
+ //              http://www.samsung.com
+ 
+ #include <linux/bug.h>
+-#include <linux/cleanup.h>
+ #include <linux/err.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/slab.h>
+@@ -1121,6 +1120,7 @@ static const struct regulator_desc s2mpu02_regulators[] = {
+ static int s2mps11_pmic_probe(struct platform_device *pdev)
+ {
+ 	struct sec_pmic_dev *iodev = dev_get_drvdata(pdev->dev.parent);
++	struct of_regulator_match *rdata;
+ 	struct regulator_config config = { };
+ 	struct s2mps11_info *s2mps11;
+ 	unsigned int rdev_num = 0;
+@@ -1170,8 +1170,7 @@ static int s2mps11_pmic_probe(struct platform_device *pdev)
+ 	if (!s2mps11->ext_control_gpiod)
+ 		return -ENOMEM;
+ 
+-	struct of_regulator_match *rdata __free(kfree) =
+-		kcalloc(rdev_num, sizeof(*rdata), GFP_KERNEL);
++	rdata = devm_kcalloc(&pdev->dev, rdev_num, sizeof(*rdata), GFP_KERNEL);
+ 	if (!rdata)
+ 		return -ENOMEM;
+ 
+-- 
+2.43.0
 
-
-> > +      reg:
-> > +        maxItems: 1
-> > +        description:
-> > +          Offset and size of this mailbox's client register window within
-> > +          the region mapped by `ranges`. Must be a 0x1000-byte aligned
->
-> can we make the dt schema check this constraint?
-
-Yes, `dtschema` accepts `multipleOf: 0x1000` on the first cell of the
-child `reg` entry, and we can also tighten the child `patternProperties`
-regex to `^mailbox@(0|[1-9a-f][0-9a-f]*000)$`. I tested both with
-`dt-doc-validate` and `dt-validate` and they catch unaligned offsets
-cleanly. I'll add that in v4.
-
-
-> > +      google,rx-payload-words:
-> > +        $ref: /schemas/types.yaml#/definitions/uint32
-> > +        maximum: 256
-> > +        default: 0
-> > +        description:
-> > +          The number of 32-bit words in each mailbox message from the remote
-> > +          processor. May be 0 for doorbell-only. If not specified this is
-> > +          assumed to be 0.
->
-> ("If not specified this is assumed to be 0"); default: 0 already says that
-
-I'll drop the redundant sentence.
-
-
-> > +      google,mba-queue-mode:
->
-> so google,tx-payload-word implies google,mba-queue-mode but
-> google,rx-payload-word doesn't.
->
-> Would it be cleared to encode the convention directly, e.g.
-> google,tx-queue-payload-words,
-> google,rx-queue-payload-words,
-> google,rx-payload-words
->
-> Or maybe have a single convention property, e.g.
-> google,mailbox-mode = "rx", "tx", "half-duplex", "rx-queue", "tx-queue",
-> and google,payload-words.
-
-Agreed that the asymmetry in v3 (where `google,tx-payload-words` implies
-queue mode while `google,rx-payload-words` does not) is a bit awkward.
-
-Between your two suggestions, the first option
-(`google,tx-queue-payload-words`, `google,rx-queue-payload-words`, and
-`google,rx-payload-words`, dropping `google,mba-queue-mode` and making
-the three mutually exclusive) looks cleaner to me:
-- Each queued mailbox only needs a single self-describing property
-  instead of pairing a payload size with a separate boolean.
-- With `google,mailbox-mode` + `google,payload-words`, `"half-duplex"`
-  is somewhat ambiguous because non-queue TX payloads can vary in size
-  per transfer (specified by the client driver at send time), whereas
-  only RX needs a fixed word count in DT so the ISR knows how many words
-  to read. Also, `google,payload-words` wouldn't apply to `"tx"`, and
-  bidirectional doorbell-only mailboxes (which don't use shared memory
-  at all) don't fit cleanly into `"half-duplex"` without adding more
-  mode strings.
-
-Does going with `google,tx-queue-payload-words`,
-`google,rx-queue-payload-words`, and `google,rx-payload-words` sound
-good to you?
-
-
-> > +        mailbox-array@5240000 {
->
-> mailbox-array isn't a generic node name. Shall we use mailbox?
-
-I guess? I don't feel super strongly about it, but to me it feels
-weird to call this a "mailbox" since it isn't a mailbox itself.
-It's just the overall container of a bunch of mailboxes.
-
-Do any DT maintainer folks have any opinion here? I guess if I
-don't hear anything I'll change this to mailbox@ as suggested.
-
-
-> > +            reg = <0x0 0x05240000 0x0 0x00010000>,
-> > +                  <0x0 0x05250000 0x0 0x00010000>;
-> > +            ranges = <0x0 0x0 0x05260000 0x00020000>;
->
-> if host, global and client regions are always contiguous within
-> an instance, we could have a single reg covering the whole block.
-> Is the layout fixed?
-
-Two reasons to keep the parent `reg` separate from the client `ranges`:
-1. As noted above, the host region is not always mapped into the AP's
-   address space (for GSA on Laguna, the AP only sees global and
-   client).
-2. On Laguna the global (64 KiB) and client (4 KiB per mailbox) regions
-   are contiguous, but individual 4 KiB client slots are
-   firewall-protected and may belong to other processors or security
-   realms (such as TF-A, GDMC, or AOC). Keeping the client space in
-   `ranges` and giving each AP-accessible sub-node its own `reg` means
-   Linux only describes and maps the slots it actually owns, and avoids
-   overlapping parent and child `reg` windows (which would conflict with
-   `devm_of_iomap()` claiming each child's resource).
-
-With the host region dropped, the parent's `reg` will just cover the
-global registers (`0x10000` bytes) and `ranges` will map the client
-region.
-
-
-> > +            mailbox@5000 {
-> > +                reg = <0x5000 0x1000>;
-> > +                interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH 0>;
-> > +
-> > +                #mbox-cells = <0>;
->
-> direction isn't described for non-queue mailboxes. This could be
-> doorbell-only, variable size TX or half duplex.
-> google,mailbox-mode and google,payload-words would work here too.
-
-That's intentional for non-queue mailboxes. Unlike queue mode (where TX
-vs RX changes how the controller sets up virtual channels, queue
-tracking, and IRQ masks), in non-queue mode the hardware is symmetric
-and the controller driver doesn't need to distinguish between
-doorbell-only, variable-size TX, and half-duplex with 0-word RX. The
-client driver passes the TX payload size on each transfer, so the only
-thing the controller needs from DT is how many words to read on an RX
-interrupt (0 by default).
-
-I can add brief comments in the example above `mailbox@4000` and
-`mailbox@5000` to make it clearer what conventions they illustrate.
-
-Thanks for the review!
-
--Doug
