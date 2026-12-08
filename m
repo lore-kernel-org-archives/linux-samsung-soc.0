@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739216;
-	b=AWTIYVaDygKNrC4vkCAIFWQAPTmAxMbp3kJDqeu4LP+Er9v8fvBx37PLqdkpybdUiTJW
-	 oTGlb717L2JBHOEPRHfh3KPS+Zk0ynBA8Ij3sSZGrXIqeAGOy0xac7YU/6Gx+njtpFdGs
-	 aplci99JqLSh2hJoHVQ+1ZEpUQWn7BGUGah3YtWAd21SAl3y9lB23qnFcKMCLpUxumi4C
-	 XIZMeg/7s0TLVUBCJ0Ii4dFYYGeIU3J/KzE+KW2t70ffEpIlJNNIoOvbqngujk6Hs0+UL
-	 zrQAgnap4chdww057Xk8ef8dgKjAftfLlS9nNwp0jWK3GpPaYSnKdG+Bp9Ac6g/NgrA==
+	t=1796740811;
+	b=yrRrFohUEIjtrq8jq9qBU405IffHHXYiCHhb4f6YIrXqN/qCwsyqybqumKURWJ2x020H
+	 /HWrIdQcPzfIM1+rG1Dk2T5bYZE031MjlJY6/fBQ5x3fvx8Dq+7SRZrE+R6LauQCBrewB
+	 xtuH3ogkgacbshbVsGOuw1IUQq3Fio6r2hM5QDqwCDPq+KnjSiYQCmARhb8RcVkyAZ42E
+	 8dqdvYW2KiPuyUIppby0HYSS/Ge5LBkVAWOYLp8aD5bF/YM7WTk5SPnW3Wt+tBLqmtS7+
+	 LjCpCQy+lq/hmRIxS63zGjinK4iHn55QMvoS/D8sR3yshW4laCKayGWd+fN5YbOMkfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740811;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
 	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=v5o5/icSIpUlTYOK7tAPvjRBxbmmALhnQ2O8Gp6XBCk=;
-	b=ONgsbApq2lglbD580YrFpwhDiZSreeBJ60HlLaKtmb7R2/2NnnnvuSM6OvUbXmHFkOsA
-	 YJ9y+Ny4115j60qIfAtFEYi+of2/BjpzzVv71qYArjtHZ8nx7pi6bx5GWI7P5v7VuyVZ5
-	 bDrQqn/ClVCELiOIaybFcpA2l9MdQ1vArb6P1fPr4YAHyHDnCaZIVgXEgyYXeq2wSomKd
-	 MRBTYPkpBueuRlMOsvNnuAmFN7hXR0KPw3u7peKt8scpzVzHZWVQ6JFsXeWfdMee6KnRW
-	 nDdjd2qkVWEMQeflFEOAtGorPY8IfnDCvOgNsVh5t0LSprnOmfii9h+7eiyKmbl6Hag==
+	bh=uJbAuAU2q5gE3IyNvCwdjdxC2m5tvA0UOT3VKa7vGpk=;
+	b=TIii6k2uF1qnNenIJDIjFN77cjn5gpI8SmJpM2WY9asBxq7J9dQ/Pfl+WCzbKKWPrKsl
+	 4vRKegfZbQ5Yp6eI4lTZ173Dv3n40wE18LHCuvCp4WkBzkdOS8nex/tVv+c0dGP0u6gKZ
+	 rs2D+8Zi9wbn8QcJ3UgJ5oFKTjZB/86Vqei9dj+R4BNWwU06hldT0U+0Bg/oEjhfrTTgM
+	 HheygUloQP1yPYPRhvamSF1rgAV7SePxG2FbjfYDZh34Gj9qusHKHFiWOa5Td48mLB3j0
+	 HE3lzSbQrtYCjBWnms5OnCaNd3/ZNYv9Z3Ha5z3FqZUQq9r5gCz+iz68nA48/KZj9Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vqRE5URd;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fSwXdIQA;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7540606A6B5
-	for <linux-samsung-soc@vger.kernel.org>; Tue,  8 Dec 2026 14:13:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7540606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441FD606A32F
+	for <linux-samsung-soc@vger.kernel.org>; Tue,  8 Dec 2026 14:40:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441FD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vqRE5URd
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e3b22e971so2196188f8f.0
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 08 Dec 2026 06:13:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fSwXdIQA
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4aa5833c263so3338613f8f.2
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 08 Dec 2026 06:40:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796739214; x=1797344014; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796740810; x=1797345610; darn=vger.kernel.org;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=v5o5/icSIpUlTYOK7tAPvjRBxbmmALhnQ2O8Gp6XBCk=;
-        b=vqRE5URdc1x+RaJjkfhcmZHnx1VVRqmmq23HTU54zt1fwde4HnaEQOo8bDA96ZvFSh
-         nR2rmLQrHirbNIvPqNuk7q4mZo0z+pV4nMG9Jp5efFQU9EAXiJQU7cKvrPxxU7oQD518
-         abVCVZCJygUjC1RR/zmQDlyo4GyfrL2W0Qmss+TlfeRUaAsqYY9TojXrP/S423TXtKyD
-         cFL/1bZCbcvHj4eVxKXdvVIkLwDDVPUq5v52VV52De+XqzhSyDkhKXn4CTfpcnNA8eRt
-         L2xZHyTNHpWU3nVHaOqgIiH0pDug8vzQvqxZLEziJtd8Te/FiZFdhWHCD75OLn3uqAnv
-         demQ==
+        bh=uJbAuAU2q5gE3IyNvCwdjdxC2m5tvA0UOT3VKa7vGpk=;
+        b=fSwXdIQAtuVnELqmGk0sKogh/Q/VFkZrTEn0eT/rBKPy1hWRNlSo4nWx1Gb4tfy8X0
+         6w02f4WPjm4I9uEDdtbrXEnGfS/BapQL0D5IoIgUQxRjMDNBTrCUSEudGu3TJYyn60Cd
+         9fdWg5t8KuU0F0Bci2bjvPrP3eP5bwtdiRAf3ot6WoYIMv7BwpSXRayE1iNQbsQVSlgs
+         OTC1pUw/2UHCkv2yFXGrVTQkboE0nxJF5Jz7OiEm2NXAL+nWaEgVJQVQutRBb2wkFXuP
+         G+Z44ZRzioXeXy4YmyOlLUcffDFypys9bQmt1Lxusq7mCkLPt9xZ4G1TDP7QgtZwdcfi
+         1i1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796739214; x=1797344014;
+        d=1e100.net; s=20260707; t=1796740810; x=1797345610;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=v5o5/icSIpUlTYOK7tAPvjRBxbmmALhnQ2O8Gp6XBCk=;
-        b=hvkLE49rE8qiFh7CnCh0bv6s3dicIhFR/eO6a3gS+UqhWw+moTkpmY3mjGRWogq3kf
-         +Ac0MP+WsPzzmlbp7EFFygNsPJndcRORQ6tWdrk+A4dSVy+gv0YpQlFmKbjy7b4mbjNH
-         mIVeCXQhFmF16PFGTK/WOLEu3jgmUPWLLKzV4H5FhDn1S0MDVAXWQ8+rMQm7HjHs2rIK
-         ou0Scv3GyMYeckaLFY0X/kl5MovylM6LvihduhRpbkZoJaY6mPZgQefktNIWraLRsMdd
-         oT7W2Mb0ds3BeyUq92crnV4BfFlujk6ztK0o40V4KhHv/ZWAofqN6kJxpmFcbleU9fmm
-         X/ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbUUW637H6nY62Je9IT3DD7hsKZSKhbK2kP9dI/jy09rRl1/I4vf9XnD5Y5bxV9ViG7lXpj/+u+gjHka+vyeLfjw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHuzDQmt2BL55iSkmQd7xA3a5kupkK3Wt367wEdDjH2JaMaSef
-	fIQUVPLdRQs1O94mJOw8lkE/o1qPp2szKy8QSJ/eqKpRZTtLsPgBXVIxsIwDMLkTD3Q=
-X-Gm-Gg: AZFdTZeRzoshJRJa3Ysg51bHcWEuGuG11R8Ooc5P/c1Y90lcAoRSR42IrJSzbHJ8kyR
-	ndZmALN7zaqvL969V4YdSUZA/GKv0dctnt0XueyrlsqnLVqV8n17CksoJ1lGV5k9hX6XPgF2xvK
-	lz4WX7xzodkld+Q3jZy4nfac9VAKbJZrtvQyd2O16bXMjTBIocjuFalUBWPJRfSxWzXOiMJhXaV
-	Rnoo9hmXi12kjv1qWmPsC4xq4V5mkUooLdFEAUHx/zrujecLtA68HrSKRCxDfbRMjJ+pIbi7dfr
-	P5S2Cj2LGba1ajjKAQ5gwBltiWxWkc8OQ0t59dfPPnM6CDzPJHwcOpR26lJYsC57aokcbbwXWzv
-	yRSQ5Hkts6f8z62iLxoefD9cvkdp2fMtEY+ybg2Pl5LrgeFmMpJEb2kUu+5PfP1am+VW3CGzOCR
-	olryiAOaRFmtHm8tfuxTxCTohPWrVb8O8Kuo9k15iSGfFfgZBgm77lZmrNE70zWAH0SB4fwpUKV
-	cGubpOIlRDHPiCMDlkMTHFGHjguqA3CaGQhVdH/bjz2fanJPwPEDBnTFq6QKMVn6nCYtzt40k5h
-	rOzetAJRQZYEQyRfSU8cRvOQftgTjtpyamcqPLdbBL1BIoKyhgtukARiCgpzFbi5izxOwGrMMj8
-	JYkRpoVQe+U3Vx9G5AsmFsKJpH4q+Q5kmkGYMeOE20tLWWNb0Hw8wEGmQd6phHCCUXtJOZ1zslw
-	090HD2
-X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr27455250f8f.9.1796739213871;
-        Tue, 08 Dec 2026 06:13:33 -0800 (PST)
+        bh=uJbAuAU2q5gE3IyNvCwdjdxC2m5tvA0UOT3VKa7vGpk=;
+        b=Lq61n/avLawNcRR4vyABk4dsVWmOPZNAV0EISzdVH1buXSCydqF4YA1Yxa+7IG6r1/
+         RlBgl38FzxmicF9zar9eF847hvMR3QLBqQaXlq4ZwEykAMn7OGntDj5H4q6ciCruPkks
+         8sq1npTglf64KKs35HBFDuV2w7TAZ4DGczZYXeEnTubCzY78dy4SQTUUvcCzibF219zt
+         UlqXVvvfJwCO4naKCQOLpOuXE8mzBqJ2Nd3jzV5fqKWhGse1sMF52pBQ2v3cYGr6Y21N
+         AryI3V57jcnfqB6oXrDfXXkCp1eAxSEscc/lE/qpfeswcZapqNeAIvJC9ljejDy6MJhW
+         S9ww==
+X-Forwarded-Encrypted: i=1; AL+hErGhOPmGiWqiShcf1rtQpwOeYUsJWGzn2RAHC4SGNvvC/OAuESpdLK1ezpOyq4+KKmE2TkqvZeRmCf4hCeiTbnK/zQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1o3wLfy+NYlDnqfxQGRxE8pjSqcoUUDE3gqR6Dp5tiD720K7O
+	SYcz3k+RPNy+e7V1iDKYKo7hMs24wat1h3/UTT9KMyaPU6ob+4wIg6vuODjwSdCitjs=
+X-Gm-Gg: AZFdTZeJLVx3uY6myxFMJo7xYR1qRygqaR+Zzy6W8Z81i9NcoQlvgmQ/asprL2BLOiB
+	75Kz3UCT/h4c7/MEZbXsRkC6cHV9GXb6msRquS0zZxxZlaabRyOtf4gxbbJu/o3IUNO8cPxqG0M
+	60XYT/B+E7WQVmOlr0eCHDgCHSRxXX3hf23U6CdEqj9iGy/TXm0eBPFnCqV8XaGu9UpAQ2dzwXh
+	33pC406ugjWHmfFn03rjdnFWOuCjsz6oeqNGwF04grRTMAwHB8eIyFiaF0Iwn0aJPdFyusnZ/x9
+	kOAb2vlC5JPPzxGL8mP9RaGYd8MSWjt4Fy1RLNuhjn3hemkZT5I8T8PEdZ/GtqieXwBeyhAxOmP
+	M0wTmbeTSJ7Yqyy92RlH39xRWahhrLMcGFkxQI1sT5BjXdKdedRGrJt1epkPNwqK8Jiv04KNSCE
+	hLY6KkE8jAoXO8JU41kiCdY+YtIB0AeVLf1LIyQgiEJddDUr5SnDNO9rGUXzz3MBQzJCn/Kl1A+
+	mV97fOpPyCeuSPUDGaWMkqxutJ2BDqtWXopkrf5gwzqlPkUnl6ZbgvUhK4P/1LGifhTkiYtV5SH
+	Pklsy30tmGU0hLrTTWz8Yyq7tnDlLmdrCw3B+2uORu0Y41bniB13kHmcCXZkFW1RQd5kq1yDTcj
+	3rQUxr5jxSbakq4Lto0bPN2Y9FpeSCd4eUEU2rbUOiMpmmSp8mtL3oO/hSdBvs+R4r72dpWdfyy
+	p3u0dN
+X-Received: by 2002:a05:6000:2b94:b0:4a6:a704:4b72 with SMTP id ffacd0b85a97d-4d1eb03039emr17267495f8f.35.1796740809578;
+        Tue, 08 Dec 2026 06:40:09 -0800 (PST)
 Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm29803174f8f.46.2026.12.08.06.13.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e11fsm32681115f8f.51.2026.12.08.06.40.08
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:13:33 -0800 (PST)
+        Tue, 08 Dec 2026 06:40:09 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -92,72 +92,89 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 14:13:32 +0000
-Message-Id: <DNFEW78WAR8L.18QG6EZI441T@linaro.org>
-Cc: "Peter Griffin" <peter.griffin@linaro.org>, "Conor Dooley"
- <conor+dt@kernel.org>, "Alim Akhtar" <alim.akhtar@samsung.com>, "Tudor
- Ambarus" <tudor.ambarus@linaro.org>, "Rob Herring" <robh@kernel.org>, "Sam
- Protsenko" <semen.protsenko@linaro.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>, "Chanwoo Choi" <cw00.choi@samsung.com>, "Stephen
- Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
- Brunet" <jbrunet+clk@baylibre.com>, <linux-samsung-soc@vger.kernel.org>,
+Date: Tue, 08 Dec 2026 14:40:08 +0000
+Message-Id: <DNFFGKACNXMY.1WNINM6YF719M@linaro.org>
+Cc: "Tudor Ambarus" <tudor.ambarus@linaro.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>,
+ "Alim Akhtar" <alim.akhtar@samsung.com>, "Peter Griffin"
+ <peter.griffin@linaro.org>, "Sylwester Nawrocki" <s.nawrocki@samsung.com>,
+ "Chanwoo Choi" <cw00.choi@samsung.com>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>, "Jerome Brunet"
+ <jbrunet+clk@baylibre.com>, <linux-samsung-soc@vger.kernel.org>,
  <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
  <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>
-Subject: Re: [PATCH v3 0/2] Initial Exynos850 ACPM support for exynos-acpm
+Subject: Re: [PATCH v3 1/2] dt-bindings: firmware: google,gs101-acpm-ipc:
+ document Exynos850 compatible
 From: "Alexey Klimov" <alexey.klimov@linaro.org>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>
+To: "Sam Protsenko" <semen.protsenko@linaro.org>, "Sam Protsenko"
+ <joe.skb7@gmail.com>
 X-Mailer: aerc 0.21.0
-References: <20260929-exynos850-acpm-firmware-support-v3-0-473a69fc8a3d@linaro.org> <b8270c62-08fb-467d-9cd3-af06a70ad1ee@kernel.org>
-In-Reply-To: <b8270c62-08fb-467d-9cd3-af06a70ad1ee@kernel.org>
+References: <20260929-exynos850-acpm-firmware-support-v3-0-473a69fc8a3d@linaro.org> <20260929-exynos850-acpm-firmware-support-v3-1-473a69fc8a3d@linaro.org> <CAPLW+4m57BbhsuVaJb382af6b9Ek-raHoftEO9m8z62Z=DEzkQ@mail.gmail.com> <CAPLW+4=gpnHSSdZ1SWaYz4L_U12vo-OTwUvEYCt=SOSexJw+Gg@mail.gmail.com>
+In-Reply-To: <CAPLW+4=gpnHSSdZ1SWaYz4L_U12vo-OTwUvEYCt=SOSexJw+Gg@mail.gmail.com>
 
-On Sat Oct 3, 2026 at 3:08 PM BST, Krzysztof Kozlowski wrote:
-> On 29/09/2026 04:11, Alexey Klimov wrote:
->> This series adds support for the Exynos850 SoC to the Samsung ACPM
->> firmware IPC driver.
->>=20
->> The Exynos850 contains an APM co-processor that handles IPC messages for
->> clocks, power, thermal management, and PMIC control. While it uses the
->> same underlying ACPM communication machinery and protocols set as
->> the GS101, the exact implementation details vary between the two SoCs.
->>=20
->> Those protocol-specific differences will be managed individually by the
->> corresponding protocol drivers. However, a dedicated compatible string
->> is still required for the core IPC driver because the Exynos850 firmware
->> utilizes a different initialisation data base offset.
->>=20
->> First patch updates the google,gs101-acpm-ipc dt-bindings to include the
->> new "samsung,exynos850-acpm-ipc" compatible string and adds clocks
->> descriptions for clocks that can be controlled via ACPM or by Linux
->> directly.
->>=20
->> Second patch adds the corresponding match data, base offset, and clock
->> device name to the exynos-acpm firmware driver.
->>=20
->> There is a dependency for driver changes on clk-acpm exynos850 series
->> which seems to be accepted/merged:
->> https://lore.kernel.org/linux-samsung-soc/20260915-exynos850-acpm-clk-v2=
--0-ffad4a6b3fb1@linaro.org/
+(adding Sam <joe.skb7@gmail.com> to c/c)
+
+On Wed Oct 7, 2026 at 1:27 AM BST, Sam Protsenko wrote:
+> On Tue, Oct 6, 2026 at 6:47=E2=80=AFPM Sam Protsenko <semen.protsenko@lin=
+aro.org> wrote:
+>>
+>> On Mon, Sep 28, 2026 at 9:11=E2=80=AFPM Alexey Klimov <alexey.klimov@lin=
+aro.org> wrote:
+>> >
+>> > The Exynos850 SoC incorporates an APM co-processor. Communication with=
+ this
+>> > hardware block is done using the ACPM protocol, which handles IPC mess=
+ages
+>> > for clocks, power, thermal management and PMIC control. In this
+>> > architecture, the ACPM firmware running on the APM acts as the central
+>> > supervisor or arbiter for shared system resources, handling requests f=
+rom
+>> > clients or agents such as an OSPM. In this design, the OSPM is one of
+>> > several clients or agents communicating with APM.
+>> >
+>> > Dedicated compatible string is required for the Exynos850 because
+>> > its firmware utilizes a different initialisation data base offset
+>> > (0x7000) compared to the existing GS101 implementation (0xa000).
+>> >
+>> > Additionally, the ACPM firmware implementation on Exynos850 does not c=
+over
+>> > all clock management operations (such as clock rate reads over ACPM IP=
+C).
+>> > To allow the OSPM to resolve rates for these ACPM clock IDs or sometim=
+es
+>> > called domains, add 'clocks' and 'clock-names' properties to reference=
+ the
+>> > underlying physical clocks.
+>> >
+>> > Add the "samsung,exynos850-acpm-ipc" compatible string, binding define=
+s for
+>> > Exynos850 ACPM clock IDs, clock property constraints, and disallow GS1=
+01-
+>> > specific PMIC child nodes for Exynos850.
+>> >
+>> > Signed-off-by: Alexey Klimov <alexey.klimov@linaro.org>
+>> > ---
+>>
+>> Reviewed-by: Sam Protsenko <semen.protsenko@linaro.org>
+>>
+> By the way, we discussed earlier the reason for ACPM clocks:
 >
+>     "PMIC might be controlled by different masters (cores), e.g. when
+> Linux is asleep and doesn't control PMIC via CPU, audio co-processor
+> can still be up playing audio, thus it needs to control PMIC via ACPM,
+> which in turn means some clocks have to be controlled over ACPM, so
+> that power supervisor (APM) can decide how to handle/arbiter those
+> requests from different IP-cores."
 >
-> I don't understand this dependency. Why does a firmware driver depend on
-> clock one?
+> FWIW, I think it may be valuable to have this explanation added either
+> in the bindings doc or in the commit message. Otherwise one might
+> question why this whole ACPM thing is needed at all, as we already can
+> control those clocks via the regular clock driver. It's just a
+> thought, and can be done in a separate patch later.
 
-Sorry for the delay. You're right, it looks like there is no
-dependency.
-Originally, I thought that=20
-acpm_clk_pdev =3D	platform_device_register_data(dev, match_data->acpm_clk_d=
-ev_name
-						PLATFORM_DEVID_NONE, NULL, 0);
-and adding description of clocks in dt bindings constitutes a dependency.
+Thanks. Yes, totally agree that it is worth mentioning.
+I'll update it then.
 
-> You do understand that mentioning fake dependencies only stalls the
-> patchset? I would have applied it now, but because of this question, it
-> will wait and due to conferences might miss this merge window.
-
-Yep. Well, we have now more understanding what is going on with ACPM
-clocks, which ideally need to be fixed to know what should be in dt
-bindings.
-
-Thanks,
+Best regards,
 Alexey
