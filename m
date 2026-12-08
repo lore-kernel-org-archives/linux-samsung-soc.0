@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753353;
-	b=Qjn3DNoBNy0t0M3Fo1se+ACGwhE1Ra9MuR8XP7WY0POZDezuYm7kknhwtPifS1dbtN0U
-	 6c5AVkErrogZCWSbPMrMSoPn4G3yHuv0ZKOOYJO4Caosf1vosTJg5cl7vN9zLUG//VJV1
-	 t0KB9cXcGHqtffdgIqfN/dA0DSRvUjPAmuu9UVzK+oUCi40wjpDfKzCvP9DJRvUjSt91D
-	 qFa0rWbkqZhfBh/Fk4eRm+t/DeD7YeixQ7TpwZPzxm1drmrCWOObU7zYTMfxpgTeclf93
-	 18qvQst+HTcsF45guM+a1KcR5oAWYVS2UdRsLAu0zPWoxzBeZ3TjEAyaVg4+ztIgs2g==
+	t=1796758207;
+	b=tImW4QaokBtcQo1xGINEQGpJoahyTkPYHt8FvSK8pnstiW7WRuVrwoixvnYPY4HMH3PS
+	 zDu8czy/G5LH0HdJwM0XOdWyi8S+8498caZX82Ps00NL16zbv75dOqTxEFKb8uEpZYc10
+	 FK7pA16npPQXZtVhDPznOm1NSxF7QiIQREzo8vEUJYg+PsbB8yQBUnEE2BoOFhi0mDCtf
+	 xJW/h6ObedJK7cE3OAhQYO8UoXErxqGjVUBcSA5zjSZ1AS0T+WfGbbkQvuuqWCHOcclwX
+	 W5gpYhALl/bNLGIc3xHulbFJ/GsEbF5OmgvdMK6uiooprT3vyf/HJjCvBK6wdvZemfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758207;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=uLwkAfN4RREdrknCiZ93D48D1lMNUJbFSocx99DZ65s=;
-	b=nKG/c5yZSZHPADl+9JG+Cz0DEH2Up1ghAZSf/SFEeIkibRCwvBRhfGRoEefNbXTmoE2O
-	 7/3E/fStjOB+iu7BgpkljojBjenXZH4KxG5Wl/1pw6YatDNuKunjhOjHO3Nf8KxKWVICS
-	 NOdYTkUu/k6h01LMq9isx5dMnF2vS7+sfGuwNYBomYDsALth4RgUptXjWfVZx9rIvR74w
-	 rLwnZL30CaFRhDsARfSY+SMub2os1Gd6kPfIOp5T0kMJvx8ZcxSHQXuIpuvxn3LySnTvG
-	 gIXTqFNJWS2Bgc+VBJ7dgwNITRitnvvq1Q/VUC/HB+lfrKvVGxzkihp7JUjwD61uH9g==
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wyG7wZR3PDOH7LSsLVDaMTbpjHDP4q5JPFguLJgF6Pw=;
+	b=p1gWxDwqYMOKry94dwnlHupo4UqV+ZedWmuPCcIEp2xbuEJ0mZyzXJTn3pG2SN2BSMFS
+	 xH9QVnFhRkx3Uzm7Qbgmhjvd+huTcv+Z9quDMvo4LTorCGlpdmeWuYEv4Vp6e/xt2Lha8
+	 haTScum5+uS6UD1ZrcbB5mv0gOUH7aoW80MnC1Amz8FyKk1pv9qqdsU1z5LKyWqoVTKju
+	 F8kmVkY+KtkdVIKe+bb2aXNEKMj9Nit0Jka6ymBbvlv3QF+SxVvXxt7YurypJNt699Xx9
+	 FGMTuT+aat43oT1tAXQs2ZNaPbpajVo2TJ79Uc5Sac0kFN7xS26pGyXLgHRco8ZH6ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="LBnU/1R3";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=SaVE7iQp;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE02606A32D
-	for <linux-samsung-soc@vger.kernel.org>; Tue,  8 Dec 2026 18:09:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCE02606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD593606A6BA
+	for <linux-samsung-soc@vger.kernel.org>; Tue,  8 Dec 2026 19:30:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD593606A6BA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LBnU/1R3
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso156647f8f.0
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 08 Dec 2026 10:09:12 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=SaVE7iQp
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5552e47aaaso12165566b.0
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 08 Dec 2026 11:30:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796753351; x=1797358151; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=chromium.org; s=google; t=1796758205; x=1797363005; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=uLwkAfN4RREdrknCiZ93D48D1lMNUJbFSocx99DZ65s=;
-        b=LBnU/1R3ZPZWnRZNbfMKWkaYR0uRXWZ97QjFKIKcA3hcJYxAYIT6Uedbx/56M+cFOK
-         0SYFID1/SHTGnWhMBtxXJnE/A8IBvph663GclKqfGv++r1z5dpFJTSCi0Pn1fne9M5hX
-         QN4LaakVJF7xnkt+NqKstGo0G08dZSxDQZAJMkFrz9HaFgCsMakr60N/V+x3egOjmjt3
-         oJRlIzWoPdy/2YHP/tIRJZIXgyRJy86ItuAf+j66GdFHr1FN8ezm9q6h6OWlueFBABs8
-         nULcqdwAPjLq11r0uhTSeIICFYZLgtAXrtQn4++Hyyo7J6iqfy1aaPj+RmsF/gPxccSS
-         6ASw==
+        bh=wyG7wZR3PDOH7LSsLVDaMTbpjHDP4q5JPFguLJgF6Pw=;
+        b=SaVE7iQpIFvSoEHjx4goRMV/X2ns0mSmJc6P50SQ3DR1ez+MP2aACBhiDUJOtbg1v4
+         Y08CbZeHMeJXmiU1e1bX7tuUq+Q/NjDW4BQQMATzv9y7BC2KDibUxCc3OPM1UhgOBITv
+         MwR1V6Rphx6+XMq1Ds/LS+Ba6K6kKyU8d5W5Y=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796753351; x=1797358151;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796758205; x=1797363005;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uLwkAfN4RREdrknCiZ93D48D1lMNUJbFSocx99DZ65s=;
-        b=RL93V0uTJ9rUTXQuaHMc6Ybb8bgRqSB6/QjazUJtWelFTLTV3ufDDezAeDF1f6e4GF
-         QfUdC2RM5s6RJXSxJE8k92fPKKUSZ9Pu9myyyeoKEIGArFR63joRMlfwMSQRXvpOhQms
-         qU1kW4UkmkUshMM2oCZ5BeOD4r/fUGsqhguz8EyvoG3Bv9GiYxGo8eQrcNU4v7YobvKa
-         b9OoRm8AgPPiu/fdQ/7gG5wgDu8c6T/lB3eN/eJBYi+QfLsJ+B2Pjy3ykWPhixkureG2
-         hEN4CGH85/FqRcIb+mHmw7v4EpDPf468L8ANDwpVzlcZ0LjlEh4oL8IAzMaMQSeXbSAS
-         xi1A==
-X-Forwarded-Encrypted: i=1; AL+hErHrWQL3ftBBiPRP74df3YnDOLhorgTXjEKeV/oGgTAoV1xo+fo/QMQU7KLq+tUPmL29aynE2ZttQYk6bzNjTK1bng==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9fFKYEbu95JaH6pctdmyURnwrZmVTK8KRN5ssZCf3fPdECvPt7
-	FWgmQtwxKZNST01sGoS6M9oj6+x3ixxMtEbWXcam8CGCIAECjdknaBAAEUsJgcH33Ic=
-X-Gm-Gg: AZFdTZcgkigE2DsX5xlM1xcUc9U+lGsIHqZ3ifKSqU9JB7/31KiLEiPeS2LVM9PRu9A
-	igVJnWsoWGuDxiOxU9G6guSE2FqjWO/p4kpbeyEbuE2nItedFSiOhuLHYfIlRe36U+bSqtl4Ke0
-	T+qWAUVHQoLRGWfk+pCHYxZDFji3hCwYmtAgce9pmrolvx3NZN26F3HkTx9vnURzHi8rD6Ee/VX
-	EbWcRmXydJoR4nRoP+T1XWC8xsxcqeDvmLWof+YKzByPFOLPHFeeg+SefU17epPn3+9qDdz3vNY
-	uApK6tMniVUuzVBiyVI0Yyf38aZc473aAN8d7guSQWAonrQ4saP3z4ulaTWLpwwHiJIJ74XxGHF
-	w3qmeScyX9byqP8bc2glxuGgd7eanzEZRH+xgl1k8F+Gm4qTvtZVVG41cf4wMsbPiC0bpjvPAPg
-	REOhimM023dlB3Kc88Zu0/2EeAZlj6/LreF6jtjDPQoHba1UQ+mlb/Ei2O2bnmrjeHawGde1XIE
-	Q0BTT3jgJhD0FEBOKU32UX2CMNV6vGemH57tLoW3rTyCY69lxk9UjOFAqXNEOIvRsjr7vD8CTfw
-	O9vfMMqzECKT1xDdHzh96x/dTysoYGCBetb1zKaKZHOY/XNkgnMDQuM=
-X-Received: by 2002:a05:600c:3f0d:b0:4bb:76f6:d23a with SMTP id 5b1f17b1804b1-4bc0ed3d1b5mr2615025e9.21.1796753351096;
-        Tue, 08 Dec 2026 10:09:11 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc0eca7d13sm3110875e9.8.2026.12.08.10.09.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:09:10 -0800 (PST)
-Date: Tue, 8 Dec 2026 19:09:08 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Douglas Anderson <dianders@chromium.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Lucas Wei <lucaswei@google.com>, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Joonwon Kang <joonwonkang@google.com>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Subhash Jadavani <sjadavani@google.com>, 
-	Peter Griffin <peter.griffin@linaro.org>, =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>, 
-	Brian Norris <briannorris@chromium.org>, Conor Dooley <conor+dt@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-samsung-soc@vger.kernel.org
-Subject: Re: [PATCH v3 0/4] mailbox: Improve the mbox core then introduce the
- goog-mba driver
-Message-ID: <axhGlm0Ju-qFYsfm@monoceros>
-References: <20261207221902.1761867-1-dianders@chromium.org>
+        bh=wyG7wZR3PDOH7LSsLVDaMTbpjHDP4q5JPFguLJgF6Pw=;
+        b=DVxKh9kmqV+OzsoML+GH6SYiORIjerNVdOADSlK3oS/SJxoYf6qa/mqnuDonShMVfz
+         5A1rqbpvyyjvOQ+EQkTSiiCPjI+52hx73kQB+iHMnKs6EPATA3NkBJuuXZ0cuQhKIRHf
+         1vZnetdBj6sbhW4hZAiPy3U+irg2V/uM54vrKT6TNBRuVDVwOaTbvKN5ejpTLEmPF71c
+         2jc45xtSpqVHYNkTZMNq3Tk0vqyXbIDv1PbexGTx3Te13hOchNmkdquESQ0x4rz1wRz1
+         WAeRKtXLj/hwsiyco1dPsQSOPDsFw9jcWNgWcjJTBq77kl77ZbKbX6krasnpQS2EesPm
+         OAzA==
+X-Forwarded-Encrypted: i=1; AL+hErHxm/K3xKzRZjAlqHRrIOLjb+SlQAiMXtEiEu90LuLk+myotZd2hB/CxirBw2SvUhNVnVoJBl5/2DP1NXbhOHkLOA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gBf7rtoi69GB70jysK0wTc/UZpi2djK4zxpVpaU/QWE4E+Zgs
+	X9dHnTkOFtLKkQSceGyk5R2DIBuPdyDJ/a/Ww47jNkwu5DiryTPS1IzuFax/m7GBvfyLR4cw9gM
+	K0T1JzIG6
+X-Gm-Gg: AZFdTZf/WHGzeWiXCk6/i5mh8OeBmHNua4ACqmRqw8O8pOS1k3hA9T4L/hSL0fufN2H
+	Pb5YQ57OY/qLQZAond5UnzOlS/XGaS4wpSdrOKL/GElf7zXg4L9VMFMUzgRgmfd75uOcCEln2n+
+	+eN1+/OjGivUD6AFp7JRUQ61hPGe4ZljJwxDOt+4JxZ+AN2TXHnzpqObdK30lpP4SyLTC81cYtS
+	ZuZKhOIxDgLbxEbJL35fAwaOkQwSZ1/JxrAqg0EOPDAwGK+LEhr6Z/opcv5tLh2zyvjzsEVFgWn
+	tExCOJUypngQIGy1OKkdvQBQDSIcN0ajYGNH9Z5Z8rASkpt7F9eOpG9wFhnZWQXfJCUvPXtkktN
+	+ig13eUnU5P7sxvVDovHa15mz2tBR/BKLJnn9hjTp2DShTC4vYNoGLyqSPlJhGjAZ5mmDRcMGrT
+	qb3LljBG4oO/SAyD1jZEcCedoAc2dQ+HM9xnxJEl8QazGOoY2ee9Ov1k5nhwzUIEoE3YsS4iZt3
+	M2S8YCm707pVcsTrctijBVYtnMczX4l61yDuIfG6m25PEayv470bwFrYM4XcXMBKtKgquQeRi/d
+	rDmb6XQYe+BrUxM/N7/ijLNX3hViMXQwRfCgn43OmIweXmCyCRTl6Tm+yQYujWRiepRZv2ze7/9
+	eKjO6qJ3lx7Rr
+X-Received: by 2002:a17:906:5a94:b0:c55:46d2:ad04 with SMTP id a640c23a62f3a-c55961e63fbmr31590466b.38.1796758205238;
+        Tue, 08 Dec 2026 11:30:05 -0800 (PST)
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com. [209.85.128.49])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm5341366b.87.2026.12.08.11.30.04
+        for <linux-samsung-soc@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 11:30:04 -0800 (PST)
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so755785e9.2
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 08 Dec 2026 11:30:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE2mhtRhr70Tmw7v1cbdtLKsNzhCqcOkkM1scT+hvF3OwvzhmVLe2L1JwJaVKvaxCt74IlO1YubTuNh62wBU9JJvA==@vger.kernel.org
+X-Received: by 2002:a05:600c:a46:b0:4bb:e561:dda3 with SMTP id
+ 5b1f17b1804b1-4bc0ed3d1e2mr6885765e9.23.1796758203262; Tue, 08 Dec 2026
+ 11:30:03 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -104,49 +95,55 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="u373kyqiogp3jmtj"
-Content-Disposition: inline
-In-Reply-To: <20261207221902.1761867-1-dianders@chromium.org>
+References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
+ <20261206-drm-misc-next-manta-auxbus-v2-3-390b739ce0db@a-marquet.fr>
+In-Reply-To: <20261206-drm-misc-next-manta-auxbus-v2-3-390b739ce0db@a-marquet.fr>
+From: Doug Anderson <dianders@chromium.org>
+Date: Tue, 8 Dec 2026 11:29:51 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=X+Yra26iOocqzDUZhR=zkHWBesR9EPwx4qw1VeVmJtdw@mail.gmail.com>
+X-Gm-Features: Aa3M54rKpr41ADhx1EPdlNg5f1MuofJ7uHMIBoml3_0FOBm61NIHlL3xI2mySZE
+Message-ID: <CAD=FV=X+Yra26iOocqzDUZhR=zkHWBesR9EPwx4qw1VeVmJtdw@mail.gmail.com>
+Subject: Re: [PATCH v2 3/4] drm/panel-edp: put panel delays in lexical order
+To: tb@a-marquet.fr
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Robert Foss <rfoss@kernel.org>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
+	Inki Dae <daeinki@gmail.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+	Kyungmin Park <kyungmin.park@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, Lukas Timmermann <linux@timmermann.space>, 
+	Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
+	Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi,
 
---u373kyqiogp3jmtj
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v3 0/4] mailbox: Improve the mbox core then introduce the
- goog-mba driver
-MIME-Version: 1.0
+On Sat, Dec 5, 2026 at 3:44=E2=80=AFPM Alexandre Marquet via B4 Relay
+<devnull+tb.a-marquet.fr@kernel.org> wrote:
+>
+> From: Alexandre Marquet <tb@a-marquet.fr>
+>
+> No functional change. Ordering is actually pseudo-lexical, as numbers
+> are compared as a whole (to get 1-2-10-20 rather than 1-10-2-20).
+>
+> Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
+> ---
+>  drivers/gpu/drm/panel/panel-edp.c | 136 +++++++++++++++++++-------------=
+------
+>  1 file changed, 68 insertions(+), 68 deletions(-)
 
-On Mon, Dec 07, 2026 at 02:17:55PM -0800, Douglas Anderson wrote:
-> - Remove unused headers/macros, add direct includes, drop double blank
->   line, use unsigned loop counters, and rename platform_driver to
->   goog_mba_driver (Jassi).
+Thanks for doing this!
 
-I guess due to "add direct includes" the driver grew an include of
-<linux/mod_devicetable.h> in patch #4. That is wrong, please drop that
-again. If you want full IWYU only include <linux/device-id/of.h>
-instead. But IMHO better rely on <linux/platform_device.h> to provide
-of_device_id and just drop <linux/mod_devicetable.h>.
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
 
-<linux/mod_devicetable.h> is a dependency hog and I work on deleting
-it.
+Pushed to drm-misc-next:
 
-Best regards
-Uwe
-
---u373kyqiogp3jmtj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsYR8AACgkQj4D7WH0S
-/k7s3AgAt81JPq8V7E5VAX6lKmUxK9/UWJZHhq2d5+JgVgxfjP8gHtkopF7epleh
-qzJ4ODeyuRqv5NLBbAXSRQ6Lu7EPHFRGvBw53RTexqvpSNkecoQG9OSa5tnklIHW
-YoXs+KhtBUt5Z/bFGSfwiURj8ASPA53MW6fAZYX3qjTHH2AWbyQ3AQZwLV4vch9Q
-KYuPqKRyfpvDCvnw8mQiM2sgvgH7ML270RyPMXj8uyuAEM3f/gKz0fDh+33kiGRk
-udc9YAfHcJc/chvQ/cVqnBjp/FlSKifzJeQGHtHRpnCxC9KMsANgfBpQF4xpT1UW
-BotxuTTh6P/ih2egJgQF43iXZ5UWqw==
-=ZVAE
------END PGP SIGNATURE-----
-
---u373kyqiogp3jmtj--
+[3/4] drm/panel-edp: put panel delays in lexical order
+      commit: 570d9191b150d6bafe1c85ba9b36d01990c88179
