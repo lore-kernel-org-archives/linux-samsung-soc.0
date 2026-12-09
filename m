@@ -1,88 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816728;
-	b=DZPgRuVKupPiOBBJXXH+CpbhK0f3rGEywIqxpsHMEdgTBYLj8Yb1Ij0jBxpb9RYlYKM/
-	 /oLGsqlF3JqeAswr5fNsq/2fGexp0XpIViQ6Q5TJ/Rs8DpXjpWmGB1D2ggPt76poBZU1l
-	 GfU9kokrJM6DUcdg2PGk21brRMWPOS62N/twM2/SPNA0hz8GzPbtFv9Bt+O4+qkeGubq/
-	 o4JXfe8sgW2DrCHqnBMjX31VXsTQ6f/I+oDOm5C9WfJ52iysqoM4w7VFEudy3H3xiINeS
-	 QNgmrI816E07HuDfhxRsIc7mVapTgnFxt2PtRrut5V3dBIM24qN26pI6KLdI0MIDdjA==
+	t=1796817200;
+	b=G1CifPNmu/z6NS7R30OFpE80d+hv9+uA1gI8/AToq751r7J/JoAcfjKCi8qOBsL8q+Cw
+	 ehAOYfWKylCkuSnspXBq75eonn6oaR64N/UvZjk9/d83xAcQ7nhaUTXsSx9dAvqMJArzI
+	 ucrtAJwDBR6m4jWK8QfVO1Q2ICDXU7DhZiE8bTQPWKic3S3fzkCAm1ifRP1ZoPohpe9Qg
+	 lsfXdToFG5YnnTkbJfaD1HWqQwq29qulJkJ1ISkSoK9dVgo3HzmaU8pJvoFm9nHpnarow
+	 N9cULxPAYeXjSVMei8aLle2NG9/nedHQW1+j20JwObdNZossTX1+jPR545+HFBpXYnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2z4JfhnkaNuRTuZ1P+kKdGcVnP5o+uq6Z4MR4JWV0Fo=;
-	b=1uCEKMSR43KR6qVWelXXLD94hJvb2PB9k45KryVgHprPaQlBvWUArfuW8pa7TyMohXis
-	 uQNSZayBivM3q+GYiQnNsJ6gRRhJfq52/GHIZy1dudR4NDKKAAcjOoLytAnbfs0Tw3Q21
-	 BGNQ5BG4EsyQeZow2Np+e0zlxzlvFumbjmuC8knL5oCkGLq2eaFhkblygBcDeN25ZVjhN
-	 jO5UajWjikdRayBUb0wSGcM3P4/sUKRmGbnnMJISWiriJnDHfuGE0KnQSPHRlmLv1Eh3h
-	 sXcKMw3iDzGBQbQIJnXQ/KInsOngvsJ5p/C6QCfrAfQmwj/PmewSGt5mlGCYSeJS53w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817200;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
+	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
+	bh=lmhk93IRYMqVgkBe0UvMzHLnn6PkWVR6LVDYO9AZGNE=;
+	b=5NIwEwoUyABWQbSTLLzxulqiqQhNjrUPWXcajLQhDdXmjPmdtqcXeqZn/XJGHDMy1V3V
+	 3BQ8xT4/n/PH4YknQo+mrGeZQhjSVnprFAGxzYgeRE7hTgBEOatTUYtiKnTh20gduXjwL
+	 3D2wec7M/JlEJIhaNtZ1eIySgzzP/CZP94F8D8vZPPBvXQlqDv0ZmmdEp9YAfiK1K44WV
+	 WdCxSqUzDJVZRTwhHYAzs+gWAQXL5mHOUJIue1F1l2b/TxCNAiodaGpq3weL7z5j1KZNT
+	 UAdr4IIfBfFRspjD61+j2v5142DT2bDTd9seZkTGQ2/LlSA8vnSzy08tssKXWi7byug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sZXtYY9B;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lux0ujJy;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB658606A685
-	for <linux-samsung-soc@vger.kernel.org>; Wed,  9 Dec 2026 11:45:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB658606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000A8606A31D
+	for <linux-samsung-soc@vger.kernel.org>; Wed,  9 Dec 2026 11:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 000A8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sZXtYY9B
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb61185057so5191375e9.1
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 09 Dec 2026 03:45:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796816726; x=1797421526; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2z4JfhnkaNuRTuZ1P+kKdGcVnP5o+uq6Z4MR4JWV0Fo=;
-        b=sZXtYY9Bp5FYzbhVeZyg8h/bUVn9ua43zM18MWBIxx/FBE3e1ZusS3kErYinPD+3Hj
-         wqIHUcLZzIXG4ZRbhpQeNjWP8S2+J2WQVRJciK69XGHaN7IBZQ5PhKA+0sDCzXq0fFuv
-         dPT/Q7JAOYH3TZWad5ew66J/aOo6HfAnVt692SqpOfdxMZtw6hm/zEJcpKEa3z41ICFC
-         OwkAZHjtZz4yiccu7H/bRNQi/XFAAZTv7+NW2b2W+eMmZ0qbfQfWO6cNHS5NlcwRH0sY
-         EFWXI2j9c7fJHHkREOvGTrrsxMV+OqDAbjoLanoIuKFYkc9wdgq/8UuucZLYev2gBbNm
-         ManA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816726; x=1797421526;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2z4JfhnkaNuRTuZ1P+kKdGcVnP5o+uq6Z4MR4JWV0Fo=;
-        b=ZuvZdsAtRMR5e1NpS+Gm0MXjEYIsf0/fyVXyr2nLu2mzEy5N9ULy2Cm4posUbMaj/s
-         +DKdJfuc48enEeUCHefIh69TNPOPrnuFwCdy9UNHcNNTrXrxMQdEE3+nii8YOjqbzHNv
-         2FE8+hNTypWpGXzNNjBZnjAarGmNO79/6HZD2rTD+niCw7YMu95xqT6FSGuKbpVJ5UPj
-         0IWSWw2VDQkKHaNdZEuptcCVBBcnFeRSwFTwG2SmkRCCGTJiKvo6ZnWQW0L12dpCdXPi
-         eShBudM3rZ/Q3e0ONUHKeX11DGbPedGqAwyASi0oqWKDOF+ULciRU/tQoO8J97Uvt9E2
-         6WTQ==
-X-Forwarded-Encrypted: i=1; AL+hErEk+MO9L64gFshxDo15CSWSjGIb7316ID4oWFI6x5n8b7+xZ345IJs7g3VpWRLtM1ZUDl3ORwYGWRrtw35iHP7KYQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aA21bLdOogfDcuFusXzPEA4FO9GqtW7PTxiMbEyw3XIIphi1w
-	MhTuLJG22xCSIL07yBl6iiluIoDAoN5NPhbAx9qoCDlTqVHchFta0kQutxciSMZpCgo=
-X-Gm-Gg: AZFdTZfXI8jWhWutgpNPFXR0e+ZSzOWqmY8nZFIDEz7v3Cy7F6S7vy1aEOMB6VCOPRx
-	NjCprxIQ48L1Ogr5wGCJipuTTD1xYNUfvhJrQlCMNR1+A0P14xgOPXQwDSLvniWtt7nIKGEJUSC
-	qg/lpknuJXlJRKkiXOevWjOiaFF5mq0gWiBGRP62AcQKy8OLmC4kNZqXy1llHIYxsp3MyFeYG6f
-	DXTQ+wqlSQBpuLe7G/d6RQl+05pv52yv46x04k9Pj/lbssKQzcRwNx7y7ZT0BEwSop66/wCAVDV
-	sMAqIEcS/6qE6KKLNDQCNtllXmgEwgUSs8Hgjg02azxR2F6kvynIe7EM8+jnpKQ6nPqqCkk1M3A
-	2it+Kol3s3e53dezObVt8qM2ix2thWz756itZVlc0FNWNcdrEvN2kUVaTL0ALnVApvJOPKuAMLZ
-	bE+N8k1GdnlBujDz1OlyP1qdx2fRJl20jGZQ7A4xLgoYAktS0aor2z+TvSxaBq08SF2cOh3S2v0
-	FSKvBsBadvGi2ek1mWqfYXlyYuFlkI0VrX+mRrHLufwB6uOD0EYth4nwBi4i72Cx0aQQGcRiGyJ
-	pGJmMraQ3ZRc3Vx3jNU9fDME/Aoe8TiyJ0kplA==
-X-Received: by 2002:a05:600c:8b56:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bc0ed447dfmr47821955e9.30.1796816725945;
-        Wed, 09 Dec 2026 03:45:25 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm5804481f8f.43.2026.12.09.03.45.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 03:45:25 -0800 (PST)
-Message-ID: <cdf3ffa9-7981-4286-bb5f-78914bdca1ef@linaro.org>
-Date: Wed, 9 Dec 2026 13:45:22 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lux0ujJy
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209115317euoutp021e0516d86d3b86d3305ca9e689fb4c1a~vk7il6rXT1286712867euoutp02G
+	for <linux-samsung-soc@vger.kernel.org>; Wed,  9 Dec 2026 11:53:17 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209115317euoutp021e0516d86d3b86d3305ca9e689fb4c1a~vk7il6rXT1286712867euoutp02G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796817197;
+	bh=lmhk93IRYMqVgkBe0UvMzHLnn6PkWVR6LVDYO9AZGNE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=lux0ujJyzwbF/CyDgVN1ATn/L1ed/k+IR7yuTr0hqTrPwX6V9LzphzETKc72+iHGH
+	 CwviGLM/O3fspu+yTf61l6yV6VVCrOauzHj064q77w47OhFlJSOPsKecbsRAt4I/E2
+	 XqY9uTKfO423goJW7Kh9k6Dt5eg2Go1iuXhsYX9E=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730~vk7iK64Pq1084710847eucas1p2t;
+	Wed,  9 Dec 2026 11:53:17 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261209115316eusmtip1e7daf692073b7e7a7094a38d339c14e2~vk7hjHzNS2404824048eusmtip1z;
+	Wed,  9 Dec 2026 11:53:16 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
+	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>, Bartlomiej Zolnierkiewicz
+	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker
+	<frederic@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>
+Subject: [PATCH v4 1/4] ARM: exynos: Exit coherency before powering down
+ CPU1 in coupled AFTR
+Date: Wed,  9 Dec 2026 12:52:59 +0100
+Message-ID: <20261209115304.2507207-2-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209115304.2507207-1-m.szyprowski@samsung.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -92,158 +76,112 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba
- mailbox bindings
-To: Doug Anderson <dianders@chromium.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Lucas Wei <lucaswei@google.com>,
- Joonwon Kang <joonwonkang@google.com>, Krzysztof Kozlowski
- <krzk@kernel.org>, Subhash Jadavani <sjadavani@google.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Brian Norris <briannorris@chromium.org>, Conor Dooley <conor+dt@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- Juan Yescas <jyescas@google.com>
-References: <20261207221902.1761867-1-dianders@chromium.org>
- <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
- <14ece239-497a-49ce-8d95-d789432aa142@linaro.org>
- <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
+X-EPHeader: CA
+X-CMS-RootMailID: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
+References: <20261209115304.2507207-1-m.szyprowski@samsung.com>
+	<CGME20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730@eucas1p2.samsung.com>
 
+In the coupled AFTR mode, CPU1 is powered down from exynos_wfi_finisher()
+with the data cache and the SMP coherency still enabled. Between the
+cache flush and the actual power down, dirty cache lines might be migrated
+from CPU0 to the CPU1 L1 cache by the coherency logic. Those lines are then
+lost together with the CPU1 power, what leads to random memory corruption,
+like the following crash observed on Exynos3250 based Rinato board during
+a cpuidle stress test:
 
+Unable to handle kernel NULL pointer dereference at virtual address 00000010 when read
+...
+PC is at __lock_acquire+0x4c/0x2a14
+LR is at lock_acquire+0x140/0x3d8
+...
+ lock_acquire from _raw_spin_lock+0x38/0x48
+ _raw_spin_lock from pte_offset_map_lock+0x74/0x134
+ pte_offset_map_lock from filemap_map_pages+0x1d4/0xa1c
+ ...
 
-On 12/8/26 7:07 PM, Doug Anderson wrote:
-> Hi,
+Fix this by disabling the data cache, flushing it and exiting coherency
+with v7_exit_coherency_flush() before entering WFI, like it is already
+done in the CPU hotplug code. Flush all cache levels on Exynos3250 like
+before, while on Exynos4210 flushing L1 is enough, as its L2 is the
+outer PL310 cache. Then enter WFI directly instead of calling
+cpu_do_idle(), as no memory access is allowed while the data cache is
+disabled. Restore the coherency and data cache if the power down is
+aborted.
 
-Hi!
+Mark exynos_wfi_finisher() with __cpuidle, which makes it not
+instrumentable and keeps it together with the other Exynos idle
+functions. Without it the compiler is free to add memory accesses
+between v7_exit_coherency_flush() and WFI.
 
-> 
-> On Tue, Dec 8, 2026 at 8:05 AM Tudor Ambarus <tudor.ambarus@linaro.org> wrote:
->>
->>> +  The "host" of an MBA instance has full access to everything in the MBA
->>> +  instance. It can access its own private set of "host" MBA registers, the
->>> +  "global" MBA registers, and all of the "client" MBA registers.
->>
->> would it worth to specify that the global registers are read only?
-> 
-> Yes, clarifying that makes sense. In hardware, almost all of the global
-> registers are read-only identification and configuration registers
-> (version, mailbox count, per-mailbox buffer sizes, etc.); there is a
+Fixes: 712eddf70225 ("cpuidle: exynos: add coupled cpuidle support for exynos4210")
+Cc: stable@vger.kernel.org # 4.4+
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+---
+ arch/arm/mach-exynos/pm.c | 37 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 3 deletions(-)
 
-Can configuration like google,{tx, rx}-queue-payload-words and
-google,rx-payload-words be discovered by querying the global registers?
-
-cut
-
-> 
->>> +properties:
->>> +  compatible:
->>> +    const: google,lga-mailbox-array
->>> +
->>> +  reg:
->>> +    items:
->>> +      - description: Host registers (not accessible to client)
->>
->> why an AP-inaccessible host region is described?
-> 
-cut
-> 
-> Since these bindings explicitly describe the MBA from a single client's
-> point of view, I'll drop the host region from `reg` in v4 so `reg` only
-> describes the global registers.
-
-sounds good
-
-cut
-
->>> +      google,mba-queue-mode:
->>
->> so google,tx-payload-word implies google,mba-queue-mode but
->> google,rx-payload-word doesn't.
->>
->> Would it be cleared to encode the convention directly, e.g.
-
-cut
-
-> Does going with `google,tx-queue-payload-words`,
-> `google,rx-queue-payload-words`, and `google,rx-payload-words` sound
-> good to you?
-yes. Unless these properties can be discovered via the global registers.
+diff --git a/arch/arm/mach-exynos/pm.c b/arch/arm/mach-exynos/pm.c
+index 0019d21bff90..7689d3350212 100644
+--- a/arch/arm/mach-exynos/pm.c
++++ b/arch/arm/mach-exynos/pm.c
+@@ -21,6 +21,7 @@
+ #include <asm/smp_scu.h>
+ #include <asm/suspend.h>
+ #include <asm/cacheflush.h>
++#include <asm/cp15.h>
  
-> 
->>> +        mailbox-array@5240000 {
->>
->> mailbox-array isn't a generic node name. Shall we use mailbox?
-> 
-> I guess? I don't feel super strongly about it, but to me it feels
-> weird to call this a "mailbox" since it isn't a mailbox itself.
-> It's just the overall container of a bunch of mailboxes.
-> 
-> Do any DT maintainer folks have any opinion here? I guess if I
-> don't hear anything I'll change this to mailbox@ as suggested.
-> 
-
-yeah, I'd keep mailbox and mention in the commit message that the
-parent isn't itself a mailbox provider.
-
-> 
->>> +            reg = <0x0 0x05240000 0x0 0x00010000>,
->>> +                  <0x0 0x05250000 0x0 0x00010000>;
->>> +            ranges = <0x0 0x0 0x05260000 0x00020000>;
->>
->> if host, global and client regions are always contiguous within
->> an instance, we could have a single reg covering the whole block.
->> Is the layout fixed?
-> 
-> Two reasons to keep the parent `reg` separate from the client `ranges`:
-> 1. As noted above, the host region is not always mapped into the AP's
->    address space (for GSA on Laguna, the AP only sees global and
->    client).
-> 2. On Laguna the global (64 KiB) and client (4 KiB per mailbox) regions
->    are contiguous, but individual 4 KiB client slots are
->    firewall-protected and may belong to other processors or security
->    realms (such as TF-A, GDMC, or AOC). Keeping the client space in
->    `ranges` and giving each AP-accessible sub-node its own `reg` means
->    Linux only describes and maps the slots it actually owns, and avoids
->    overlapping parent and child `reg` windows (which would conflict with
->    `devm_of_iomap()` claiming each child's resource).
-> 
-> With the host region dropped, the parent's `reg` will just cover the
-> global registers (`0x10000` bytes) and `ranges` will map the client
-> region.
-sounds good
-> 
->>> +            mailbox@5000 {
->>> +                reg = <0x5000 0x1000>;
->>> +                interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH 0>;
->>> +
->>> +                #mbox-cells = <0>;
->>
->> direction isn't described for non-queue mailboxes. This could be
->> doorbell-only, variable size TX or half duplex.
->> google,mailbox-mode and google,payload-words would work here too.
-> 
-> That's intentional for non-queue mailboxes. Unlike queue mode (where TX
-> vs RX changes how the controller sets up virtual channels, queue
-> tracking, and IRQ masks), in non-queue mode the hardware is symmetric
-> and the controller driver doesn't need to distinguish between
-> doorbell-only, variable-size TX, and half-duplex with 0-word RX. The
-> client driver passes the TX payload size on each transfer, so the only
-> thing the controller needs from DT is how many words to read on an RX
-> interrupt (0 by default).
-> 
-> I can add brief comments in the example above `mailbox@4000` and
-> `mailbox@5000` to make it clearer what conventions they illustrate.
-
-sounds good, thanks!
-ta
-
-
+ #include "common.h"
  
+@@ -276,11 +277,41 @@ static int exynos_cpu0_enter_aftr(void)
+ 	return ret;
+ }
+ 
+-static int exynos_wfi_finisher(unsigned long flags)
++static int __cpuidle exynos_wfi_finisher(unsigned long flags)
+ {
++	unsigned int v;
++
++	/*
++	 * Disable D-cache and exit coherency before powering down, otherwise
++	 * dirty cache lines migrated from the other cpu might get lost.
++	 */
+ 	if (soc_is_exynos3250())
+-		flush_cache_all();
+-	cpu_do_idle();
++		v7_exit_coherency_flush(all);
++	else
++		v7_exit_coherency_flush(louis);
++
++	/*
++	 * No memory access is allowed until the D-cache is enabled again,
++	 * so don't use cpu_do_idle(), which goes through cpu_vtable on
++	 * CONFIG_BIG_LITTLE kernels. For the same reason this function must
++	 * not be instrumented (see __cpuidle).
++	 */
++	wfi();
++
++	/* Power down has been aborted, restore coherency and D-cache */
++	asm volatile(
++	"	.arch	armv7-a\n"
++	"	mrc	p15, 0, %0, c1, c0, 1\n"
++	"	orr	%0, %0, %2\n"
++	"	mcr	p15, 0, %0, c1, c0, 1\n"
++	"	isb\n"
++	"	mrc	p15, 0, %0, c1, c0, 0\n"
++	"	orr	%0, %0, %1\n"
++	"	mcr	p15, 0, %0, c1, c0, 0\n"
++	"	isb\n"
++	  : "=&r" (v)
++	  : "Ir" (CR_C), "Ir" (0x40)
++	  : "cc", "memory");
+ 
+ 	return -1;
+ }
+-- 
+2.43.0
 
