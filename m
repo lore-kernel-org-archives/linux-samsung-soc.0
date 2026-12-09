@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796817200;
-	b=G1CifPNmu/z6NS7R30OFpE80d+hv9+uA1gI8/AToq751r7J/JoAcfjKCi8qOBsL8q+Cw
-	 ehAOYfWKylCkuSnspXBq75eonn6oaR64N/UvZjk9/d83xAcQ7nhaUTXsSx9dAvqMJArzI
-	 ucrtAJwDBR6m4jWK8QfVO1Q2ICDXU7DhZiE8bTQPWKic3S3fzkCAm1ifRP1ZoPohpe9Qg
-	 lsfXdToFG5YnnTkbJfaD1HWqQwq29qulJkJ1ISkSoK9dVgo3HzmaU8pJvoFm9nHpnarow
-	 N9cULxPAYeXjSVMei8aLle2NG9/nedHQW1+j20JwObdNZossTX1+jPR545+HFBpXYnA==
+	b=LfhkhhLPep2EfC8sUTfgTk7tlOob96mOZHhg6hfkVnWyoUmbt4jyQm954IoAC0OGUDFe
+	 JGRDd47PoqU78716Vz85nG3fgclwOF+Jt1uGglX8fqHtMDyP3OvaEX+SJW52N0vQ0hgPS
+	 lCMBtw/06BqHFfZ9CAjo+JvBd3whYHO/zuSV9NP3Td9ZcFlVZJj+QcI73Of8/mE/xbxv6
+	 lLN0wiYf+t/YVWKtSpDwTmmkwBtofSVsbdDLoNd66UjkVrfmy7Uztd1fH4ygWkdgB4bKI
+	 Bz2TVyiPA1Iy5XTwzLo17OkIVe4JmR0W5NbPfjNjfhI64+Nrwk6LNjztpMCUyMk0h3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796817200;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
 	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=lmhk93IRYMqVgkBe0UvMzHLnn6PkWVR6LVDYO9AZGNE=;
-	b=5NIwEwoUyABWQbSTLLzxulqiqQhNjrUPWXcajLQhDdXmjPmdtqcXeqZn/XJGHDMy1V3V
-	 3BQ8xT4/n/PH4YknQo+mrGeZQhjSVnprFAGxzYgeRE7hTgBEOatTUYtiKnTh20gduXjwL
-	 3D2wec7M/JlEJIhaNtZ1eIySgzzP/CZP94F8D8vZPPBvXQlqDv0ZmmdEp9YAfiK1K44WV
-	 WdCxSqUzDJVZRTwhHYAzs+gWAQXL5mHOUJIue1F1l2b/TxCNAiodaGpq3weL7z5j1KZNT
-	 UAdr4IIfBfFRspjD61+j2v5142DT2bDTd9seZkTGQ2/LlSA8vnSzy08tssKXWi7byug==
+	bh=Jw/Z8vWcYFtpMpFy5PN1/VPRqSTZq02Rhf07cI+9U8Y=;
+	b=W3653hL8GsBxndrWfGW4xGFYkmmKL0gfRajGj5jqRZsmruoiBlfAtJ0BYeMSwPyjVq4v
+	 v1sGBxi7VSOAEa9TGk0p1bObMiFRCj72J2liff4NPvLvgu3SD7KRkJASOJ2r/yIdkDTKS
+	 8d0sU9Q5NyKGMjDKOGGY+mJ49tEueH1fXD2C7TLL1Vt/p7Qx/nU5qutGpwO4aMy8Yn/Rr
+	 OhIk3ECmRlbVNn2HM8ekrUquz+AApgqb+/NmdZ4u4kImX119LUAL63n4mprG0oioiFK+j
+	 xVifRMUUDKko+jQLqirm3g+MMp6pFdlPRNAufgJYPfsGvNG4oDHmFNb9TleDtghz/HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lux0ujJy;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=RP0qlbCm;
 	arc=none smtp.remote-ip=210.118.77.12
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000A8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CBD606A32F
 	for <linux-samsung-soc@vger.kernel.org>; Wed,  9 Dec 2026 11:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 000A8606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CBD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lux0ujJy
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=RP0qlbCm
 Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209115317euoutp021e0516d86d3b86d3305ca9e689fb4c1a~vk7il6rXT1286712867euoutp02G
-	for <linux-samsung-soc@vger.kernel.org>; Wed,  9 Dec 2026 11:53:17 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209115317euoutp021e0516d86d3b86d3305ca9e689fb4c1a~vk7il6rXT1286712867euoutp02G
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209115316euoutp02632754e42df519a38a24942f19c7d131~vk7hto0QU1532115321euoutp02Z
+	for <linux-samsung-soc@vger.kernel.org>; Wed,  9 Dec 2026 11:53:16 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209115316euoutp02632754e42df519a38a24942f19c7d131~vk7hto0QU1532115321euoutp02Z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796817197;
-	bh=lmhk93IRYMqVgkBe0UvMzHLnn6PkWVR6LVDYO9AZGNE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=lux0ujJyzwbF/CyDgVN1ATn/L1ed/k+IR7yuTr0hqTrPwX6V9LzphzETKc72+iHGH
-	 CwviGLM/O3fspu+yTf61l6yV6VVCrOauzHj064q77w47OhFlJSOPsKecbsRAt4I/E2
-	 XqY9uTKfO423goJW7Kh9k6Dt5eg2Go1iuXhsYX9E=
+	s=mail20170921; t=1796817196;
+	bh=Jw/Z8vWcYFtpMpFy5PN1/VPRqSTZq02Rhf07cI+9U8Y=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=RP0qlbCmsKVX1qgnD/wkxmcwIMSEiEWo7pLWeYXrbMrB91hzpCdfEOoFDnPW9sbSi
+	 O/G/eOAmdVWbCdDZ3bGIJ9ZcKNayA/cv6SUzLFJtzrh3UrgIIqeL9Ifv/LwI9HGcAV
+	 AtEb5Btf4TWIaJYvl33rtcnfrhq3VI9lt3xeNPgo=
 Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730~vk7iK64Pq1084710847eucas1p2t;
-	Wed,  9 Dec 2026 11:53:17 +0000 (GMT)
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef~vk7hcd43q2259422594eucas1p1a;
+	Wed,  9 Dec 2026 11:53:16 +0000 (GMT)
 Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
 	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261209115316eusmtip1e7daf692073b7e7a7094a38d339c14e2~vk7hjHzNS2404824048eusmtip1z;
-	Wed,  9 Dec 2026 11:53:16 +0000 (GMT)
+	20261209115315eusmtip1d0fb9325a9d67beb23010f80ec1eb1a7~vk7guseNm2713927139eusmtip1J;
+	Wed,  9 Dec 2026 11:53:15 +0000 (GMT)
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
@@ -61,12 +61,11 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
 	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker
 	<frederic@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
 	<peterz@infradead.org>
-Subject: [PATCH v4 1/4] ARM: exynos: Exit coherency before powering down
- CPU1 in coupled AFTR
-Date: Wed,  9 Dec 2026 12:52:59 +0100
-Message-ID: <20261209115304.2507207-2-m.szyprowski@samsung.com>
+Subject: [PATCH v4 0/4] Fix long-standing issues in legacy exynos-cpuidle
+ driver
+Date: Wed,  9 Dec 2026 12:52:58 +0100
+Message-ID: <20261209115304.2507207-1-m.szyprowski@samsung.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209115304.2507207-1-m.szyprowski@samsung.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -77,111 +76,100 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
+X-CMS-MailID: 20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
+X-RootMTR: 20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef
 X-EPHeader: CA
-X-CMS-RootMailID: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
-References: <20261209115304.2507207-1-m.szyprowski@samsung.com>
-	<CGME20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730@eucas1p2.samsung.com>
+X-CMS-RootMailID: 20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef
+References: <CGME20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef@eucas1p1.samsung.com>
 
-In the coupled AFTR mode, CPU1 is powered down from exynos_wfi_finisher()
-with the data cache and the SMP coherency still enabled. Between the
-cache flush and the actual power down, dirty cache lines might be migrated
-from CPU0 to the CPU1 L1 cache by the coherency logic. Those lines are then
-lost together with the CPU1 power, what leads to random memory corruption,
-like the following crash observed on Exynos3250 based Rinato board during
-a cpuidle stress test:
+Hi All,
 
-Unable to handle kernel NULL pointer dereference at virtual address 00000010 when read
-...
-PC is at __lock_acquire+0x4c/0x2a14
-LR is at lock_acquire+0x140/0x3d8
-...
- lock_acquire from _raw_spin_lock+0x38/0x48
- _raw_spin_lock from pte_offset_map_lock+0x74/0x134
- pte_offset_map_lock from filemap_map_pages+0x1d4/0xa1c
- ...
+I had some spare LLM tokens to burn, so I decided to investigate the
+long-standing issues in the legacy Exynos CPU-idle code. This patchset
+is a result of that. Most issues were related to the Exynos AFTR (ARM
+Off, Top Running) handling. They lead to random memory corruption,
+crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
+Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
+in CPU hotplug tests and after a system suspend/resume cycle.
 
-Fix this by disabling the data cache, flushing it and exiting coherency
-with v7_exit_coherency_flush() before entering WFI, like it is already
-done in the CPU hotplug code. Flush all cache levels on Exynos3250 like
-before, while on Exynos4210 flushing L1 is enough, as its L2 is the
-outer PL310 cache. Then enter WFI directly instead of calling
-cpu_do_idle(), as no memory access is allowed while the data cache is
-disabled. Restore the coherency and data cache if the power down is
-aborted.
+Patch #1 fixes the coupled AFTR mode (Exynos3250 and Exynos4210). The
+CPU1 was powered down while its data cache and SMP coherency were still
+enabled, so dirty cache lines migrated to it were lost.
 
-Mark exynos_wfi_finisher() with __cpuidle, which makes it not
-instrumentable and keeps it together with the other Exynos idle
-functions. Without it the compiler is free to add memory accesses
-between v7_exit_coherency_flush() and WFI.
+Patch #2 restores the ARM_CORE_OPTION registers of the secondary CPUs after
+system suspend on Exynos4210. Without this the coupled AFTR mode stops
+working after resume.
 
-Fixes: 712eddf70225 ("cpuidle: exynos: add coupled cpuidle support for exynos4210")
-Cc: stable@vger.kernel.org # 4.4+
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
----
- arch/arm/mach-exynos/pm.c | 37 ++++++++++++++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 3 deletions(-)
+Patch #3 fixes the non-coupled AFTR mode (Exynos4212, Exynos4412 and
+Exynos5250). Checking num_online_cpus() is not enough to know that the
+other cores are really powered down during CPU hotplug, so the patch checks
+their power state in the PMU before entering AFTR.
 
-diff --git a/arch/arm/mach-exynos/pm.c b/arch/arm/mach-exynos/pm.c
-index 0019d21bff90..7689d3350212 100644
---- a/arch/arm/mach-exynos/pm.c
-+++ b/arch/arm/mach-exynos/pm.c
-@@ -21,6 +21,7 @@
- #include <asm/smp_scu.h>
- #include <asm/suspend.h>
- #include <asm/cacheflush.h>
-+#include <asm/cp15.h>
- 
- #include "common.h"
- 
-@@ -276,11 +277,41 @@ static int exynos_cpu0_enter_aftr(void)
- 	return ret;
- }
- 
--static int exynos_wfi_finisher(unsigned long flags)
-+static int __cpuidle exynos_wfi_finisher(unsigned long flags)
- {
-+	unsigned int v;
-+
-+	/*
-+	 * Disable D-cache and exit coherency before powering down, otherwise
-+	 * dirty cache lines migrated from the other cpu might get lost.
-+	 */
- 	if (soc_is_exynos3250())
--		flush_cache_all();
--	cpu_do_idle();
-+		v7_exit_coherency_flush(all);
-+	else
-+		v7_exit_coherency_flush(louis);
-+
-+	/*
-+	 * No memory access is allowed until the D-cache is enabled again,
-+	 * so don't use cpu_do_idle(), which goes through cpu_vtable on
-+	 * CONFIG_BIG_LITTLE kernels. For the same reason this function must
-+	 * not be instrumented (see __cpuidle).
-+	 */
-+	wfi();
-+
-+	/* Power down has been aborted, restore coherency and D-cache */
-+	asm volatile(
-+	"	.arch	armv7-a\n"
-+	"	mrc	p15, 0, %0, c1, c0, 1\n"
-+	"	orr	%0, %0, %2\n"
-+	"	mcr	p15, 0, %0, c1, c0, 1\n"
-+	"	isb\n"
-+	"	mrc	p15, 0, %0, c1, c0, 0\n"
-+	"	orr	%0, %0, %1\n"
-+	"	mcr	p15, 0, %0, c1, c0, 0\n"
-+	"	isb\n"
-+	  : "=&r" (v)
-+	  : "Ir" (CR_C), "Ir" (0x40)
-+	  : "cc", "memory");
- 
- 	return -1;
- }
+Patch #4 fixes the 'RCU not watching' warnings. These have been triggered
+since cpu_pm_enter()/cpu_pm_exit() stopped handling RCU on their own. The
+patch marks the AFTR states with CPUIDLE_FLAG_RCU_IDLE and calls
+ct_cpuidle_enter()/ct_cpuidle_exit() only around cpu_suspend().
+
+The patches are ordered to ease backporting to the stable kernels.
+Patches #1-#3 fix issues that go back to v4.4 and don't depend on the
+RCU idle rework, so they apply to all the maintained stable trees. Patch
+#4 fixes an issue introduced in v6.3, so it comes last and is needed
+only in v6.3+ trees.
+
+Note: these patches have been developed with the help of an LLM-based
+coding assistant under author's supervision. All of them have been
+reviewed and tested on real hardware: Trats (Exynos4210), Trats2
+(Exynos4412), Rinato (Exynos3250) and Snow (Exynos5250).
+
+Best regards
+Marek Szyprowski
+
+
+Changelog:
+v4:
+- patch #1: also mark exynos_wfi_finisher() with __cpuidle, so it is not
+  instrumented (KCOV/GCOV/ftrace) while the D-cache is disabled (sashiko)
+- patch #4: mark exynos_enter_coupled_lowpower() with __cpuidle, as it
+  now switches off RCU on its own (sashiko)
+- added Cc: stable tags
+
+v3: https://lore.kernel.org/all/20261204111722.1354682-1-m.szyprowski@samsung.com/
+- fixed more issues pointed by sashiko review bot:
+  patch #1: enter WFI directly instead of cpu_do_idle(), which accesses
+  memory (cpu_vtable) while the D-cache is disabled, added '.arch armv7-a'
+  directive to fix build with mixed ARMv6/ARMv7 configs and a 'memory'
+  clobber to the inline asm restoring the D-cache
+  patch #3: fall back to WFI in the coupled driver when AFTR is rejected
+  to avoid busy-looping in the idle loop, fixed Fixes tags
+  patch #4: switch off RCU around the new WFI fallback in the coupled
+  driver
+
+v2: https://lore.kernel.org/all/20261203225013.4186872-1-m.szyprowski@samsung.com/
+- patch #3: propagate the result of exynos_enter_aftr() in
+  exynos_cpu0_enter_aftr() (coupled cpuidle driver), so the AFTR entry
+  rejected because CPU1 is still powered is no longer reported to the
+  cpuidle core as a successful C1 state transition (issue found by the
+  sashiko review bot), extended the commit message accordingly
+
+v1: https://lore.kernel.org/all/20261202121441.1707512-1-m.szyprowski@samsung.com/
+
+
+Patch summary:
+
+Marek Szyprowski (4):
+  ARM: exynos: Exit coherency before powering down CPU1 in coupled AFTR
+  ARM: exynos: Preserve ARM core options across suspend
+  ARM: exynos: Enter AFTR only when other cores are powered down
+  cpuidle: exynos: Let AFTR state handle RCU idle itself
+
+ arch/arm/mach-exynos/common.h    |  2 +-
+ arch/arm/mach-exynos/pm.c        | 84 ++++++++++++++++++++++++++++++++++++----
+ arch/arm/mach-exynos/suspend.c   | 29 ++++++++++++
+ drivers/cpuidle/cpuidle-exynos.c | 37 ++++++++++++------
+ 4 files changed, 132 insertions(+), 20 deletions(-)
+
 -- 
 2.43.0
 
