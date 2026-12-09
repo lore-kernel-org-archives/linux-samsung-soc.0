@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.16
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796801663;
-	b=Y2daERxU1q6wj29f1wWDS/TggwqLLb6tWwErmuV5WH1jmCqdIIyds0dII243a4oVCV/N
-	 14RYcBO9Ow+RgXnxcC49kWWWvplW9EEtA/xKImICJXQ8A9gdY1MqbnfFu4s5v41yikuCW
-	 oSczrdyDJQ+6ZBR0xulKueX8QoK5nlXlzAXI0AK91EjdT0GLLXRaCo2c45S18AXY6Ye/4
-	 mFWV5iy6TjjHxT4xdMAGloLSMVv4axO7vJFWilnjoabiyXs9v/WleLIePNZ3aznhlLMKx
-	 pNLBRfXzzSHaZ6WzuGdncwWwtBv4+OEPYkmSBuscW/pQZkX7xbo2LHmP9V3zOeXEcGw==
+	t=1796801667;
+	b=FD/nnTSz31+qzm/WCMiu92DW5MOXdjvbWf7lH6oOKPy4ovvjoQpISA6gwW6L4++1cB/Y
+	 bF5G/6xwLbQmNLUjGNXx67oODTjnalVR/9yGFqaD+qLw7tjzRk8OEU9Qr1i79+RGZyBhj
+	 15NBsbiIDVHq7amLe4iG9TNGrU3yPQsmZ8jzvO7aIlBi1Q98P0dJ2e8ARoqDk2oSBfmJQ
+	 i07kyTwv7HD9soAVpbBZlhHmdkZuQTai2WqoGiHWW2vABoF6/prB6ZVd3HoD7YBS/LD64
+	 QegyVd/U7DJdxk4FhgqwkizTNYnDsAAIjNybNlUPPcksmu9NZLgv121lvauuy2lbrzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801667;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -25,58 +25,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=39872trS8EtZBbA7eft8tfxEtb67HAJPs42uKL09uPM=;
-	b=aEbaKD/pm4NfYXplMTCllhAMuzL36pr8MuQpIyAORn48y8BIAOL7RmAj0lLBHCpQziJ4
-	 hVGqjG9z+kPOfghPeV5YkLWYLl6CxSkZHAPAxsX5Ll0gnwc8YIgpvflRYCOzmatQ0UEFJ
-	 43EuRPyzezpvv4N5HdOUfZHnIIxMk+N6gVA+T1ZlqHQYOae5r2fCVKVzwDw/Tu+ohCw+I
-	 U2ic7f2GrSliWpdqNEAy0em7oIsgfPJUP3IWN5rA4u/XeVtp4XZMOzIuXZjcBzhCra243
-	 2XwxTcV0aI3c/ETs7YJ3r9+BFyhs5/zrC/vrNHpDbgfJLi60ZIvMqkqblYVyTfuOxuw==
+	bh=B2eCGMQG5jSRU8Zz/UqxJo1PqVH2y4BAC/zrjUv7crI=;
+	b=y/QRlGknagGArgB8yx1rIUFy9vP+GRqn5zsq07WEeYLPYARqkqSRtN2cWtB2+Ti6ZfYL
+	 298MKlXJ6myleaimlfNXVKBp1Zkq5T9FblMR5CmcBKKZZjGaGm4Nt3HaOBfz8WsJm9bqX
+	 XaYl4ZeUThs2pyVuG6hv0uC4nsI4gVPw46fP5iHgjRPR3G+/3rTUV5iPNdFIluR/8cWYx
+	 HRyzQQdlv0Q4l3f+UXenvyDZw9bqLCkad4yAM8MsgltICH+vGaX3WW2niyhtNMGqXJu6e
+	 j72T+Hv0PrDwMnL6oPYC97IjMJJT4/Mz3cLfTlNSDdEDU1G/I5r5dDnslYSe4Yoc89Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axis.com;
 	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=ewUuUx3k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.16
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012016.outbound.protection.outlook.com [52.101.66.16])
+	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=dbNzCThJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.7
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010007.outbound.protection.outlook.com [52.101.69.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915E7606A32D;
-	Wed,  9 Dec 2026 07:34:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 915E7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 747AC606A335;
+	Wed,  9 Dec 2026 07:34:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 747AC606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=ewUuUx3k
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=dbNzCThJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FnrSU+EOcyUmVGdws/VsJ4WRR5U8XKX3VMM8L9jSwX7QCp8vBjFtdVNLbYR9Q2B6WyW0AO5Dt7M+/5iUfwaEH8g+uyYJ2ZR19j4T3SJjVV9lNO1ZbW8kCL6ulqtXdM7swjdaEXtXViXPZOW3xDHAp2/wIeAdclDo1vY9FAMg8TyBE3hVKCDemHigI81tzg4ymUr66PmGAvvXob1lqnglZC7R7o1Oe8fhBvC8K+tUgeHRs4QsI2Y7dNXLntEwF8gvVJg4gJK6P2XeQX9sxuqWA6ZYibGIe/OmUugnf8uKkjvyWwJMYJjQtRuk1bbXPR5t2UjSickVEuNQkIw5iGYLjg==
+ b=VkZ52F42dcx58MCSjtkd9qQGbMSgYRTD+5jzhJwv8hgLPdI+5OaUhacGlSgh2dbW2Oof03q84uRTGGbOOhoVKUnJ4XnaxgTLSZO/9K5Do7xXabISRiFPE0HQZP813V2+Av1EFpwYkrcWBODn3xgsLvt/uZo0e/GX4Arw4uE9OwG7ekX3PHIiTdAKJIXsMdhlFEnHvr7GZamGWcC/5bHqB2cDcSq6k2wS8M+bM7eZxD4jdSWqP/n2hIlfcOA0L0uEfPJ2zIio5OuoVXfZ8g1BTiZLl/dgJy790Bo2g6TfY7HW6mmDzqfPv9/DSEzjsetI4Gd1rs6X580nIQwm/kxB4w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=39872trS8EtZBbA7eft8tfxEtb67HAJPs42uKL09uPM=;
- b=reRjUHj9OeN0Gxp5GBbMV4bRcaVeGcKGP22xNfetMU8lJ8U602aL45fUIOCjY4Fp7APozNCDrnQY2Yva3iIycZkaBP8a+twP+ku94jVA/k+aGUEsMzix+eljXIDiUrBnaz2xOugZBpUkPHcjRAsjHEXr+hIRO7gQItFSFLEhZUFtOda3UwmLwm/6NnzkqJytXWAuj1v3c6lF1Rur9mmFBAn08e2ZFemmY+Dj45SEyThcamVVpLvNtSDeU3HLUa/pjk3uEGCsdK79+F+ZKZCxJwj1EwlQ+2OTrmqpD3TOdc8gPA27ATEXklf/7FdpxEFjotty6jJ5lG7fzAxMZACFXw==
+ bh=B2eCGMQG5jSRU8Zz/UqxJo1PqVH2y4BAC/zrjUv7crI=;
+ b=w7nDWR5uMkYuLyKmylfUdot1sHJzF6xOAxdedoi1TG8P+20xGvsZ6zQwpF2Q1MxusHnYF9FkpZ1FjVxF0uA+STfgt936OgZK11X9q29c9iXVnWkMG5CC6f2/FUJKlmkxw0OWZzbZQv2HZVbWHfQvXeMs4UFjU921FLZt1Ll6/Vs9T/cy6zRzF8DYLdXVeI0CQqqmwxHiYEtGWAUWfu2Vlpj7WYbimdIDinBx2iANNNVHBMg3l7veZEYbGKS7y2lqZdrEUryEFyCi4oZm3xf5ld1hDbauhAyGoV7m7Dr/Ic3mOYu2UyVYLaao1sh2LQ0kXGySBDG+TZ2RhuGKkivH5Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
  dkim=pass header.d=axis.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=39872trS8EtZBbA7eft8tfxEtb67HAJPs42uKL09uPM=;
- b=ewUuUx3koVtkvC138RrvssMlS1VUTNBaAWB/Wkcar6fEhzb145XZtszmgwuN9rEUmAebCtikWhVpz16jlwyrCc2d+6n6Mrw3ji7IOVwVXtCnnA/vvySmv3Rve7mm1KigCedC3JbQvGaABjBlEiJWGyIG9IFkr86JtB6v+UHnybg=
+ bh=B2eCGMQG5jSRU8Zz/UqxJo1PqVH2y4BAC/zrjUv7crI=;
+ b=dbNzCThJekV1/BmjW39pKc8uGxuy4ciaesV5nJD19e2t9A8/clCJNvgL2IWGRcppchIpXA/JhedvuUX4cYcT2+6J7oNXnzJYYFWlzj8vRg1dRrqV8kiio6QXIK5OAiVUgsqD8ESxSAyVG/wUMPXfVswB6jPkaXwUymgBKNSPrys=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=axis.com;
 Received: from PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
- by DB9PR02MB6587.eurprd02.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 07:34:19 +0000
+ by AM9PR02MB6578.eurprd02.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 07:34:23 +0000
 Received: from PR3PR02MB6107.eurprd02.prod.outlook.com
  ([fe80::d5ff:af3e:123b:3865]) by PR3PR02MB6107.eurprd02.prod.outlook.com
  ([fe80::d5ff:af3e:123b:3865%2]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 07:34:19 +0000
+ 07:34:23 +0000
 From: Henrik Grimler <henrik.grimler@axis.com>
-Date: Wed, 09 Dec 2026 08:33:04 +0100
-Subject: [PATCH v2 01/22] ARM: dts: samsung: exynos3250: use
- operating-points-v2
+Date: Wed, 09 Dec 2026 08:33:07 +0100
+Subject: [PATCH v2 04/22] ARM: dts: samsung: exynos3250: sort properties
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-exynos-arm-cleanup2-v2-1-7c2183eddaed@grimler.se>
+Message-Id: <20261209-exynos-arm-cleanup2-v2-4-7c2183eddaed@grimler.se>
 References: <20261209-exynos-arm-cleanup2-v2-0-7c2183eddaed@grimler.se>
 In-Reply-To: <20261209-exynos-arm-cleanup2-v2-0-7c2183eddaed@grimler.se>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -88,20 +87,19 @@ Cc: kernel@axis.com, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Henrik Grimler <henrik.grimler@axis.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2785; i=henrik@grimler.se;
- h=from:subject:message-id; bh=HSBXEwzwDCvnqKy5Hmm4rBqTzWXiKX1/uVe1FwWoGSw=;
- b=owEBbQGS/pANAwAKAbAHbkkLcWFrAcsmYgBrGQRPiu4r/818ieZPuWXvOuGeK92eVZ+ErXNAD
- qiT3MfOcFOJATMEAAEKAB0WIQQsfymul4kfZBmp4s2wB25JC3FhawUCaxkETwAKCRCwB25JC3Fh
- aymXB/sF2/BrANJDTmqHoNGXXjc6s9DaTXHRsB8FICABA/82oOSYfRFcurjEw5XUj8b39ayU3Vv
- z8kL+oXOyRntkPJXpv9UdjutvirQGfKVtrX9eYbgno3L6lVpiXQhZvqRUBv/gHWDmwOo//iG54A
- kT7J2GzdytkgKO40ze4QMg0tZyQTKPSax257EfK168/EmewrLkg4uaW9/9fFma4Zxaquf8xsza7
- uHspzeha8Sgw9IHcSRKWMJz4QG2oiz82AfCH4WfV1P+rKOeJutDz0pL4oa+4Hf4lj8m1vcsk1zU
- AmJQBwkL8C28H2LkNxRVjyA3pUldJxxkjXldWoDKkEV0c2fa
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10834; i=henrik@grimler.se;
+ h=from:subject:message-id; bh=IHK/MOx17IzY9TeumvxQ2eoWCwgdy3BCgX8HJrdUkWA=;
+ b=owEBbQGS/pANAwAKAbAHbkkLcWFrAcsmYgBrGQRU5y6r8Zr1eKBlVNm1QFsXOUfTVjwLvSAoR
+ xMuTtGcpBCJATMEAAEKAB0WIQQsfymul4kfZBmp4s2wB25JC3FhawUCaxkEVAAKCRCwB25JC3Fh
+ a+45B/40FIBXMqpl29bvpXY2jYr8GPKmGpjEYRHK+EEm4Z/ljAOXTb9+WfqdoFHmUlipGJZktWX
+ 9e0l9SJiRx/ot9J65IEYU8aa8ZRPnrkriNU2u0vbFaAu62JmDy4fZ+v1mqiHLwK2CNF/Xhq/2wx
+ NSVMBNbN+DaCVXTB64Uwt33u4eOOxia+6D0EAsvYmWgVQtTG7Y/XdKVkjQdZX5g33SnYhRZwaXH
+ r6XnnOvVJQnCVVOXw4LRsZ6iDvvdgTKeRHhsF+2B1/NHLuTE2axAIY8PNSLFS276/a6pRJI39mm
+ tdbj+0dxnDnHxhc1h4HK4Gk4bBIOFoMEij4rdpbIhyWXnzcY
 X-Developer-Key: i=henrik@grimler.se; a=openpgp;
  fpr=2C7F29AE97891F6419A9E2CDB0076E490B71616B
-X-ClientProxiedBy: MM0P280CA0093.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:190:9::16) To PR3PR02MB6107.eurprd02.prod.outlook.com
- (2603:10a6:102:69::13)
+X-ClientProxiedBy: MM0P280CA0108.SWEP280.PROD.OUTLOOK.COM (2603:10a6:190:9::9)
+ To PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -111,189 +109,416 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|DB9PR02MB6587:EE_
+X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|AM9PR02MB6578:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 45dab995-405e-425d-a837-88646ec9fa1e
-request-id: 0be4ba09-7f0a-4a48-b76c-08df55c6d5e9
-X-MS-Office365-Filtering-Correlation-Id: 0be4ba09-7f0a-4a48-b76c-08df55c6d5e9
+client-request-id: 22393481-e348-4f93-ac47-242f85f4e23a
+request-id: d84725eb-7f5a-4ea2-49e6-08df55c6d85e
+X-MS-Office365-Filtering-Correlation-Id: d84725eb-7f5a-4ea2-49e6-08df55c6d85e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|18002099003|22082099003|260925022911599003|260925021911599003|260925021311599003|56012099006|10067099003|261021123027099003|261102123227099003|261021121427099003|261009223027099003;
+	BCL:0;ARA:13230040|7416014|366016|23010399003|1800799024|376014|22082099003|10067099003|261022105027099003|261021135927099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|18002099003|56012099006|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	0D3aFK0PcDs8EpjFXr/90xh+9FeJ3qixK0EJyhEHVLJxiB/sDLFfSkx5ZzkdZym3BLqJpW9PkfEPE0sk2re1uRfHAcVpw4tjfl0brrHRy2M3mmLKNPRfzb+00IDKrECvPloYPwioffRQKv7Hnk1qPOgHT2ct7GUmS/52uGjDH2KmW4sLZKIPLrGtXPt4XV9K5zH82vQ4PUFJdkf1E49SDZ4IX7zYzoe88d3Evvt7VrgtYO5g0vlAcLVzyPeyYB9OM6MaaPgVR8FUufsvPla2ejRcsARdD6YtSjGXfl60EB/ExrZ45/fIiEiH4+OAOCqC5AJJyLY2tnJ7midgiuRtVhzwVROdvI1ebDfA4ILDPE5aOAwOyBBtFioBCLeYsILpCpUuChXZf5G9k/UFkAkMOJNFeJLzQFVtjSvYtczIIc79GezWDi6BFT9VtUaFXVoxSpo3a1FwLu6UbMDyJ/TzJSQE8jcWge54AaM6OKiyTh3nC1v7ZeISxaZlIXuboQPnJ1OKdXY0OechTu+VwARPcaTnCyxsVDGAP8h7MW8ueNlSLn1KEY2HnYm6OFfza/QBk2o4lAX/DQR/q+GN61SMiouPzKMK/FLT7fjyPpvvdZAecwDpGpRC5OL0JvUzZzmCUtobZ+FiqYibfakzbGXq4xRssATOOEoyVTAGOIWxehA=
+	OpWWg3uue5uBbGQbAMOF0tIl8OONkRJAYEiNqwV9pLOM5rAUJj7IjVnWOB6QcL8W1ezZNv+ZLTcK16yr65NToD0xmtE+R+QbBN6wcQ7ZJFQXojSjvcGCd/xUM2wXpKDdBOtHWijsFxGbPg9IumY3Wx6PTTOJUN97cqzQJf0MZCQ4gWGANPh5ctuzoSTleWp9BDPg8S08UXsG2K02TDYqM6JyeGZmA+uE/nQabjnDHryiuTsL7g0wMJaYyii7h8pOMSoWW/h6U8hemWmSxodicbbhs1Vm7YeUxlq00YMEgBhXSibEh0/00XrOhzo2Xj1V0lNovNOYJcrA8maxvI/zL8Xe4CHaCRyeRFJWJQ1QXC1uRzQ/6KKTJgbbbYz74fzZQOwsKDWq09B133C+kfgfhJlYiJDJpvS7hFsXPwfx04xww8Sh3yhdjOizGnKS04rUEiY/xjIPM+csPJtvl8IYEaTvMpgGCA2dD042H5wly2MHtPVPTQyqr0SrHdc/O+x9RQwCEWWmWzawmZLz8p8eLfJ1vwomTq9BkyWG5ASp9M5sECTPyZu4tcErdOqcmCgJ2uR7tLIO1z7ePgvDfqtrjZECSIJ1beF9TMDOjZdYOHI06ZqbTuemtP/+8sG9gH9W90Huzn2FDrOoX9xoo0Shd4ms6I/Mnmhg4M6pFxaC+Og=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:nb;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(18002099003)(22082099003)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(366016)(23010399003)(1800799024)(376014)(22082099003)(10067099003)(261022105027099003)(261021135927099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZitkeFZHeStDUXhuVzcxZk42RSttSGViY21pM2hIUXBiSVVNL2h1YWZURy9S?=
- =?utf-8?B?eGpSSGVWaTlLem94WlE0WWhOVkV4KzNWQjBOM0g3SGVJRmZxOElsalcwUDVG?=
- =?utf-8?B?aERPM3FxQzlsaFJhZ05DQzdYcUJtYWhFTkZiK0RPanFsNm9aUmtrZXdYYVdF?=
- =?utf-8?B?SDZzTzdQZHhsQVdORlh3b0sybDVqUUlCWmZEWFdjMm1oK3V0N1ZWZVgyN3M0?=
- =?utf-8?B?dmVmYTBvOVhDTm0wMW1IRVl1RVpDQ1F5MTlMNWZ4cVRuZnUzZVI2aVJXMWcz?=
- =?utf-8?B?b3R1Z01TcUFHb0hiRDJCbGVuS3R5VHNuVzQxdEU5VlE1NFp6Q1IrNzVscEI4?=
- =?utf-8?B?N3FpRTZqSk9NUng0NzRSYUQrMlQ5d3FnLysrY05HeTNBSE5XVFpvbm9xT2t3?=
- =?utf-8?B?RTRZMlBpTnlvVm5ITjJCeFdFQTd5OTg1VzRwdjlpcG1WVjB2bk9Xd3N5R2FR?=
- =?utf-8?B?eEZNcTlKZjZvS0JxZ1ExV0tEMW0xSHpWY0toVGx1ZE5YNlBXWXppa3dlbGVF?=
- =?utf-8?B?QjRJdUJwZC92OC9JYTdNMDJrRGFKMzI0c3lLMEh6TGRKOWl2NEx2aWZlS3V2?=
- =?utf-8?B?akZQd3N2d2hRZUs0dWwvN3FtdUhzWHF5cEFETC9DTVZZM3BqcGhiRVJXUlVF?=
- =?utf-8?B?MGY1SnMxM1hGYWQ0NTVJQnI3MHl5dDR1LzVtTTMvRUtMcGxEOVc0VUs4Tlhy?=
- =?utf-8?B?UDdOT0hKT2t4T2NnYyttU2gvUlFtb0l2a0NQRlYza09BZlVaN2lRd0lQVEdz?=
- =?utf-8?B?V1FMNzd1UTV4S2Qvb3lYbFA1V0s2cjBaNkZ4ZFkyeGRueS81VThLN2dIV1VD?=
- =?utf-8?B?KzAvVXAzcWJlQWIrWE1SK2hHN3k3QXBJazhkakh3QW5KMnJIZEFXMW1tN3dR?=
- =?utf-8?B?Sm5CaHFMNE1CaW9CZEYwQkJOYTAwem1VMVR4d0dvcm5uTU93WTVMb09qWGNq?=
- =?utf-8?B?QTU5eE84L2RWU25vdDQzR2hlcm9aYnY5Wnk0cXdLQ05TRkQyTjc4SmpwaFlp?=
- =?utf-8?B?cWFaRTI5TWFBelR6L1VHeitpa0tvTzdUOVRkSXZsVjhlMDJTakRmaHlwVVho?=
- =?utf-8?B?SE5yZXE0d3o3Tlk5UEtITEtWUDEvelZyM3hlVE9jb0hYUlFHV2k1Q0RYcDdO?=
- =?utf-8?B?K2RxSmdlVzlNT3o3ajkrbTFoa014dHNIb0EvVWVWUzFCbXA0YWpPREc0bkFJ?=
- =?utf-8?B?eXRVa285T1paSjFpRlU0K1Z1dVRDL0ZxNldndW1ES1RMamFJWVN6dWNkOHRl?=
- =?utf-8?B?VE9yRTdiL1JmWjA3NUFJT2JCVnllTTJTc1ZEK1czc21SM1Nmd2VRZ2VJZ2JR?=
- =?utf-8?B?LzRQbjJNcG1QUDl3TFVUNzllNmcybTIzTTdIb1VsOU9tM0xhRGpSUmZ1NTRM?=
- =?utf-8?B?dytiVFpPQTJUbnBqejhKZ3RUTTRrSW1kSmJ3ZHVWNklhR3FISDE3dXN5WDIw?=
- =?utf-8?B?QTBlclVpK3h3UzNDNGE4S0JBQ1FEeTdGOHBiaHZOUUtUVUc2VnZUYk9MT0hM?=
- =?utf-8?B?WWQ1SVJnTkV4N3VPY2FhS01qSkkya2JOclJrTzdoQktkQzZ6ejFUWGdMMkx3?=
- =?utf-8?B?Y1B5ejArR2pNS2VtaG91aUxFdXBwNnZQcXgycHZWbnFDODQwcWJneCtZRHNR?=
- =?utf-8?B?VWRuV3Z0NWhTbEk0Y005RStHQ2J4bllrZWxXRWs4Z3pYUmlGRVhyVldlak9j?=
- =?utf-8?B?VU9JWlZxVXRQd0NPMitVaGVhaWFqek04ZDQzK0NFZ0tBVW5hcUozQ0VEUDZ3?=
- =?utf-8?B?WmxYVVlLOThic0xaQ251V2x6aFUvRWowaGdSRzBTdVJxQjRjUXltb3NJK3Jo?=
- =?utf-8?B?Wlp4a24zWXRwWW9XeVpEU3AvMUd2UmVteGpuUkFhUmpkYmtySC9IZDR1R3Aw?=
- =?utf-8?B?TjFxaXp1Nit6OWU5T25UaE1RbWdtak94RkUyLzNvcFlSWjd3aVRWNDZoYnpp?=
- =?utf-8?B?M1dxL0s1ejN4YnpROHh4OWtsbW90ejAydG0wWXg2SVYraUdxY0pqcE51NmVj?=
- =?utf-8?B?OFk3OTZDNTlYRGtJREhNNlhHa1FaeUtkRUZaZWhYQlVUd1Vnb21ld3BQZVBC?=
- =?utf-8?B?Q2lpZFFOeTExTXV3NTZlbTk2QlhFUVk4eEsxL09xS0NGd2U1UEo2dlRLcHJy?=
- =?utf-8?B?RXg5Yy9RWWFjTVlHQ2Y3NytoSlZDS0c1MFVhNFpBaVZXcGVJRzVFcUhmWm1V?=
- =?utf-8?B?RS9WdTEyS24xankxWDl1aXg1QlhvZStQZC9nSHpURkxJeG9OTndPeHhqTU5n?=
- =?utf-8?B?T1hzUGppL0Z5ZWxubTJCSkNXV0laUk1vdTgwSjdHRWhjNnRQL09iek9GZWx3?=
- =?utf-8?B?QWZVWGR4TngyK1pkOXhRVFR5RlQvVDBhUmNOSCt1aFNvYTZsb2ZBQT09?=
+	=?utf-8?B?VmdwajRROFVHNE9rS00vWjdYRVVYa09uQ0hPNWZHVUNSclFEczFUWWJ6UkZZ?=
+ =?utf-8?B?MWdTWXJLYkFxTDN5TnVmdlgzYmZnZjNOUnU5cDdqK3o5djFpMzdaTXNFUysz?=
+ =?utf-8?B?UGJPelZNMWFNZUlXZnE4M25YUExOT1VrK1VoN2JVTkxIa1pyWnRscmluYlEy?=
+ =?utf-8?B?TGwzV1FZeDVjQWhlYUtiSWxUa2ZiaUl2MEMrRU5ub3AyMCtTKzdFVWhiemI1?=
+ =?utf-8?B?YTl0WFZQMUlvQ2doQ1R5WWRFblI1SHBjY0YrU2NsdGp2OFd4NjZvcG9zS3VP?=
+ =?utf-8?B?OCs1L1RKWjFDRUtHNXR6bjQrM1dMTzl2dHZCV1ZYcmdvaTVZbzRiU2tqZEdT?=
+ =?utf-8?B?ZlFLeTVWTWpMWlFxRjBvS25NWTZLQnp2TTdzdHhySzlqYWpnYzN6Smw5T0U2?=
+ =?utf-8?B?TGRyeGJrdkN1Y2hxRDhrK2Zld3N3N2c0T2FyRXJiK1o2QWtPbTRGdFRnTU1B?=
+ =?utf-8?B?Y2RGWkwwVDQ1UDg4Q25mb0Q1ZTlaWUQzR1ZON0kyeHNpU1I4aEorRE1lL1Yx?=
+ =?utf-8?B?amsvQjUzaEtzZjRrWFVINWZuM2ZTUHY5bS9nYmV5MGI4YStLS2l1ZGdUZGU0?=
+ =?utf-8?B?UjNkWFVmWllVMmFTUHV2T2ZTV2VzUURkN3JMS1Jwc3ZLRnliQkVBYlRNZGha?=
+ =?utf-8?B?ZHM1elBUYkQrQVpOSkY1ZWRBbENzem5UZ3Q3N1hYbEJIS0dpd3FTYndMNjBT?=
+ =?utf-8?B?azAzV21ySU1ia3lNZmZ5eGVLRnhjVEd6S1JhWVRuY1V2NUJOZDNjM25ldWpL?=
+ =?utf-8?B?YlpNU2dHZFpWUlRCeFl0blpnRllrT01hd2p4NXROYWZKOWNneUlhdkNPWjFM?=
+ =?utf-8?B?U0pKT3JkU2xrNWFjNWMwbHM3b2VjTk9RZE9IeGkydHBMenh3OHJlcVJBakw3?=
+ =?utf-8?B?NFMzMjNzd3hsWElBWG90TXpFa2hxUGZabU9qMVMxN0djMzZ4dU41N0RWZ05l?=
+ =?utf-8?B?NG5jWnZSdW5uMzhadXlnbVhZK0JhSzl0dUs1bnU1eWZRS2lpOTg3bEhmUWJ4?=
+ =?utf-8?B?NHZJT2dCYXhTc041SXJEcGNKMjVubDU3Ym9aZUFFUjBNZUx2bW0xaE1PTm1l?=
+ =?utf-8?B?ZEdKY3hORkJLM3c5MFVrYlE5RHVGTnJtTHBKQkRQUVlueDErcGtsYm1IeFpV?=
+ =?utf-8?B?SnNrK3NxcDRDL2daWUlTWnZ6VU54MVo4QXdBYXNFdW41ZFNCZTJWbWFpZlI0?=
+ =?utf-8?B?VTl3WHc1SEJFVnB4WStQT1VFZFRNMzZWM0RlcENmdWZOVG5VcHg0SEtIdTZV?=
+ =?utf-8?B?R01qSWhSKzV0UGFwaTVqRXFGOGxVcm02clJHRmdlQmZuZS9xY0dlSTlGMS9u?=
+ =?utf-8?B?Y1hqYjVZWDBrWkluM2FtTSsxbGFXaEJOU0t3UTJNdWd3SVJqVFRWQ3dQWmpl?=
+ =?utf-8?B?d0xWM2E4dFNtVEw3VzNzdUNEM1ZIVjJjYmpSdGlYbXFIYVVCcnhNSVppWThL?=
+ =?utf-8?B?dHFIK3NQYUVQTzVjc0hvT2lHWHlJT1VBT1ptZkQ2OUJEQStmY25raFNjSUFx?=
+ =?utf-8?B?Z05rTkVSUVZzZHl1RXlsWWpqQjRYYldndmlyR29rdnpFRUJkOC8wWFFlM3hn?=
+ =?utf-8?B?VmpvS1dtbUZma1NXekV2UzZ2YVJEUm9mZHh4ZVlkY2kzOHdSSjJwYjNiaDl5?=
+ =?utf-8?B?V1ZzdjhITy92SmRrblp1UEJlcnRlL09wZXBubkNYU0Q1LzdndzFOOUg4U1pl?=
+ =?utf-8?B?YTVoNTRLRVFuRk9zWGFxenJFNC9oQ3hKMzh4b2xQbnJCd00wR2JRSkp2MWQx?=
+ =?utf-8?B?OUV5N1lBakZsNDYxY2ZzTUN4Rlp5S3J1Ny9LSmhWbzF5dnNWN2JPUTJTYnlN?=
+ =?utf-8?B?RWlCLzN5V0ZJNEgwR0FZUFVvZnJuYlUwL0tGTU9iMEp1dW8zV3dxYlZOVUU1?=
+ =?utf-8?B?RjQrNkJtVFpydEdaZ1dQMEZDR3BCT3BBK1pyejBNQm5XZ0dyR01vOWxSZ1RE?=
+ =?utf-8?B?RXVmL1ZFckdSdVJodGJ3dlVnTitDLytzZG5nUzBhQkxORk54dGVjRTZ0V1M2?=
+ =?utf-8?B?K2xIUWhxZjR1TUpGNVIrSUtrb3dTOG1wdCsyWWRTdW1SK3ZDMlNacW1nRnpt?=
+ =?utf-8?B?MkJFWnpoaUthRUNsMUZLbTU4MGZnWGpoaHg2S2dYMWJuaHVhVzV0cTNBeURH?=
+ =?utf-8?B?a3p5eGpaMzVpbFF3dXRkUVQ1U1RDNHFlNk9PK2tpWGdJY3U0UEhKZlM5M1ll?=
+ =?utf-8?B?b2ttWnZYRjdFL2MyZ2RRUXIxcVBnMUFzNWhKVkI0cVVGTzFJUW5YZTJJQmwz?=
+ =?utf-8?B?RUxESUNzSnJEb3RZcmF1YmMrVjFyYjRkUklqQ3V4VXFxTEZvSE15YWZBc2xB?=
+ =?utf-8?B?Mm51Q2hsU1N0LzJNWmEwcHAzZXpKbmFmdWI3YnMzOGtBWkhldTFGUT09?=
 X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0be4ba09-7f0a-4a48-b76c-08df55c6d5e9
+X-MS-Exchange-CrossTenant-Network-Message-Id: d84725eb-7f5a-4ea2-49e6-08df55c6d85e
 X-MS-Exchange-CrossTenant-AuthSource: PR3PR02MB6107.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:34:19.5127
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:34:23.4815
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0xukNjq2COehHNdYO9VTResT8g/o3iMT8+nYx6wxFqhjT0qy9EATNp8VKUetcGVvevvd8H5/lGxjWbIRZh+OvA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR02MB6587
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4stwI4myix9Ad1THDJCkYwd0HPe4GiIwEJalnSCpGH1JCBkmjWzuP38rWcU/vSOWzVPR/t6vgSeX1P67/Nu+dw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR02MB6578
 
-operating-points (v1) is deprecated, switch to v2 instead. This fixes
-continuation-lines warnings from dt-check-style at the same time,
-i.e. warnings like:
+compatible and reg should be places first, the vendor prefixed
+properties be placed last before status, and the *-names property be
+placed after the properties they describe. Fix it up, to make the
+nodes easier to follow, and to fix warnings from dt-check-style in
+strict mode like:
 
-  samsung/exynos3250.dtsi:222: [continuation-alignment] continuation should align to column 45 (to the value under <)
+  samsung/exynos3250.dtsi:382: [property-order] property 'ranges' out of canonical order (should sort before '#size-cells')
+  samsung/exynos3250.dtsi:411: [property-order] property 'clock-names' must be placed after 'clocks'
 
 Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
 ---
- arch/arm/boot/dts/samsung/exynos3250.dtsi | 81 ++++++++++++++++++++++---------
- 1 file changed, 57 insertions(+), 24 deletions(-)
+ arch/arm/boot/dts/samsung/exynos3250.dtsi | 88 +++++++++++++++----------------
+ 1 file changed, 44 insertions(+), 44 deletions(-)
 
 diff --git a/arch/arm/boot/dts/samsung/exynos3250.dtsi b/arch/arm/boot/dts/samsung/exynos3250.dtsi
-index b6c3826a9424..93ed532133a8 100644
+index 393436a90358..7a5467355a53 100644
 --- a/arch/arm/boot/dts/samsung/exynos3250.dtsi
 +++ b/arch/arm/boot/dts/samsung/exynos3250.dtsi
-@@ -218,18 +218,7 @@ cpu0: cpu@0 {
- 			clock-names = "cpu";
- 			#cooling-cells = <2>;
+@@ -371,16 +371,16 @@ pmu {
  
--			operating-points = <
--				1000000 1150000
--				900000  1112500
--				800000  1075000
--				700000  1037500
--				600000  1000000
--				500000  962500
--				400000  925000
--				300000  887500
--				200000  850000
--				100000  850000
--			>;
-+			operating-points-v2 = <&cpu_opp_table>;
+ 	soc: soc {
+ 		compatible = "simple-bus";
++		ranges;
+ 		#address-cells = <1>;
+ 		#size-cells = <1>;
+-		ranges;
+ 
+ 		sram@2020000 {
+ 			compatible = "mmio-sram";
+ 			reg = <0x02020000 0x40000>;
++			ranges = <0 0x02020000 0x40000>;
+ 			#address-cells = <1>;
+ 			#size-cells = <1>;
+-			ranges = <0 0x02020000 0x40000>;
+ 
+ 			smp-sram@0 {
+ 				compatible = "samsung,exynos4210-sysram";
+@@ -409,8 +409,8 @@ pmu_system_controller: system-controller@10020000 {
+ 			interrupt-controller;
+ 			#interrupt-cells = <3>;
+ 			interrupt-parent = <&gic>;
+-			clock-names = "clkout8";
+ 			clocks = <&cmu CLK_FIN_PLL>;
++			clock-names = "clkout8";
+ 			#clock-cells = <1>;
+ 
+ 			mipi_phy: mipi-phy {
+@@ -493,12 +493,12 @@ tmu: tmu@100c0000 {
+ 
+ 		gic: interrupt-controller@10481000 {
+ 			compatible = "arm,cortex-a15-gic";
+-			#interrupt-cells = <3>;
+-			interrupt-controller;
+ 			reg = <0x10481000 0x1000>,
+ 			      <0x10482000 0x2000>,
+ 			      <0x10484000 0x2000>,
+ 			      <0x10486000 0x2000>;
++			#interrupt-cells = <3>;
++			interrupt-controller;
+ 			interrupts = <GIC_PPI 9
+ 				      (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
+ 		};
+@@ -555,8 +555,8 @@ sysmmu_jpeg: sysmmu@11a60000 {
+ 			compatible = "samsung,exynos-sysmmu";
+ 			reg = <0x11a60000 0x1000>;
+ 			interrupts = <GIC_SPI 156 IRQ_TYPE_LEVEL_HIGH>;
+-			clock-names = "sysmmu", "master";
+ 			clocks = <&cmu CLK_SMMUJPEG>, <&cmu CLK_JPEG>;
++			clock-names = "sysmmu", "master";
+ 			power-domains = <&pd_cam>;
+ 			#iommu-cells = <0>;
+ 		};
+@@ -564,10 +564,10 @@ sysmmu_jpeg: sysmmu@11a60000 {
+ 		fimd: fimd@11c00000 {
+ 			compatible = "samsung,exynos3250-fimd";
+ 			reg = <0x11c00000 0x30000>;
+-			interrupt-names = "fifo", "vsync", "lcd_sys";
+ 			interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 85 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "fifo", "vsync", "lcd_sys";
+ 			clocks = <&cmu CLK_SCLK_FIMD0>, <&cmu CLK_FIMD0>;
+ 			clock-names = "sclk_fimd", "fimd";
+ 			power-domains = <&pd_lcd0>;
+@@ -581,7 +581,6 @@ dsi_0: dsi@11c80000 {
+ 			compatible = "samsung,exynos3250-mipi-dsi";
+ 			reg = <0x11c80000 0x10000>;
+ 			interrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH>;
+-			samsung,phy-type = <0>;
+ 			power-domains = <&pd_lcd0>;
+ 			phys = <&mipi_phy 1>;
+ 			phy-names = "dsim";
+@@ -589,6 +588,7 @@ dsi_0: dsi@11c80000 {
+ 			clock-names = "bus_clk", "pll_clk";
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
++			samsung,phy-type = <0>;
+ 
+ 			status = "disabled";
+ 		};
+@@ -597,8 +597,8 @@ sysmmu_fimd0: sysmmu@11e20000 {
+ 			compatible = "samsung,exynos-sysmmu";
+ 			reg = <0x11e20000 0x1000>;
+ 			interrupts = <GIC_SPI 80 IRQ_TYPE_LEVEL_HIGH>;
+-			clock-names = "sysmmu", "master";
+ 			clocks = <&cmu CLK_SMMUFIMD0>, <&cmu CLK_FIMD0>;
++			clock-names = "sysmmu", "master";
+ 			power-domains = <&pd_lcd0>;
+ 			#iommu-cells = <0>;
+ 		};
+@@ -657,10 +657,10 @@ mshc_2: mmc@12530000 {
+ 		exynos_usbphy: usb-phy@125b0000 {
+ 			compatible = "samsung,exynos3250-usb2-phy";
+ 			reg = <0x125b0000 0x100>;
+-			samsung,pmureg-phandle = <&pmu_system_controller>;
+ 			clocks = <&cmu CLK_USBOTG>, <&cmu CLK_SCLK_UPLL>;
+ 			clock-names = "phy", "ref";
+ 			#phy-cells = <1>;
++			samsung,pmureg-phandle = <&pmu_system_controller>;
+ 
+ 			status = "disabled";
+ 		};
+@@ -687,8 +687,8 @@ adc: adc@126c0000 {
+ 			compatible = "samsung,exynos3250-adc";
+ 			reg = <0x126c0000 0x100>;
+ 			interrupts = <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH>;
+-			clock-names = "adc", "sclk";
+ 			clocks = <&cmu CLK_TSADC>, <&cmu CLK_SCLK_TSADC>;
++			clock-names = "adc", "sclk";
+ 			#io-channel-cells = <1>;
+ 			samsung,syscon-phandle = <&pmu_system_controller>;
+ 
+@@ -733,8 +733,8 @@ mfc: codec@13400000 {
+ 			compatible = "samsung,exynos3250-mfc", "samsung,mfc-v7";
+ 			reg = <0x13400000 0x10000>;
+ 			interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+-			clock-names = "mfc", "sclk_mfc";
+ 			clocks = <&cmu CLK_MFC>, <&cmu CLK_SCLK_MFC>;
++			clock-names = "mfc", "sclk_mfc";
+ 			power-domains = <&pd_mfc>;
+ 			iommus = <&sysmmu_mfc>;
+ 		};
+@@ -743,8 +743,8 @@ sysmmu_mfc: sysmmu@13620000 {
+ 			compatible = "samsung,exynos-sysmmu";
+ 			reg = <0x13620000 0x1000>;
+ 			interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>;
+-			clock-names = "sysmmu", "master";
+ 			clocks = <&cmu CLK_SMMUMFC_L>, <&cmu CLK_MFC>;
++			clock-names = "sysmmu", "master";
+ 			power-domains = <&pd_mfc>;
+ 			#iommu-cells = <0>;
+ 		};
+@@ -755,8 +755,8 @@ serial_0: serial@13800000 {
+ 			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_UART0>, <&cmu CLK_SCLK_UART0>;
+ 			clock-names = "uart", "clk_uart_baud0";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&uart0_data &uart0_fctl>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
+ 		};
+@@ -767,8 +767,8 @@ serial_1: serial@13810000 {
+ 			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_UART1>, <&cmu CLK_SCLK_UART1>;
+ 			clock-names = "uart", "clk_uart_baud0";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&uart1_data>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
+ 		};
+@@ -779,120 +779,120 @@ serial_2: serial@13820000 {
+ 			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_UART2>, <&cmu CLK_SCLK_UART2>;
+ 			clock-names = "uart", "clk_uart_baud0";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&uart2_data>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
  		};
  
- 		cpu1: cpu@1 {
-@@ -241,18 +230,7 @@ cpu1: cpu@1 {
- 			clock-names = "cpu";
- 			#cooling-cells = <2>;
+ 		i2c_0: i2c@13860000 {
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			compatible = "samsung,s3c2440-i2c";
+ 			reg = <0x13860000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_I2C0>;
+ 			clock-names = "i2c";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c0_bus>;
++			pinctrl-names = "default";
  
--			operating-points = <
--				1000000 1150000
--				900000  1112500
--				800000  1075000
--				700000  1037500
--				600000  1000000
--				500000  962500
--				400000  925000
--				300000  887500
--				200000  850000
--				100000  850000
--			>;
-+			operating-points-v2 = <&cpu_opp_table>;
+ 			status = "disabled";
  		};
- 	};
  
-@@ -302,6 +280,61 @@ opp-200000000 {
+ 		i2c_1: i2c@13870000 {
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			compatible = "samsung,s3c2440-i2c";
+ 			reg = <0x13870000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_I2C1>;
+ 			clock-names = "i2c";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c1_bus>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
  		};
- 	};
  
-+	cpu_opp_table: opp-table-1 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-100000000 {
-+			opp-hz = /bits/ 64 <100000000>;
-+			opp-microvolt = <850000>;
-+		};
-+
-+		opp-200000000 {
-+			opp-hz = /bits/ 64 <200000000>;
-+			opp-microvolt = <850000>;
-+		};
-+
-+		opp-300000000 {
-+			opp-hz = /bits/ 64 <300000000>;
-+			opp-microvolt = <887500>;
-+		};
-+
-+		opp-400000000 {
-+			opp-hz = /bits/ 64 <400000000>;
-+			opp-microvolt = <925000>;
-+		};
-+
-+		opp-500000000 {
-+			opp-hz = /bits/ 64 <500000000>;
-+			opp-microvolt = <962500>;
-+		};
-+
-+		opp-600000000 {
-+			opp-hz = /bits/ 64 <600000000>;
-+			opp-microvolt = <1000000>;
-+		};
-+
-+		opp-700000000 {
-+			opp-hz = /bits/ 64 <700000000>;
-+			opp-microvolt = <1037500>;
-+		};
-+
-+		opp-800000000 {
-+			opp-hz = /bits/ 64 <800000000>;
-+			opp-microvolt = <1075000>;
-+		};
-+
-+		opp-900000000 {
-+			opp-hz = /bits/ 64 <900000000>;
-+			opp-microvolt = <1112500>;
-+		};
-+
-+		opp-1000000000 {
-+			opp-hz = /bits/ 64 <1000000000>;
-+			opp-microvolt = <1150000>;
-+		};
-+	};
-+
- 	pmu {
- 		compatible = "arm,cortex-a7-pmu";
- 		interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>,
+ 		i2c_2: i2c@13880000 {
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			compatible = "samsung,s3c2440-i2c";
+ 			reg = <0x13880000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_I2C2>;
+ 			clock-names = "i2c";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c2_bus>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
+ 		};
+ 
+ 		i2c_3: i2c@13890000 {
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			compatible = "samsung,s3c2440-i2c";
+ 			reg = <0x13890000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			interrupts = <GIC_SPI 116 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_I2C3>;
+ 			clock-names = "i2c";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c3_bus>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
+ 		};
+ 
+ 		i2c_4: i2c@138a0000 {
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			compatible = "samsung,s3c2440-i2c";
+ 			reg = <0x138a0000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			interrupts = <GIC_SPI 117 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_I2C4>;
+ 			clock-names = "i2c";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c4_bus>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
+ 		};
+ 
+ 		i2c_5: i2c@138b0000 {
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			compatible = "samsung,s3c2440-i2c";
+ 			reg = <0x138b0000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			interrupts = <GIC_SPI 118 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_I2C5>;
+ 			clock-names = "i2c";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c5_bus>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
+ 		};
+ 
+ 		i2c_6: i2c@138c0000 {
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			compatible = "samsung,s3c2440-i2c";
+ 			reg = <0x138c0000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			interrupts = <GIC_SPI 119 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_I2C6>;
+ 			clock-names = "i2c";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c6_bus>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
+ 		};
+ 
+ 		i2c_7: i2c@138d0000 {
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			compatible = "samsung,s3c2440-i2c";
+ 			reg = <0x138d0000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			interrupts = <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH>;
+ 			clocks = <&cmu CLK_I2C7>;
+ 			clock-names = "i2c";
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c7_bus>;
++			pinctrl-names = "default";
+ 
+ 			status = "disabled";
+ 		};
+@@ -907,10 +907,10 @@ spi_0: spi@13920000 {
+ 			#size-cells = <0>;
+ 			clocks = <&cmu CLK_SPI0>, <&cmu CLK_SCLK_SPI0>;
+ 			clock-names = "spi", "spi_busclk0";
+-			samsung,spi-src-clk = <0>;
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&spi0_bus>;
++			pinctrl-names = "default";
+ 			fifo-depth = <256>;
++			samsung,spi-src-clk = <0>;
+ 
+ 			status = "disabled";
+ 		};
+@@ -925,10 +925,10 @@ spi_1: spi@13930000 {
+ 			#size-cells = <0>;
+ 			clocks = <&cmu CLK_SPI1>, <&cmu CLK_SCLK_SPI1>;
+ 			clock-names = "spi", "spi_busclk0";
+-			samsung,spi-src-clk = <0>;
+-			pinctrl-names = "default";
+ 			pinctrl-0 = <&spi1_bus>;
++			pinctrl-names = "default";
+ 			fifo-depth = <64>;
++			samsung,spi-src-clk = <0>;
+ 
+ 			status = "disabled";
+ 		};
 
 -- 
 2.43.0
