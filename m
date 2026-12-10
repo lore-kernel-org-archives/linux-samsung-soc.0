@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891911;
-	b=pi4WEG0pJ3igIs8Nng+di2FQkCRvu6AEgk3EkBKlSZNCsnJXjamQSA0VteANx/gd6s0m
-	 cp/iph8qt9iPa4VoTqIdwEAQMTWi9MdV/lfewqWVolVgyne//KXpn++WO9QE61eHWcVM8
-	 FLb0AmevmAFAkmN2G2+k/bUDklee2SqRaWkWetVpODW7q1q9IdbrrmWhDhTmQ4T9S5FJ6
-	 OvrRNHOW5PGEvctBpDPiJ5AQVJlfSBCEA80e1wSdd5rNm0F30m2aZjzEUcrHtMm+EM9Or
-	 Xg3hqpt2htCVgf1KIAb1I+o9RUMHwEbNdYH2PU+3h95QUwPW3+2saJf/HgMKm+3PvUg==
+	t=1796893869;
+	b=aquQXALKtfp4HWwOViP4Q0GvD6Vf/INKaXvdSvJijS8KlOhSWNsDQ6NeJvYKyI2qglio
+	 jRNGnfQzS2UU/KQH62nlqW+7TF1pri9vJOFEFWF2eLtXCmkhDEkBnGsqGapSXRgflg8Tn
+	 yKMjdz37NS+t2XEc9WwncNl/5e1RdEui9v51CaiLPd+z8OchrPbxeqIr7gW7kN4GqtA4M
+	 iOW9D/EIl1+qbs3B4qVJ5sIn3PRsipQIoXnm5zQ5IjslbvuY6S+ts7D/nYSKIXGd8Ulte
+	 +YCsL66cnR2CohZnaOFvAnqJlfs440JbSlBsWVO11e8vfsNFOtPsa/oJgqNT+Iq4igA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891911;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=CVA231nk6MlScBSX9rGcn2LJ04acMAQJPqHcQN0UF78=;
-	b=c8GsxAZUX/K3uSsGfx5B1OK7KafcviM7oupo5TxsT06fvQxYbvF39arawnAsxDBtcgT5
-	 ar5A1WHwvzEkEe9FHqSJRkxEc/HoD3yHKPqagMzO3Yv8HvfD1FKoV8mfpbppSIk/5V83H
-	 c92bFk/29p7/p00MpEnOFo0yLCOHdMmj2BA0YqAgih4f2QReBXOLESFmLubOrgm6L99My
-	 hq8MPXdk+cMa/3HUrB1wS3AEFkHIjogejpSJxXdGDST8Ot6A14j7Z/2Vb/Ajop9EKx6vp
-	 YeIYMShMR3AQuyUjSzi7S7LMKw0RaZPOeP2Ljoit+XsPIXD2SJQJdD40HKeb/v3aWAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893869;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=a+JBcNj4U9H8cix9DjfIiElwCPIB0tEPrlRqlDfz9Ag=;
+	b=tPaaH9RXJdAcq8lFR6McyaQl59EGCX9X3lnKJZCXmkNPZGgGPucf/ZmmOzgLRwG/EvvD
+	 dyk8hRyqpVZ2u52pRj+Udgack+sQmKzE4kasDFqJGHksLqldDidDiI6hqcdJGzOB7InNk
+	 KUu34w4w1iRxaGw5ASbaAjn1xmQI082YCMkW9Y/5azh9HeGEr/+HNyK2p2+GSjVWQDLLF
+	 76i88NT3rVIAEGtPa31C+mdxnZ9pV8Bmhhy1Oug9lfFzre+DbNo1WHcUU56jvcI7BjgLN
+	 sG0p3zHqqdHl0fZVADfomYdOWEaGn8EQ+HWjou0BnNc4+6MCYQLNrFwH9ztu/3t4mlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b="FeKxm//2";
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=lER3R8A9;
-	arc=none smtp.remote-ip=23.251.234.1
-Received: from e234-1.smtp-out.ap-northeast-1.amazonses.com (e234-1.smtp-out.ap-northeast-1.amazonses.com [23.251.234.1])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E49E606A31A
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 10 Dec 2026 08:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E49E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tQz7honh;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 624A4606A31A;
+	Thu, 10 Dec 2026 09:11:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 624A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=FeKxm//2;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=lER3R8A9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796891910;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=CVA231nk6MlScBSX9rGcn2LJ04acMAQJPqHcQN0UF78=;
-	b=FeKxm//29eCBdY+nYpv0jW/espyIDRqgbSM9nsVfkZEVsO1NCJKPYRguY/jPUx4p
-	GFiixg/FNxTu5/E+LfW+Mp88WHxKlMLA/NDpxGJPgHK8XTWoqhdBLhwF3qo3+USR0AX
-	YMzCTxSDOEEmtp4/I4MSa/5/1mZW259LMeoyBORg4KKktnck6KkMVkhqnnlexQaKmNx
-	yi87AEeo6WmQGD5llobLEEb7AuTB4JB8TO5yf8kX583hXqZHTT/Jxf6TfJXoO0tWOMQ
-	Wdni/xVB8ANVhZtGL3eqOEJmNuOHUetLcUHBg+wrupV85kFMbPmsO9k76le3xfoiCqD
-	f/cHnATCQQ==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796891910;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=CVA231nk6MlScBSX9rGcn2LJ04acMAQJPqHcQN0UF78=;
-	b=lER3R8A9SzGIYxkVcHgB6L5XKQ6rHZX4jbARdAJSRBKCxW/RFDses21xO8ivq1R6
-	Fy3DrBjLjoTfE+dige3zqbU6RVGhk0uqPdOXLMxxVdAZGYk+4cKvYXYEGWcqGbEyN0n
-	HMr4n+hynxQKbXIAfEF2N/17z9i/14JiJ0SKTJ8s=
-From: Customer Care <care@chinamailservice.com>
-To: linux-samsung-soc@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8C=E2=80=8D?=
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tQz7honh
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 073D2143D;
+	Thu, 10 Dec 2026 01:11:06 -0800 (PST)
+Received: from [10.57.18.105] (unknown [10.57.18.105])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5BBDE3F86F;
+	Thu, 10 Dec 2026 01:11:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796893868; bh=o5pyJ9/dxl7jWcB9J7WK9Nz4MjcchF6ScaZH1BGfQRg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=tQz7honh25mNQ/6Fd7DmIzf+ZiJyRa001b6QecCYUKTpspe7h49u8NUEz5VI4R9Wl
+	 q5jgWSRENwjrvhYn5KxPGzzutLu3dwad4beYnVhAa6QgNdOcSN3aSrYMYkueTjA8cn
+	 YCj0Dr2jSz+YkyJCELmdXMiDdZzD558691IF4uWo=
+Message-ID: <1aeb3696-49cf-4ad4-b94c-c3cb9cd57576@arm.com>
+Date: Thu, 10 Dec 2026 09:11:41 +0000
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -65,24 +53,73 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f1a9fba-990cf0cd-5267-4caf-8824-16723775bf19-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 08:38:30 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] Fix long-standing issues in legacy exynos-cpuidle
+ driver
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+ Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker <frederic@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ linux-samsung-soc@vger.kernel.org
+References: <CGME20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef@eucas1p1.samsung.com>
+ <20261209115304.2507207-1-m.szyprowski@samsung.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <20261209115304.2507207-1-m.szyprowski@samsung.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello,
+Hi Marek,
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+On 12/9/26 11:52, Marek Szyprowski wrote:
+> Hi All,
+> 
+> I had some spare LLM tokens to burn, so I decided to investigate the
+> long-standing issues in the legacy Exynos CPU-idle code. This patchset
+> is a result of that. Most issues were related to the Exynos AFTR (ARM
+> Off, Top Running) handling. They lead to random memory corruption,
+> crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
+> Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
+> in CPU hotplug tests and after a system suspend/resume cycle.
+> 
+> Patch #1 fixes the coupled AFTR mode (Exynos3250 and Exynos4210). The
+> CPU1 was powered down while its data cache and SMP coherency were still
+> enabled, so dirty cache lines migrated to it were lost.
+> 
+> Patch #2 restores the ARM_CORE_OPTION registers of the secondary CPUs after
+> system suspend on Exynos4210. Without this the coupled AFTR mode stops
+> working after resume.
+> 
+> Patch #3 fixes the non-coupled AFTR mode (Exynos4212, Exynos4412 and
+> Exynos5250). Checking num_online_cpus() is not enough to know that the
+> other cores are really powered down during CPU hotplug, so the patch checks
+> their power state in the PMU before entering AFTR.
+> 
+> Patch #4 fixes the 'RCU not watching' warnings. These have been triggered
+> since cpu_pm_enter()/cpu_pm_exit() stopped handling RCU on their own. The
+> patch marks the AFTR states with CPUIDLE_FLAG_RCU_IDLE and calls
+> ct_cpuidle_enter()/ct_cpuidle_exit() only around cpu_suspend().
+> 
+> The patches are ordered to ease backporting to the stable kernels.
+> Patches #1-#3 fix issues that go back to v4.4 and don't depend on the
+> RCU idle rework, so they apply to all the maintained stable trees. Patch
+> #4 fixes an issue introduced in v6.3, so it comes last and is needed
+> only in v6.3+ trees.
+> 
+> Note: these patches have been developed with the help of an LLM-based
+> coding assistant under author's supervision. All of them have been
+> reviewed and tested on real hardware: Trats (Exynos4210), Trats2
+> (Exynos4412), Rinato (Exynos3250) and Snow (Exynos5250).
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+Would that also fix my Exynos5422 devboard or that SoC is not affected?
+I would give it a try in such case.
 
-Kind regards,
-Customer Care
+Regards,
+Lukasz
 
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8D=E2=80=8B
+
