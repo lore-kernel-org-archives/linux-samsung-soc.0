@@ -1,86 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874902;
-	b=IEPWDJb2n/u6xbqxA5uNZRl1ZQJmDvHQyV7UfxdnsEZvpIwVHSssibc9n1dPP3vC467x
-	 lnpFtndWIm8QyDB4FLvjU+Vv9Sllu3yxdCLP60zbWMClzfBALOHivosdVZTgOTDcq+V4v
-	 EQxOE45G/1jfu2xssEODhIrdc2rTpsBp1xvWp6fUre1KD8taO+btYyzHeNDFdUtRqre33
-	 ZCc5dXId9p9RxbdRsfxGaVXS5zX41sKPPOTxPs3MM9yDJQPB82fc7mf/AfDZkhKVODIpk
-	 Kel942/5O+ZoGessHNQewjsjHjqjn9KEch138J05hmydfsxjqP1uu8PZpOAb1hjt69g==
+	t=1796884426;
+	b=FLG6EyKBNlJjSwuVPNFyKP6DCMoEXrgoMf004vnVrsny8NXcDimjHyaF8SdK+w/QoJ1M
+	 BEOy2zISxyZsvKKMATzMn42pQKPPjGEnmn1CPGW9f4BuqO+YEi/JjoFr/RJfDkjauB/6G
+	 offGe7hQUoAjfGda1SLfU3yN4k9iQuIbES/Wp3C2H8BfGyos9aq1ASYnJjsu+TgtA60Zv
+	 77fnuXDlB0NugTGXh6DLa2Y+6I0aVVs4a5t5Q6eT9aB2czHhcdlCtwu3BbiNJ9hPklthF
+	 L7jEj6Uhwke6YuG4V33ZyO6NxnTcVywvaLPhKbZoB4axhnx2cOQGvB/Id0g8XOfE/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874902;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=RVnwd3U7phxgt71TN2mvKlqPbjz21o7slweFZImCUcs=;
-	b=KmolkC55z2mPAer1LS9lbiur3Y++W6A8TJJsMzpizaKKqQ4qEyotlseq0kAEkjY+ZiOC
-	 muYec4AJMp69GVR7k6H4ZgwhG55ARgAoReiXIfpyzL0P5P4O1RsI+oR7Noo/D8otsm1pH
-	 EABflxLWWdCX6HRnPyas2PRyIqOc1OZ8YVZERl4vqxuBGm1ffowoHYTCcF/Zgod/64N6W
-	 wDe0d4KLJ8hRz1HqRiOoBujyYr+SBlQmfbtqiAxtm7GLx4JgoZvV/YXZ7vwIGI20fpfZA
-	 BWFWN1fyhnLBfMV5YwbX623f+MVEcPexFKuyWZLS5E7a8ypXorEb8lQsGFRjvtIxpcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884426;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=Bevl3ptabgFcrdvcPCY/g4bInXkQmSEFUOyUVk/ep3o=;
+	b=FAcInIPoCXsvwjndfuOmgTq9Xd1986BBQMlkzGHq4MeEk+wbhkW/gRTAQDBDf6MywTDI
+	 wUshVtP0ZzXelhWgX4QJDjKh5t/8xFBx2ONt2OAQT8F60tMGzv/pFHVxIoSB2x0ZwAGME
+	 MVKoszHfSg7tAh4DLPPjpe1CHZeCJN5/0MoNnaFMIbD8dZ86faJ17IqOULC0md61lPaZN
+	 aWcX4dAxRocNVAVtiXUULH6zFs/Yt+IdbEWBtxE/BJ/03SIWiRPZGiqz95h4Ex0s0q69H
+	 SLdfMgjQJuxd8otCnkj4SB/aWe70RJ7pc0W+TM9dtWfnbaGHUOKAHf/Qst455Z0eVMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HrkbsYou;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GwoSsrek;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A806C606A32D
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 10 Dec 2026 03:55:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A806C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6CB606A323
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 10 Dec 2026 06:33:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6CB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HrkbsYou
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso84502f8f.1
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 09 Dec 2026 19:55:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796874900; x=1797479700; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RVnwd3U7phxgt71TN2mvKlqPbjz21o7slweFZImCUcs=;
-        b=HrkbsYouR+p2roztRPGiKwBX+XW+0CRlodMjK/k233Tk74gTNZOeY/WsMLETVT4X47
-         JvQ3HrIbzr6MKMQ4a0VvyuYdO+Alu/8XqhXRbQstkLIP4T4ZNlmegReh4cnbStkxbfXw
-         pOmWxwDFIlhXMcVCgmTRig8tTVAtOzPblw0Xk2NDaHcOOVS6hdKEVE4LGWM7gQ9UGZ5I
-         3PdvAOlI3Nb8akytaDu7VchIO59v3cGVXBHPptUbuNId88jLjXfYySs/XtgiVQ/cG0Ap
-         jKNIIQxra2dMa4dXOdAf8K8Z1vL9xFyWcrbAOlJfe33Xz8+jO2qWWN9ddDtbd3Q/k1cR
-         tTaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796874900; x=1797479700;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RVnwd3U7phxgt71TN2mvKlqPbjz21o7slweFZImCUcs=;
-        b=vqqGLoWmCaISr32zu8/wgXIEeiKargOSV+cFu6gBY5C3ZWymlcvNXL8xCwcW3TPq9d
-         yySkKtUvuMHCoFBwWl74jItNaWMbJnDDGOY7Jtz9kGLpGpIacMSC1Y16LV4ygelalMbD
-         DjQJy2wDC0xhpqLaPgehstzZHcQMCdNzZjObqr6dZ8m1XkMkTY3wJfte0q3HxAAot3tt
-         9QJ9YLTR+z1xf+0r4P1QNhEJWmgQFAK3EvNZ/emJOPMeYH91+Y/QDUnTBu2R7vPoBoz5
-         FajNH8fC8n7v1v7xj/n48i5PBd5YIzYcYhPiXQHbVifM6c9llopoPWzLZ5PioXKjf7X4
-         ZQCA==
-X-Forwarded-Encrypted: i=1; AL+hErEQjLzZ9zD/+vDbZP6OHpPuuOrrtjhGlPtwgA0Eus/R7H0fCiVpVEH1azs7YvGsDQCKipC8KkQ6+ZQGjLkqUVoLWQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjov8xBMUWbjEiGWpMp98Ws65Py7gcZ5NXjrfTml+1tNRr6LE7
-	5CzLyzNt5xGDrjZP1UYwABx4vbO7/sSvR6a6OPU5yY4PeS0kICesd6clSsh1B77aMM4=
-X-Gm-Gg: AZFdTZfqbW/1WJMnemOi85FJe9CRKCFhkewhc22BArE/DhUhLd7apBlq+6xGTFXE+Xn
-	lEcjl+uX1QAqWH0YoS909lC6WJoqSliRR1g9tulD9mzevJN3aInH7ap6iQangvvOIsr0dzrbouz
-	wJvNcneVpKpPbrhDdKOA60blXpMFMMhGBovACbDCTYHpyn64MYearuWiwzEPGTxUmdKkx/pto+h
-	KnR6nt6PdMtdYpjke7WUwoLfUL2YhQC3OffO9jLySOtHo429KhKIwUXECApw26mE0pfyDlmPGyO
-	CDk01dqmrYSMJOzD21yCI/zpCwZ+WokHkrxR9RNI+A9XOJDmVgGEz4EJ8i6dFTjjsYgDdEnCw6J
-	PAaZ32QDSUK9gS8XvOj+kRP7HZKtCt4df2XeWTXM8FqvajqqlPheX1Mgzq0/ht8PAog0TuGN/7x
-	0f1v6c6HitrDuxFFYjl4k7DWNZWNO1M24n6zsLgBJIalrrQ8xSP3n8VWr7fDtKdVb6HYW+fBs8d
-	tewWGpvomGQKi2r9VwcNg34DdJ5LA/L7/oMcqb4shFkLeI1hgZ6YLg1F2/LNTqgxpqnemUxboBX
-	XW5Yud6tFrgbOsGYKKjG6EAwusf9DJSIw6FEHC+GEeI8B1ASrdKPdqBUOzlu24VqHTEPuoCPzh5
-	7qwMTq0KtdPxolcTxk3ls6YSIetkNRHxergWTp+Vr5wHncX/816LlYirEvdNJiLSYYSlDLPLC2g
-	hKRyn+4OGck1jEIqJbWXi6X0qag1qmV5H5HTX6mtrF
-X-Received: by 2002:a05:6000:61e:b0:4b7:70aa:4553 with SMTP id ffacd0b85a97d-4e04737be0amr8815606f8f.38.1796874899884;
-        Wed, 09 Dec 2026 19:54:59 -0800 (PST)
-Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c81365sm10434689f8f.52.2026.12.09.19.54.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 19:54:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GwoSsrek
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261210063336epoutp012faaadce61e6902f22b5f81a0c6b9ee7~v0Ns6lEcN0230802308epoutp01N
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 10 Dec 2026 06:33:36 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261210063336epoutp012faaadce61e6902f22b5f81a0c6b9ee7~v0Ns6lEcN0230802308epoutp01N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796884416;
+	bh=Bevl3ptabgFcrdvcPCY/g4bInXkQmSEFUOyUVk/ep3o=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=GwoSsrekBuC5Y21C5CpGinWCmX6UynEUgiJ1CSYkBV5xLmZOZSbhES/z6nXbThU56
+	 QhVoKrEhIf3xEIMgG8CVjN7jtYWlQMSkOy0VuZcZgir2qkyCYsItf1+XOT8YYQzs9F
+	 mxYPnw8bheRhr1JjPl3XlHOB575OVNGqVSGU61Ts=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261210063335epcas5p45b8de7aa2d1e8f35b2476b04f62de57c~v0NsVpJnk1004110041epcas5p4y;
+	Thu, 10 Dec 2026 06:33:35 +0000 (GMT)
+Received: from epcas5p3.samsung.com (unknown [182.195.38.95]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jlNFW01q6z2SSKd; Thu, 10 Dec
+	2026 06:33:35 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc~v0M86nMC00201902019epcas5p1l;
+	Thu, 10 Dec 2026 06:32:44 +0000 (GMT)
+Received: from bose.samsungds.net (unknown [107.108.83.9]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210063242epsmtip17ffddfbc0dea05d3e4b9b68d3ff24f1a~v0M6e4QLW1538815388epsmtip1g;
+	Thu, 10 Dec 2026 06:32:42 +0000 (GMT)
+From: Raghav Sharma <raghav.s@samsung.com>
+To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
+	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+	conor+dt@kernel.org, raghav.s@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
+	pokala.reddy@samsung.com
+Subject: [PATCH v5 00/14] Add clock support for Exynos8855 SoC
+Date: Thu, 10 Dec 2026 12:20:09 +0530
+Message-Id: <20261210065023.3056582-1-raghav.s@samsung.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -89,109 +81,92 @@ List-Subscribe: <mailto:linux-samsung-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 03:54:57 +0000
-Message-Id: <DNGQZNYGQFTZ.22P4JMZZHCQ8M@linaro.org>
-Subject: Re: [PATCH RFC 1/2] clk: add CLK_GET_RATE_RECALC_ANCESTORS flag
-From: "Alexey Klimov" <alexey.klimov@linaro.org>
-To: "Jerome Brunet" <jbrunet@baylibre.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>
-Cc: "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney"
- <bmasney+clk@redhat.com>, "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Krzysztof Kozlowski" <krzk@kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>, "Chanwoo Choi" <cw00.choi@samsung.com>, "Peter
- Griffin" <peter.griffin@linaro.org>, "Alim Akhtar"
- <alim.akhtar@samsung.com>, "Sam Protsenko" <joe.skb7@gmail.com>, "Thomas
- Turner" <tturner@lineageos.org>, <linux-clk@vger.kernel.org>,
- <linux-samsung-soc@vger.kernel.org>
-X-Mailer: aerc 0.21.0
-References: <20261206-e850_acpm_clks_unstale-v1-0-3eda94959b0b@linaro.org>
- <20261206-e850_acpm_clks_unstale-v1-1-3eda94959b0b@linaro.org>
- <179682995558.3916230.5696101536391650779.b4-review@b4>
-In-Reply-To: <179682995558.3916230.5696101536391650779.b4-review@b4>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc
+References: <CGME20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc@epcas5p1.samsung.com>
 
-On Wed Dec 9, 2026 at 3:25 PM GMT, Jerome Brunet wrote:
->> Some clocks sit at the bottom of a chain of PLLs, muxes and dividers tha=
-t
->> can be reprogrammed without the clock framework knowing about it. On
->> Exynos850, for example, the ACPM firmware reprograms the CPU cluster PLL=
-s
->> on DVFS requests, and potentially on thermal frequency scaling events.
->> ACPM controls different clocks; DVFS clocks is the main usage at this
->> point.
->
-> Yes, but working behind the framework's back and expecting it to keep
-> up just can't work. The framework computes and caches rates from a
-> topology it assumes it owns. The flags that bend that rule are
-> workarounds, not a model to extend.
->
-> We are receiving more and more (AI assisted) core changes and, TBH, we
-> are not very keen on taking them. This adds complexity to something
-> already complex, to work around something the driver should not really
-> have done.
+This patch series adds clock support for below blocks
+found in Exynos8855 SoC
+TOP & PERIC
+PERIS
+HSI
+USB
+There are many other blocks, for which the support will be
+added in a forthcoming patch series.
+Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
+---
+Changes in v5:
+- Addressed Peter comments about name mangling 
+- Addressed Sashiko review comments
+- collected Rb tag on patch-5
+Changes in V4:
+- Addressed Peter Griffin comments about adding QCH clocks etc
+- splited CMU_PERIC to a seperate patch
+- collected Reviewed-by tags
+- no change in dt-binding, only .h in include/dt-binding is
+  updated with new clock defination, so kept all earlier Rb tags
+Chanegs in v3:
+ - Addressed Sashiko review comments
+ - Collected Reviewed-by tags
+ - In patch#2, added samsung,sysreg property to the binding,
+   somehow this was not cought by dt_binding_check
+   Have kept reviewed-by of Krzysztof on this patch  
+Changes in v2:
+- Removed name duplicates login, as pointed by Krzysztof Kozlowski
+-Corrected the sequence of binding, driver and DT entries
+- Removed <linux/mod_devicetable.h>, as pointed by Uwe
+- Added all the TOP clocks in single patch
+- Organised the patches in the order: dt-bindings → clk-driver → dtsi
+- Added Automatic Clock Gating, as suggested by Peter Griffin
+-Since we are adding ACG, we need to add SYSREG, hence, added that
+- Followed the name mangling strategy as mentioned in clk-gs101
 
-The flag idea originated during discussions between humans.
-AI helped, especially with noticing missing tests and implementing them.
+link to v4: https://lore.kernel.org/all/20261203151046.1562399-1-raghav.s@samsung.com/
+Link to v3: https://lore.kernel.org/all/20261113110612.3265841-1-raghav.s@samsung.com/
+Link to v2: https://lore.kernel.org/all/20261009120137.2801911-1-raghav.s@samsung.com/
+Link to v1: https://lore.kernel.org/all/20260728121111.2077860-1-raghav.s@samsung.com/
 
+Alim Akhtar (2):
+  clk: samsung: clk-pll: Add support for pll_4313
+  clk: samsung: exynos8855: add block peric clock
 
-> For now, I'd rather clean up the framework and remove flags like
-> CLK_RECALC_NEW_RATES. It is another Samsung specific flag, born from the
-> same problem: the cpuclk notifiers rewrite the dividers behind the
-> framework's back, so the core has to recompute the new rates after them.
->
-> On Exynos850, which side actually owns CPU DVFS: ACPM or the cpuclk
-> notifiers in CMU_CPUCL0? Both reprogram the same PLL. If it is ACPM, the
-> notifier path should probably go for 850 rather than live alongside it.
-> For the stale rate itself, I'd rather see the ACPM clocks as opaque
-> firmware endpoints, without the CMU parent, or the firmware reporting the
-> rate, than a new core flag.
+Raghav Sharma (12):
+  dt-bindings: clock: exynos8855: add top & peric clock definitions
+  dt-bindings: clock: exynos8855: add peris clock definitions
+  dt-bindings: clock: exynos8855: add hsi clock definitions
+  dt-bindings: clock: exynos8855: add usb clock definitions
+  clk: samsung: exynos8855: add block top clock support
+  clk: samsung: exynos8855: add block peris clock support
+  clk: samsung: exynos8855: add block hsi clock support
+  clk: samsung: exynos8855: add block usb clock support
+  arm64: dts: exynos8855: add cmu_top & cmu_peric clock DT nodes
+  arm64: dts: exynos8855: add cmu_peris clock DT nodes
+  arm64: dts: exynos8855: add cmu_hsi clock DT nodes
+  arm64: dts: exynos8855: add cmu_usb clock DT nodes
 
-AFAIK both Linux and APM (with ACPM firmware) have access to hw registers
-including CMU blocks. From a design point of view, it is the ACPM that
-should be the final arbiter/controller since it can receive requests from
-different software entities about the same hw blocks or maybe act on its
-own.
-
-clk-exynos850.c currently does register exynos850_cpuclk notifiers
-(CPUCLK_LAYOUT_E850_CL0/CL1), which were added before ACPM support existed.
-Once Exynos850 switches CPU DVFS to ACPM, these CMU cpuclk notifier paths
-should not be used alongside ACPM (we may need to keep existing DT clock
-ids valid if older DTBs reference them, needs to be checked).
-
-We wish that ACPM had both set_rate and get_rate commands implemented but
-it looks like it is not the case, at least for Exynos850, though might be
-the case for other SoCs. So we don't have working get_rate from ACPM;
-get_rate responds with rate =3D 0.
-That's why there is CMU parent and this RFC to create a workaround.
-We also tried caching rates but ACPM maintainer wants to see what
-downstream implementation does for "get_rate".
-
-> Samsung could definitely help there by moving the DVFS code out of the
-> clock notifiers into a proper cpufreq driver. That can be done with an
-> auxiliary driver, to keep the DT ABI stable. This concerns the
-> Exynos850 cpuclk code too. That would help us tackle the framework
-> problems, and eventually maybe give us some wiggle room to consider
-> driver-specific workarounds. Right now, it would be more debt that
-> gets in the way.
+ .../clock/samsung,exynos8855-clock.yaml       |  196 ++
+ arch/arm64/boot/dts/exynos/exynos8855.dtsi    |   95 +
+ drivers/clk/samsung/Makefile                  |    1 +
+ drivers/clk/samsung/clk-exynos8855.c          | 2612 +++++++++++++++++
+ drivers/clk/samsung/clk-pll.c                 |   11 +-
+ drivers/clk/samsung/clk-pll.h                 |    1 +
+ .../dt-bindings/clock/samsung,exynos8855.h    |  377 +++
+ 7 files changed, 3292 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
+ create mode 100644 drivers/clk/samsung/clk-exynos8855.c
+ create mode 100644 include/dt-bindings/clock/samsung,exynos8855.h
 
 
-If a new flag a no-go at this point then we left with the following
-options:
-
-1. Caching rate.
-We can do one-time CMU clocks rate read during probe/init and not
-register ACPM clocks as childs of CMU clocks.
-
-2. Basically implement what downstream does, read one or a couple of CMU
-registers and find a match in a pre-defined set of values and get PLL rate
-from that table.
-For most ACPM clock we will need a table with PLL rates and set of hw regs
-to execute that.
-
-Do you or Tudor have a preference between 1 and 2?
-
-Thanks,
-Alexey
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.34.1
 
