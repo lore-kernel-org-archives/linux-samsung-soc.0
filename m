@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884479;
-	b=mABeV0zgStFZw8LtvIMpJjY78Fg3zGJ0z+Ld8l0oYhaMhhp/YAw5qz98Bfc/SzlqnAlf
-	 3h0mw1Pw0fp4xM9wVe4M0ltBhwVs79donoic3gGXYtSwl9IKakSOFDxxwTuZtkfs/rM3a
-	 cXaMKI2UwJ681ynYeJe1qo38IFwb/2xCtjT3Yg0WW5ile7TQkcncOyxiftSfJt+meDKkP
-	 E/JlBOo6U5Hn0A5UShfA7Phvvgx/x3yPM6odv3yVkryhBNZgoradrO+wWROeRi13mZPBW
-	 ITTd9e+AmInygMJ+mUDFaLQB3SAyOfblazd159onybv1AJjfE2aGtZfw5AXXhVXrwuw==
+	t=1796884485;
+	b=B9QKj6tMig55RPK1ZRkn0pEDtrBjeCkoGFJDlLFhzjhkCujNkx9Rc4evXSS6OLM3qrYV
+	 oT7ce+LNn1/zAIYhXIqQzbZecIz6gvm2OCdrR81NW3UtCe4VU8OiNpN6UTc+/odkylnX6
+	 6tmUN00GP9Kak05JrENGyrSV+p31VFxWFjnVlTcebkz73AXFwxs8eRk9mtIuzKh/udtlH
+	 M/yEkyXvI1GrOc+pjK7bdKAEwLgT2jGWA474TfM76jty27qRup7nFPLEjJShxLtyBTmV2
+	 hhR4OmuQHNxbgQhSHPWuoEqTUGi/Sc1q7LftGe80EYRpXDlXnL44F1ORehVH+MsoC9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884485;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
 	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:
 	 cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=OH13rKm6aJnfQFLS+osl1NkVw8pPuW6Hdy0WTjnOhx8=;
-	b=AhQ0hRkDnNltaqpTmD+gC2clBc52cbBnykr68KngcCjNAH8xVUEB90lG/K57kIGELyFw
-	 z17viUapZDagr2cBm98TxNeDoYyxNsGAmKWrr2TBqp2PmzqvK3MDrM6q8OuMV7hcAjgKt
-	 P/UaDKtCNGltd+9HIpMdg5rk5wUqqct09L4RxzO+TZDPckMMMvbTJETsV0if0vNzgmb/3
-	 GiZ5Z2a4bvIA5wDFyChi49mI4nlUbWj4pB53nVLh7NrGNT7MtxgoAh1OOIKmjvrcB4QKX
-	 LmyFmBBIzuO6ycgi913ERy8taLHtpIrcQLrGArU+Bs2RjJa3iGvmWWT9kKPzVLADIiA==
+	bh=/Sw2AaoE5qb97fcuANhlunyb1IlMHfzlvBHS23dWjGk=;
+	b=p6E0etaKAnABZ+jHWhTT01fT0ENyv28qTX8PgGDEdCzGDZtXWvmVHA4ri4mETiGqWbIS
+	 1cq3KMA7KDDlTQKdeYoh84ruWfklqxhncmFu7/uEcm6490JFfxU3RTjNKWyoojSuAeT5Z
+	 J67zymbywG4tL07vcec+3sFOepvjj+4nqupkBlRmjICpTXSUlqROjNrumCRIt2xISljMa
+	 GAEFfho1qGs8ts8wrzT+GA058PEHdND3Oi7THwSvnrbPS/bUGB5hQMawPfRUpvvQPthL5
+	 9hFDdDwiZqY2iwMRKHjefqBmWmLsz0joRWIHT2sS80D4PQMfC0K0WgbwcHdM0ZPoHMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=aIfSm3Ep;
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jSfrTQNa;
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C4D606A338
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 10 Dec 2026 06:34:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C4D606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63842606A68B
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 10 Dec 2026 06:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63842606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=aIfSm3Ep
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jSfrTQNa
 Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261210063437epoutp02b27c4b49d58a5528e5ae5337d29252e0~v0Ol2fHXl2236922369epoutp02T
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 10 Dec 2026 06:34:37 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261210063437epoutp02b27c4b49d58a5528e5ae5337d29252e0~v0Ol2fHXl2236922369epoutp02T
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261210063442epoutp04ec02333c26e16a28218aca6655df32ed~v0Oq1JerX2978929789epoutp04B
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 10 Dec 2026 06:34:42 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261210063442epoutp04ec02333c26e16a28218aca6655df32ed~v0Oq1JerX2978929789epoutp04B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796884477;
-	bh=OH13rKm6aJnfQFLS+osl1NkVw8pPuW6Hdy0WTjnOhx8=;
+	s=mail20170921; t=1796884482;
+	bh=/Sw2AaoE5qb97fcuANhlunyb1IlMHfzlvBHS23dWjGk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aIfSm3Ep4e03XeNpoUJJWU1zhKQRUQ6AMtL1npQU8Wk2QH8N9wQ54T5l/GIpkQM69
-	 E/cvCwntYJcl/eItK4HfRhwbs0DAjzUxBF0+Lkx0TJ65L38nDXSB+SPb4B42tZrWXp
-	 rTfK7QCmr68cLMg4Q9gfBM4wj7Ai0mUyE3Cw8f6M=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261210063436epcas5p3f4b01749bd2cb9be3808eebeb32b3af9~v0OlByFqj0665006650epcas5p3f;
-	Thu, 10 Dec 2026 06:34:36 +0000 (GMT)
-Received: from epcas5p1.samsung.com (unknown [182.195.38.92]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jlNGg3pQtz3hhTR; Thu, 10 Dec
-	2026 06:34:35 +0000 (GMT)
+	b=jSfrTQNacxUXome03/fUWq8dAe69yTeJcI18s7WDT+TLs9qOjulpR4zJj3AyZ7+2a
+	 y6GMJC005fu4DKgtDT6rASIJcl4EgvPfVdl3T11ir9b97NxJQcakrRikw8gn2ZYl94
+	 24FkeHMa7RCtVUdKUHRGxfi+ThdNHpwsDUWipINI=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261210063442epcas5p4d3664259e2f05ef80a292d20ca1dd9e5~v0OqNpcyW0927709277epcas5p4D;
+	Thu, 10 Dec 2026 06:34:42 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.95]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jlNGn1Trcz2SSKk; Thu, 10 Dec
+	2026 06:34:41 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261210063324epcas5p3a7cce860150411fe0f64439ae9076ff9~v0Nhsk06I1747917479epcas5p3N;
-	Thu, 10 Dec 2026 06:33:24 +0000 (GMT)
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261210063327epcas5p2f303c514e60c268feff0b86b6c91f9b0~v0NkbeJN01153111531epcas5p21;
+	Thu, 10 Dec 2026 06:33:27 +0000 (GMT)
 Received: from bose.samsungds.net (unknown [107.108.83.9]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261210063321epsmtip1f4c9e0b7a91143afcad1cae8678ba9fa~v0NfRFI431881318813epsmtip1V;
-	Thu, 10 Dec 2026 06:33:21 +0000 (GMT)
+	20261210063324epsmtip10e423cadd0e96d92d23b85d07344beab~v0Nh8GlZm2268222682epsmtip1E;
+	Thu, 10 Dec 2026 06:33:24 +0000 (GMT)
 From: Raghav Sharma <raghav.s@samsung.com>
 To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
 	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
@@ -69,9 +69,9 @@ Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
 	pokala.reddy@samsung.com
-Subject: [PATCH v5 13/14] arm64: dts: exynos8855: add cmu_hsi clock DT nodes
-Date: Thu, 10 Dec 2026 12:20:22 +0530
-Message-Id: <20261210065023.3056582-14-raghav.s@samsung.com>
+Subject: [PATCH v5 14/14] arm64: dts: exynos8855: add cmu_usb clock DT nodes
+Date: Thu, 10 Dec 2026 12:20:23 +0530
+Message-Id: <20261210065023.3056582-15-raghav.s@samsung.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210065023.3056582-1-raghav.s@samsung.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261210063324epcas5p3a7cce860150411fe0f64439ae9076ff9
+X-CMS-MailID: 20261210063327epcas5p2f303c514e60c268feff0b86b6c91f9b0
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
@@ -92,13 +92,13 @@ CMS-TYPE: 105P
 X-CPGSPASS: Y
 cpgsPolicy: CPGSC10-543,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261210063324epcas5p3a7cce860150411fe0f64439ae9076ff9
+X-CMS-RootMailID: 20261210063327epcas5p2f303c514e60c268feff0b86b6c91f9b0
 References: <20261210065023.3056582-1-raghav.s@samsung.com>
-	<CGME20261210063324epcas5p3a7cce860150411fe0f64439ae9076ff9@epcas5p3.samsung.com>
+	<CGME20261210063327epcas5p2f303c514e60c268feff0b86b6c91f9b0@epcas5p2.samsung.com>
 
-Add required dt node for cmu_hsi block, while at it add
-sysreg_hsi node which contians bits for DRCG and MEMCLK
-which are used by clock driver
+Add required dt node for cmu_usb block, while at this
+add sysreg_usb which contains bits for DRCG and MEMCLK
+which are used by clk driver
 
 Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
@@ -108,37 +108,37 @@ Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
  1 file changed, 21 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/exynos/exynos8855.dtsi b/arch/arm64/boot/dts/exynos/exynos8855.dtsi
-index c2617cd5d51c..8ce136e1e4f7 100644
+index 8ce136e1e4f7..94ddf53556c9 100644
 --- a/arch/arm64/boot/dts/exynos/exynos8855.dtsi
 +++ b/arch/arm64/boot/dts/exynos/exynos8855.dtsi
-@@ -241,6 +241,27 @@ pinctrl_pericmmc: pinctrl@154f0000 {
- 			interrupts = <GIC_SPI 395 IRQ_TYPE_LEVEL_HIGH>;
+@@ -192,6 +192,27 @@ pinctrl_cmgp: pinctrl@12030000 {
+ 			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;
  		};
  
-+		cmu_hsi: clock-controller@17000000 {
-+			compatible = "samsung,exynos8855-cmu-hsi";
-+			reg = <0x17000000 0x10000>;
++		cmu_usb: clock-controller@13000000 {
++			compatible = "samsung,exynos8855-cmu-usb";
++			reg = <0x13000000 0x10000>;
 +			#clock-cells = <1>;
 +
 +			clocks = <&oscclk>,
-+				 <&cmu_top CLKCMU_DOUT_HSI_NOC>,
-+				 <&cmu_top CLKCMU_DOUT_HSI_UFS_EMBD>;
++				 <&cmu_top CLKCMU_DOUT_USB_NOC>,
++				 <&cmu_top CLKCMU_DOUT_USB_USB20DRD>;
 +			clock-names = "oscclk",
 +				      "bus",
-+				      "ufs_embd";
-+			samsung,sysreg = <&sysreg_hsi>;
++				      "usb20drd";
++			samsung,sysreg = <&sysreg_usb>;
 +		};
 +
-+		sysreg_hsi: syscon@17020000 {
-+			compatible = "samsung,exynos8855-hsi-sysreg",
++		sysreg_usb: syscon@13020000 {
++			compatible = "samsung,exynos8855-usb-sysreg",
 +				      "syscon";
-+			reg = <0x17020000 0x10000>;
-+			clocks = <&cmu_hsi CLK_GOUT_HSI_SYSREG_HSI_PCLK>;
++			reg = <0x13020000 0x10000>;
++			clocks = <&cmu_usb CLK_GOUT_USB_SYSREG_USB_PCLK>;
 +		};
 +
- 		pinctrl_hsi_ufs: pinctrl@17040000 {
- 			compatible = "samsung,exynos8855-pinctrl";
- 			reg = <0x17040000 0x1000>;
+ 		cmu_top: clock-controller@13900000 {
+ 			compatible = "samsung,exynos8855-cmu-top";
+ 			reg = <0x13900000 0x10000>;
 -- 
 2.34.1
 
