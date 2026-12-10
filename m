@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897197;
-	b=GzJWuQQPxePEL2oCXBk5uoJ2DmRJo4Tc1b94hA76iMEbDuHc36+iQwcK0Kq+iSCHZlaV
-	 NhnDV3mUroQo4C2zGe1T2aRajl3jQtVatGEb9RlBmuiRE4kpPL2Cv9dXU8lXjbw4GMUOV
-	 UlAOgYyUl7of8rx73QlMzRW7zpnZuwSv6yFaWpBAjBk+a+WPlFTaiCv014yaRzOytNHpp
-	 cGtfQ/FPVDOw5DnZ3RoKIeGkEfFcVtK6utLNdZS7QWyQ5vcDXthEsM/LGehaUVWU7l3wV
-	 pqUy7vg8bxB8XEAubVM5nycCI1Ll5fL8xDWSr5KCVgZJ5rc2NhVDlmzCOL0rFY1RYSA==
+	t=1796902721;
+	b=xnkDvIAIZzk/U/ssaJg9vHFBMWXkZEk7sO7ezSpJUFNnhNRdnrrpX7DoMWJwokDivxjT
+	 jrKvdN8O6LR/Vlwm4tLmSv3+HGMt7KuStr/SAR0uuaRlLpZKhtxqB/ina+k82ZsXDW9GP
+	 4Dp+MON9R+TPgdYX8dOTEaqHn+Qp8A1WIShfBIGF5iGzWPINSc449Rjy3+fS3uCxGdfdv
+	 OPKSamqCEczqV/iA4CIFeSjveb6lJQ18WrK0UuZLMS0qcnMxbexQzLbQib6OS5V0bvl5a
+	 vs1zvaB3sKkR6i4i1dUW1je6vB7tt8avYoNoPUfE3hr44goRktVx/WAsPOrodLKoZxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897197;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pMKfi1EXWbMo+p8zgmDvi7IGF9o07Ede5r0P7x3mPg8=;
-	b=z8Xw65C56m28qAz0QjAjiM7sKJI5/pD0nzr8HCUy5RLgJWovhZ/rYj0XmNIoILsV7fKL
-	 66Z+g5Y5JcI91ZbRL1DSiRPb79vCPx1HF8/qjbZ0i4mS2trUZJqTz0ZTimAVA/6IIqdke
-	 f/8n4hhjnVbhZRWJFbkYsgDOdoAUHzKxvSlyC4bEjoziyEOV3szXM7ZDm6FnMSRZLQhb9
-	 n087VgsvsOGHgJb9CbXhEUuNXvHX5XSPjbn0n8XsVPJSpVk8bKQdhSjcJERruC6akQGVT
-	 YRd/kMnZ+gk5NqtlrGkoGhmBcQSBga4BTh9JNKGtg4R+wA5EMznAu0QzjZhW8V2hNcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902721;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=iLh66Mt5tLhYOCVShAlUvhUTwVOzCLHjxjvI1UpPpbU=;
+	b=waR4fBExDucA4l8qIevPXNMJLX5sLfZndvLXhircARpSe+T/MO1TJZ3dzyEOs7IypeVk
+	 N98Z4u5UoELwa4iqNzbGBj82YykZp22i6Kl0hUq807ZSfXSA1Z1pKaxubInuloZPAP5kW
+	 OF3NtpmiMbu6dfTCAxCO2VZjlopECByrRQ4PXJj2/1yr7WcnOv7p5fr8kK36K2bpFGnJA
+	 6LI4RM0T/hPMNnLIWLmzJodRXdnIFCD5Ye4d44gAKO19OuGEgbPJuDYi4HDd+UEKRqMPY
+	 PeNJqD5B4n43yDCM+UxWWrSvWpTspFJyUNVmbtUuMUgbr9gC9/jfN3ZUnhBXz2/y+dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TMfEgR+f;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C54D9606A6AA;
-	Thu, 10 Dec 2026 10:06:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C54D9606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=BcG+t7nu;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8FD606A31A;
+	Thu, 10 Dec 2026 11:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TMfEgR+f
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5DA361476;
-	Thu, 10 Dec 2026 02:06:32 -0800 (PST)
-Received: from [10.57.18.105] (unknown [10.57.18.105])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D83B53F632;
-	Thu, 10 Dec 2026 02:06:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796897195; bh=pMKfi1EXWbMo+p8zgmDvi7IGF9o07Ede5r0P7x3mPg8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=TMfEgR+fbVuexu1zLsdEyH/eAnwvHcvs8Qk1Ihpj2lnZ0QD6f5I0mx1R2szaQcKP5
-	 gI89yEk48860LjUHkp2WhXVisMGNdyUqwCWkuM9bkpznYsOoQp9m7XLak03WuclRiK
-	 /SxVJKLmfuCVoT9/MsOzBSwCCIx3iT8QRXALrjIU=
-Message-ID: <90d4d1f1-ec42-42a6-99f8-9ad6d42a9e2a@arm.com>
-Date: Thu, 10 Dec 2026 10:07:07 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=BcG+t7nu
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70751f401;
+	Thu, 10 Dec 2026 19:38:34 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: krzk@kernel.org
+Cc: s.nawrocki@samsung.com,
+	peter.griffin@linaro.org,
+	alim.akhtar@samsung.com,
+	linusw@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH 0/2] pinctrl: samsung: Unwind EINT setup on probe failure
+Date: Thu, 10 Dec 2026 19:38:31 +0800
+Message-ID: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -53,49 +58,30 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/4] Fix long-standing issues in legacy exynos-cpuidle
- driver
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker <frederic@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- linux-samsung-soc@vger.kernel.org
-References: <CGME20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef@eucas1p1.samsung.com>
- <20261209115304.2507207-1-m.szyprowski@samsung.com>
- <1aeb3696-49cf-4ad4-b94c-c3cb9cd57576@arm.com>
- <c6dd0b4d-555b-4ef5-8ebc-9f4ed5df4cce@samsung.com>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <c6dd0b4d-555b-4ef5-8ebc-9f4ed5df4cce@samsung.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25fbf7d0703a1kunmea708dff8fb74
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhlMVkNDTxpOTE1NHh0YSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=BcG+t7nusin/LRn2EtKsZvbX9WQ8nd8U3jBU1K+HPFLmrMqR/mKjmbXvJTnMrjrboVklCqzvPBeqG8WMQ0IWjPBOM56KCffkGM5YIACdeDHYtP/6LjzfADa6PHBG9bpOfkSGGPjyaG/WQ/5Ps9uy+7klrnnjJePuhJNoFXg+kJ0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=iLh66Mt5tLhYOCVShAlUvhUTwVOzCLHjxjvI1UpPpbU=;
+	h=date:mime-version:subject:message-id:from;
+
+Detach the chained handlers before freeing their data, then remove
+the S3C64xx EINT0 mappings and domains.
+
+Guangshuo Li (2):
+  pinctrl: samsung: Detach chained IRQ handlers on probe failure
+  pinctrl: s3c64xx: Remove EINT0 domains on probe failure
+
+ drivers/pinctrl/samsung/pinctrl-exynos.c  | 10 ++--
+ drivers/pinctrl/samsung/pinctrl-s3c64xx.c | 34 +++++++++----
+ drivers/pinctrl/samsung/pinctrl-samsung.c | 62 +++++++++++++++++++++--
+ drivers/pinctrl/samsung/pinctrl-samsung.h |  5 ++
+ 4 files changed, 90 insertions(+), 21 deletions(-)
 
 
-
-On 12/10/26 09:55, Marek Szyprowski wrote:
-> On 10.12.2026 10:11, Lukasz Luba wrote:
->> On 12/9/26 11:52, Marek Szyprowski wrote:
->>> I had some spare LLM tokens to burn, so I decided to investigate the
->>> long-standing issues in the legacy Exynos CPU-idle code. This patchset
->>> is a result of that. Most issues were related to the Exynos AFTR (ARM
->>> Off, Top Running) handling. They lead to random memory corruption,
->>> crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
->>> Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
->>> in CPU hotplug tests and after a system suspend/resume cycle.
-
-[snip]
-
->>
->> Would that also fix my Exynos5422 devboard or that SoC is not affected?
->> I would give it a try in such case.
-> Exynos5422 (with big-LITTLE cores) uses different code paths and is not
-> affected by any change in exynos-cpuidle, which is used on legacy SoCs
-> with uniform cores.
-
-Cool, thanks for the info.
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
