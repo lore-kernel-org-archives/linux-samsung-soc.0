@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902721;
-	b=xnkDvIAIZzk/U/ssaJg9vHFBMWXkZEk7sO7ezSpJUFNnhNRdnrrpX7DoMWJwokDivxjT
-	 jrKvdN8O6LR/Vlwm4tLmSv3+HGMt7KuStr/SAR0uuaRlLpZKhtxqB/ina+k82ZsXDW9GP
-	 4Dp+MON9R+TPgdYX8dOTEaqHn+Qp8A1WIShfBIGF5iGzWPINSc449Rjy3+fS3uCxGdfdv
-	 OPKSamqCEczqV/iA4CIFeSjveb6lJQ18WrK0UuZLMS0qcnMxbexQzLbQib6OS5V0bvl5a
-	 vs1zvaB3sKkR6i4i1dUW1je6vB7tt8avYoNoPUfE3hr44goRktVx/WAsPOrodLKoZxA==
+	t=1796902722;
+	b=C/1l5k6VJUn4HhYFWhRYJDUSU14ePC9e36adTunHcSjkEqiq4GnaapZAXXHjfqJolieo
+	 0SpgQUFyX09L8c0Kip2rGQ4d+mGpa8gX0631+4+1RFyndJf+gUoYEK7AaGkzwc33YZHXv
+	 Bu4En8Wq4SEDTioYL2nfAutP4ummQ9FmwJmMB8nFq9LM9Ew9dVMUutxAmDzzRx9GWaVaN
+	 /8jQG1RO4j7r+zWOBkOlTyfXEZFkjVG8IR+cIs0vrHZ6FXzoV3gIYXIcjkvufr5GNq4kz
+	 HxWKi2I174/UWcA4AQEyYJwuPTnL/wFHdUCq6bFMp2Y8WoFXK3/akibPspzaCn6LaIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902722;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=iLh66Mt5tLhYOCVShAlUvhUTwVOzCLHjxjvI1UpPpbU=;
-	b=waR4fBExDucA4l8qIevPXNMJLX5sLfZndvLXhircARpSe+T/MO1TJZ3dzyEOs7IypeVk
-	 N98Z4u5UoELwa4iqNzbGBj82YykZp22i6Kl0hUq807ZSfXSA1Z1pKaxubInuloZPAP5kW
-	 OF3NtpmiMbu6dfTCAxCO2VZjlopECByrRQ4PXJj2/1yr7WcnOv7p5fr8kK36K2bpFGnJA
-	 6LI4RM0T/hPMNnLIWLmzJodRXdnIFCD5Ye4d44gAKO19OuGEgbPJuDYi4HDd+UEKRqMPY
-	 PeNJqD5B4n43yDCM+UxWWrSvWpTspFJyUNVmbtUuMUgbr9gC9/jfN3ZUnhBXz2/y+dQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=JNpckd7KUA2wNDXEHQhsRmGs6pD67TVXLNpUxh55Puc=;
+	b=PR05gyq6xIzPZXo8dHL7q3NRmwv1GsMi3RPOHqFY6hooPRZfHb1opP7zksFHs2VRgFXU
+	 HOZmRqIfsOa9qClwM58O6jufXn15pqTNaTsFbbYlaaQTddW4ygDHHADAXzVCsdZgDSgzb
+	 Y5od31YY7cvzdoHnVb4mrFeRKJBA8qKiaQt0kwX0gR2p/zD9WgvJ13koUDqO6b5GlEwWZ
+	 mP0v0kQ4To2AusaJbFRPTSaDXXOtUg8fBB3JECEH83P/wZgI3ypdIUf8rhQzjiBIxCjCO
+	 GasVBJsM4L+UwgBrHkkcZ7zmlLsKPQBoEJtYXWcnjV5Gb9+fQvvmE612yL+MkGnkqoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=BcG+t7nu;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="dopx+T/K";
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8FD606A31A;
-	Thu, 10 Dec 2026 11:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8FD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C8F606A31D;
+	Thu, 10 Dec 2026 11:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C8F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=BcG+t7nu
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=dopx+T/K
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70751f401;
-	Thu, 10 Dec 2026 19:38:34 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70751fc32;
+	Thu, 10 Dec 2026 19:38:37 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 To: krzk@kernel.org
 Cc: s.nawrocki@samsung.com,
@@ -45,10 +45,12 @@ Cc: s.nawrocki@samsung.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH 0/2] pinctrl: samsung: Unwind EINT setup on probe failure
-Date: Thu, 10 Dec 2026 19:38:31 +0800
-Message-ID: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
+Subject: [PATCH 2/2] pinctrl: s3c64xx: Remove EINT0 domains on probe failure
+Date: Thu, 10 Dec 2026 19:38:33 +0800
+Message-ID: <20261210113833.117434-3-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -59,29 +61,75 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fbf7d0703a1kunmea708dff8fb74
+X-HM-Tid: 0aa25fbf888203a1kunmea708dff8fb7e
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhlMVkNDTxpOTE1NHh0YSFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZH0tJVk1JS0sdTktDTR1ITFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
 	NDVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=BcG+t7nusin/LRn2EtKsZvbX9WQ8nd8U3jBU1K+HPFLmrMqR/mKjmbXvJTnMrjrboVklCqzvPBeqG8WMQ0IWjPBOM56KCffkGM5YIACdeDHYtP/6LjzfADa6PHBG9bpOfkSGGPjyaG/WQ/5Ps9uy+7klrnnjJePuhJNoFXg+kJ0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=iLh66Mt5tLhYOCVShAlUvhUTwVOzCLHjxjvI1UpPpbU=;
+	b=dopx+T/K4MLvvw/uK3lYG2ST7D0/dGEqcmT6ow+k9/BUBWfron30RHH9a9MV6tvYannVkVrmjLoRpffcY7krQfB3FSiiuSga0IIa/I5uJ/3oZElXl3szUy14kztvtQ/aTD6vgB1aVKYr7mLBqvS/AF1rRQlLGB3AjAd60wqMGVM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=JNpckd7KUA2wNDXEHQhsRmGs6pD67TVXLNpUxh55Puc=;
 	h=date:mime-version:subject:message-id:from;
 
-Detach the chained handlers before freeing their data, then remove
-the S3C64xx EINT0 mappings and domains.
+If GPIO registration or pinctrl_enable() fails, the EINT0 domains
+remain registered with freed per-bank data.
 
-Guangshuo Li (2):
-  pinctrl: samsung: Detach chained IRQ handlers on probe failure
-  pinctrl: s3c64xx: Remove EINT0 domains on probe failure
+Tie each domain to its host data and dispose of the IRQ mappings
+before removing the domain.
 
- drivers/pinctrl/samsung/pinctrl-exynos.c  | 10 ++--
- drivers/pinctrl/samsung/pinctrl-s3c64xx.c | 34 +++++++++----
- drivers/pinctrl/samsung/pinctrl-samsung.c | 62 +++++++++++++++++++++--
- drivers/pinctrl/samsung/pinctrl-samsung.h |  5 ++
- 4 files changed, 90 insertions(+), 21 deletions(-)
+We found this issue with a static analyzer we are developing to track
+memory objects that escape to kernel frameworks.
 
+Fixes: 152a81a0b120 ("pinctrl: samsung: Finish initializing the gpios before registering them")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/pinctrl/samsung/pinctrl-s3c64xx.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+diff --git a/drivers/pinctrl/samsung/pinctrl-s3c64xx.c b/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
+index eb2d3e9bf9fc..687e51d91dda 100644
+--- a/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
++++ b/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
+@@ -684,6 +684,18 @@ static const struct irq_domain_ops s3c64xx_eint0_irqd_ops = {
+ 	.xlate	= irq_domain_xlate_twocell,
+ };
+ 
++static void s3c64xx_eint0_domain_release(struct device *dev, void *res)
++{
++	struct s3c64xx_eint0_domain_data *ddata = res;
++	struct samsung_pin_bank *bank = ddata->bank;
++	unsigned int i;
++
++	for (i = 0; i < fls(bank->eint_mask); i++)
++		irq_dispose_mapping(irq_find_mapping(bank->irq_domain, i));
++
++	irq_domain_remove(bank->irq_domain);
++}
++
+ /* list of external wakeup controllers supported */
+ static const struct of_device_id s3c64xx_eint0_irq_ids[] = {
+ 	{ .compatible = "samsung,s3c64xx-wakeup-eint", },
+@@ -744,8 +756,8 @@ static int s3c64xx_eint_eint0_init(struct samsung_pinctrl_drv_data *d)
+ 		mask = bank->eint_mask;
+ 		nr_eints = fls(mask);
+ 
+-		ddata = devm_kzalloc(dev,
+-				sizeof(*ddata) + nr_eints, GFP_KERNEL);
++		ddata = devres_alloc(s3c64xx_eint0_domain_release,
++				     struct_size(ddata, eints, nr_eints), GFP_KERNEL);
+ 		if (!ddata)
+ 			return -ENOMEM;
+ 		ddata->bank = bank;
+@@ -753,9 +765,11 @@ static int s3c64xx_eint_eint0_init(struct samsung_pinctrl_drv_data *d)
+ 		bank->irq_domain = irq_domain_create_linear(bank->fwnode,
+ 				nr_eints, &s3c64xx_eint0_irqd_ops, ddata);
+ 		if (!bank->irq_domain) {
++			devres_free(ddata);
+ 			dev_err(dev, "wkup irq domain add failed\n");
+ 			return -ENXIO;
+ 		}
++		devres_add(dev, ddata);
+ 
+ 		irq = bank->eint_offset;
+ 		mask = bank->eint_mask;
