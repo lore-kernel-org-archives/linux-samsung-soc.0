@@ -1,75 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004578;
-	b=cqatbY+M1LDrsaoBAX5ts2rMXzuOVe+wGHMPz8gV0BrycOdSWgX3x7mn6Up2wEsk725B
-	 TbYnpCVEOAGzOGMR9KBCPbWMEsauI/R5hDERQAr7SOdomQQdOwGqKd37kjPrIbqcBZwqA
-	 9DxdZNOcAcjzq7ngYIKHsjzcHgDWKT6LgcYUS2kfN1By5DfjgjCjCm9VTL7OFbLr5QxZ2
-	 ve6W2nmu2Whk2RAhALrVUsrRcNF0q8iTFY+egjr7uNj5kafDtu+8V9wxsHKqQQu2KvbTY
-	 +zi/l/SUDs0RCthNkgnSni7iCkx4Xcv5RPdx9zul0nPbsU5yTisvQy2eBID1IL5WI8w==
+	t=1797006583;
+	b=ZEhFweryzk8N60XYNkRqIDZfsTa7k4hn3XZW6eJGRzC4SrWXqSQ9W5pDQRqfxotH5aK/
+	 8OEhgmLB1+f3ZnwMESYu751kaRTKoutC/SXhtahS1KfMJ0DejvLtUjkXfAnWxXbJHEkVW
+	 7YAr5oBEviEOGa49vAsjEa2RqGVr0ORp2rXaL0sJ6SiDqV/q0MOrioaVKFF9WeegNxhVR
+	 LW42+ww/mdJtVFUI0nUJ2172pyxfoJ0JLsnJD0tMKclce4wnR28XUbXyZX9okgm2NgwBY
+	 Yod3FCk4ATXxp0M15RtMmFqA7KcFsg1+F3c1PHXSG7NGWeBCbUgJ0a9mdvZjS1X8kQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
-	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=i1Xj1MhcMrHQVV59n8PD6K2JvBjImEbjI6rANICnF6k=;
-	b=ZR/TXA53vWtPW7+Yvwpr3aa3jszjmHmCZB4sfXarTAZYhvwBYq4Bx8aFXUrnpbSSScji
-	 U56HyESBCikPOVLzSboVs/Bimg4raVbu41m3+oHVWljIEM4kqxEDJdFnY33c6D0KnMeq/
-	 9Yo2nJxoNa/5cGO/ltnr7nAv9pv0seBCKRVibG8Kb6XOH9j8Q3iFAFuROIcfsppyRFRfL
-	 amsQ48hzgANlP5GE84SJSrJY2u7vZovFvU9xFKPBDrba/Ud3bkvqLojVb/VrDnZllo03a
-	 MmrARWPVVV3sM0sRtG6LvCvzrmeg7uS9kByOKRuG7rp874nVWJpVbapFKjk11afZx8Q==
+	bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
+	b=O1LDYBbtmaHbMeGSJmusmMoLhRAavMCDNTGmiWhvXK9CcVFg1M9uH5ozRhQ1wn7G8uek
+	 BXF7pskPkNLjDaM3EdkIXqJTnbem1CZCZsAJGHH3GUkwD4Oj496PGitFXJ0juokHW6cm+
+	 PHRvIez9ldSy37nJRcEvQwchj1fxeZivFHSbsfOfjtKZ8urpZs5XFeC6pEvHEbiV5JLr8
+	 UfnUZcEfGfw8USuWhOVCV1gKWvNIh1dtq+foRvBhPZLoI4OgEIckau1xia5kkVS+zpQ/p
+	 7kouFhU9qdfEndWDDD/emf6lz5RMSiGTVmjz+yGLStVf7WKgIH0syGD6awP837ebstw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wanadoo.fr;
-	spf=pass smtp.mailfrom=wanadoo.fr;
-	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=tT848vFg;
-	arc=none smtp.remote-ip=80.12.242.15
-Received: from smtp.smtpout.orange.fr (smtp-15.smtpout.orange.fr [80.12.242.15])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cTyh4wef;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757CE606A325;
-	Fri, 11 Dec 2026 15:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757CE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B8F606A31D
+	for <linux-samsung-soc@vger.kernel.org>; Fri, 11 Dec 2026 16:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27B8F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=tT848vFg
-Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id c2yXxvGBEmQ55c2yYxw1Au; Fri, 11 Dec 2026 16:56:09 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1797004569;
-	bh=i1Xj1MhcMrHQVV59n8PD6K2JvBjImEbjI6rANICnF6k=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=tT848vFgpo3nDms+KB+/G26zuhazNS0PRKSuhLbV1mWp8i09Ih02uVvrl4JGc+Pqy
-	 DTVAwgXe/icMQax1Bj8zIB02IyCzSz03ckimu2V99TI3fdQX9UUs4uevaY+e+lDkIE
-	 m9JO/x7WIL70C2uB3fz/cplaM6Va35jos1aJnQOpEIPi/FYCaZefWwwsuera8TWttr
-	 Zy7Adi0STBwkxjIwHBWqTtCWfUjxnca+6mWfDzzceFd5w6//7pfVGZ8UiYgwnk4XXv
-	 GCfnyjUQpTDPiCnRW6jyuTC6lhUkD1MobpiuGmJWsdCu+ynOXW5bm3ynWH8rAACNbN
-	 MvzT1VAA9bU1g==
-X-ME-Helo: device-42.home
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Fri, 11 Dec 2026 16:56:09 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-To: Pedro Sousa <pedrom.sousa@synopsys.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
-	Ajay Neeli <ajay.neeli@amd.com>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Minda Chen <minda.chen@starfivetech.com>
-Cc: linux-kernel@vger.kernel.org,
-	kernel-janitors@vger.kernel.org,
-	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
-	linux-scsi@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] scsi: ufs: Constify struct ufs_hba_variant_ops
-Date: Fri, 11 Dec 2026 16:55:55 +0100
-Message-ID: <490c9f6e5b3838237265d476dbdfe65bf4fdf0d3.1797004524.git.christophe.jaillet@wanadoo.fr>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cTyh4wef
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so11294135e9.1
+        for <linux-samsung-soc@vger.kernel.org>; Fri, 11 Dec 2026 08:29:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797006581; x=1797611381; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
+        b=cTyh4wef3/+9IOilXmFqfrYaUMTdkRa/5CNaU4J0psqZ9+uHAbFE4gxwMJDsCnJlWp
+         +5Jk1nvhmXri/t7MXtYYKLIofETb+VbttAlHc+iBJIZ+YJTEx7b9ehUV2lDCQ4hLBIhQ
+         Ajci0l3P2lvJlYWwV44OZD5sIk1TKClblPMBSmKLx4yybR/5wmQwatXBmSsIjZ+w358M
+         ENau1ABgQB68IklwPHG+brerFAoF/Afil96VaRUAj36RMa6odZbTkDh+x4rBLQtsfIv7
+         O1fhp2VPfHdZNdn/qkRHQvELQqtxWYPZ49lVhVim4RjpYXOVA3MWVDKauf5klTaG99kQ
+         04+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006581; x=1797611381;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
+        b=smN8WIRaQ2xXGZXS4CWgNPp0qIvF5OmasGFYNnVD0bnpKioGpzoDV1VVRN02ulZJ2Q
+         y8EnEeGQsuRMfX4UFc/uv9TqYbv+xYgz0kXR1UKQB4KfV5jDi3qt8c3Hi1ZSG5eBIyeY
+         Zq1nblTGri8sU6kV73z9IoPQy6eDu8LqJKePiajAaFXGrSlYgdX5dfIIHkQ1Je9hJWFA
+         0KwCRg5lTF+jxYRC0mxG0gnsDSzhiO+BMEKzvNd4VRGNyZU96z2Q5AE4xlbzARfSsrT9
+         KJnDw0aUqVA/tg2jsFHzNqBcQznetsEcjQBa1m2VPK9C3aWR4XXzfH31sSSK51/gXCRo
+         JN2w==
+X-Forwarded-Encrypted: i=1; AL+hErGpYGfvcYX3tefmyW2kH+buu1K0unGgFYtdcvSXioE/x2YUlk7CDymM21rlNLpDPm6Aa1rYSR7WnzAZEG+HdXaeCA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z89NN/mznOU0SKB3NIVsjfgkIDWAQXGy3/XTUYU0XBPE4DsgRX9
+	JxBI9NSmvk/s6JuHL8iTtS4BtczOF+KwfjdXDDY2vzuzFGk2qSMGwZx155DWaPwNiEE=
+X-Gm-Gg: AZFdTZehTSzAqGeEzPX3juY3goUGxFDBue3xqcKZSml5zNGujyab7auuSDvvujbWVWL
+	1n1aXELkZ7FiXor7N5t4/BXhXTEHtCLFOc8soOmrveDBhDFEnlhofbKJeQPWpvFsDY32pUdxG6Q
+	BMMK6IC3mPu8n5E9BoqZ5BnYzEtykzaT+BduvB/pqpflNghofmp4lywO57CqViV0iIWGEeMYC1f
+	puxrDbc7dyuPekCUhQwXwCY99Ja9R155Rb4a+XF4zGtyU9+2pLeA4AX1MsDJIrmtRhPBN48zY/o
+	YQDFMYHaizLt9ZUPbkCvx8qshhrfFmjysvbCnJ1N9YvpNk0VLmBlTZ4KImt203ofRBo9N1NHdii
+	4u/Ghy5Lv0ZKWGC5vsTs84nBbNnUzNlNNU75OmqOhjARvhNMPqv1aNPLvnsKJkPfmK9I3ztAuY+
+	6eNCHU0cRANLAfGVyoEwJRJtaf+CcOK9OIoTDAUcZj5f8rcOrttk3OARnaia1JAV5eBRM42AELb
+	/LtbKl2XAUO2Ek+f/bFaniOQiC2Cpw8up6/5IMmMxP8ybEmH/1EacOsc8Ts8t8Sq4k+TGtCC5xz
+	CKfAJlWHnxyYwFYrbGQDaQcUlSaPRLNJodz08Q==
+X-Received: by 2002:a05:600c:6995:b0:4bb:d46d:a400 with SMTP id 5b1f17b1804b1-4bc27a47310mr64536645e9.25.1797006581309;
+        Fri, 11 Dec 2026 08:29:41 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290bd2esm7108966f8f.47.2026.12.11.08.29.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 08:29:40 -0800 (PST)
+Message-ID: <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
+Date: Fri, 11 Dec 2026 18:29:39 +0200
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -79,180 +92,100 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox
+ driver
+To: Douglas Anderson <dianders@chromium.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Joonwon Kang <joonwonkang@google.com>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, Kees Cook <kees@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ Juan Yescas <jyescas@google.com>
+References: <20261211025619.3129204-1-dianders@chromium.org>
+ <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-'struct ufs_hba_variant_ops' is not modified in these drivers.
+Hi, Douglas,
 
-Constifying these structures moves some data to a read-only section, so
-increases overall security, especially when the structure holds some
-function pointers.
+Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
 
-On a x86_64, with allmodconfig, as an example:
-Before:
-======
-   text	   data	    bss	    dec	    hex	filename
-  19751	   6896	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
+A few comments below, none blocking.
 
-After:
-=====
-   text	   data	    bss	    dec	    hex	filename
-  21671	   4976	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
+> +/**
+> + * goog_mba_rxq_send_data() - Mailbox send_data op for RX queue mode.
+> + * @chan: The Linux mbox_chan structure associated with the mailbox.
+> + * @msg: Unused; TX is not supported on RX-only queued mailboxes.
+> + *
+> + * Return: Always -EINVAL.
+> + */
+> +static int goog_mba_rxq_send_data(struct mbox_chan *chan, void *msg)
+> +{
+> +	struct goog_mbox_info *goog_mbox = chan->con_priv;
+> +
+> +	dev_err_ratelimited(goog_mbox->mba->dev,
+> +			    "%pfwP: Cannot TX on RX-only queued mailbox\n",
+> +			    goog_mbox->mbox.fwnode);
+> +	return -EINVAL;
 
-Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
----
-Compile tested only.
+maybe -EOPNOTSUPP?
 
-Changes in v2:
-  - Improve some casting in tc_dwc_g210_pltfm_probe()   [Bart Van Assche]
+Either way the client never sees it: msg_submit() treats every
+send_data() error as "retry later", so a refused message stays at the
+head of the channel's queue, no tx_done() is called, and a blocking
+mbox_send_message() only returns -ETIME after the timeout.
 
-v1: https://lore.kernel.org/lkml/c351653b340c576070c8654cbd626562a66b49df.1796932493.git.christophe.jaillet@wanadoo.fr/
----
- drivers/ufs/host/tc-dwc-g210-pltfrm.c |  8 ++++----
- drivers/ufs/host/ufs-amd-versal2.c    |  2 +-
- drivers/ufs/host/ufs-exynos.c         |  2 +-
- drivers/ufs/host/ufs-starfive.c       |  2 +-
- drivers/ufs/host/ufshcd-pci.c         | 14 +++++++-------
- 5 files changed, 14 insertions(+), 14 deletions(-)
+I think the core should fail messages the controller can never send:
+keep retrying -EBUSY, plus -EAGAIN and -ENOSPC which some controllers
+use for a full queue, but drop the message on any other error, report
+the error through tx_done() and a blocking mbox_send_message(), and go
+on with the next queued message. I can send a patch if that sounds
+useful.
 
-diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-index 454ac88c357d..4a7f5f5453d2 100644
---- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-+++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-@@ -21,13 +21,13 @@
- /*
-  * UFS DWC specific variant operations
-  */
--static struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
-+static const struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
- 	.name                   = "tc-dwc-g210-pltfm",
- 	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
- 	.phy_initialization = tc_dwc_g210_config_20_bit,
- };
- 
--static struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
-+static const struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
- 	.name                   = "tc-dwc-g210-pltfm",
- 	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
- 	.phy_initialization = tc_dwc_g210_config_40_bit,
-@@ -55,11 +55,11 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
- {
- 	int err;
- 	const struct of_device_id *of_id;
--	struct ufs_hba_variant_ops *vops;
-+	const struct ufs_hba_variant_ops *vops;
- 	struct device *dev = &pdev->dev;
- 
- 	of_id = of_match_node(tc_dwc_g210_pltfm_match, dev->of_node);
--	vops = (struct ufs_hba_variant_ops *)of_id->data;
-+	vops = of_id->data;
- 
- 	/* Perform generic probe */
- 	err = ufshcd_pltfrm_init(pdev, vops);
-diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
-index 299486bff568..29f2b72a3128 100644
---- a/drivers/ufs/host/ufs-amd-versal2.c
-+++ b/drivers/ufs/host/ufs-amd-versal2.c
-@@ -428,7 +428,7 @@ static int ufs_versal2_pwr_change_notify(struct ufs_hba *hba, enum ufs_notify_ch
- 	return ret;
- }
- 
--static struct ufs_hba_variant_ops ufs_versal2_hba_vops = {
-+static const struct ufs_hba_variant_ops ufs_versal2_hba_vops = {
- 	.name			= "ufs-versal2-pltfm",
- 	.init			= ufs_versal2_init,
- 	.link_startup_notify	= ufs_versal2_link_startup_notify,
-diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-index 265e01467a9b..eaef2b83ce65 100644
---- a/drivers/ufs/host/ufs-exynos.c
-+++ b/drivers/ufs/host/ufs-exynos.c
-@@ -2120,7 +2120,7 @@ static const struct ufs_hba_variant_ops ufs_hba_exynos_ops = {
- 	.fill_crypto_prdt		= exynos_ufs_fmp_fill_prdt,
- };
- 
--static struct ufs_hba_variant_ops ufs_hba_exynosauto_vh_ops = {
-+static const struct ufs_hba_variant_ops ufs_hba_exynosauto_vh_ops = {
- 	.name				= "exynosauto_ufs_vh",
- 	.init				= exynosauto_ufs_vh_init,
- 	.link_startup_notify		= exynosauto_ufs_vh_link_startup_notify,
-diff --git a/drivers/ufs/host/ufs-starfive.c b/drivers/ufs/host/ufs-starfive.c
-index de7a882d29f2..b20bef98f3fe 100644
---- a/drivers/ufs/host/ufs-starfive.c
-+++ b/drivers/ufs/host/ufs-starfive.c
-@@ -232,7 +232,7 @@ static int ufs_starfive_hce_enable_notify(struct ufs_hba *hba,
- 	return 0;
- }
- 
--static struct ufs_hba_variant_ops ufs_hba_vops = {
-+static const struct ufs_hba_variant_ops ufs_hba_vops = {
- 	.name                   = "ufs_starfive_platform",
- 	.init			= ufs_starfive_init,
- 	.exit			= ufs_starfive_exit,
-diff --git a/drivers/ufs/host/ufshcd-pci.c b/drivers/ufs/host/ufshcd-pci.c
-index be6ad88b4f2f..a47182802202 100644
---- a/drivers/ufs/host/ufshcd-pci.c
-+++ b/drivers/ufs/host/ufshcd-pci.c
-@@ -534,14 +534,14 @@ static int ufs_qemu_op_runtime_config(struct ufs_hba *hba)
- 	return 0;
- }
- 
--static struct ufs_hba_variant_ops ufs_qemu_hba_vops = {
-+static const struct ufs_hba_variant_ops ufs_qemu_hba_vops = {
- 	.name                   = "qemu-pci",
- 	.get_hba_mac		= ufs_qemu_get_hba_mac,
- 	.mcq_config_resource	= ufs_qemu_mcq_config_resource,
- 	.op_runtime_config	= ufs_qemu_op_runtime_config,
- };
- 
--static struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
-+static const struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
- 	.name                   = "intel-pci",
- 	.init			= ufs_intel_common_init,
- 	.exit			= ufs_intel_common_exit,
-@@ -549,7 +549,7 @@ static struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
- 	.resume			= ufs_intel_resume,
- };
- 
--static struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
-+static const struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
- 	.name                   = "intel-pci",
- 	.init			= ufs_intel_ehl_init,
- 	.exit			= ufs_intel_common_exit,
-@@ -557,7 +557,7 @@ static struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
- 	.resume			= ufs_intel_resume,
- };
- 
--static struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
-+static const struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
- 	.name                   = "intel-pci",
- 	.init			= ufs_intel_lkf_init,
- 	.exit			= ufs_intel_common_exit,
-@@ -569,7 +569,7 @@ static struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
- 	.device_reset		= ufs_intel_device_reset,
- };
- 
--static struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
-+static const struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
- 	.name			= "intel-pci",
- 	.init			= ufs_intel_adl_init,
- 	.exit			= ufs_intel_common_exit,
-@@ -578,7 +578,7 @@ static struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
- 	.device_reset		= ufs_intel_device_reset,
- };
- 
--static struct ufs_hba_variant_ops ufs_intel_mtl_hba_vops = {
-+static const struct ufs_hba_variant_ops ufs_intel_mtl_hba_vops = {
- 	.name                   = "intel-pci",
- 	.init			= ufs_intel_mtl_init,
- 	.exit			= ufs_intel_common_exit,
-@@ -711,7 +711,7 @@ ufshcd_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		return err;
- 	}
- 
--	hba->vops = (struct ufs_hba_variant_ops *)id->driver_data;
-+	hba->vops = (const struct ufs_hba_variant_ops *)id->driver_data;
- 
- 	err = ufshcd_init(hba, mmio_base, pdev->irq);
- 	if (err) {
--- 
-2.56.1
+cut
+
+> +	/* Start with all interrupts disabled and cleared */
+> +	writel(0x0, goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_CONFIG);
+> +	writel(GOOG_MBA_CLIENT_IRQ_STATUS_MSG_INT | GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT,
+> +	       goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_STATUS);
+Sashiko flagged this on v3 and again on v4 (part 4 of
+https://sashiko.dev/#/patchset/20261211025619.3129204-1-dianders@chromium.org):
+the startup ops deliberately don't clear MSG_INT so pending RX messages
+aren't lost, but probe does, acking a message the remote posted before
+probe without reading it. Clear only ACK_INT here?
+
+> diff --git a/include/linux/mailbox/goog-mba-message.h b/include/linux/mailbox/goog-mba-message.h
+
+> + * 2. Queued RX mode (google,rx-queue-payload-words):
+> + *    Exposes a single receive-only channel backed by a hardware circular queue
+> + *    of fixed-size slots. TX is not supported (send_data() returns -EINVAL).
+cut
+
+> + *	  completion before sending regular messages; violating either ordering
+> + *	  requirement triggers a one-time kernel warning and returns -EBUSY
+> + *	  from send_data(). Setting @init on a non-queued mailbox is rejected
+> + *	  by send_data() with -EINVAL.
+The comments might let the reader think that the core does something with
+the failed, but it's not the case as per my goog_mba_rxq_send_data()
+comment.
+
+Maybe add a short paragraph on the overview and refer to it from both places,
+e.g:
+ * Refused messages: a message the driver cannot accept (TX on an RX queue,
+ * @init misuse, wrong payload size) is a client bug. The refusal is not
+ * reported through mbox_send_message() or tx_done(): the mailbox core keeps
+ * the message queued on the channel and may still transmit it later.
+
+Cheers,
+ta
 
