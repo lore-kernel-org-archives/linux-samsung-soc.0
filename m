@@ -1,67 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000517;
-	b=gdV5InLtRrLe+JpNSRkVYWfZhwzHdwq9+fHYMALNRC5LuxXkMVlGcgPY2r9rsrVgbUZv
-	 g30/Y1MHG1Td/1DbfkpfsdsdfVRGYbvWOBY9K8EF802ZGqKdsdiqHt0UMuERrw6QxwI8i
-	 PjkKCZVn+VIvM+v+gH1K+4ZVZdg0jM8Wyd5zY07Ou3/j2AM2ugwEqBIeI/LQqjqDklXhG
-	 JU1Efde1sra4hqq0DASNp6MK2aA/og6LAytiDNazm06WF77k9jLQWcuwfZlwdYYKBg3LE
-	 4deAAi8WWUzh1hEq5oetvpbkbA12eHpuMQmRh5GJLNI3Tn0pwdQoswm6a2tv44UJr+Q==
+	t=1797004578;
+	b=cqatbY+M1LDrsaoBAX5ts2rMXzuOVe+wGHMPz8gV0BrycOdSWgX3x7mn6Up2wEsk725B
+	 TbYnpCVEOAGzOGMR9KBCPbWMEsauI/R5hDERQAr7SOdomQQdOwGqKd37kjPrIbqcBZwqA
+	 9DxdZNOcAcjzq7ngYIKHsjzcHgDWKT6LgcYUS2kfN1By5DfjgjCjCm9VTL7OFbLr5QxZ2
+	 ve6W2nmu2Whk2RAhALrVUsrRcNF0q8iTFY+egjr7uNj5kafDtu+8V9wxsHKqQQu2KvbTY
+	 +zi/l/SUDs0RCthNkgnSni7iCkx4Xcv5RPdx9zul0nPbsU5yTisvQy2eBID1IL5WI8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000517;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=mZ7YcipYChRyHXisWadmu3hZw8HgoNKSoqGLNztQ9NY=;
-	b=wpzwLxqQeqCf6tP3AGfwHRfuG7GWNnFuc5DwmyCEYql4QGXsry2MOK3aU3tqfstOTgS7
-	 tKTSEljWWwh6wie+La/ZNji347srfwZTISB4RDURttM+uRNC5VMK8VQPGODETG9JHXJid
-	 Re7PWAnaa3Nd2vIZ8C60ISbSNMKObsTHneh7/9MO6TJ8XRQOZe7tV18WyMI+PdRr8J62V
-	 2wprtWqTkGpyKFoHrUn2MRo6tWJmneuibtRioT9XyCfyWlrTnD78ZX2r/AOhedGIgE96S
-	 /TT/bIwnrfYP8dBxNg4KohfCCoQu6/1fYSGXsYWlY87S3lrW81hvwCPqSYwvFioHIVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004578;
+	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
+	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=i1Xj1MhcMrHQVV59n8PD6K2JvBjImEbjI6rANICnF6k=;
+	b=ZR/TXA53vWtPW7+Yvwpr3aa3jszjmHmCZB4sfXarTAZYhvwBYq4Bx8aFXUrnpbSSScji
+	 U56HyESBCikPOVLzSboVs/Bimg4raVbu41m3+oHVWljIEM4kqxEDJdFnY33c6D0KnMeq/
+	 9Yo2nJxoNa/5cGO/ltnr7nAv9pv0seBCKRVibG8Kb6XOH9j8Q3iFAFuROIcfsppyRFRfL
+	 amsQ48hzgANlP5GE84SJSrJY2u7vZovFvU9xFKPBDrba/Ud3bkvqLojVb/VrDnZllo03a
+	 MmrARWPVVV3sM0sRtG6LvCvzrmeg7uS9kByOKRuG7rp874nVWJpVbapFKjk11afZx8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Oz/seYni";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wanadoo.fr;
+	spf=pass smtp.mailfrom=wanadoo.fr;
+	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=tT848vFg;
+	arc=none smtp.remote-ip=80.12.242.15
+Received: from smtp.smtpout.orange.fr (smtp-15.smtpout.orange.fr [80.12.242.15])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E88606A688;
-	Fri, 11 Dec 2026 14:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757CE606A325;
+	Fri, 11 Dec 2026 15:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757CE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oz/seYni
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 012D91F01577;
-	Fri, 11 Dec 2026 14:48:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797000516;
-	bh=mZ7YcipYChRyHXisWadmu3hZw8HgoNKSoqGLNztQ9NY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Oz/seYni+Luou7xsxH6O0mvro16qg1UrFmo7/JkMxN3uuIavnNrmFOame7oMw3RYI
-	 wcgzUTewWyftBQTB3KrkuPuoCaAOYrNBYMU/dlb3PQ5LAS/i5q5NlOCNr8kj0IFxPU
-	 K9/YMnx28NOnVpSTgakH4NLpB4rgCdtjQjVSvFZw=
-Date: Fri, 11 Dec 2026 15:48:34 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
+	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=tT848vFg
+Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id c2yXxvGBEmQ55c2yYxw1Au; Fri, 11 Dec 2026 16:56:09 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1797004569;
+	bh=i1Xj1MhcMrHQVV59n8PD6K2JvBjImEbjI6rANICnF6k=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=tT848vFgpo3nDms+KB+/G26zuhazNS0PRKSuhLbV1mWp8i09Ih02uVvrl4JGc+Pqy
+	 DTVAwgXe/icMQax1Bj8zIB02IyCzSz03ckimu2V99TI3fdQX9UUs4uevaY+e+lDkIE
+	 m9JO/x7WIL70C2uB3fz/cplaM6Va35jos1aJnQOpEIPi/FYCaZefWwwsuera8TWttr
+	 Zy7Adi0STBwkxjIwHBWqTtCWfUjxnca+6mWfDzzceFd5w6//7pfVGZ8UiYgwnk4XXv
+	 GCfnyjUQpTDPiCnRW6jyuTC6lhUkD1MobpiuGmJWsdCu+ynOXW5bm3ynWH8rAACNbN
+	 MvzT1VAA9bU1g==
+X-ME-Helo: device-42.home
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Fri, 11 Dec 2026 16:56:09 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+To: Pedro Sousa <pedrom.sousa@synopsys.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+	Ajay Neeli <ajay.neeli@amd.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
 	Peter Griffin <peter.griffin@linaro.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Neal Gompa <neal@gompa.dev>, Xu Yang <xu.yang_2@nxp.com>,
-	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>,
-	Fabio Estevam <festevam@gmail.com>
-Subject: Re: [PATCH v2 3/3] usb: dwc3: Allow glue drivers to override all
- dwc3_properties
-Message-ID: <2026121119-bloating-slacked-e19d@gregkh>
-References: <cover.1796406074.git.Thinh.Nguyen@synopsys.com>
- <155384a42eae3bd8648d79a7435642190440984a.1796406074.git.Thinh.Nguyen@synopsys.com>
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Minda Chen <minda.chen@starfivetech.com>
+Cc: linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-scsi@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2] scsi: ufs: Constify struct ufs_hba_variant_ops
+Date: Fri, 11 Dec 2026 16:55:55 +0100
+Message-ID: <490c9f6e5b3838237265d476dbdfe65bf4fdf0d3.1797004524.git.christophe.jaillet@wanadoo.fr>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -71,271 +79,180 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <155384a42eae3bd8648d79a7435642190440984a.1796406074.git.Thinh.Nguyen@synopsys.com>
 
-On Fri, Dec 04, 2026 at 05:53:10PM +0000, Thinh Nguyen wrote:
-> struct dwc3_properties holds all glue-overridable properties, but glue
-> drivers can only set needs_full_reinit and gsbuscfg0_reqinfo.
-> 
-> Replace the properties value in struct dwc3_probe_data with a
-> fixup_properties() hook. The core calls it after reading the DT
-> properties, so glue drivers can set properties that DT does not
-> provide, or override DT values, including clearing them, to correct
-> broken SoC settings. Convert imx, ls1028a and qcom to the hook.
-> 
-> Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-> Tested-by: Xu Yang <xu.yang_2@nxp.com> # dwc3-imx.c
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Acked-by: Sven Peter <sven@kernel.org>
-> Tested-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-> Reviewed-by: André Draszik <andre.draszik@linaro.org>
-> ---
->  Changes in v2:
->  - Convert dwc3-qcom skip_phy_init to the fixup_properties() hook
->  - Collect tags
-> 
->  drivers/usb/dwc3/core.c              | 21 +++++----------------
->  drivers/usb/dwc3/dwc3-apple.c        |  1 -
->  drivers/usb/dwc3/dwc3-generic-plat.c | 19 +++++++++++--------
->  drivers/usb/dwc3/dwc3-google.c       |  1 -
->  drivers/usb/dwc3/dwc3-imx.c          |  9 +++++++--
->  drivers/usb/dwc3/dwc3-qcom.c         |  9 +++++++--
->  drivers/usb/dwc3/glue.h              | 10 ++++------
->  7 files changed, 34 insertions(+), 36 deletions(-)
-> 
-> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-> index 8901ca3a6d19..45f1d1737fd4 100644
-> --- a/drivers/usb/dwc3/core.c
-> +++ b/drivers/usb/dwc3/core.c
-> @@ -1715,27 +1715,14 @@ static void dwc3_core_exit_mode(struct dwc3 *dwc)
->  	dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE, true);
->  }
->  
-> -static void dwc3_get_software_properties(struct dwc3 *dwc,
-> -					 const struct dwc3_properties *properties)
-> +static void dwc3_get_software_properties(struct dwc3 *dwc)
->  {
->  	struct device *tmpdev;
->  	u16 gsbuscfg0_reqinfo;
->  	int ret;
->  
-> -	if (properties->needs_full_reinit)
-> -		dwc->needs_full_reinit = true;
-> -
-> -	if (properties->skip_phy_init)
-> -		dwc->skip_phy_init = true;
-> -
->  	dwc->gsbuscfg0_reqinfo = DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED;
->  
-> -	if (properties->gsbuscfg0_reqinfo !=
-> -	    DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED) {
-> -		dwc->gsbuscfg0_reqinfo = properties->gsbuscfg0_reqinfo;
-> -		return;
-> -	}
-> -
->  	/*
->  	 * Iterate over all parent nodes for finding swnode properties
->  	 * and non-DT (non-ABI) properties.
-> @@ -2344,7 +2331,10 @@ int dwc3_core_probe(const struct dwc3_probe_data *data)
->  	dwc->regs_size	= resource_size(&dwc_res);
->  
->  	dwc3_get_properties(dwc);
-> -	dwc3_get_software_properties(dwc, &data->properties);
-> +	dwc3_get_software_properties(dwc);
-> +
-> +	if (data->fixup_properties)
-> +		data->fixup_properties(dwc, &dwc->properties);
->  
->  	if (dwc->sysdev_is_parent)
->  		dwc->sysdev = dwc->dev->parent;
-> @@ -2505,7 +2495,6 @@ static int dwc3_probe(struct platform_device *pdev)
->  
->  	probe_data.dwc = dwc;
->  	probe_data.res = res;
-> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
->  
->  	return dwc3_core_probe(&probe_data);
->  }
-> diff --git a/drivers/usb/dwc3/dwc3-apple.c b/drivers/usb/dwc3/dwc3-apple.c
-> index 035aeeb05dd8..cfb1f6be0583 100644
-> --- a/drivers/usb/dwc3/dwc3-apple.c
-> +++ b/drivers/usb/dwc3/dwc3-apple.c
-> @@ -181,7 +181,6 @@ static int dwc3_apple_core_probe(struct dwc3_apple *appledwc)
->  	probe_data.res = appledwc->mmio_resource;
->  	probe_data.ignore_clocks_and_resets = true;
->  	probe_data.skip_core_init_mode = true;
-> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
->  
->  	ret = dwc3_core_probe(&probe_data);
->  	if (ret)
-> diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
-> index ad0906582505..9c7762be3899 100644
-> --- a/drivers/usb/dwc3/dwc3-generic-plat.c
-> +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
-> @@ -33,7 +33,8 @@ struct dwc3_generic {
->  
->  struct dwc3_generic_config {
->  	int (*init)(struct dwc3_generic *dwc3g);
-> -	struct dwc3_properties properties;
-> +	void (*fixup_properties)(struct dwc3 *dwc,
-> +				 struct dwc3_properties *props);
->  };
->  
->  #define to_dwc3_generic(d) container_of((d), struct dwc3_generic, dwc)
-> @@ -137,12 +138,10 @@ static int dwc3_generic_probe(struct platform_device *pdev)
->  	probe_data.ignore_clocks_and_resets = true;
->  
->  	plat_config = of_device_get_match_data(dev);
-> -	if (!plat_config) {
-> -		probe_data.properties = DWC3_DEFAULT_PROPERTIES;
-> +	if (!plat_config)
->  		goto core_probe;
-> -	}
->  
-> -	probe_data.properties = plat_config->properties;
-> +	probe_data.fixup_properties = plat_config->fixup_properties;
->  	if (plat_config->init) {
->  		ret = plat_config->init(dwc3g);
->  		if (ret)
-> @@ -220,16 +219,20 @@ static const struct dev_pm_ops dwc3_generic_dev_pm_ops = {
->  
->  static const struct dwc3_generic_config spacemit_k1_dwc3 = {
->  	.init = dwc3_spacemit_k1_init,
-> -	.properties = DWC3_DEFAULT_PROPERTIES,
->  };
->  
-> +static void dwc3_ls1028a_fixup_properties(struct dwc3 *dwc,
-> +					  struct dwc3_properties *props)
-> +{
-> +	props->gsbuscfg0_reqinfo = 0x2222;
-> +}
-> +
->  static const struct dwc3_generic_config fsl_ls1028_dwc3 = {
-> -	.properties.gsbuscfg0_reqinfo = 0x2222,
-> +	.fixup_properties = dwc3_ls1028a_fixup_properties,
->  };
->  
->  static const struct dwc3_generic_config eic7700_dwc3 =  {
->  	.init = dwc3_eic7700_init,
-> -	.properties = DWC3_DEFAULT_PROPERTIES,
->  };
->  
->  static const struct of_device_id dwc3_generic_of_match[] = {
-> diff --git a/drivers/usb/dwc3/dwc3-google.c b/drivers/usb/dwc3/dwc3-google.c
-> index 67eda7f0d528..213c03048aa0 100644
-> --- a/drivers/usb/dwc3/dwc3-google.c
-> +++ b/drivers/usb/dwc3/dwc3-google.c
-> @@ -440,7 +440,6 @@ static int dwc3_google_probe(struct platform_device *pdev)
->  	probe_data.dwc = &google->dwc;
->  	probe_data.res = res;
->  	probe_data.ignore_clocks_and_resets = true;
-> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
->  	ret = dwc3_core_probe(&probe_data);
->  	if (ret)  {
->  		ret = dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
-> diff --git a/drivers/usb/dwc3/dwc3-imx.c b/drivers/usb/dwc3/dwc3-imx.c
-> index 64da121a8f76..396d76311120 100644
-> --- a/drivers/usb/dwc3/dwc3-imx.c
-> +++ b/drivers/usb/dwc3/dwc3-imx.c
-> @@ -192,6 +192,12 @@ static const struct software_node dwc3_imx_swnode = {
->  	.properties = dwc3_imx_properties,
->  };
->  
-> +static void dwc3_imx_fixup_properties(struct dwc3 *dwc,
-> +				      struct dwc3_properties *props)
-> +{
-> +	props->needs_full_reinit = true;
-> +}
-> +
->  static int dwc3_imx_probe(struct platform_device *pdev)
->  {
->  	struct device		*dev = &pdev->dev;
-> @@ -265,8 +271,7 @@ static int dwc3_imx_probe(struct platform_device *pdev)
->  
->  	probe_data.res = res;
->  	probe_data.dwc = dwc;
-> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
-> -	probe_data.properties.needs_full_reinit = true;
-> +	probe_data.fixup_properties = dwc3_imx_fixup_properties;
->  
->  	ret = dwc3_core_probe(&probe_data);
->  	if (ret) {
-> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-> index 850e377aaab6..d9f7bfcdc0cd 100644
-> --- a/drivers/usb/dwc3/dwc3-qcom.c
-> +++ b/drivers/usb/dwc3/dwc3-qcom.c
-> @@ -687,6 +687,12 @@ static struct dwc3_glue_ops dwc3_qcom_glue_ops = {
->  	.pre_run_stop	= dwc3_qcom_run_stop_notifier,
->  };
->  
-> +static void dwc3_qcom_fixup_properties(struct dwc3 *dwc,
-> +				       struct dwc3_properties *props)
-> +{
-> +	props->skip_phy_init = true;
-> +}
-> +
->  static int dwc3_qcom_probe(struct platform_device *pdev)
->  {
->  	struct dwc3_probe_data	probe_data = {};
-> @@ -796,8 +802,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
->  	probe_data.dwc = &qcom->dwc;
->  	probe_data.res = &res;
->  	probe_data.ignore_clocks_and_resets = true;
-> -	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
-> -	probe_data.properties.skip_phy_init = true;
-> +	probe_data.fixup_properties = dwc3_qcom_fixup_properties;
->  	ret = dwc3_core_probe(&probe_data);
->  	if (ret)  {
->  		ret = dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
-> diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
-> index b7ce196e84ea..e56fee68e4bc 100644
-> --- a/drivers/usb/dwc3/glue.h
-> +++ b/drivers/usb/dwc3/glue.h
-> @@ -9,10 +9,6 @@
->  #include <linux/types.h>
->  #include "core.h"
->  
-> -#define DWC3_DEFAULT_PROPERTIES ((struct dwc3_properties){		\
-> -	.gsbuscfg0_reqinfo = DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED,	\
-> -	})
-> -
->  /**
->   * dwc3_probe_data: Initialization parameters passed to dwc3_core_probe()
->   * @dwc: Reference to dwc3 context structure
-> @@ -21,14 +17,16 @@
->   *		be ignored by the DWC3 core, as they are managed by the glue
->   * @skip_core_init_mode: Skip the final initialization of the target mode, as
->   *		it must be managed by the glue
-> - * @properties: dwc3 software manage properties
-> + * @fixup_properties: optional hook to set or override properties after
-> + *		the core reads them from DT
->   */
->  struct dwc3_probe_data {
->  	struct dwc3 *dwc;
->  	struct resource *res;
->  	bool ignore_clocks_and_resets;
->  	bool skip_core_init_mode;
-> -	struct dwc3_properties properties;
-> +	void (*fixup_properties)(struct dwc3 *dwc,
-> +				 struct dwc3_properties *props);
->  };
->  
->  /**
-> -- 
-> 2.53.0
+'struct ufs_hba_variant_ops' is not modified in these drivers.
 
-This breaks the build:
+Constifying these structures moves some data to a read-only section, so
+increases overall security, especially when the structure holds some
+function pointers.
 
-drivers/usb/dwc3/dwc3-rockchip.c: In function ‘dwc3_rockchip_probe’:
-drivers/usb/dwc3/dwc3-rockchip.c:143:20: error: ‘struct dwc3_probe_data’ has no member named ‘properties’; did you mean ‘fixup_properties’?
-  143 |         probe_data.properties = DWC3_DEFAULT_PROPERTIES;
-      |                    ^~~~~~~~~~
-      |                    fixup_properties
-drivers/usb/dwc3/dwc3-rockchip.c:143:33: error: ‘DWC3_DEFAULT_PROPERTIES’ undeclared (first use in this function)
-  143 |         probe_data.properties = DWC3_DEFAULT_PROPERTIES;
-      |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+On a x86_64, with allmodconfig, as an example:
+Before:
+======
+   text	   data	    bss	    dec	    hex	filename
+  19751	   6896	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
 
+After:
+=====
+   text	   data	    bss	    dec	    hex	filename
+  21671	   4976	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
+
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+---
+Compile tested only.
+
+Changes in v2:
+  - Improve some casting in tc_dwc_g210_pltfm_probe()   [Bart Van Assche]
+
+v1: https://lore.kernel.org/lkml/c351653b340c576070c8654cbd626562a66b49df.1796932493.git.christophe.jaillet@wanadoo.fr/
+---
+ drivers/ufs/host/tc-dwc-g210-pltfrm.c |  8 ++++----
+ drivers/ufs/host/ufs-amd-versal2.c    |  2 +-
+ drivers/ufs/host/ufs-exynos.c         |  2 +-
+ drivers/ufs/host/ufs-starfive.c       |  2 +-
+ drivers/ufs/host/ufshcd-pci.c         | 14 +++++++-------
+ 5 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+index 454ac88c357d..4a7f5f5453d2 100644
+--- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
++++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+@@ -21,13 +21,13 @@
+ /*
+  * UFS DWC specific variant operations
+  */
+-static struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
++static const struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
+ 	.name                   = "tc-dwc-g210-pltfm",
+ 	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
+ 	.phy_initialization = tc_dwc_g210_config_20_bit,
+ };
+ 
+-static struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
++static const struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
+ 	.name                   = "tc-dwc-g210-pltfm",
+ 	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
+ 	.phy_initialization = tc_dwc_g210_config_40_bit,
+@@ -55,11 +55,11 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
+ {
+ 	int err;
+ 	const struct of_device_id *of_id;
+-	struct ufs_hba_variant_ops *vops;
++	const struct ufs_hba_variant_ops *vops;
+ 	struct device *dev = &pdev->dev;
+ 
+ 	of_id = of_match_node(tc_dwc_g210_pltfm_match, dev->of_node);
+-	vops = (struct ufs_hba_variant_ops *)of_id->data;
++	vops = of_id->data;
+ 
+ 	/* Perform generic probe */
+ 	err = ufshcd_pltfrm_init(pdev, vops);
+diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
+index 299486bff568..29f2b72a3128 100644
+--- a/drivers/ufs/host/ufs-amd-versal2.c
++++ b/drivers/ufs/host/ufs-amd-versal2.c
+@@ -428,7 +428,7 @@ static int ufs_versal2_pwr_change_notify(struct ufs_hba *hba, enum ufs_notify_ch
+ 	return ret;
+ }
+ 
+-static struct ufs_hba_variant_ops ufs_versal2_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_versal2_hba_vops = {
+ 	.name			= "ufs-versal2-pltfm",
+ 	.init			= ufs_versal2_init,
+ 	.link_startup_notify	= ufs_versal2_link_startup_notify,
+diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+index 265e01467a9b..eaef2b83ce65 100644
+--- a/drivers/ufs/host/ufs-exynos.c
++++ b/drivers/ufs/host/ufs-exynos.c
+@@ -2120,7 +2120,7 @@ static const struct ufs_hba_variant_ops ufs_hba_exynos_ops = {
+ 	.fill_crypto_prdt		= exynos_ufs_fmp_fill_prdt,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_hba_exynosauto_vh_ops = {
++static const struct ufs_hba_variant_ops ufs_hba_exynosauto_vh_ops = {
+ 	.name				= "exynosauto_ufs_vh",
+ 	.init				= exynosauto_ufs_vh_init,
+ 	.link_startup_notify		= exynosauto_ufs_vh_link_startup_notify,
+diff --git a/drivers/ufs/host/ufs-starfive.c b/drivers/ufs/host/ufs-starfive.c
+index de7a882d29f2..b20bef98f3fe 100644
+--- a/drivers/ufs/host/ufs-starfive.c
++++ b/drivers/ufs/host/ufs-starfive.c
+@@ -232,7 +232,7 @@ static int ufs_starfive_hce_enable_notify(struct ufs_hba *hba,
+ 	return 0;
+ }
+ 
+-static struct ufs_hba_variant_ops ufs_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_hba_vops = {
+ 	.name                   = "ufs_starfive_platform",
+ 	.init			= ufs_starfive_init,
+ 	.exit			= ufs_starfive_exit,
+diff --git a/drivers/ufs/host/ufshcd-pci.c b/drivers/ufs/host/ufshcd-pci.c
+index be6ad88b4f2f..a47182802202 100644
+--- a/drivers/ufs/host/ufshcd-pci.c
++++ b/drivers/ufs/host/ufshcd-pci.c
+@@ -534,14 +534,14 @@ static int ufs_qemu_op_runtime_config(struct ufs_hba *hba)
+ 	return 0;
+ }
+ 
+-static struct ufs_hba_variant_ops ufs_qemu_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_qemu_hba_vops = {
+ 	.name                   = "qemu-pci",
+ 	.get_hba_mac		= ufs_qemu_get_hba_mac,
+ 	.mcq_config_resource	= ufs_qemu_mcq_config_resource,
+ 	.op_runtime_config	= ufs_qemu_op_runtime_config,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_common_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -549,7 +549,7 @@ static struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
+ 	.resume			= ufs_intel_resume,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_ehl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -557,7 +557,7 @@ static struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
+ 	.resume			= ufs_intel_resume,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_lkf_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -569,7 +569,7 @@ static struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
+ 	.device_reset		= ufs_intel_device_reset,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
+ 	.name			= "intel-pci",
+ 	.init			= ufs_intel_adl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -578,7 +578,7 @@ static struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
+ 	.device_reset		= ufs_intel_device_reset,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_mtl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_mtl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_mtl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -711,7 +711,7 @@ ufshcd_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		return err;
+ 	}
+ 
+-	hba->vops = (struct ufs_hba_variant_ops *)id->driver_data;
++	hba->vops = (const struct ufs_hba_variant_ops *)id->driver_data;
+ 
+ 	err = ufshcd_init(hba, mmio_base, pdev->irq);
+ 	if (err) {
+-- 
+2.56.1
 
