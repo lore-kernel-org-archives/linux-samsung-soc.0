@@ -1,46 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083614;
-	b=1KOkmhJwvLW3Z2gslJHu/zOPU34axHKTfLf6dqoCtUzM+Meqc8k3nDEvJxyw97cNwv9q
-	 UAIYMQBkurrXMK8c/LEaRxgXBiEZgYwCn8uaRy//HVG+8r5n/6IWwNyf73SbN29P/q73L
-	 M1MaEKiWPkJrdFg9MSU+pxvjAbRfHG7tovsw2yIXNSz6+e08ix4dPZA6+uv5cWFw+EheU
-	 Y3KTevVeYMEfkJOps5pMiC6tUB5knwuyWRRiX2+WvMFcsfaIdANA93opRUkXAyh/rpQHY
-	 0w8sB1C/7Wvec4shU52VqFEFYfEBt7Y6tWP7/5z0d7RWo/+N3p4mzWMlKb0FmQJpxNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083614;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
-	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=wTK4JVIDuC5aZrBL/yCqeKjqhmDebAqpJQIY/ez8nu0=;
-	b=Iei05AdGB/PqAgS/z0q0546rkk62cx/PEDrG58T/3gJw4+/ktQXY5U36ONriE+wTFpQH
-	 4HoXbd5gqaF/llzV8cWgFtCSx+U8vSjVRsK72oyjr/VlAdvTykvpLb0xjdjTd1LrwRayh
-	 2s4ecHC6drRGXFnm9lT0xzaitUD8aS2fHvznJdEdFwepcLpHcbcxvPslCi6DJPYEbIgDS
-	 ZLUTxM8UqOgLAPV+kFzMELv3b2c9bUu7pf9xd3AB3wNIbfUth+LoHKnM2MgyqZelbcdvE
-	 94bHzKBxQMMAVvrkjklsiww9chMab5jqOVHWq6w9DRhai2ca9Sl+nhPwMWB5s7O048A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HV2+hLwH;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797121347;
+	b=zn8Wxou23SgXuA84zuCIrB++jjUbprEOC03SZJBz0Eiu/RXLiHR+4V1EuRMXAZqPZrKW
+	 IfeYcZOKz+00mg1gEfy8nemfMgDEYGcF7YnnznXzRqNhu86oCNNuj2EeT+cKw1F1qiFg9
+	 2DyvCyqw1vMmntLw8Uliz0diZVkFrxc2S/8j2IhNzxAv3des0P3/P74+1ISYRy8mVeM7w
+	 oGTqdZz3oqrS0DgxsT9hNFNQVHZa4uigX+dFupK6Fu4AEqjYJudGpVLV2Ri0yrbFgJCKb
+	 qhvoGQoAKuDCKw87uMvURb/Np0NHzUJh3R6naB9w2VOKOMGeAXL2yMjX8rjEmsNcPrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121347;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=ot5cFzT0zQPdiKNPqOOCYcugpdHYSJd1oYGdp5niWrA=;
+	b=S9Neoy2+3/keeFTkmAdQJq1Y+kZL8WKVfbkAX9FWsFuNEDt63Zz5hVlQcp7e7Yn4yHjE
+	 SjVYt0ojVpAleQLfF1znJaEg35tQQU3/VGDcgQm5eeoEsuBcy0i2gwsU1Ig/cHAOG5J9d
+	 L62h9vk1KOqmgSIX42Bgnh4IDMlCM4VGNTaX1tgjFr5WULgPsxYss5opH35moPsOVXY6T
+	 4bCnhGIY9a4Nb7lC9BS4XKu2UOmeRubVp0cjsIfzbsgaLAqfA18w3b05MPDhMIhbVhn8O
+	 om/ASY5ElAaIUMHuA0oVLuS/exTc5ZbGMfDM75k9GI0gJTEe8zOw/VSkWPAfNip/yhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Y3y4NfzF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40B9606A31A;
-	Sat, 12 Dec 2026 13:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40B9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AA3606A31D;
+	Sun, 13 Dec 2026 00:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16AA3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HV2+hLwH
-Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe673a;
-	Sat, 12 Dec 2026 21:53:25 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sat, 12 Dec 2026 21:53:26 +0800
-Subject: [PATCH v2] crypto: s5p-sss: init tasklets before requesting the
- IRQ
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Y3y4NfzF
+ARC-Seal: i=1; a=rsa-sha256; t=1797121312; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=bse1xSci/R2GyJjpf4EQhcZDrGKn+mYD79GmounHqzLrsKX+4nX/BL6o7CM1VirwM7p63Jn3OGi1jPE0SIhDYynqHF59VTKCehsq7zaV4I+EdeO5paMJsXnTsv1xlVBUAU4kPChlmCpNIWogqOTLfXXVAV8K5iUmZ3+gE+1k0j0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797121312; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ot5cFzT0zQPdiKNPqOOCYcugpdHYSJd1oYGdp5niWrA=; 
+	b=h4nOhZPjOxMf0l9Mfdurdp35H2crRx4prv0luenwr2PTROHVKh0cQ97vXFrnQ3dIaFSmRplGidHlV6lQB+Cih2TbsPrTeEMAk0dLGW+0Z7GEwfQI2TJjjGaIj9gmIIeKuWaYGIhU8fGbVLbGHcHLGykFaj9n7me+PLgXGJzuw4U=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Y3y4NfzFRe6RCjOfUZKu2AkvzwcDOO4iJDf1+4oqNwIPdtI+XgkaRQzfYllAQYHkAcMn134vHpOvMUE+aRamQRil+rodFrmFqSUSEpfrPba6206d1bNhxgsIACrsi6BMPgZtg/U/FNT8ZMDyo7d18351TqakoK001UprLuRXHBk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ot5cFzT0zQPdiKNPqOOCYcugpdHYSJd1oYGdp5niWrA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797121308458614.8004370946367;
+	Sat, 12 Dec 2026 16:21:48 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 857DDDBA306; Sat, 12 Dec 2026 16:22:24 +0100 (CET)
+Date: Sat, 12 Dec 2026 16:22:24 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+	Peter Griffin <peter.griffin@linaro.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Heiko Stuebner <heiko@sntech.de>, Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>, 
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>, 
+	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
+	=?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Neal Gompa <neal@gompa.dev>, Xu Yang <xu.yang_2@nxp.com>, 
+	"asahi@lists.linux.dev" <asahi@lists.linux.dev>, "imx@lists.linux.dev" <imx@lists.linux.dev>, 
+	Fabio Estevam <festevam@gmail.com>
+Subject: Re: [PATCH v3] usb: dwc3: Allow glue drivers to override all
+ dwc3_properties
+Message-ID: <ax1mljXq2jbqGy4k@saturn>
+References: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -50,179 +78,335 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIANVRHWsC/z3MQQqDMBCF4avIrJuQjLFRV71HcWF1rEMhSmJEE
- e/e1EWX/+PxHRDIMwWoswM8rRx4cinwlkE3tu5NgvvUgArvGjWKl7aFWFGgMkopU9i27CG9Z08
- Db5f0bFKPHJbJ7xe86t/6N1RuDFqJpa3ySgst9ti6IW5Mj7BEOX+ipD7KzkFznucX8wk6cKMAA
- AA=
-In-Reply-To: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
-To: vz@mleia.com, herbert@gondor.apana.org.au, linux-crypto@vger.kernel.org, 
- krzk@kernel.org, davem@davemloft.net, linux-samsung-soc@vger.kernel.org
-Cc: stable@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26a87a96e03a1kunm61ade03911e0d9
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGB9DVk1LQk1LHk9JSx9DGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=HV2+hLwHM9QMNwsbwNYuLVo24wkHnhiVwlm8Mtj94dSHNIjprTadDsXyUjwZq9mgoBZSi3GXQqAB1chLR3YmUQm5k5KPitwe9Uv4Z2GCZo29rhn5zikQkb6HPWd+d8z9UvFxt4K4HPM8kWuPzYKCOSHPY2eYPUGIJw51KDzGyzI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=wTK4JVIDuC5aZrBL/yCqeKjqhmDebAqpJQIY/ez8nu0=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kuj43dx263qdcbt4"
+Content-Disposition: inline
+In-Reply-To: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.98.2
+X-ZohoMailClient: External
 
-s5p_aes_probe() requests the feed control interrupt at
-drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
-pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
-published inside request_threaded_irq(): __setup_irq() stores it at
-kernel/irq/manage.c:1796 before the call returns. The natural window is
-only the rest of that setup and a few assignments, but
-s5p_aes_interrupt() can run while both tasklets are still zeroed.
 
-pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
-NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
-sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
-tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
-is queued and tasklet_action_common() calls t->func(t->data) through a
-NULL pointer. The fault is in interrupt context, so the oops is followed
-by a kernel panic even with panic_on_oops=0. Reaching this needs one of
-those status bits set when the line is unmasked, for example left over
-from a warm reboot, kexec or a rebind.
+--kuj43dx263qdcbt4
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v3] usb: dwc3: Allow glue drivers to override all
+ dwc3_properties
+MIME-Version: 1.0
 
-With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
-delivered in that window produces:
+Hi,
 
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor instruction fetch in kernel mode
- Oops: Oops: 0010 [#1] SMP KASAN NOPTI
- RIP: 0010:0x0
- Call Trace:
-  <TASK>
-  tasklet_action_common+0x187/0x200
-  handle_softirqs+0x133/0x5f0
-  run_ksoftirqd+0x33/0x60
-  smpboot_thread_fn+0x156/0x490
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  ret_from_fork_asm+0x1a/0x30
-  </TASK>
+On Sat, Dec 12, 2026 at 02:10:36AM +0000, Thinh Nguyen wrote:
+> struct dwc3_properties holds all glue-overridable properties, but glue
+> drivers can only set needs_full_reinit and gsbuscfg0_reqinfo.
+>=20
+> Replace the properties value in struct dwc3_probe_data with a
+> fixup_properties() hook. The core calls it after reading the DT
+> properties, so glue drivers can set properties that DT does not
+> provide, or override DT values, including clearing them, to correct
+> broken SoC settings. Convert imx, ls1028a and qcom to the hook.
+>=20
+> Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+> Tested-by: Xu Yang <xu.yang_2@nxp.com> # dwc3-imx.c
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Acked-by: Sven Peter <sven@kernel.org>
+> Tested-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> Reviewed-by: Andr=E9 Draszik <andre.draszik@linaro.org>
+> ---
 
-Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
-before the interrupt is requested. The hash tasklet and queue are
-initialised unconditionally: the handler schedules them whenever hx_end
-is set, regardless of pdata->use_hash, so leaving them inside the use_hash
-branch would still leave them zeroed when the hash algorithms are not
-registered. Kill both tasklets unconditionally on probe failure and
-removal for the same reason, but only after the algorithms that can
-reach them are unregistered: tasklet_kill() does not stop a later
-tasklet_schedule(), so a request still reachable through the registered
-ahash algorithms could reschedule the hash tasklet after the kill and
-the callback would then run after pdata has been freed. The probe error
-path already unwinds in that order, err_hash unregisters the ahash
-algorithms before err_algs kills the tasklets.
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Changes in v2:
-- In s5p_aes_remove(), kill hash_tasklet only after
-  crypto_unregister_ahashes(), so no hash request can reschedule it between
-  the kill and the unregister.
-- Keep the v1 reorder: both tasklets and the hash queue are initialized
-  before devm_request_threaded_irq().
+Greetings,
 
-Link to v1: https://lore.kernel.org/r/20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn
+-- Sebastian
 
-Testing: v2 was re-run with the probe-window PoC: the trigger fired inside the widened window and the v2 module produced no target signature (the v1 base still oopsed in tasklet_action_common()). The remove path is not exercised by this PoC.
+>  Changes in v3:
+>  - Rebase on Greg's usb-testing branch, which has patches 1-2 of v2
+>  - Remove DWC3_DEFAULT_PROPERTIES from the new dwc3-rockchip glue
+>  - Link to v2: https://lore.kernel.org/linux-usb/cover.1796406074.git.Thi=
+nh.Nguyen@synopsys.com/
+>=20
+>  Changes in v2:
+>  - Convert dwc3-qcom skip_phy_init to the fixup_properties() hook
+>  - Collect tags
+>=20
+>  drivers/usb/dwc3/core.c              | 21 +++++----------------
+>  drivers/usb/dwc3/dwc3-apple.c        |  1 -
+>  drivers/usb/dwc3/dwc3-generic-plat.c | 19 +++++++++++--------
+>  drivers/usb/dwc3/dwc3-google.c       |  1 -
+>  drivers/usb/dwc3/dwc3-imx.c          |  9 +++++++--
+>  drivers/usb/dwc3/dwc3-qcom.c         |  9 +++++++--
+>  drivers/usb/dwc3/dwc3-rockchip.c     |  1 -
+>  drivers/usb/dwc3/glue.h              | 10 ++++------
+>  8 files changed, 34 insertions(+), 37 deletions(-)
+>=20
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index 9fbdc6193e88..f5a8f9040ce9 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+> @@ -1735,27 +1735,14 @@ static void dwc3_core_exit_mode(struct dwc3 *dwc)
+>  	dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE, true);
+>  }
+> =20
+> -static void dwc3_get_software_properties(struct dwc3 *dwc,
+> -					 const struct dwc3_properties *properties)
+> +static void dwc3_get_software_properties(struct dwc3 *dwc)
+>  {
+>  	struct device *tmpdev;
+>  	u16 gsbuscfg0_reqinfo;
+>  	int ret;
+> =20
+> -	if (properties->needs_full_reinit)
+> -		dwc->needs_full_reinit =3D true;
+> -
+> -	if (properties->skip_phy_init)
+> -		dwc->skip_phy_init =3D true;
+> -
+>  	dwc->gsbuscfg0_reqinfo =3D DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED;
+> =20
+> -	if (properties->gsbuscfg0_reqinfo !=3D
+> -	    DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED) {
+> -		dwc->gsbuscfg0_reqinfo =3D properties->gsbuscfg0_reqinfo;
+> -		return;
+> -	}
+> -
+>  	/*
+>  	 * Iterate over all parent nodes for finding swnode properties
+>  	 * and non-DT (non-ABI) properties.
+> @@ -2377,7 +2364,10 @@ int dwc3_core_probe(const struct dwc3_probe_data *=
+data)
+>  	dwc->regs_size	=3D resource_size(&dwc_res);
+> =20
+>  	dwc3_get_properties(dwc);
+> -	dwc3_get_software_properties(dwc, &data->properties);
+> +	dwc3_get_software_properties(dwc);
+> +
+> +	if (data->fixup_properties)
+> +		data->fixup_properties(dwc, &dwc->properties);
+> =20
+>  	if (dwc->sysdev_is_parent)
+>  		dwc->sysdev =3D dwc->dev->parent;
+> @@ -2553,7 +2543,6 @@ static int dwc3_probe(struct platform_device *pdev)
+> =20
+>  	probe_data.dwc =3D dwc;
+>  	probe_data.res =3D res;
+> -	probe_data.properties =3D DWC3_DEFAULT_PROPERTIES;
+> =20
+>  	return dwc3_core_probe(&probe_data);
+>  }
+> diff --git a/drivers/usb/dwc3/dwc3-apple.c b/drivers/usb/dwc3/dwc3-apple.c
+> index 035aeeb05dd8..cfb1f6be0583 100644
+> --- a/drivers/usb/dwc3/dwc3-apple.c
+> +++ b/drivers/usb/dwc3/dwc3-apple.c
+> @@ -181,7 +181,6 @@ static int dwc3_apple_core_probe(struct dwc3_apple *a=
+ppledwc)
+>  	probe_data.res =3D appledwc->mmio_resource;
+>  	probe_data.ignore_clocks_and_resets =3D true;
+>  	probe_data.skip_core_init_mode =3D true;
+> -	probe_data.properties =3D DWC3_DEFAULT_PROPERTIES;
+> =20
+>  	ret =3D dwc3_core_probe(&probe_data);
+>  	if (ret)
+> diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3=
+-generic-plat.c
+> index ad0906582505..9c7762be3899 100644
+> --- a/drivers/usb/dwc3/dwc3-generic-plat.c
+> +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+> @@ -33,7 +33,8 @@ struct dwc3_generic {
+> =20
+>  struct dwc3_generic_config {
+>  	int (*init)(struct dwc3_generic *dwc3g);
+> -	struct dwc3_properties properties;
+> +	void (*fixup_properties)(struct dwc3 *dwc,
+> +				 struct dwc3_properties *props);
+>  };
+> =20
+>  #define to_dwc3_generic(d) container_of((d), struct dwc3_generic, dwc)
+> @@ -137,12 +138,10 @@ static int dwc3_generic_probe(struct platform_devic=
+e *pdev)
+>  	probe_data.ignore_clocks_and_resets =3D true;
+> =20
+>  	plat_config =3D of_device_get_match_data(dev);
+> -	if (!plat_config) {
+> -		probe_data.properties =3D DWC3_DEFAULT_PROPERTIES;
+> +	if (!plat_config)
+>  		goto core_probe;
+> -	}
+> =20
+> -	probe_data.properties =3D plat_config->properties;
+> +	probe_data.fixup_properties =3D plat_config->fixup_properties;
+>  	if (plat_config->init) {
+>  		ret =3D plat_config->init(dwc3g);
+>  		if (ret)
+> @@ -220,16 +219,20 @@ static const struct dev_pm_ops dwc3_generic_dev_pm_=
+ops =3D {
+> =20
+>  static const struct dwc3_generic_config spacemit_k1_dwc3 =3D {
+>  	.init =3D dwc3_spacemit_k1_init,
+> -	.properties =3D DWC3_DEFAULT_PROPERTIES,
+>  };
+> =20
+> +static void dwc3_ls1028a_fixup_properties(struct dwc3 *dwc,
+> +					  struct dwc3_properties *props)
+> +{
+> +	props->gsbuscfg0_reqinfo =3D 0x2222;
+> +}
+> +
+>  static const struct dwc3_generic_config fsl_ls1028_dwc3 =3D {
+> -	.properties.gsbuscfg0_reqinfo =3D 0x2222,
+> +	.fixup_properties =3D dwc3_ls1028a_fixup_properties,
+>  };
+> =20
+>  static const struct dwc3_generic_config eic7700_dwc3 =3D  {
+>  	.init =3D dwc3_eic7700_init,
+> -	.properties =3D DWC3_DEFAULT_PROPERTIES,
+>  };
+> =20
+>  static const struct of_device_id dwc3_generic_of_match[] =3D {
+> diff --git a/drivers/usb/dwc3/dwc3-google.c b/drivers/usb/dwc3/dwc3-googl=
+e.c
+> index 67eda7f0d528..213c03048aa0 100644
+> --- a/drivers/usb/dwc3/dwc3-google.c
+> +++ b/drivers/usb/dwc3/dwc3-google.c
+> @@ -440,7 +440,6 @@ static int dwc3_google_probe(struct platform_device *=
+pdev)
+>  	probe_data.dwc =3D &google->dwc;
+>  	probe_data.res =3D res;
+>  	probe_data.ignore_clocks_and_resets =3D true;
+> -	probe_data.properties =3D DWC3_DEFAULT_PROPERTIES;
+>  	ret =3D dwc3_core_probe(&probe_data);
+>  	if (ret)  {
+>  		ret =3D dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
+> diff --git a/drivers/usb/dwc3/dwc3-imx.c b/drivers/usb/dwc3/dwc3-imx.c
+> index 64da121a8f76..396d76311120 100644
+> --- a/drivers/usb/dwc3/dwc3-imx.c
+> +++ b/drivers/usb/dwc3/dwc3-imx.c
+> @@ -192,6 +192,12 @@ static const struct software_node dwc3_imx_swnode =
+=3D {
+>  	.properties =3D dwc3_imx_properties,
+>  };
+> =20
+> +static void dwc3_imx_fixup_properties(struct dwc3 *dwc,
+> +				      struct dwc3_properties *props)
+> +{
+> +	props->needs_full_reinit =3D true;
+> +}
+> +
+>  static int dwc3_imx_probe(struct platform_device *pdev)
+>  {
+>  	struct device		*dev =3D &pdev->dev;
+> @@ -265,8 +271,7 @@ static int dwc3_imx_probe(struct platform_device *pde=
+v)
+> =20
+>  	probe_data.res =3D res;
+>  	probe_data.dwc =3D dwc;
+> -	probe_data.properties =3D DWC3_DEFAULT_PROPERTIES;
+> -	probe_data.properties.needs_full_reinit =3D true;
+> +	probe_data.fixup_properties =3D dwc3_imx_fixup_properties;
+> =20
+>  	ret =3D dwc3_core_probe(&probe_data);
+>  	if (ret) {
+> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+> index 850e377aaab6..d9f7bfcdc0cd 100644
+> --- a/drivers/usb/dwc3/dwc3-qcom.c
+> +++ b/drivers/usb/dwc3/dwc3-qcom.c
+> @@ -687,6 +687,12 @@ static struct dwc3_glue_ops dwc3_qcom_glue_ops =3D {
+>  	.pre_run_stop	=3D dwc3_qcom_run_stop_notifier,
+>  };
+> =20
+> +static void dwc3_qcom_fixup_properties(struct dwc3 *dwc,
+> +				       struct dwc3_properties *props)
+> +{
+> +	props->skip_phy_init =3D true;
+> +}
+> +
+>  static int dwc3_qcom_probe(struct platform_device *pdev)
+>  {
+>  	struct dwc3_probe_data	probe_data =3D {};
+> @@ -796,8 +802,7 @@ static int dwc3_qcom_probe(struct platform_device *pd=
+ev)
+>  	probe_data.dwc =3D &qcom->dwc;
+>  	probe_data.res =3D &res;
+>  	probe_data.ignore_clocks_and_resets =3D true;
+> -	probe_data.properties =3D DWC3_DEFAULT_PROPERTIES;
+> -	probe_data.properties.skip_phy_init =3D true;
+> +	probe_data.fixup_properties =3D dwc3_qcom_fixup_properties;
+>  	ret =3D dwc3_core_probe(&probe_data);
+>  	if (ret)  {
+>  		ret =3D dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
+> diff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-roc=
+kchip.c
+> index 25bf2794c1fc..b7ee8593c079 100644
+> --- a/drivers/usb/dwc3/dwc3-rockchip.c
+> +++ b/drivers/usb/dwc3/dwc3-rockchip.c
+> @@ -140,7 +140,6 @@ static int dwc3_rockchip_probe(struct platform_device=
+ *pdev)
+> =20
+>  	probe_data.dwc =3D &dwc_rk->dwc;
+>  	probe_data.res =3D res;
+> -	probe_data.properties =3D DWC3_DEFAULT_PROPERTIES;
+> =20
+>  	return dwc3_core_probe(&probe_data);
+>  }
+> diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
+> index 6c27cedadf66..a3c8d339f050 100644
+> --- a/drivers/usb/dwc3/glue.h
+> +++ b/drivers/usb/dwc3/glue.h
+> @@ -9,10 +9,6 @@
+>  #include <linux/types.h>
+>  #include "core.h"
+> =20
+> -#define DWC3_DEFAULT_PROPERTIES ((struct dwc3_properties){		\
+> -	.gsbuscfg0_reqinfo =3D DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED,	\
+> -	})
+> -
+>  /**
+>   * dwc3_probe_data: Initialization parameters passed to dwc3_core_probe()
+>   * @dwc: Reference to dwc3 context structure
+> @@ -21,14 +17,16 @@
+>   *		be ignored by the DWC3 core, as they are managed by the glue
+>   * @skip_core_init_mode: Skip the final initialization of the target mod=
+e, as
+>   *		it must be managed by the glue
+> - * @properties: dwc3 software manage properties
+> + * @fixup_properties: optional hook to set or override properties after
+> + *		the core reads them from DT
+>   */
+>  struct dwc3_probe_data {
+>  	struct dwc3 *dwc;
+>  	struct resource *res;
+>  	bool ignore_clocks_and_resets;
+>  	bool skip_core_init_mode;
+> -	struct dwc3_properties properties;
+> +	void (*fixup_properties)(struct dwc3 *dwc,
+> +				 struct dwc3_properties *props);
+>  };
+> =20
+>  /**
+>=20
+> base-commit: 07c25043b233834ee0c407f41875161f4fea1bb6
+> --=20
+> 2.53.0
 
-A reproducer is available privately on request.
----
- drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+--kuj43dx263qdcbt4
+Content-Type: application/pgp-signature; name="signature.asc"
 
-diff --git a/drivers/crypto/s5p-sss.c b/drivers/crypto/s5p-sss.c
-index d06419c75f54..43b148277fe4 100644
---- a/drivers/crypto/s5p-sss.c
-+++ b/drivers/crypto/s5p-sss.c
-@@ -2218,14 +2218,6 @@ static int s5p_aes_probe(struct platform_device *pdev)
- 		dev_warn(dev, "feed control interrupt is not available.\n");
- 		goto err_irq;
- 	}
--	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
--					s5p_aes_interrupt, IRQF_ONESHOT,
--					pdev->name, pdata);
--	if (err < 0) {
--		dev_warn(dev, "feed control interrupt is not available.\n");
--		goto err_irq;
--	}
--
- 	pdata->busy = false;
- 	pdata->dev = dev;
- 	platform_set_drvdata(pdev, pdata);
-@@ -2233,6 +2225,17 @@ static int s5p_aes_probe(struct platform_device *pdev)
- 
- 	tasklet_init(&pdata->tasklet, s5p_tasklet_cb, (unsigned long)pdata);
- 	crypto_init_queue(&pdata->queue, CRYPTO_QUEUE_LEN);
-+	tasklet_init(&pdata->hash_tasklet, s5p_hash_tasklet_cb,
-+		     (unsigned long)pdata);
-+	crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
-+
-+	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
-+					s5p_aes_interrupt, IRQF_ONESHOT,
-+					pdev->name, pdata);
-+	if (err < 0) {
-+		dev_warn(dev, "feed control interrupt is not available.\n");
-+		goto err_irq;
-+	}
- 
- 	for (i = 0; i < ARRAY_SIZE(algs); i++) {
- 		err = crypto_register_skcipher(&algs[i]);
-@@ -2244,10 +2247,6 @@ static int s5p_aes_probe(struct platform_device *pdev)
- 	}
- 
- 	if (pdata->use_hash) {
--		tasklet_init(&pdata->hash_tasklet, s5p_hash_tasklet_cb,
--			     (unsigned long)pdata);
--		crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
--
- 		for (hash_i = 0; hash_i < ARRAY_SIZE(algs_sha1_md5_sha256);
- 		     hash_i++) {
- 			struct ahash_alg *alg;
-@@ -2268,12 +2267,12 @@ static int s5p_aes_probe(struct platform_device *pdev)
- 
- err_hash:
- 	crypto_unregister_ahashes(algs_sha1_md5_sha256, hash_i);
--	tasklet_kill(&pdata->hash_tasklet);
- 	res->end -= 0x300;
- 
- err_algs:
- 	crypto_unregister_skciphers(algs, i);
- 	tasklet_kill(&pdata->tasklet);
-+	tasklet_kill(&pdata->hash_tasklet);
- 
- err_irq:
- 	clk_disable_unprepare(pdata->pclk);
-@@ -2297,9 +2296,9 @@ static void s5p_aes_remove(struct platform_device *pdev)
- 					  ARRAY_SIZE(algs_sha1_md5_sha256));
- 
- 		pdata->res->end -= 0x300;
--		tasklet_kill(&pdata->hash_tasklet);
- 		pdata->use_hash = false;
- 	}
-+	tasklet_kill(&pdata->hash_tasklet);
- 
- 	clk_disable_unprepare(pdata->pclk);
- 
+-----BEGIN PGP SIGNATURE-----
 
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-b175-v2-204000457a8d
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdZqwACgkQ2O7X88g7
++pqXvw/+JC6ikWG9SfATs81f5Vs9VCwg3NVt2CMHfS6Cb2/Cyrdqn2wxBaBO3v2P
+gCh3edYpsgincMW9pdi0rIPN1PjruAXosObCrQUmwnL+ruX3D1sdYxPjFJEBzHeE
+4x2sy35Z9t+SECsypZXvYNd+CIdQzqCrT1OgEoFYUCa5kgNTpXONwQZGeGBq8u1v
+92X3KRcvcgWfGHSjKzqPblmHFDh/MXLSop66lYeS4DchuZl+jfQ05wZVtixkhonn
+uzcT12gnWyrcpas0ya+ZtPMq5BtBAwPo2gPSVXgHC5dbTkM8Qf42zBCdsYqFPw4D
+nLoVvRU/BS1tlDIaPKK3kd6Hg2ghmf2GNcfkZpwPFJyzJ/rk0+8KRhxhCBOdf6+Y
+viIpj3g7kQTEB1tYaled1u5PIX7MSfyqTQV8grxLpE1E6wBgnAn1GG6SJuMPL8NH
+w+NyMjMwo2seq2Cdu7I+3/JCquSRtONF6bcgaDHzUAHpiRFkvFeDn807efgKk7Dn
+tXQiAvA/fO51N9th6sK3klJreHob2Ew7ovl46w8adMdb6X1y+XxJ3rRFzquhgG0m
+WhBfeybTzBHs/h/8tvF6ru36Qh4uZm0FzmJkRr/S2MyYeQOPTwYTtrRP/xCqIo+Q
+ZTJwR1l1BQNwMrXUOmH3ZjSaSfIe8QGcMFkrVhoSvdC9cqCa2Gs=
+=5vJj
+-----END PGP SIGNATURE-----
 
-Best regards,
--- 
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-
+--kuj43dx263qdcbt4--
