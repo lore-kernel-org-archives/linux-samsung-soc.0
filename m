@@ -1,106 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046486;
-	b=aJbdX4zA4rD0IGOWq4FgRshuBx8WJFDMHHYlGQ3ExhPIN5PPfnVz5nP0mWRJFojGVCGr
-	 cnnQXyc+XYNC+/EbeOCTvFpAj3/Uf/lsuUOqvqIi6/7IlnLwV868pTEsatPx0yX+RC3qO
-	 IJ9bvbyW7BK7YSRjWo0bxsRWl7mx3N0Ki+7PGhGccL//GzTbRRuvIxBoQBSmEX3m9j2qp
-	 Y/rdRx3xwGD5kaBperVN0VK0vo2E5rLPp2Ti9JabtKa0rP3TCP1HslYdiQCGi7nwLmJ1k
-	 xSd5OBiBw9PlbnxuygU2q1rjYS4LbXJco/lHOzGadl3q1g7WzBTvm/m3WjIBc+j4XKA==
+	t=1797047078;
+	b=03BKvVES1jJkJZno86+PB00rxrLEDtgXXE7F0yy8RUPBPyYbkxN5QGPEcUMYd0YhNDjw
+	 mr5BGnMc3GlSfKL4iunPd2/6xK79KVErAQA8H8vrYy/jEtYyb/IclP27hBzTKvZMco9gt
+	 3luKCLU05d/jVqrLHRrrj55m7yEwVYhdo9QPs/3lmIpkNuARNNQ5Bb12gIR7gggBNIfBd
+	 5ngwhzem2o6SmYG3VJEeTaoKoR6zuWE9Mpp4IRs0mo0Y8n3GexGqBRIIphRpKScPiDNob
+	 8Bs7zD7kgHNtYv9TsxSlz3Ap9GQ7bvWwp1UiIFjETPU00FzQlFKSY3cmz/379Bnnlsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046486;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
-	b=hs1/4i9uDy5CjWR6lUrHzuMnN+XM/MQUupvWp65Zx2Mb7tEbNsM74mCtFkIANBD3csD0
-	 KCLdy+47oQgkqEhHPMqa9m4pFe0ibU3RdOWUfqB7BGUE3nmSdmoX6UkUesIO7xX86gziI
-	 MZXvPYWNA7J906/r3Kpo9ycritAY5XFNYtZK84wpIThi8S2HjPm1Flw3zpiom2uXQE0jS
-	 07p5AC0hyZXtrkDrqKFffTc2wPjO2r7TfdrL7v4fM15P7t/Lga+06Km6NkGaSDxWsPQY2
-	 i92TlmMuaQ60SlHDxoO/R6qw7zHXEE3eXrYotDv1hDRTmopxjGhOQhSqftDYrtGRM0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047078;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=++jxMagERySxgnMF28wjWzDmblJOZEwspCPkbJ8CETo=;
+	b=UspNMY6pg8AS0ZuCWKfnhj2h4oXalQOLa0EPo8qc23XEcVJGtKPb41u+9h9tslv969Zw
+	 2UXI3UWchg5rlKeIaC2qYyG9d617lgwQDrUog8P5HavDkUwbyv67eT9h/4ZxgZve7Zq61
+	 htPYz44qdR6UTfiEozD3izNeyFoEMS8e5Ur0cJlAoZYZyA+F5BFhU8gSlRO1e2d6fyx7p
+	 z7gmelP2neIRIPuY4AXeo2xqB95CimtBqYALL6QcHLATg0U75uWqPbMUWavI7HlDEF4L9
+	 x8133p9mgjWgp8CxbkTSaJcib+tYnLPPCznys+uDh03bzINjSYI8SKdr1wnEwCC8ULg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKiwX5n8;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Lr38xhry;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAA3606A31A
-	for <linux-samsung-soc@vger.kernel.org>; Sat, 12 Dec 2026 03:34:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFAA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2718C606A31A;
+	Sat, 12 Dec 2026 03:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2718C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKiwX5n8
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so1105794a91.0
-        for <linux-samsung-soc@vger.kernel.org>; Fri, 11 Dec 2026 19:34:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797046485; x=1797651285; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
-        b=KKiwX5n8+93yYwY6r2sDqNEm2J2+PX20Ui3yg1nnijykY7qsXEE6nTLTYVNZzqnYNK
-         IMxlZ72D3GP9WByVw0GwyFJmvxrhXvsgtLPkNLxjNe9Dg5UxQkvzVnglEQ9Wr17eI1Bv
-         WHzZPrBZ7IXouMg0A6PIHnrmWkaFQFSot/uWY8OPQ2lI4rKQ8CwaBxt7nvyV72wWquj2
-         mdGrg/0cR5TtK8O33mh9A1hYScaQPFAUjsleGYYnc5kUTuzVEq9AL0c06JjPvqiynIxl
-         ZYAgZVdYkp9VkUeZ+DJi84mlLERzQPB9hxTRI2HwBKv+sqTx+T9MtznpUbHq5d/7ky94
-         dYHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797046485; x=1797651285;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vAMlpvjAzI5y4SzuMoGxMFcYc9lsIEuMXxrxVaxaeeE=;
-        b=u0Sc/WpMLno9PDH8BYLRJkYng4eo1zL8IzVGVqTrSNtohRKkNQYk9SqN1jvxcO6IBC
-         Nty1vHsNSseMYNNKltJALbjwtDG3bzL/S/oL7kmHsHhDpQMKZcJLpL5xIVHHCOeIDhiv
-         WI+HlOX2ph+99KiHQU/Wt6WSq7V+7ExToanBPHVUS3V5ZHQb3pu/8P4v/w0CWlZv07P9
-         KMDbM87KNabyqPQ23p82Jog/Fdoovcc3KDg8WvwjXTJWXtZIXVjwOoxPEUYeG0rTUj8I
-         ZeRhEEmUp/bgzAeZCU0hUDtlgKEK4MUiBgxpnarTufUMSIP1x+Bbhl6oHS9/hMmSTlST
-         6Xnw==
-X-Forwarded-Encrypted: i=1; AL+hErEr4wsLT/8uDfphJsfJ42pPW2vs+WlVQBq2k1ycUqtt5uPy7VKvBEE/l2dDDHr8waYlegvpsAYaT5odvfk6aWY8OA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+wW6hvwh9xs4/NyvuSuFEpsagKHmfN50Q21toG1+RD0NLzDaQ
-	nJTPT4kXeF7qH1xw1TGAEhCReWVSiTPOAgP4PYH+sKMfEnpAO1ctHaNG
-X-Gm-Gg: AZFdTZdmz2InjVdn9NPO6OFdvHMBmd3lhRpOCsMsz3+we6KNqbcLhjV8cBWuP1t9ijC
-	UHkgykm6WTDiiPAAiGkTzz+tUfp5K+oPhlkAMYzYmF1dIPPZCirEqHhWz50Z5nuJQbET66W2Qix
-	t6pIck3Tnio91OoPWUDjHLT9ly/xvsDr491/lD0voRhifsqPmAO5nY8JyuzobFI9HCMFJDzi/Fb
-	PfuRU+IWJYB10i8Cpz1aZ5i9fhqZ7zqk/0g6nMo+/Y3CRiJ0hvQ77AgEdOFNL7TZBty9bF74Ho2
-	SGHt8YWyp1oyxUJXiY//+SrMJF2kvOsTrLFg+x2Ze02dNZg203MsMApVjB44UzZy6Vf1jAnU+HQ
-	T+CorWbv/zoyPcnHjYJIvHfVHPnKCItFlE7psl0yJKF3fVgjg/3EHV4orV+2w4dCK7nkO8Bnk07
-	D+4tEe0U2Mrvm4a1MN+TTZTiBi2TiVuLX7b3xK32NsgdeyWmqQIPqibDSzqIgjuU17yG6kSfc1C
-	dTIdX6fDQ1waje86c872BL/712krFYE61xEl0jhTy/Pib6JK7I8Y/duz1RUtNqQWXQIOHhkscUv
-	Hxd7uRHEd7YyuY94DiqzJMXjHz/3rw==
-X-Received: by 2002:a17:90b:4c0f:b0:3b3:fd13:683a with SMTP id 98e67ed59e1d1-3b8ba80c839mr4116198a91.59.1797046484991;
-        Fri, 11 Dec 2026 19:34:44 -0800 (PST)
-Received: from [127.0.1.1] ([114.203.237.180])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05aa35sm6146910a91.8.2026.12.11.19.34.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 19:34:44 -0800 (PST)
-From: Young-Jun Hong <nirvanahyj@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>, Henrik Grimler <henrik@grimler.se>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for 650, 700
- and 750 MHz
-In-Reply-To: <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
-References: <20261106054210.2893230-3-nirvanah@nirvanahyj.com>
- <gab995302678.0.1795335886363@nirvanahyj.com>
- <20261201094226.GA817@localhost>
- <20261205134340.2439865-1-nirvanah@nirvanahyj.com>
- <58e3580d-4488-4d13-80c6-27189e26991c@kernel.org>
-Date: Sat, 12 Dec 2026 12:34:40 +0900
-Message-ID: <179704648064.4008421.14136944693000746145@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Lr38xhry
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a96a971;
+	Sat, 12 Dec 2026 11:44:32 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Vladimir Zapolskiy <vz@mleia.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-samsung-soc@vger.kernel.org,
+	linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: s5p-sss: init tasklets before requesting the IRQ
+Date: Sat, 12 Dec 2026 11:44:26 +0800
+Message-ID: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -110,31 +58,161 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2685a370403a1kunm7f6eefad1005ea
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTk4ZVhofTB5MGExPGUpDTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Lr38xhrywmJMwh836jTVXBh8vlmk6H1hCyPYfzvroLvB4dFjnUNJjOsqPdQUr6x8wlalJ0g01QxFyNvKaJ3WE227O5Oj/hV8VqGkx3Xh1VB1pUO3CAImtT6Isn7ERQbwAVi6Z6LDdLmgrgooc+jNxmXk7OzCdl5pPoEpS77a1TQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=++jxMagERySxgnMF28wjWzDmblJOZEwspCPkbJ8CETo=;
+	h=date:mime-version:subject:message-id:from;
 
-On 05/12/2026 15:10, Krzysztof Kozlowski wrote:
-> I have no clue and I also assume there were different bins, I think,
-> which could explain missing some frequencies. This should be compared
-> also with vendor kernel for Odroid XU3 and XU4. And with older designs
-> as well, because this is Exynos5420 as well and vendor kernel clearly
-> limits MPLL at 600 MHz (e.g. arch/arm/mach-exynos/clock-exynos5420.c
-> from Galaxy SM T800 vendor dump)
+s5p_aes_probe() requests the feed control interrupt at
+drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
+pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
+published inside request_threaded_irq(): __setup_irq() stores it at
+kernel/irq/manage.c:1796 before the call returns. The natural window is
+only the rest of that setup and a few assignments, but
+s5p_aes_interrupt() can run while both tasklets are still zeroed.
 
-Thanks, I compared them. None of the vendor kernels I checked has a
-VPLL rate above 600 MHz:
+pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
+NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
+sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
+tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
+is queued and tasklet_action_common() calls t->func(t->data) through a
+NULL pointer. The fault is in interrupt context, so the oops is followed
+by a kernel panic even with panic_on_oops=0. Reaching this needs one of
+those status bits set when the line is unmasked, for example left over
+from a warm reboot, kexec or a rebind.
 
-  - ARTIK linux-artik 3.10:          VPLL max 600, GPU max 543
-  - Hardkernel odroidxu3-3.10.y:     VPLL max 600, GPU max 600
-  - Hardkernel odroidxu4-4.14.y,
-    odroid-5.4.y, odroidxu4-6.1.y:   VPLL max 600, GPU max 600
-  - SM-T800 3.4 (clock-exynos5420.c): VPLL max 600, GPU max 533
+With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
+delivered in that window produces:
 
-In the SM-T800 file the 600 MHz limit is on the VPLL table (the MPLL
-table has only 532 MHz), and the G3D clock comes from VPLL. The
-G3D ASV voltage tables there also stop at 533/543 MHz.
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ #PF: supervisor instruction fetch in kernel mode
+ Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+ RIP: 0010:0x0
+ Call Trace:
+  <TASK>
+  tasklet_action_common+0x187/0x200
+  handle_softirqs+0x133/0x5f0
+  run_ksoftirqd+0x33/0x60
+  smpboot_thread_fn+0x156/0x490
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
 
-So there is no vendor or documentation basis for 650/700/750 MHz on
-VPLL, only measurements from my board. I am withdrawing patch 2/4 and
-will not send a v2. Thanks to you and Henrik for the review.
+Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
+before the interrupt is requested. The hash tasklet and queue are
+initialised unconditionally: the handler schedules them whenever hx_end
+is set, regardless of pdata->use_hash, so leaving them inside the use_hash
+branch would still leave them zeroed when the hash algorithms are not
+registered. Kill both tasklets unconditionally on probe failure and
+removal for the same reason.
 
-Best regards,
-YJ
+Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
+
+Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
+with s5p-sss built unmodified from that tree and bound to a stub platform
+device that reports HDONEINT. The natural window is a few instructions
+wide; a kretprobe on devm_request_threaded_irq stretched it to 2 s so the
+interrupt could land in it, and no run without the kretprobe was tried.
+The unmodified module oopsed and panicked in tasklet_action_common() in all
+five runs: four with CONFIG_CRYPTO_DEV_EXYNOS_HASH forced on for the build,
+one with it off. With this patch applied the test raised 11 interrupts in
+each of two runs, three of them in the window with the option on and four
+with it off; both completed with no report. The unpatched and patched
+modules built without new warnings on 7.4-rc6, with W=1 and with the
+default flags; checkpatch --strict is clean. The patch applies to master
+b3b75d4f18c4 and the order is unchanged there.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/crypto/s5p-sss.c b/drivers/crypto/s5p-sss.c
+index d06419c75f54..7617f0397c9c 100644
+--- a/drivers/crypto/s5p-sss.c
++++ b/drivers/crypto/s5p-sss.c
+@@ -2218,14 +2218,6 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 		dev_warn(dev, "feed control interrupt is not available.\n");
+ 		goto err_irq;
+ 	}
+-	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
+-					s5p_aes_interrupt, IRQF_ONESHOT,
+-					pdev->name, pdata);
+-	if (err < 0) {
+-		dev_warn(dev, "feed control interrupt is not available.\n");
+-		goto err_irq;
+-	}
+-
+ 	pdata->busy = false;
+ 	pdata->dev = dev;
+ 	platform_set_drvdata(pdev, pdata);
+@@ -2233,6 +2225,17 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 
+ 	tasklet_init(&pdata->tasklet, s5p_tasklet_cb, (unsigned long)pdata);
+ 	crypto_init_queue(&pdata->queue, CRYPTO_QUEUE_LEN);
++	tasklet_init(&pdata->hash_tasklet, s5p_hash_tasklet_cb,
++		     (unsigned long)pdata);
++	crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
++
++	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
++					s5p_aes_interrupt, IRQF_ONESHOT,
++					pdev->name, pdata);
++	if (err < 0) {
++		dev_warn(dev, "feed control interrupt is not available.\n");
++		goto err_irq;
++	}
+ 
+ 	for (i = 0; i < ARRAY_SIZE(algs); i++) {
+ 		err = crypto_register_skcipher(&algs[i]);
+@@ -2244,10 +2247,6 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	if (pdata->use_hash) {
+-		tasklet_init(&pdata->hash_tasklet, s5p_hash_tasklet_cb,
+-			     (unsigned long)pdata);
+-		crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
+-
+ 		for (hash_i = 0; hash_i < ARRAY_SIZE(algs_sha1_md5_sha256);
+ 		     hash_i++) {
+ 			struct ahash_alg *alg;
+@@ -2268,12 +2267,12 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 
+ err_hash:
+ 	crypto_unregister_ahashes(algs_sha1_md5_sha256, hash_i);
+-	tasklet_kill(&pdata->hash_tasklet);
+ 	res->end -= 0x300;
+ 
+ err_algs:
+ 	crypto_unregister_skciphers(algs, i);
+ 	tasklet_kill(&pdata->tasklet);
++	tasklet_kill(&pdata->hash_tasklet);
+ 
+ err_irq:
+ 	clk_disable_unprepare(pdata->pclk);
+@@ -2292,12 +2291,12 @@ static void s5p_aes_remove(struct platform_device *pdev)
+ 	crypto_unregister_skciphers(algs, ARRAY_SIZE(algs));
+ 
+ 	tasklet_kill(&pdata->tasklet);
++	tasklet_kill(&pdata->hash_tasklet);
+ 	if (pdata->use_hash) {
+ 		crypto_unregister_ahashes(algs_sha1_md5_sha256,
+ 					  ARRAY_SIZE(algs_sha1_md5_sha256));
+ 
+ 		pdata->res->end -= 0x300;
+-		tasklet_kill(&pdata->hash_tasklet);
+ 		pdata->use_hash = false;
+ 	}
+ 
+-- 
+2.43.0
+
