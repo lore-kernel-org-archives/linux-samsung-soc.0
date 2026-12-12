@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797060316;
-	b=ZEj86tRjU3M23pHL/NsXWRPNPZzcCWBiJojBRV3H3fck1iplxjrVru2QMt+WO1L1I5Ok
-	 UBIK5RLWeYPo1Gr9dtsFcS7rq1ApulMjlCqgeHExIX7wMLpP9infJD+Nt2xBcBCglXva7
-	 jhcevXl8bdzsrK6Rhl2j4MZXPRctBzVg6bpRmmskUk0YWTLi6Dz3O4wbFZ8d3HNfRR3Gl
-	 QyzcPDjp3hYLxs/gUtGdByDdpdqRKbUYpeDCdiSMy8R4xkLCITiCulZ/ufn16ccntweqw
-	 wysjOWWDM0d07LVf24xWc1ymCCKqWKR/y6MswBiYG582iNoR7visVxQwC8mst/EewSg==
+	t=1797061257;
+	b=W3d9O2gC16jsu2rFH6E0VloI2VKTrDxr27za1zWXeXNKz+XGXSyEAImpcX5LL3xswF1y
+	 Cd5wikms6mERQUrtdP75uXrVWLFoIyJlEJXO4Hz/VS7C3em647/yzQG4HSYLw3ExC2tmt
+	 komUxxhDA747PsRNFzyRUmPSGrg71+PPu2VCUmca56fPkD+hpfB414H5EuE/Wb9/LqHm5
+	 M+zdLIftKIexCLUwyJw+3ru9nKR+nYhBP1F/btoYtY7IL4kjGt3BxE57r2ayASNciVr0J
+	 +SPOMYA5UhJI+SgVbgW3JAGg0wObBrVHOdQg7yguupNmMPKDSsb1STvpyErIgHQzntA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797060316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061257;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DOlpALLevCY3aj+UgHnrtzArCLk/sKGVTj1hEZyTBN0=;
-	b=LHwlDO5sXICefZC2EU4+pRVTAKr+Rdu3KUBg6K4o3ey2qmQzxcnyHr0+ZlIbVJnrO5qK
-	 0fPbWdKaHbfxaE8F+VxeTV95z80DYqGKRlaTlYJ00mBrmwA2UvHjoImdC7Js6IjVahjKm
-	 gWRHc8SJiRgaYKgYDCAb2Etr7NQwOgD2zushTCC83rUPudSWt0ASknDmnVrSukGZxxzMu
-	 /TP0eU8XR7i01AjY3zTXqx8ElCcikZ2MYaqUPsU73MG5qtxrRkNvDnVI9x92P/8ugB2vP
-	 osPpaxyp8zroylZ43mXE2RoR7WVfO0kzAHEqYFCfIAHA72tP2/aOrBSHUFMMsPhHOBw==
+	bh=F8/bX3cupbrq8wvrRbiKISbCwLuzcIcjfYQ0szwvLqc=;
+	b=f1Wqzlwiy3ZSIY4WGf4i0rZzMYVmf1FsNigiFW7IYBkIKELSpACcagzTECqdjxC3t7PJ
+	 1K7Y/Zbv98avZtecg9/XIndlNqZMtF6LxudvRyJ8oODIDIa8QJcJnWl1FyraGOPGJeqfD
+	 /FmDonLNUczWOwQjhaucecL3m8XxoRhCZfS5sqAlk4E+Vw9HfmF2+NnOs/edvDtEKgBcv
+	 ElFliCgCdjkaNe/oysWjVz7oTX/ithnqOjeIrI1oHrrsUTESjzc9mKV3kQVmohCz5XsY7
+	 KmeJatl/P2liaj+/tGeRt9wPBpreqEO4CdQAk/0GgMpgx85JDNlu0XOaGv+vX6WiYEA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9Mg4AeN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fS1FcDqf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9E4606A31A
-	for <linux-samsung-soc@vger.kernel.org>; Sat, 12 Dec 2026 07:25:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D9E4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D898F606A31A
+	for <linux-samsung-soc@vger.kernel.org>; Sat, 12 Dec 2026 07:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D898F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9Mg4AeN
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so1908208a12.2
-        for <linux-samsung-soc@vger.kernel.org>; Fri, 11 Dec 2026 23:25:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797060315; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fS1FcDqf
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so1595519a12.1
+        for <linux-samsung-soc@vger.kernel.org>; Fri, 11 Dec 2026 23:40:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797061255; cv=none;
         d=google.com; s=arc-20260327;
-        b=q7PC3+PzSOjZ/+eas5Koc5P12zIBLBkIqTb3DZ+Q3HX2Wrdp4JK4j8fDCIDZBa3hPv
-         bJKlt4yQutdOP7gIhskIPmvx/ko1/Fp4TDQtcZ7PR9yJ//yCQv8n69vnqLW/0yNGMJ1k
-         0+H2BjE5p7nZQ49ZW8n70R00lSdBv8uz8CEBIGxcQkhmElcZXEe8P/LHNlHMNdvbQRR8
-         l94BqkeYMo/FfkwwmlvY8QT9k/IhMFtqqk9evGhkcxKgayIU+95PPC6c0X1YURf9TGTZ
-         TXgjszwnIlXQ/Zz70ZEScOodzL2iJoRJ7AIQwzt9zu2/ZS0OApnS4TDG4v5+QumE2gVD
-         xTsA==
+        b=otIv2bwNFJCXXjAFzExhumWZmTkKOzFad4a9dFhjamAXLVsnXy21RPLGoXjF/Ad7eG
+         fjLCAL/6hTNUXSz8BmOmKyKWPy0h6oEUp+uocq24Hg0mpDb+IG99+zYiCddNVDScrNRE
+         wv1t9I82iQbSPLMC2+jJMPaLJoCf1tqZgB3odGVNrAjhymX2bm+fohjxKq1FMEH1Psn8
+         +v0G8dC8FKrH5hm2vSZevpcu4Vbu6EYtQv50jb7TqDw+c82W9qeYap/11yibuB/KDK/p
+         KqCBJyHN+sNGockbkRo6S6Eh84/anj6boHzJyJ3wV0WhHTzRoTASpvbisPm11HCGe6Qw
+         Ns1A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=DOlpALLevCY3aj+UgHnrtzArCLk/sKGVTj1hEZyTBN0=;
-        fh=iQeu8xCnwymnABzqi0n6JdDsApKoT03mTnHzxd6H8uc=;
-        b=SnO8NlWi6PbQvvq3J98QIIXBINB/gffbsmNU87S6gaM8EGX9r2MPxZ5w8XrsGr4ooP
-         zbdl9SM9QtZCaruJx18MGy4WKwAkNZpLwDjbcbN5hZLN9WvzyCWBdw7m13YjvZFJCe+n
-         OcpEFxi65M7GC/G8Umzy7VAkr9sB/Ke8enlmKKq15+k44StGqc32+JzTCVYjCvthcQiv
-         Akln0cz2psmTAAMr3gvQ28cjhwEhWe0PTaj2SVbVgp4jB8+1IQreyIoxNoZ7mGWnryW2
-         acUbszSoOHHprLpYklhUaG8cL4asfIO934eQmFVxHMoQyAIUohv8VWF/YIk+bRhITjFe
-         A/YA==;
+        bh=F8/bX3cupbrq8wvrRbiKISbCwLuzcIcjfYQ0szwvLqc=;
+        fh=Ort6nE3P18+SoXbAveV77O6DomRnqTS7jUwgS/j/QZk=;
+        b=Izxkti5iiBBsistT+FRv0EG/BCQkeh0N7CpISwcUjUBJmUhyEO+AxEUjLFaQF1SFMx
+         Es3MxnFSom5O+X5x3Wze7Cu7x6/ulJZ7qi0kSRcDqrYkIcU7uL5n/JAh9r0lLh7i/WK6
+         /D6Qzu0o3gvyF0ryK51hNTOJ7YXeOmovFtr4D23RhEiai6RQOKp2s3l2FfN/hTsccmCh
+         3NtuCU3DJ7UYCcz+KOjczUoxPff8tGeGGDWQOUgI3J28zGIOIjnhqu4YwT2TNnnuN9QX
+         KpYIRSKlWVBK63PRzDJdy2wWNwiZ4hBYKsn36/t7umhdt8Viaekywp+i+Ukb76Xw2udd
+         zvfQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797060315; x=1797665115; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797061255; x=1797666055; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=DOlpALLevCY3aj+UgHnrtzArCLk/sKGVTj1hEZyTBN0=;
-        b=t9Mg4AeNAMAxhAHGhJu3eWoiIKviIu04ps6Q9x2tbLJmC0UhI04pIvuzdoWTdVb5Yz
-         fiK19GnTAsBUvI8qTdoB4B8Bq3W2uC5PjtUgELomnBPk1EbWRnyEhutbJvV9qiPXknSZ
-         08UEDohsetlSq0gvFvyHhWYxaXzVIEXNCvI149j+AvSMkTJnDfKKhR4lMTXo7TbKSz/j
-         lOT5sdg76h2OvXlCFyV0IPHLiFSrYlhkihimkk39ESUEoNTCQ78nFB5lBp5Wtl5sc3l3
-         y6R9VlyEiH5noGSjEdH62soMceGcpQnCx7IKorJBYw+17BrzMOgZ0z+tkk/qPJ+cmICZ
-         Nu8Q==
+        bh=F8/bX3cupbrq8wvrRbiKISbCwLuzcIcjfYQ0szwvLqc=;
+        b=fS1FcDqf4OtFObHsKVIyiMgYAhe56rLgmox+oNCfsX97hSplU9UPJyMUXsNfvnKukX
+         hED7q3AQ5IdtjD4nMie+dwIQX7t1G3ktmTRW0ANBTZsRvxyD2IM5VumdRtzCwxiLGeMk
+         txnWPZV0hAC3rmi38CEycL/IHlJH5TKDTmT7b9epGBEZpqsiqTvYvXrWwb5c1YMCwCeg
+         mDlUAdvSKP9cda8FBo2cATjXZ9mru1U37MMAbF7Kidlw8Jq7CnUPkzkz0BJ3RQHPt6Zo
+         tHtyEfTEj7rnZDZvAG8+Ch5eEW+m8RkM9a8nkBo2d5eU5WKj0vFkUD+5wFEVbpwyDj5I
+         M2KQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797060315; x=1797665115;
+        d=1e100.net; s=20260707; t=1797061255; x=1797666055;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DOlpALLevCY3aj+UgHnrtzArCLk/sKGVTj1hEZyTBN0=;
-        b=HdJynfhEC8dA/z7rqAKTHZG+Am00QtG6jQ+/80enGPE3Hv8UNoXTu6YilMSBBvsdu9
-         rQUpkwN1DcEC+EHGHIRmVP3T0tBjCSxCmNOWtd1oMIIfeMbplrGWLxW03RVIv02nPoUa
-         IyostDWpB4gSnm+x5WJBgJrG/3Y+ui0vmvKAwXCpxtI6HmuYjVYcIVKwZSJoqYo8Mrpj
-         3HI99r8bhcQ5BHxl2ZQUmE7X7zGBOJd/x6GHuTIUx7F8w26d6yxti/SBvxkyLzStYNck
-         Y9NyNEbBCle+CUZmen6ecjTzsPsD0mhUDIZY60sq2vUQcnvk7QmJS6H5QVZh9Lc7F1HZ
-         XbKw==
-X-Forwarded-Encrypted: i=1; AL+hErG/+VZ0G1jhXH3Oeb2lxl63Zi6N2w/5VFi2gD0VUiVA2OXeKexzqKGguwuzPYMPEc7Bt1N+YF8D0fKhRZTH0OfEQw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCB6dn5TkvdocKbIcMoJskMuBR7nd1g2QGHsWaQ/FNP4ix4O7S
-	jwHxDUFm8hoAyqzvmDkvrMuXBrGKslSIHfQxuKYjgWWKPe2jHHTiJ9yr1Q/J/LWmUNH74MQYonE
-	/9D6A9fsANggLDTYJQixNfDn8Sz/QJR4=
-X-Gm-Gg: AZFdTZfHcd2VSVetUqGnHYpshodT1E2F3CKMbMybZAoIzOQeGS1x/M9jOgmJFXHEXkD
-	QK1JBQqDkDk5vy3u836pK7pY7zCm9Q3mh6a0y4hM+HRPnppEmdMQt3m9gnATM9lQwDKfI4lxMCv
-	L3mPufX70lOaeKbRLpJRbRGu4hJ3u0f+IxechF3MvPLVpfgSbr3bFMslUFfd63VUc5WEti8OY0e
-	BG4ZGUe6AWOIpIub6CdhFNVkQAB/zKqj+mfovt6FpMGv/axGVL1ooRxrzlrr46QcLMZtEHpuPW+
-	s/d2dWE1zlxtJA5/wvAOajrtFN1+ARJZc2usH1/4ldLM4tVxAi8nzfOGO8LFXwBbWQaImMBZP5t
-	p2MxfsJEVWUrvf4TyUjGieSvvKeoVOcMh8LVazJDTUK0mpPaBllOnTI9CGJQpcpdrUjc=
-X-Received: by 2002:a05:6402:2790:b0:6b7:bffa:6f24 with SMTP id
- 4fb4d7f45d1cf-6c3656f3703mr435074a12.0.1797060314619; Fri, 11 Dec 2026
- 23:25:14 -0800 (PST)
+        bh=F8/bX3cupbrq8wvrRbiKISbCwLuzcIcjfYQ0szwvLqc=;
+        b=oElJXJD8WGNrbsejQtYCEr7MwlYchFmC01fqFdMKWQe+kIqtN/jOJW5PnUEnXz9Ew6
+         Qs0sy/jpfLRpPkVncvBODjZt/5zs8zJh/FpsmFcf2pQ9Ws5IN4qZv/Lp8cTy+OuIpOIM
+         K8I+sLxbwYnCqvNEjHvxTuykk5uI6pL+sN+2Gl/HJge72KZOohaoWBupgsdjEpXOxWqB
+         aDOLZlGUJeWoQTZgvN0mETlL+I7f57mDNbUq03KxcYSxnMebTDbC6MNvJCBBkHHM1Thy
+         2NL/C9A2KNkUXlXPxwoVD9kSs+zg8R6ernxIhPUhZqxbGCu6u3e3SmK74cLBBC3X/i10
+         B+hw==
+X-Forwarded-Encrypted: i=1; AL+hErHez1jNXCdcC/uEeWX2pGYUYDG/bhSGZBkEesLYlAk3zgYP6ry2fQPsoXKl8VlGpPtNad/26aoyAC/yF4ab36bRzw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqjmuOB1ax5fu462rDIrGw9MxUUED92iYbgok6MW0j4cxHAuue
+	vp+HsT+L7VdcjMbOKw3imJIjbsgltCv0fWPreCNG8XJNWWq3cjPPfjiv/X4DeQgME59IdtI42dw
+	ItAiY2LJKdp0fjXVkWMBxLo0NE+WrL0Q=
+X-Gm-Gg: AZFdTZdfvR8vTrtJe0gVOUHqRtQUk0PSotKmM7D3QOD3lztGr+PNhlQeUNYqkb6sksf
+	XgmWf53ibIpVeI9tFpvf6FaKziazASH7MdWUEscWGYN/uaPARmxPFxNK5eTQEbV9pQO0TudbZ0W
+	q9OE7hwN+mdy1i+fm7A19SEdQEGlJK4J5SMf3ywJlR/6uXNSRQy1JjQ5MMgeWtdsxkWV3VbPJ5A
+	CUKCyEa5JC9MeSL14RpLTcB8TLH9ic0CRWumlxg3qPH99tZUCMoqZI3ZBkf4aJ493bAsC3nEN1X
+	CawF+mdxdMBUyDaxT/CpOELHDSbjbDg8FK2oOgAiwvCow24+g6nV0gNzdO8oVdVz5Xp53hCJiZV
+	DTDI5GwxGT7HkQ1AugtvCWUlR7FKbmUBHalhC7t7fO2PfxY1bGi8TkvvEQOX2b9gnuzM5HEG/WA
+	riU/EgmZYo9X0G
+X-Received: by 2002:a05:6402:3550:b0:6b8:7775:515b with SMTP id
+ 4fb4d7f45d1cf-6c36bcbd092mr397511a12.8.1797061255037; Fri, 11 Dec 2026
+ 23:40:55 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -104,234 +105,181 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123072455.2221408-1-wenst@chromium.org> <CAGXv+5G_jAva0eAC2gJ6ggj9NR-ZWPib1oXrExq6pjOHpBm+AA@mail.gmail.com>
-In-Reply-To: <CAGXv+5G_jAva0eAC2gJ6ggj9NR-ZWPib1oXrExq6pjOHpBm+AA@mail.gmail.com>
+References: <CGME20261119223849eucas1p1ead1f9ecc9bab76245a4cb6cb91d8e00@eucas1p1.samsung.com>
+ <20261119223843.3694307-1-m.szyprowski@samsung.com>
+In-Reply-To: <20261119223843.3694307-1-m.szyprowski@samsung.com>
 From: Inki Dae <daeinki@gmail.com>
-Date: Sat, 12 Dec 2026 16:24:38 +0900
-X-Gm-Features: Aa3M54qZtxseT-sJKv9xuq2pzLPR7BVw0sc8rFAEIcnyjMTW7DovBiuCTQEuRvE
-Message-ID: <CAAQKjZO7eiDjwmq3WVSWNAJkAvWkmgohF=HF+2uibDPVV3FEZA@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/exynos: Set supported modifiers during plane init
-To: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Seung-Woo Kim <sw0312.kim@samsung.com>, Kyungmin Park <kyungmin.park@samsung.com>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
+Date: Sat, 12 Dec 2026 16:40:18 +0900
+X-Gm-Features: Aa3M54psQuhXi1qnwZhw5pq2V-Xwo6DLmyISV6baOZfi-_UOW3rSNMZxGVuI4Fc
+Message-ID: <CAAQKjZPTf9CZB-z3E=7rg4fRGijGARNbBA4LWHEY25jwab63zA@mail.gmail.com>
+Subject: Re: [PATCH] drm/exynos: dp: Enable pipe clock from encoder
+ enable/disable callbacks
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org, 
+	Jingoo Han <jingoohan1@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Marek,
 
-2026=EB=85=84 12=EC=9B=94 8=EC=9D=BC (=ED=99=94) =EC=98=A4=ED=9B=84 5:55, C=
-hen-Yu Tsai <wenst@chromium.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> Inki,
->
-> Ping?
+I've merged this patch into a temporary branch[1]. Since my previous
+pull request is still pending, this patch will be included in next
+Wednesday's pull request.
 
-Thank you for addressing my previous review comments.
-
-Merged the patch into the branch below,
-https://git.kernel.org/pub/scm/linux/kernel/git/daeinki/drm-exynos.git/log/=
-?h=3Dexynos-drm-next
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/daeinki/drm-exynos.git/=
+log/?h=3Dexynos-drm-fixes-next
 
 Thanks,
 Inki Dae
 
+2026=EB=85=84 11=EC=9B=94 20=EC=9D=BC (=EA=B8=88) =EC=98=A4=EC=A0=84 7:39, =
+Marek Szyprowski <m.szyprowski@samsung.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=
+=84=B1:
 >
-> On Mon, Nov 23, 2026 at 4:25=E2=80=AFPM Chen-Yu Tsai <wenst@chromium.org>=
- wrote:
-> >
-> > The exynos driver currently checks the modifier in a helper called by
-> > the plane atomic check helper callback. This check only concerns whethe=
-r
-> > the selected plane supports the tiled format or not. This is tied to
-> > the plane's hardware capability.
-> >
-> > Turns out the tiled support was added around the same time modifiers
-> > were being plumbed through DRM planes. The latter provided a way to
-> > describe per-plane modifier support.
-> >
-> > Add a field to the hardware plane capability struct to allow adding
-> > an optional list of supported modifiers. This is passed to
-> > drm_universal_plane_init(). This also allows the core to generate
-> > and pass to userspace a list of supported modifiers for each plane.
-> >
-> > Also provide a .format_mod_supported callback to restrict
-> > DRM_FORMAT_MOD_SAMSUNG_64_32_TILE to DRM_FORMAT_NV12, matching
-> > framebuffer_check() so the mixer VP plane does not advertise the tiled
-> > modifier for DRM_FORMAT_NV21, and validate modifiers against the plane'=
-s
-> > modifier list.
-> >
-> > EXYNOS_DRM_PLANE_CAP_TILE and the existing helper are removed, as the
-> > check is now done by the DRM atomic check.
-> >
-> > Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
-> > ---
-> > Changes since v1:
-> > - Add .format_mod_supported callback to restrict
-> >   DRM_FORMAT_MOD_SAMSUNG_64_32_TILE to DRM_FORMAT_NV12 (Inki)
-> > - Fix typo in commit message ("down" -> "done")
-> > ---
-> >  drivers/gpu/drm/exynos/exynos_drm_drv.h   |  2 +-
-> >  drivers/gpu/drm/exynos/exynos_drm_plane.c | 49 +++++++++--------------
-> >  drivers/gpu/drm/exynos/exynos_mixer.c     |  8 +++-
-> >  3 files changed, 28 insertions(+), 31 deletions(-)
-> >
-> > diff --git a/drivers/gpu/drm/exynos/exynos_drm_drv.h b/drivers/gpu/drm/=
-exynos/exynos_drm_drv.h
-> > index b126cd129944..ab0edb826261 100644
-> > --- a/drivers/gpu/drm/exynos/exynos_drm_drv.h
-> > +++ b/drivers/gpu/drm/exynos/exynos_drm_drv.h
-> > @@ -92,7 +92,6 @@ struct exynos_drm_plane {
-> >  #define EXYNOS_DRM_PLANE_CAP_DOUBLE    (1 << 0)
-> >  #define EXYNOS_DRM_PLANE_CAP_SCALE     (1 << 1)
-> >  #define EXYNOS_DRM_PLANE_CAP_ZPOS      (1 << 2)
-> > -#define EXYNOS_DRM_PLANE_CAP_TILE      (1 << 3)
-> >  #define EXYNOS_DRM_PLANE_CAP_PIX_BLEND (1 << 4)
-> >  #define EXYNOS_DRM_PLANE_CAP_WIN_BLEND (1 << 5)
-> >
-> > @@ -112,6 +111,7 @@ struct exynos_drm_plane_config {
-> >         const uint32_t *pixel_formats;
-> >         unsigned int num_pixel_formats;
-> >         unsigned int capabilities;
-> > +       const uint64_t *modifiers;
-> >  };
-> >
-> >  /*
-> > diff --git a/drivers/gpu/drm/exynos/exynos_drm_plane.c b/drivers/gpu/dr=
-m/exynos/exynos_drm_plane.c
-> > index 020e8c9cf7de..92ed00e2b6f9 100644
-> > --- a/drivers/gpu/drm/exynos/exynos_drm_plane.c
-> > +++ b/drivers/gpu/drm/exynos/exynos_drm_plane.c
-> > @@ -8,6 +8,7 @@
-> >  #include <drm/drm_atomic.h>
-> >  #include <drm/drm_atomic_helper.h>
-> >  #include <drm/drm_blend.h>
-> > +#include <drm/drm_fourcc.h>
-> >  #include <drm/drm_framebuffer.h>
-> >  #include <drm/drm_print.h>
-> >  #include <drm/exynos_drm.h>
-> > @@ -161,6 +162,23 @@ static void exynos_drm_plane_destroy_state(struct =
-drm_plane *plane,
-> >         kfree(old_exynos_state);
-> >  }
-> >
-> > +static bool exynos_plane_format_mod_supported(struct drm_plane *plane,
-> > +                                             u32 format, u64 modifier)
-> > +{
-> > +       unsigned int i;
-> > +
-> > +       if (modifier =3D=3D DRM_FORMAT_MOD_SAMSUNG_64_32_TILE &&
-> > +           format !=3D DRM_FORMAT_NV12)
-> > +               return false;
-> > +
-> > +       for (i =3D 0; i < plane->modifier_count; i++) {
-> > +               if (plane->modifiers[i] =3D=3D modifier)
-> > +                       return true;
-> > +       }
-> > +
-> > +       return false;
-> > +}
-> > +
-> >  static struct drm_plane_funcs exynos_plane_funcs =3D {
-> >         .update_plane   =3D drm_atomic_helper_update_plane,
-> >         .disable_plane  =3D drm_atomic_helper_disable_plane,
-> > @@ -168,32 +186,9 @@ static struct drm_plane_funcs exynos_plane_funcs =
-=3D {
-> >         .atomic_create_state =3D exynos_drm_plane_create_state,
-> >         .atomic_duplicate_state =3D exynos_drm_plane_duplicate_state,
-> >         .atomic_destroy_state =3D exynos_drm_plane_destroy_state,
-> > +       .format_mod_supported =3D exynos_plane_format_mod_supported,
-> >  };
-> >
-> > -static int
-> > -exynos_drm_plane_check_format(const struct exynos_drm_plane_config *co=
-nfig,
-> > -                             struct exynos_drm_plane_state *state)
-> > -{
-> > -       struct drm_framebuffer *fb =3D state->base.fb;
-> > -       struct drm_device *dev =3D fb->dev;
-> > -
-> > -       switch (fb->modifier) {
-> > -       case DRM_FORMAT_MOD_SAMSUNG_64_32_TILE:
-> > -               if (!(config->capabilities & EXYNOS_DRM_PLANE_CAP_TILE)=
-)
-> > -                       return -ENOTSUPP;
-> > -               break;
-> > -
-> > -       case DRM_FORMAT_MOD_LINEAR:
-> > -               break;
-> > -
-> > -       default:
-> > -               DRM_DEV_ERROR(dev->dev, "unsupported pixel format modif=
-ier");
-> > -               return -ENOTSUPP;
-> > -       }
-> > -
-> > -       return 0;
-> > -}
-> > -
-> >  static int
-> >  exynos_drm_plane_check_size(const struct exynos_drm_plane_config *conf=
-ig,
-> >                             struct exynos_drm_plane_state *state)
-> > @@ -241,10 +236,6 @@ static int exynos_plane_atomic_check(struct drm_pl=
-ane *plane,
-> >         /* translate state into exynos_state */
-> >         exynos_plane_mode_set(exynos_state);
-> >
-> > -       ret =3D exynos_drm_plane_check_format(exynos_plane->config, exy=
-nos_state);
-> > -       if (ret)
-> > -               return ret;
-> > -
-> >         ret =3D exynos_drm_plane_check_size(exynos_plane->config, exyno=
-s_state);
-> >         return ret;
-> >  }
-> > @@ -308,7 +299,7 @@ int exynos_plane_init(struct drm_device *dev,
-> >                                        &exynos_plane_funcs,
-> >                                        config->pixel_formats,
-> >                                        config->num_pixel_formats,
-> > -                                      NULL, config->type, NULL);
-> > +                                      config->modifiers, config->type,=
- NULL);
-> >         if (err) {
-> >                 DRM_DEV_ERROR(dev->dev, "failed to initialize plane\n")=
+> The FIMD -> DP video (pipe) clock is switched from the analogix_dp
+> runtime PM callbacks through plat_data->power_on()/power_off(). This
+> only works if the DP device runtime suspends while the encoder is still
+> attached to the CRTC, i.e. synchronously from the bridge disable path,
+> and runtime resumes from the bridge enable path. Otherwise power_off()
+> bails out with -EPERM because encoder->crtc is already NULL, the FIMD
+> driver keeps its cached dp_clk_enabled state set, and after FIMD loses
+> power during system suspend the clock is never enabled again. Enabling
+> the bridge on resume then fails on Exynos5250 Snow:
+>
+>   exynos-dp 145b0000.dp-controller: Timeout of slave video streamclk ok
+>   exynos-dp 145b0000.dp-controller: unable to config video
+>   [drm:analogix_dp_bridge_atomic_enable [analogix_dp]] *ERROR* dp commit =
+error, ret =3D -110
+>   exynos-dp 145b0000.dp-controller: failed to set bridge, retry: 0
+>   ...
+>   exynos-dp 145b0000.dp-controller: too many times retry set bridge, give=
+ it up
+>
+> This happens whenever the DP device stays runtime active across the
+> display disable, for example when runtime PM is blocked by writing "on"
+> to its power/control sysfs attribute. Since commit f2b556e3dad6 ("PM:
+> runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
+> it also happens by default, because pm_runtime_put_sync() in the bridge
+> disable path now only schedules an autosuspend after the 100ms delay and
+> the device is runtime suspended only later by
+> pm_runtime_force_suspend().
+>
+> Tie the pipe clock to the display state instead of the DP device power
+> state: enable it from the encoder .enable callback and disable it from
+> the encoder .disable callback. The atomic helpers call them after the
+> CRTC is enabled and before the bridge enable, and after the bridge
+> disable and before the CRTC disable, so the FIMD is active, the clock
+> is running when the analogix DP configures the video input, and
+> encoder->crtc is valid in both cases. This also matches the other Exynos
+> DRM drivers, which switch the pipe clock from their enable/disable
+> callbacks.
+>
+> Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to=
+ bridge directory")
+> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY powe=
+r handling into runtime PM")
+> Closes: https://lore.kernel.org/all/av9AkwQDhB7O4wgl@google.com/
+> Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+> ---
+> This patch has been developed with LLM assistance and have been tested
+> on the real Exynos5250-based Snow Chromebook device.
+>
+> Best regards
+> Marek Szyprowski, PhD
+> Samsung R&D Institute Poland
+> ---
+>  drivers/gpu/drm/exynos/exynos_dp.c | 41 +++++++-----------------------
+>  1 file changed, 9 insertions(+), 32 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/=
+exynos_dp.c
+> index 4db7400c8a23..8beae1132dfa 100644
+> --- a/drivers/gpu/drm/exynos/exynos_dp.c
+> +++ b/drivers/gpu/drm/exynos/exynos_dp.c
+> @@ -32,8 +32,6 @@
+>
+>  #include "exynos_drm_crtc.h"
+>
+> -#define to_dp(nm)      container_of(nm, struct exynos_dp_device, nm)
+> -
+>  struct exynos_dp_device {
+>         struct drm_encoder         encoder;
+>         struct drm_device          *drm_dev;
+> @@ -43,39 +41,20 @@ struct exynos_dp_device {
+>         struct analogix_dp_plat_data plat_data;
+>  };
+>
+> -static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *pla=
+t_data,
+> -                               bool enable)
+> -{
+> -       struct exynos_dp_device *dp =3D to_dp(plat_data);
+> -       struct drm_encoder *encoder =3D &dp->encoder;
+> -
+> -       if (!encoder->crtc)
+> -               return -EPERM;
+> -
+> -       exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable)=
 ;
-> >                 return err;
-> > diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/ex=
-ynos/exynos_mixer.c
-> > index 9b210ff7449f..5da871e5ac9c 100644
-> > --- a/drivers/gpu/drm/exynos/exynos_mixer.c
-> > +++ b/drivers/gpu/drm/exynos/exynos_mixer.c
-> > @@ -93,6 +93,12 @@ static const uint32_t vp_formats[] =3D {
-> >         DRM_FORMAT_NV21,
-> >  };
-> >
-> > +static const uint64_t vp_modifiers[] =3D {
-> > +       DRM_FORMAT_MOD_LINEAR,
-> > +       DRM_FORMAT_MOD_SAMSUNG_64_32_TILE,
-> > +       DRM_FORMAT_MOD_INVALID
-> > +};
-> > +
-> >  struct mixer_context {
-> >         struct platform_device *pdev;
-> >         struct device           *dev;
-> > @@ -148,8 +154,8 @@ static const struct exynos_drm_plane_config plane_c=
-onfigs[MIXER_WIN_NR] =3D {
-> >                 .num_pixel_formats =3D ARRAY_SIZE(vp_formats),
-> >                 .capabilities =3D EXYNOS_DRM_PLANE_CAP_SCALE |
-> >                                 EXYNOS_DRM_PLANE_CAP_ZPOS |
-> > -                               EXYNOS_DRM_PLANE_CAP_TILE |
-> >                                 EXYNOS_DRM_PLANE_CAP_WIN_BLEND,
-> > +               .modifiers =3D vp_modifiers,
-> >         },
-> >  };
-> >
-> > --
-> > 2.56.1.831.g720f3f5937-goog
-> >
+> -
+> -       return 0;
+> -}
+> -
+> -static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
+> -{
+> -       return exynos_dp_crtc_clock_enable(plat_data, true);
+> -}
+> -
+> -static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
+> -{
+> -       return exynos_dp_crtc_clock_enable(plat_data, false);
+> -}
+> -
+>  static void exynos_dp_mode_set(struct drm_encoder *encoder,
+>                                struct drm_display_mode *mode,
+>                                struct drm_display_mode *adjusted_mode)
+>  {
+>  }
+>
+> -static void exynos_dp_nop(struct drm_encoder *encoder)
+> +static void exynos_dp_enable(struct drm_encoder *encoder)
+> +{
+> +       exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), true);
+> +}
+> +
+> +static void exynos_dp_disable(struct drm_encoder *encoder)
+>  {
+> -       /* do nothing */
+> +       exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), false);
+>  }
+>
+>  static const struct drm_encoder_funcs exynos_dp_encoder_funcs =3D {
+> @@ -84,8 +63,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder=
+_funcs =3D {
+>
+>  static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_fu=
+ncs =3D {
+>         .mode_set =3D exynos_dp_mode_set,
+> -       .enable =3D exynos_dp_nop,
+> -       .disable =3D exynos_dp_nop,
+> +       .enable =3D exynos_dp_enable,
+> +       .disable =3D exynos_dp_disable,
+>  };
+>
+>  static int exynos_dp_bind(struct device *dev, struct device *master, voi=
+d *data)
+> @@ -170,8 +149,6 @@ static int exynos_dp_probe(struct platform_device *pd=
+ev)
+>
+>         /* The remote port can be either a panel or a bridge */
+>         dp->plat_data.dev_type =3D EXYNOS_DP;
+> -       dp->plat_data.power_on =3D exynos_dp_poweron;
+> -       dp->plat_data.power_off =3D exynos_dp_poweroff;
+>         dp->plat_data.ops =3D &exynos_dp_ops;
+>
+>         dp->adp =3D analogix_dp_probe(dev, &dp->plat_data);
+> --
+> 2.43.0
+>
 >
