@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=lFQ65ysUnMh/nRUbeu1ndrI4ayo91S6tSUx8wlAU0ZCMSNjC5SsBmWO0a0kMTqq5boFk
-	 uJGywHA4t6BEBHq2Tx+Vo4G1YC9Y+34DwJwlAaUvWKg7H0D8Qy15PkFWLWOYRb82zx6PC
-	 u531ifu7E/s7wQpXyEhv20wLrhSCoyrNMEFgC/b7oXBnhu89MMPecC7Ufp0n/AdSPLC3N
-	 NWWAkUySfwBAqBHOr0rW4iRK133Koahld6HakzPd7Q2nAAa9eIjXDfEtHvJRw8SLuiUl4
-	 Cc4VaWIhpZwrQLU3Bfib63An3H1yq0LQ7n3AOd3ZwgXG72XuHz5tpKVyguUSeWn1psg==
+	t=1797239282;
+	b=ugeQ5YqXQlGX/IRf4sLd63tiG05fIEjPihUs9U5mggV/OeSi1bi4a/TX2q+B8DJvfZHk
+	 Am39eq4unmLhckogS7hOdVEIpJPJd2IeMMC44Jjat7owh7YKhfcUiL4fWk03S7no49j8A
+	 QmVV71M8mrD42kDUDLavST7Q5j3T0rU2NjHZ3D1u1ofLSJ3sb97tt8Z0QRH9/cXdnqZM7
+	 +5rnzraN1VasXTrAUWKKaysZsJWyPS3FR8z6L++fQJEgnrzaZq+tZcK2yO4rr/vibOYhA
+	 GwBlZSLkjQvf2hvKkMevPd1DxN5JF+h0m0Wyn0b+K6yCEdbVhsb5ggQCgEAujIe2g+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y3AEhUQDebz9fJomPpM5a4R6jfWCQlo/Qc5Omv8/Vxk=;
-	b=y9KmwOgC+wUM+rBHlaScBBSlxMJgtu7IDWdvg6TKizcJcp+3PT6x15z5xMAr5uCcGLkR
-	 ZJxqtKj6qmtuwow8bhJnnnBKdkf+otADj8RfF1xxIFo4j1CDOtyFMahHcYtHbNq57RQWP
-	 vHlBI2OaC+RE4g+gXx9ZJdBY/oxIcH4GDfcinkrp+U+sU6aB3aVmiaaXEe/ezF2R63HKJ
-	 6joy0VjwrDzXkLRP6vyGrdE7RP4sDyd+s6BAnP736M/S2O/hJqYPDdKpiXi5GF9fWFkwm
-	 jk76kJPg60Fx8ztIiR6KY3xisIbj8bacfJqOakWrY7uphg5WlbTLFHoqUOSS/AhAbCg==
+	bh=88wN70Iljdk11qgMYmtN6u9bw9HEyFmAa2V0Nti6VOE=;
+	b=i22GHpKip98AeXLE6/AyF1uxTRddmqwSR6GT3DECmEQMEsuz4+JxJPJyzm8+AU1HAbmM
+	 1YSK+JRRrl8T/GAeJ4tbUqxc0bDtAtq44+ImaPQHzBS6Sh+dXS/gt7mkGU71l31GrjxoH
+	 lgvtrLPTDp22wfDG/QmL5XiL8yCTxoxTcp1g3K5hXH8yLIZZojB7+5bwvMgDMNVQh/3mA
+	 wb6WGcL4sXHi3x5gCQCHQJOPQFmBlRxeQBLbConS+teuBvQRDxFvTVGNEBQgyOrF1kpau
+	 IMPM50AVDnqxhCu9Ra4uAVraH10qSpBBDpLjbC0BOFA9ltnWeZl+VDQgwq07dZcTpcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzOdW7Om;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjHpC2oo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADD8606F0F5;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA46560718BA;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzOdW7Om
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6841B1F02807;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjHpC2oo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB0C1F02830;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239279;
-	bh=y3AEhUQDebz9fJomPpM5a4R6jfWCQlo/Qc5Omv8/Vxk=;
+	s=k20260515; t=1797239282;
+	bh=88wN70Iljdk11qgMYmtN6u9bw9HEyFmAa2V0Nti6VOE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nzOdW7OmiiDE20qz8D7oi1sxsgAHmcsPZiM8FvJlIE8XyECD8Tke9Rs3yB0LQSo5U
-	 uG/cHv9B3EKTdz67MzRP3ZERlVE+NButlghRugYokGZsyv+EuHbmBeGjsKm76lZtq7
-	 xIJccDAQkoI7bEqeiZMm9TAqja7K/ioSuzhCwDd5FwQH6RAM3sy3v2akpenVVG4HjE
-	 2CaPNM8kakKGDVWnAs+W5VsKLP6m802V3K89bF4lF0jF/atUucTcbAOg7JkVEdI5HU
-	 mDjGoN8akq1QFJddAAa/KGRJVRmP4xVXJ8v6qe+je6KsY+luEQp/5Z7uKrUybfAt6T
-	 acSR072cjWWxQ==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=JjHpC2ooCxf+6CuxClQuD/NXDMXYU2z/leRzdU08cYWkQblmJ78wCrPvwaXaDViJ/
+	 VIpBoN2AtcYp+iJj57FxAZ1htzLSo8aLxTKH1orsyQmXaLJy2/s31KzyJVcWS5DKWe
+	 FmgJqkXtie2IJGEThEtYX+7mz7Wkwshl72xQJTk/Z8JvbAQk6lEhDY9FM/Pk1Kk9d+
+	 WNdwoDalBKNKN4ItfRMfr1AVR7WAfZKWaEpZ0rbv2aEGEGPFnP45/FsWO5Ca3skG3y
+	 dlnG4Hjz1bTHXIxwtFfcpn4+twae72iA79f+9t1eNkm6285QZ4pL6rOY7f6NUIAlzJ
+	 3RDgO3nHYOtHw==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: herbert@gondor.apana.org.au, stable@vger.kernel.org, vz@mleia.com, 
-	linux-kernel@vger.kernel.org, davem@davemloft.net, linux-samsung-soc@vger.kernel.org, 
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: s5p-sss: init tasklets before requesting the
- IRQ
-Message-ID: <20261214-topaz-chowchow-of-finesse-dddecb@quoll>
-References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linux-media@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH] media: exynos-gsc: disable the IRQ before releasing
+ m2m_dev
+Message-ID: <20261214-polite-festive-turaco-c3147a@quoll>
+References: <20261212092627.2751926-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -61,80 +62,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
+In-Reply-To: <20261212092627.2751926-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 21:53:26 +0800, Yuanfu Xie wrote:
-> s5p_aes_probe() requests the feed control interrupt at
-> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
-> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
-> published inside request_threaded_irq(): __setup_irq() stores it at
-> kernel/irq/manage.c:1796 before the call returns. The natural window is
-> only the rest of that setup and a few assignments, but
-> s5p_aes_interrupt() can run while both tasklets are still zeroed.
+On Sat, 12 Dec 2026 17:26:27 +0800, Hao Jiang wrote:
+> gsc_remove() releases the m2m device before the IRQ handler is gone.  Its
+> first statement is gsc_unregister_m2m_device(), which ends in
+> v4l2_m2m_release() freeing the struct v4l2_m2m_dev allocated by
+> v4l2_m2m_init() in gsc_probe().  The handler registered there with
+> devm_request_irq() is only released after gsc_remove() returns, when the
+> driver core runs devres_release_all().  An interrupt arriving in that window
+> runs gsc_irq_handler(); with ST_M2M_PEND set by gsc_m2m_device_run() it calls
+> v4l2_m2m_get_curr_priv(), which takes m2m_dev->job_spinlock on the freed
+> object.  The window is reachable while a stream is running and the device is
+> unbound or the module is removed.
 > 
-> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
-> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
-> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
-> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
-> is queued and tasklet_action_common() calls t->func(t->data) through a
-> NULL pointer. The fault is in interrupt context, so the oops is followed
-> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
-> those status bits set when the line is unmasked, for example left over
-> from a warm reboot, kexec or a rebind.
+> A KASAN report for this path is included below; the freed object is the
+> v4l2_m2m_dev and the freeing stack is gsc_unregister_m2m_device() <-
+> gsc_remove().
 > 
-> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
-> delivered in that window produces:
+> Stop the handler at the top of gsc_remove(): disable the IRQ before
+> gsc_unregister_m2m_device().  The driver keeps using devm_request_irq(), so
+> the action is still released by devres_release_all() after gsc_remove()
+> returns.  disable_irq() keeps gsc_irq_handler() from being invoked in the
+> meantime and, when it actually disables the line, waits for a handler that
+> is already running (it calls synchronize_irq() internally), so no separate
+> synchronize_irq() call is needed.  The m2m device can then no longer be used
+> by the handler after v4l2_m2m_release() frees it, and no explicit free_irq()
+> is needed.  The rest of the teardown order is unchanged.
 > 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor instruction fetch in kernel mode
->  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
->  RIP: 0010:0x0
->  Call Trace:
->   <TASK>
->   tasklet_action_common+0x187/0x200
->   handle_softirqs+0x133/0x5f0
->   run_ksoftirqd+0x33/0x60
->   smpboot_thread_fn+0x156/0x490
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
-> 
-> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
-> before the interrupt is requested. The hash tasklet and queue are
-> initialised unconditionally: the handler schedules them whenever hx_end
-> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
-> branch would still leave them zeroed when the hash algorithms are not
-> registered. Kill both tasklets unconditionally on probe failure and
-> removal for the same reason, but only after the algorithms that can
-> reach them are unregistered: tasklet_kill() does not stop a later
-> tasklet_schedule(), so a request still reachable through the registered
-> ahash algorithms could reschedule the hash tasklet after the kill and
-> the callback would then run after pdata has been freed. The probe error
-> path already unwinds in that order, err_hash unregisters the ahash
-> algorithms before err_algs kills the tasklets.
-> 
-> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 5d71833804a1 ("[media] gscaler: Add m2m functionality for the G-Scaler driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - In s5p_aes_remove(), kill hash_tasklet only after
->   crypto_unregister_ahashes(), so no hash request can reschedule it between
->   the kill and the unregister.
-> - Keep the v1 reorder: both tasklets and the hash queue are initialized
->   before devm_request_threaded_irq().
-> 
-> Link to v1: https://lore.kernel.org/r/20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn
-> 
-> Testing: v2 was re-run with the probe-window PoC: the trigger fired inside the widened window and the v2 module produced no target signature (the v1 base still oopsed in tasklet_action_common()). The remove path is not exercised by this PoC.
+> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_DEBUG_LOCK_ALLOC=y).  The unpatched kernel reports the use-after-free
+> on every run (3/3); with this version applied the same test produces no
+> report (1/1), while the removal window was still widened with a kretprobe
+> and a fake interrupt was still injected into it; the IRQ is disabled, so
+> gsc_irq_handler() does not run.
 > 
 > A reproducer is available privately on request.
-> ---
->  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
->  1 file changed, 13 insertions(+), 14 deletions(-)
 > 
+> [   11.298277] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   11.298298] Read of size 1 at addr ffff88800bf04a30 by task sh/106
+> [   11.298322] CPU: 0 UID: 0 PID: 106 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [   11.298354] Call Trace:
+> [   11.298360]  <IRQ>
+> [   11.298587]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [   11.298630]  gsc_irq_handler+0x108/0x1d0 [exynos_gsc]
+> [   11.298656]  ? __pfx_gsc_irq_handler+0x10/0x10 [exynos_gsc]
+> [   11.298681]  __handle_irq_event_percpu+0x110/0x430
+> [   11.298702]  handle_irq_event+0x54/0xc0
+> [   11.299619] Allocated by task 83:
+> [   11.299670]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   11.299708]  gsc_register_m2m_device+0x149/0x220 [exynos_gsc]
+> [   11.299734]  gsc_probe+0x45d/0x500 [exynos_gsc]
+> [   11.299996] Freed by task 106:
+> [   11.300044]  kfree+0x31f/0x500
+> [   11.300054]  gsc_unregister_m2m_device+0x25/0x40 [exynos_gsc]
+> [   11.300079]  gsc_remove+0x30/0xd0 [exynos_gsc]
+> [   11.300189] The buggy address is located 560 bytes inside of
+> [   11.300189]  freed 1024-byte region [ffff88800bf04800, ffff88800bf04c00)
+> 
+>  .../media/platform/samsung/exynos-gsc/gsc-core.c   |    5 +++++
+>  1 file changed, 5 insertions(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
