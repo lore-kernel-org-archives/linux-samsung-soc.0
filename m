@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253395;
-	b=2kdLTDe8aiFinHOsidDW+qf0tQYfKdjp4Uc47PLt+nE78c3z5Kjlq8upZn1WA6M8Olk2
-	 4USGh0VBJgneyeh6cva88pQ9EZ45GoB26Ejq3Ybajw6rKfZs/RoGNfAr2fmqVQNCSzGXC
-	 hHcclmnB9ZMZLIwGQkbO0FwJGefmpjVihbLe/qcxCMjg/Qj+o5FjiUC7TPcrtNgEFWe+n
-	 ueymLSeiurDqclW56n5Xgg8fTD04qpmjdb7MkjaosVwu56KgQwiHJIcMeoO8JgxIh+xdO
-	 K96brpduzmObQikkYcjDwqmswCZOrkyRi4ZzJMVS1BwAFMQHZlN8iSPuDVI2uSfLgAg==
+	t=1797253399;
+	b=YVt246oBRCIaxg6X9RF6gf5/C6faNop0h13SiCO6KnA4+/nnzfbbtNhy33cGkaYnXkBs
+	 mVoshwksJhuNBfCSQ38CTWdgs5sYe+LGhMDIr9of/kK+VaFyGviyQx8ZhoB9PgT7m1son
+	 MiBUiq7aqAuK0AOyjaCYRefDK8HyiwQxd7N0NNqyImHVbK6PUK+SICOXc3l4EnSme/Wxc
+	 mEPHj/XGub3UxS24xZYXLddSBxPxktqYG0TMYtb3M0b/mem8v+g9i5xtGAuV934dQmy67
+	 2jjnCxOORShIua0BUEc0wBvce2otqa4C05cDZcLkK0HyqdD8H41BUpH+T0PRXnRvOLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=9gb9leVq7swHOL/OgJFZukq15LmfF1/mXrkVayQb+yg=;
-	b=zrL8j+D9cXV1wHn1XWEybVUWcb3zX33I0gaWZRnXB3lwJ83NZx6bM0yOaScyzeCLeadI
-	 QycvVf9FuW2n+pfC0Bah+MzemWid9NfOXUwgpc76nnNlxI4q0NjVrNpNoLoglONaEseOo
-	 TdX5z5ZPmsCvyj3fIoWrJyiXzKNyZz5sEnqgI6uT9qyQwOygv750UbzxejqvN3/0uRXRt
-	 5O3m31EJO6WTujTC/ppTxfDqQub5CvQtSceiSaJfix4xvDG4DxcwF9eS+UWAT+H36/NBP
-	 n/POZmucgpTWzGDWlhggriI6w7oPb7r82UxkHivsShsmTzcvIFmz00x+v1TfaVBcrtg==
+	bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=;
+	b=yyKJ04FcPiSjqlKj9gDnBy3qmRV7E2X6+UiA4jGuHiwQ+2AofZL2Xd2NyVEzg2M+CP3I
+	 Q1QNY6Vb6/ZwB9BRK13I44WHHExKFy3bhW0R5O2pGw9Ib1RvBm77foAJTqgfCMHyF3ufp
+	 akVr+I2iUtc1GICgiiiUpviDT0O+dVUohGsLvbdOFFBBUYXeggiBt4nUarnj/qTEO9ciw
+	 mt2m2Py+8lt58US7C9QHittpv4u9IsCKVzG15mK5RD+6f2W2qvt1FABVYVwh+MReSErzp
+	 ljiT+QQxMI7eWS7p67vtoVYN9Jo+WIE3bY9DZHkGU84KbufuvvJtsstEuJZSahB191w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a5nrJaTb;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSC1dugD;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FB0606A336
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 14 Dec 2026 13:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FB0606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1EAE606A329
+	for <linux-samsung-soc@vger.kernel.org>; Mon, 14 Dec 2026 13:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1EAE606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a5nrJaTb
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f020d0169eso16643425ad.0
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 14 Dec 2026 05:03:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSC1dugD
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03f3631b2so17039725ad.2
+        for <linux-samsung-soc@vger.kernel.org>; Mon, 14 Dec 2026 05:03:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253394; x=1797858194; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797253398; x=1797858198; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9gb9leVq7swHOL/OgJFZukq15LmfF1/mXrkVayQb+yg=;
-        b=a5nrJaTbTGWs4d93Y2ER/IGCs46ipxxbIuQ+Rc1NpZo6wLZis89Cq/DVYFlkrCzf4E
-         xxjW9i1lP+CrbS4n9D9iDwNbpEk0byTXTKCRDjgtQh/i/SaUk32RpwaePLHGx0lC1dxf
-         wECTELxP53+fBuDlEskCyfy3laOQltlGPwAmS3DV5p+0Ta73TmUUsM/m9qaNyA42lejw
-         QJKg5/oKNCrpcUNnkyyZwrVuKIFyZu63cK05YhtzifPHPAQdYZxOoDHKwYN/zIXfYXdA
-         WZc47NpH6+s7Ib2hAmNvlXHRb+DfbneY3EMkF3o0VSQclXW27YgyDDbktC+7jbVCJKdD
-         v9RQ==
+        bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=;
+        b=iSC1dugD2FG9MHfgMop1NlpJ1HCP2l7+xvytpPTD/T295nKUv1e5cqTfjBM0VaYBH7
+         rxuuzeaasQ0I/jL8CsK83vSRfYU7uFJwwJY9mRt6vccAY5RYc0uCUrLDjPvXBr8/JW0N
+         RU3O0YCCaxUKckQYdMwOdzjle3gX/YW/MiJ/0EQzxGF5/KeSYuP+PhfwY+Lygv6WHycs
+         wWhXir48SekJbjGlry8RfH43ooHL551uPYX7Jva8ezRuro409CRtoBQ218YtxBAsoYrV
+         lvFQ7cDjvfu0E2g31/DtLvINmfDeKPSi7uNy9gSdhz3ElkgowVWkMoq3ntz/ZRvv1rHt
+         gDPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253394; x=1797858194;
+        d=1e100.net; s=20260707; t=1797253398; x=1797858198;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9gb9leVq7swHOL/OgJFZukq15LmfF1/mXrkVayQb+yg=;
-        b=fCSRTU9S62Ox3iqhqDq8TMNtmpxxT6Zv/A7+5OgureAzJFT+sfPjwGE0nGn+sq4aJ0
-         nUb/tAI92+P0PFejOcXenfa50aJKR/3XG93FDVK2PMWNIy05mHkhG5pMrXrKxBXzkBgp
-         BbVvkKKVRau2iWNIw4VelWuIGgN4Y7LTEvLBPnTNA6f5AwtSbm69wthfNJUOi0cOJdga
-         /jqgwn1JTDKn9IsACeQKTprIrThsKQhxmlbnm7+7qYBWfVark53CTIgj3lwz8iMfsQMt
-         s+tg4PDU2I5eEAkLSMGlUNiT7sIiIzpyjaFk8CviP9pyZvWTAuLo0qLN2hxbE+ReR9ZT
-         YQWQ==
-X-Forwarded-Encrypted: i=1; AL+hErFec94EWKLUR+UxfMCbxsV3WS4zX/qcTu4oeiZ6Cs5dfmaaoTRxXh5trcxvhv53z5se4GfAeDzObJvq/E4hPoF2pA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRfkGCR74gagl+3I+QYl1BEdRdBLEMFKCnw+2rRSNQ2C+Os7XB
-	ZZ/cdjh6EC2hI6C/Tk/TcckPnqk9qi2v1uhueN1pWR7c8R1a2enrpvjY
-X-Gm-Gg: AZFdTZfqhdx0V2T9cNnWVCwd+F2wT3R8uvH56ZZF4wfiUeTVTzTdQogfYD/pRCLRAUW
-	t2u9HvqqfPolpddVyrBDDVnglqYO4C8Yxi2uCS/g5DSW9AFVCP7bnNxpcrxzk16zU3g3OSCp1rK
-	h/lhcz7GU/uk+vsNL4MpmyZzsaCDu6ZV5SAMjGgXYYIdIKyfRIzy/N8aRAJG8FQ7eyNzFWXKn+Y
-	HRGSkcbQ5JvbZFUCcnObsb38JOqFQuDjN02x+Sq/yuf6d6gyqt28RGn+lABkN2wu7kpuGlEMm6o
-	4cXw4i5qlGSK3LRYWAGtqGx4jcufDtAiSbn+aK/v5jbi3FV5G92PCwipPUSE7Foywq/8xkFxT/Q
-	cd2DZSSq82O83fdmxCTt+jEhj/F/3Zhrjkz5B6VFfW1Zu8vKTrngCW/1TzgRa48FOsPNq4VSOar
-	Hv0db5vff/yjG9PSyBW4tiTbAUH3gZgoeDcubYVJON9KGWOb8kLf/CSoPjVZHmSPZFA6Ok3KN3/
-	jcBAZHGU73eDB97Vnww1Hkq3oyUCEobkjtNhwhZymJIJcZKThXWBkz4ia24MtE/F4PH1n+cWvCY
-	WbYXHEhMSfu4tuRgpE0Q7uZ3vd/MO16Ee2d5DAqVRDyrCA0ppQ==
-X-Received: by 2002:a17:903:120d:b0:2ef:e044:290c with SMTP id d9443c01a7336-2f4a92b94e6mr48619725ad.25.1797253393994;
-        Mon, 14 Dec 2026 05:03:13 -0800 (PST)
+        bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=;
+        b=idEEVtMMrTJiV6W9fXDnYZhezNcxIiyB8r7E7MFDUiTZUvTd9DmYmnl7jafFhFmqjd
+         rCd559gaWQw42pJ5r+3qvSj61l4DbiAXYK7tT7/l3B2E3J9nBM7OpPOajB8X2DsmMmes
+         H49YsOPn/LOqCBI4/mRRpoI8ABKCDOkSsB2T0RU9QXaHdGrv4XuYF3wx57ojSTDmtcSo
+         ihVU5ob3m2UmX+BaK8tAb9CrNUyyjh8lObXpWdYpgCXU5zcZH0KBgsWZlH/d0md7FlN9
+         mt3nIIz8cm7AQD0P9GgrD6MeRM6dGGrmEBqiBGCqGVcse4reXRdpJ+4YmJaQJKE37vFd
+         KVEA==
+X-Forwarded-Encrypted: i=1; AL+hErHb0JLHTlHqd+XFuI3wVB84e1XuCKtrvS2d0fOKGQueX6crmArj30iIYxiXGW8dZcyTciqvG1uFP4i6SEbkFPxzUA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnManFruCvnKcKqtyoNEVQQS+OlSC8laaJm4VEpCyrtXpJ8Mef
+	DKhiOsZ85ZwOG17xXezo6iuOjZQT8tiqRLbXVbw4/+wrzFXu4hy3fSSv5ko2nkBH
+X-Gm-Gg: AZFdTZeg6u05UHqWb1OVJ4U/Vmc9F4yBjmejKGJvzwBjoE82kOmfMnuiMor6Tgb40pJ
+	mQ4KDj0lbIj2dVspkgzlFiTeSdeJOPspBwJs8kmWLSyFVEgU84NLFXPKm7mquBs/CasFj8WnVgB
+	A8xwoZNti1cTHTN06F2uvvimS4+ZTl9y/ZwDV878xIUp8oWgF/mz4gN2wO08xIfN1d46UtwJmE5
+	iVmO+qsbY5wZnJEsGnMc2oiCEivMi4dbFMdZZncRihS3Zo8l7jwY976uOWgXZgUId66qJgdlV7I
+	ORj8AqqrNb+3XvuxXV20vtxJAIYL+r9sT9iK1egpCywuOjWygmXs9QI4Z3o83yWCnns09lxvPVR
+	iZ77frzMX5IGR5CHOq+oWCi5da5jPKS58VwbHEzl2d/10FXnjYY8+glbtq6LS9X24F4uXQVRCkJ
+	6yEGDUw4roFY8ARRH6oYhpgShYPW4oW7yHAMBaKg3c+CAjwaWqgkNukERfYeMeImYtZy8H5iXla
+	b4Mpcu2AfshmiIsMgl1BmitkrwRocYQKgzuxKU+g/IVZzjktRt7B5zWsI2+YbuXe4qeHOQq+XEH
+	ui38BDu8OoakrCwyYR8CULCaToE=
+X-Received: by 2002:a17:903:32c5:b0:2ef:e864:e0fe with SMTP id d9443c01a7336-2f49f528743mr50776435ad.25.1797253397709;
+        Mon, 14 Dec 2026 05:03:17 -0800 (PST)
 Received: from [127.0.1.1] ([182.220.65.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.03.10
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.03.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:03:13 -0800 (PST)
+        Mon, 14 Dec 2026 05:03:16 -0800 (PST)
 From: Chanho Park <parkch98@gmail.com>
-Date: Mon, 14 Dec 2026 22:02:50 +0900
-Subject: [PATCH 5/6] scsi: ufs: exynos: Track the PHY references held by
- each host
+Date: Mon, 14 Dec 2026 22:02:51 +0900
+Subject: [PATCH 6/6] scsi: ufs: exynos: Fix Auto v9 PCS lane programming
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-exynosautov9-ufs-host-v1-5-e191348a384b@gmail.com>
+Message-Id: <20261214-exynosautov9-ufs-host-v1-6-e191348a384b@gmail.com>
 References: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
 In-Reply-To: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -107,190 +106,179 @@ Cc: Peter Griffin <peter.griffin@linaro.org>,
  Chanho Park <parkch98@gmail.com>
 X-Mailer: b4 0.16.0
 
-Suspend can power down the PHY while the host still holds its
-initialization reference. If link startup then tests power_count to
-decide whether to call phy_exit(), it skips the outstanding reference
-and takes another one with phy_init().
+The physical Auto v9 host uses standard M-PHY selectors. With the
+broken RX selector quirk set, the RX loop sends local DME_SET
+commands with selectors 0 and 1 instead of 4 and 5 on a two-lane
+link. Drop the quirk for this host so the existing lane loops select
+the appropriate RX and TX lanes.
 
-Track the initialization and power references held by this host
-separately. Update each flag after the corresponding PHY operation
-succeeds, and release any references still held before reinitializing
-the PHY.
+Round the PCS clock period to the nearest nanosecond, with ties
+rounded down. At 166562500 Hz, rounding up programs 7 ns instead of
+6 ns. Calculate the line-reset counts using 64-bit arithmetic.
 
-The PM callback and the UFS error handler can both reach this code.
-When pm_op_in_progress is set, ufshcd_err_handler() calls
-ufshcd_link_recovery() before taking host_sem. Recovery starts the
-link again and drops the old PHY references in exynos_ufs_phy_init().
-If runtime suspend is powering down the PHY at the same time, both
-paths can see phy_powered set and call phy_power_off() for the same
-reference.
+The PCS override is shared by all lanes on the host. Link recovery
+can run during resume, so hold the host's PHY lock while the
+override is open. On a DME error, stop programming lanes, attempt
+to close the override and return the first error.
 
-The PHY core mutex serializes the two power-off calls, but each call
-still decrements power_count. Hold a per-host mutex from the flag
-check through the PHY call and flag update. Keep it across the entire
-exit and reinitialization sequence so a PM callback cannot take or
-drop a reference midway through that sequence.
-
-Fixes: 7f05fd9a3b6f ("scsi: ufs: exynos: Ensure consistent phy reference counts")
+Fixes: cc52e15397cc ("scsi: ufs: ufs-exynos: Support ExynosAuto v9 UFS")
 Signed-off-by: Chanho Park <parkch98@gmail.com>
 ---
- drivers/ufs/host/ufs-exynos.c | 75 ++++++++++++++++++++++++++++++-------------
- drivers/ufs/host/ufs-exynos.h |  6 ++++
- 2 files changed, 58 insertions(+), 23 deletions(-)
+ drivers/ufs/host/ufs-exynos.c | 118 +++++++++++++++++++++++++++++-------------
+ 1 file changed, 81 insertions(+), 37 deletions(-)
 
 diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-index 9467077aa631..0424edede80d 100644
+index 0424edede80d..030457e6365c 100644
 --- a/drivers/ufs/host/ufs-exynos.c
 +++ b/drivers/ufs/host/ufs-exynos.c
-@@ -1064,38 +1064,62 @@ static void exynos_ufs_specify_nexus_t_tm_req(struct ufs_hba *hba,
- 	}
+@@ -295,58 +295,103 @@ static int exynos_ufs_get_available_lanes(struct exynos_ufs *ufs)
+ 	return 0;
  }
  
-+static int exynos_ufs_phy_set_power(struct exynos_ufs *ufs, bool on)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&ufs->phy_lock);
-+
-+	if (!ufs->phy_initialized || ufs->phy_powered == on)
-+		return 0;
-+
-+	ret = on ? phy_power_on(ufs->phy) : phy_power_off(ufs->phy);
-+	if (!ret)
-+		ufs->phy_powered = on;
-+	return ret;
+-static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
++static int exynosauto_ufs_config_pcs(struct exynos_ufs *ufs)
+ {
+ 	struct ufs_hba *hba = ufs->hba;
+-	int i, ret;
+-	u32 tx_line_reset_period, rx_line_reset_period;
+-
+-	ret = exynos_ufs_get_available_lanes(ufs);
+-	if (ret)
+-		return ret;
++	u32 tx_line_reset_period, rx_line_reset_period, period;
++	int i, ret, err;
+ 
+-	rx_line_reset_period = (RX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
+-	tx_line_reset_period = (TX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
+-
+-	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
++	/* The V9 PCS period rounds half-nanosecond ties down. */
++	period = (NSEC_PER_SEC + (ufs->mclk_rate - 1) / 2) / ufs->mclk_rate;
++	rx_line_reset_period = div_u64((u64)RX_LINE_RESET_TIME * ufs->mclk_rate, USEC_PER_SEC);
++	tx_line_reset_period = div_u64((u64)TX_LINE_RESET_TIME * ufs->mclk_rate, USEC_PER_SEC);
+ 
+-	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
++	/* Keep another link startup from closing the override mid-sequence. */
++	guard(mutex)(&ufs->phy_lock);
++	ret = ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
++	if (ret)
++		goto disable_override;
+ 	for_each_ufs_rx_lane(ufs, i) {
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD, i),
+-			       DIV_ROUND_UP(NSEC_PER_SEC, ufs->mclk_rate));
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD_EN, i), 0x0);
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD, i),
++				     period);
++		if (ret)
++			goto disable_override;
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD_EN, i), 0x0);
++		if (ret)
++			goto disable_override;
+ 
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE2, i),
+-			       (rx_line_reset_period >> 16) & 0xFF);
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE1, i),
+-			       (rx_line_reset_period >> 8) & 0xFF);
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE0, i),
+-			       (rx_line_reset_period) & 0xFF);
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE2, i),
++				     (rx_line_reset_period >> 16) & 0xFF);
++		if (ret)
++			goto disable_override;
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE1, i),
++				     (rx_line_reset_period >> 8) & 0xFF);
++		if (ret)
++			goto disable_override;
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE0, i),
++				     (rx_line_reset_period) & 0xFF);
++		if (ret)
++			goto disable_override;
+ 
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x2f, i), 0x79);
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x84, i), 0x1);
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x25, i), 0xf6);
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x2f, i), 0x79);
++		if (ret)
++			goto disable_override;
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x84, i), 0x1);
++		if (ret)
++			goto disable_override;
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x25, i), 0xf6);
++		if (ret)
++			goto disable_override;
+ 	}
+ 
+ 	for_each_ufs_tx_lane(ufs, i) {
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD, i),
+-			       DIV_ROUND_UP(NSEC_PER_SEC, ufs->mclk_rate));
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD, i),
++				     period);
++		if (ret)
++			goto disable_override;
+ 		/* Not to affect VND_TX_LINERESET_PVALUE to VND_TX_CLK_PRD */
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD_EN, i),
+-			       0x02);
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD_EN, i),
++				     0x02);
++		if (ret)
++			goto disable_override;
+ 
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE2, i),
+-			       (tx_line_reset_period >> 16) & 0xFF);
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE1, i),
+-			       (tx_line_reset_period >> 8) & 0xFF);
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE0, i),
+-			       (tx_line_reset_period) & 0xFF);
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE2, i),
++				     (tx_line_reset_period >> 16) & 0xFF);
++		if (ret)
++			goto disable_override;
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE1, i),
++				     (tx_line_reset_period >> 8) & 0xFF);
++		if (ret)
++			goto disable_override;
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE0, i),
++				     (tx_line_reset_period) & 0xFF);
++		if (ret)
++			goto disable_override;
+ 
+ 		/* TX PWM Gear Capability / PWM_G1_ONLY */
+-		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x04, i), 0x1);
++		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x04, i), 0x1);
++		if (ret)
++			goto disable_override;
+ 	}
+ 
+-	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x0);
++disable_override:
++	err = ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x0);
++	return ret ? ret : err;
 +}
 +
-+static int exynos_ufs_phy_exit(struct exynos_ufs *ufs)
++static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
 +{
++	struct ufs_hba *hba = ufs->hba;
 +	int ret;
 +
-+	ret = exynos_ufs_phy_set_power(ufs, false);
-+	if (ret || !ufs->phy_initialized)
++	ret = exynos_ufs_get_available_lanes(ufs);
++	if (ret)
 +		return ret;
 +
-+	ret = phy_exit(ufs->phy);
-+	if (!ret)
-+		ufs->phy_initialized = false;
-+	else
-+		dev_err(ufs->hba->dev, "failed to exit PHY: %d\n", ret);
-+	return ret;
-+}
-+
- static int exynos_ufs_phy_init(struct exynos_ufs *ufs)
- {
--	struct ufs_hba *hba = ufs->hba;
--	struct phy *generic_phy = ufs->phy;
- 	int ret;
- 
- 	ret = exynos_ufs_get_available_lanes(ufs);
- 	if (ret)
- 		return ret;
- 
--	phy_set_bus_width(generic_phy, ufs->avail_ln_rx);
--
--	if (generic_phy->power_count) {
--		phy_power_off(generic_phy);
--		phy_exit(generic_phy);
--	}
-+	guard(mutex)(&ufs->phy_lock);
-+	ret = exynos_ufs_phy_exit(ufs);
++	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
++	ret = exynosauto_ufs_config_pcs(ufs);
 +	if (ret)
 +		return ret;
  
--	ret = phy_init(generic_phy);
-+	phy_set_bus_width(ufs->phy, ufs->avail_ln_rx);
-+	ret = phy_init(ufs->phy);
- 	if (ret) {
--		dev_err(hba->dev, "%s: phy init failed, ret = %d\n",
-+		dev_err(ufs->hba->dev, "%s: phy init failed, ret = %d\n",
- 			__func__, ret);
- 		return ret;
- 	}
+ 	ufshcd_dme_set(hba, UIC_ARG_MIB(PA_LOCAL_TX_LCC_ENABLE), 0x0);
  
--	ret = phy_power_on(generic_phy);
-+	ufs->phy_initialized = true;
-+	ret = exynos_ufs_phy_set_power(ufs, true);
- 	if (ret)
--		goto out_exit_phy;
--
--	return 0;
--
--out_exit_phy:
--	phy_exit(generic_phy);
-+		exynos_ufs_phy_exit(ufs);
- 
- 	return ret;
- }
-@@ -1622,6 +1646,7 @@ static int exynos_ufs_init(struct ufs_hba *hba)
- 		goto out;
- 	}
- 
-+	mutex_init(&ufs->phy_lock);
- 	exynos_ufs_priv_init(hba, ufs);
- 
- 	exynos_ufs_fmp_init(hba, ufs);
-@@ -1653,8 +1678,8 @@ static void exynos_ufs_exit(struct ufs_hba *hba)
- {
- 	struct exynos_ufs *ufs = ufshcd_get_variant(hba);
- 
--	phy_power_off(ufs->phy);
--	phy_exit(ufs->phy);
-+	guard(mutex)(&ufs->phy_lock);
-+	exynos_ufs_phy_exit(ufs);
- }
- 
- static int exynos_ufs_host_reset(struct ufs_hba *hba)
-@@ -1869,8 +1894,10 @@ static int exynos_ufs_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op,
- 	if (ufs->drv_data->suspend)
- 		ufs->drv_data->suspend(ufs);
- 
--	if (!ufshcd_is_link_active(hba))
--		phy_power_off(ufs->phy);
-+	if (!ufshcd_is_link_active(hba)) {
-+		guard(mutex)(&ufs->phy_lock);
-+		exynos_ufs_phy_set_power(ufs, false);
-+	}
- 
- 	return 0;
- }
-@@ -1879,8 +1906,10 @@ static int exynos_ufs_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
- {
- 	struct exynos_ufs *ufs = ufshcd_get_variant(hba);
- 
--	if (!ufshcd_is_link_active(hba))
--		phy_power_on(ufs->phy);
-+	if (!ufshcd_is_link_active(hba)) {
-+		guard(mutex)(&ufs->phy_lock);
-+		exynos_ufs_phy_set_power(ufs, true);
-+	}
- 
- 	exynos_ufs_config_smu(ufs);
- 	exynos_ufs_fmp_resume(hba);
-diff --git a/drivers/ufs/host/ufs-exynos.h b/drivers/ufs/host/ufs-exynos.h
-index 93d794272e29..67aff9797b43 100644
---- a/drivers/ufs/host/ufs-exynos.h
-+++ b/drivers/ufs/host/ufs-exynos.h
-@@ -9,6 +9,8 @@
- #ifndef _UFS_EXYNOS_H_
- #define _UFS_EXYNOS_H_
- 
-+#include <linux/mutex.h>
-+
- /*
-  * Component registers
-  */
-@@ -213,6 +215,10 @@ struct ufs_phy_time_cfg {
- struct exynos_ufs {
- 	struct ufs_hba *hba;
- 	struct phy *phy;
-+	/* Serialize this host's PHY references across reset and PM. */
-+	struct mutex phy_lock;
-+	bool phy_initialized;
-+	bool phy_powered;
- 	void __iomem *reg_hci;
- 	void __iomem *reg_unipro;
- 	void __iomem *reg_ufsp;
+@@ -2261,7 +2306,6 @@ static const struct exynos_ufs_drv_data exynosauto_ufs_drvs = {
+ 				  UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING,
+ 	.opts			= EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL |
+ 				  EXYNOS_UFS_OPT_SKIP_CONFIG_PHY_ATTR |
+-				  EXYNOS_UFS_OPT_BROKEN_RX_SEL_IDX |
+ 				  EXYNOS_UFS_OPT_NO_RX_SYNC_MASK |
+ 				  EXYNOS_UFS_OPT_HCI_NEEDS_CORE_CLK,
+ 	.iocc_mask		= UFS_EXYNOSAUTO_SHARABLE,
 
 -- 
 2.43.0
