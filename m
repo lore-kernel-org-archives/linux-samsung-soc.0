@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253399;
-	b=YVt246oBRCIaxg6X9RF6gf5/C6faNop0h13SiCO6KnA4+/nnzfbbtNhy33cGkaYnXkBs
-	 mVoshwksJhuNBfCSQ38CTWdgs5sYe+LGhMDIr9of/kK+VaFyGviyQx8ZhoB9PgT7m1son
-	 MiBUiq7aqAuK0AOyjaCYRefDK8HyiwQxd7N0NNqyImHVbK6PUK+SICOXc3l4EnSme/Wxc
-	 mEPHj/XGub3UxS24xZYXLddSBxPxktqYG0TMYtb3M0b/mem8v+g9i5xtGAuV934dQmy67
-	 2jjnCxOORShIua0BUEc0wBvce2otqa4C05cDZcLkK0HyqdD8H41BUpH+T0PRXnRvOLg==
+	t=1797254085;
+	b=iaJLGL13GQA2jc023QkbHfHBgoWhvCD+r6Pgtwe/+Fa9guVkM9HC6DP8VCfEBisqqzrO
+	 ax1LwcGCdN8j+CqK2Yy0mDYgRPKFIQNSS6iX5DYRwAe2z12OuAKOsGzduMX8S4Tto7Wig
+	 0PeGmTuuR5hiVHnIgFo3iIaU9Zo/oZ98cvIId9zl6K4kO+vJHOuVJy6XEkUpAffTjogLB
+	 pIdc0oYIYV13mQvMquNJlJOdcfLNFPORRkvOFIXomHu57KwC8629feuKPV3rk+eVtT3q1
+	 u/ZTxZ4HoAwm/v/TtQuQVJRd/yddR2gFqvJwKynWnCkA8M32f/642Ng0WRzFccitezA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253399;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=;
-	b=yyKJ04FcPiSjqlKj9gDnBy3qmRV7E2X6+UiA4jGuHiwQ+2AofZL2Xd2NyVEzg2M+CP3I
-	 Q1QNY6Vb6/ZwB9BRK13I44WHHExKFy3bhW0R5O2pGw9Ib1RvBm77foAJTqgfCMHyF3ufp
-	 akVr+I2iUtc1GICgiiiUpviDT0O+dVUohGsLvbdOFFBBUYXeggiBt4nUarnj/qTEO9ciw
-	 mt2m2Py+8lt58US7C9QHittpv4u9IsCKVzG15mK5RD+6f2W2qvt1FABVYVwh+MReSErzp
-	 ljiT+QQxMI7eWS7p67vtoVYN9Jo+WIE3bY9DZHkGU84KbufuvvJtsstEuJZSahB191w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254085;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dm7+UhnVRGV36kexsDCKOPVZpuVV2ARS4HdUqM0oTQQ=;
+	b=OkqEwSV51wm1oywDJ8nyyctAPx5onTQtfEBMy2nIZ4cCtMu1d/Ne0x7h//wPF4ZZbJSp
+	 9XBFz0poltdckAZraY2W4A/Bk3W0Byy0Y6aeVQVHiQDj0ms550ShBkfMoEEo83HphdhE4
+	 upf04UYEzXyeLFW1qwearWyS8QJFYH/PNZZBk/1ztLj3xRjEK//0DZ8F2bg6WdZhYTBaq
+	 SvPwEbteQqrUrTm9vMwPP8XnvxMW5euFVPkoZAYz2ArhESNpeoVYCbGRWsqVCNGr9QLsp
+	 ZkvnjlfOzDVVNPtjGQekrdDXCLG43fVxP2Nt/KMmQojyaSHqAzfHAh1Es0/qso42oUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSC1dugD;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1EAE606A329
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 14 Dec 2026 13:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1EAE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=auhod76l;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0650D606A327;
+	Mon, 14 Dec 2026 13:14:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0650D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSC1dugD
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03f3631b2so17039725ad.2
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 14 Dec 2026 05:03:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253398; x=1797858198; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=;
-        b=iSC1dugD2FG9MHfgMop1NlpJ1HCP2l7+xvytpPTD/T295nKUv1e5cqTfjBM0VaYBH7
-         rxuuzeaasQ0I/jL8CsK83vSRfYU7uFJwwJY9mRt6vccAY5RYc0uCUrLDjPvXBr8/JW0N
-         RU3O0YCCaxUKckQYdMwOdzjle3gX/YW/MiJ/0EQzxGF5/KeSYuP+PhfwY+Lygv6WHycs
-         wWhXir48SekJbjGlry8RfH43ooHL551uPYX7Jva8ezRuro409CRtoBQ218YtxBAsoYrV
-         lvFQ7cDjvfu0E2g31/DtLvINmfDeKPSi7uNy9gSdhz3ElkgowVWkMoq3ntz/ZRvv1rHt
-         gDPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253398; x=1797858198;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wlBlkIdrd6UrKXG/7DSfUpZ4cnAKVLKr44/m9mfBfZo=;
-        b=idEEVtMMrTJiV6W9fXDnYZhezNcxIiyB8r7E7MFDUiTZUvTd9DmYmnl7jafFhFmqjd
-         rCd559gaWQw42pJ5r+3qvSj61l4DbiAXYK7tT7/l3B2E3J9nBM7OpPOajB8X2DsmMmes
-         H49YsOPn/LOqCBI4/mRRpoI8ABKCDOkSsB2T0RU9QXaHdGrv4XuYF3wx57ojSTDmtcSo
-         ihVU5ob3m2UmX+BaK8tAb9CrNUyyjh8lObXpWdYpgCXU5zcZH0KBgsWZlH/d0md7FlN9
-         mt3nIIz8cm7AQD0P9GgrD6MeRM6dGGrmEBqiBGCqGVcse4reXRdpJ+4YmJaQJKE37vFd
-         KVEA==
-X-Forwarded-Encrypted: i=1; AL+hErHb0JLHTlHqd+XFuI3wVB84e1XuCKtrvS2d0fOKGQueX6crmArj30iIYxiXGW8dZcyTciqvG1uFP4i6SEbkFPxzUA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnManFruCvnKcKqtyoNEVQQS+OlSC8laaJm4VEpCyrtXpJ8Mef
-	DKhiOsZ85ZwOG17xXezo6iuOjZQT8tiqRLbXVbw4/+wrzFXu4hy3fSSv5ko2nkBH
-X-Gm-Gg: AZFdTZeg6u05UHqWb1OVJ4U/Vmc9F4yBjmejKGJvzwBjoE82kOmfMnuiMor6Tgb40pJ
-	mQ4KDj0lbIj2dVspkgzlFiTeSdeJOPspBwJs8kmWLSyFVEgU84NLFXPKm7mquBs/CasFj8WnVgB
-	A8xwoZNti1cTHTN06F2uvvimS4+ZTl9y/ZwDV878xIUp8oWgF/mz4gN2wO08xIfN1d46UtwJmE5
-	iVmO+qsbY5wZnJEsGnMc2oiCEivMi4dbFMdZZncRihS3Zo8l7jwY976uOWgXZgUId66qJgdlV7I
-	ORj8AqqrNb+3XvuxXV20vtxJAIYL+r9sT9iK1egpCywuOjWygmXs9QI4Z3o83yWCnns09lxvPVR
-	iZ77frzMX5IGR5CHOq+oWCi5da5jPKS58VwbHEzl2d/10FXnjYY8+glbtq6LS9X24F4uXQVRCkJ
-	6yEGDUw4roFY8ARRH6oYhpgShYPW4oW7yHAMBaKg3c+CAjwaWqgkNukERfYeMeImYtZy8H5iXla
-	b4Mpcu2AfshmiIsMgl1BmitkrwRocYQKgzuxKU+g/IVZzjktRt7B5zWsI2+YbuXe4qeHOQq+XEH
-	ui38BDu8OoakrCwyYR8CULCaToE=
-X-Received: by 2002:a17:903:32c5:b0:2ef:e864:e0fe with SMTP id d9443c01a7336-2f49f528743mr50776435ad.25.1797253397709;
-        Mon, 14 Dec 2026 05:03:17 -0800 (PST)
-Received: from [127.0.1.1] ([182.220.65.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.03.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:03:16 -0800 (PST)
-From: Chanho Park <parkch98@gmail.com>
-Date: Mon, 14 Dec 2026 22:02:51 +0900
-Subject: [PATCH 6/6] scsi: ufs: exynos: Fix Auto v9 PCS lane programming
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=auhod76l
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B1719143D;
+	Mon, 14 Dec 2026 05:14:41 -0800 (PST)
+Received: from [10.57.36.41] (unknown [10.57.36.41])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A7D9D3F632;
+	Mon, 14 Dec 2026 05:14:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797254084; bh=v3m6TAs4g3AlRCT39DFW/R6M1cDDBGxjDX1+FpX+Vhk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=auhod76lsrND90pmFsuZFwpnkNsodbBqAx+tM94HBOE5g4YtDzgdaL9VAOsjyT9I2
+	 o3v1H7hB3AORX7oKZzEZMAa4SMt03S53goA0w80p0PEKObEkTVwRUrMXmBzFEd/BGb
+	 CiHuq0cjaPsJhfxn2VWYH4DDGbspdpE8KOuyxh5E=
+Message-ID: <03649a18-bd3d-4055-8552-d6d47a3b4337@arm.com>
+Date: Mon, 14 Dec 2026 13:14:39 +0000
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -91,195 +53,334 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] iommu/exynos: Handle PAGE faults on v1-v3 SysMMUs
+ without fault handlers
+To: Young-Jun Hong <nirvanahyj@gmail.com>
+Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261212035537.4056442-1-nirvanahyj@gmail.com_quarantine>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261212035537.4056442-1-nirvanahyj@gmail.com_quarantine>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-exynosautov9-ufs-host-v1-6-e191348a384b@gmail.com>
-References: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
-In-Reply-To: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
-Cc: Peter Griffin <peter.griffin@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Bart Van Assche <bvanassche@acm.org>, 
- linux-scsi@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Chanho Park <parkch98@gmail.com>
-X-Mailer: b4 0.16.0
 
-The physical Auto v9 host uses standard M-PHY selectors. With the
-broken RX selector quirk set, the RX loop sends local DME_SET
-commands with selectors 0 and 1 instead of 4 and 5 on a two-lane
-link. Drop the quirk for this host so the existing lane loops select
-the appropriate RX and TX lanes.
+On 2026-12-12 3:55 am, Young-Jun Hong wrote:
+> From: Young-Jun Hong <nirvanah@nirvanahyj.com>
+> 
+> Several Exynos media and graphics drivers use SysMMUs without
+> installing an IOMMU fault handler. On v1-v3 SysMMUs, a PAGE fault from
+> such a device currently escalates into a system-wide panic.
 
-Round the PCS clock period to the nearest nanosecond, with ties
-rounded down. At 166562500 Hz, rounding up programs 7 ns instead of
-6 ns. Calculate the line-reset counts using 64-bit arithmetic.
+Why not just remove the panic()? Most other IOMMU drivers log that an 
+unexpected fault occurred and move on with their lives; maybe the client 
+device/driver will now be unhappy, but in tersm of protecting the rest 
+of the system, the IOMMU has merely done its job. Does the SysMMU 
+hardware lack the ability to simply abort the client transaction?
 
-The PCS override is shared by all lanes on the host. Link recovery
-can run during resume, so hold the host's PHY lock while the
-override is open. On a DME error, stop programming lanes, attempt
-to close the override and return the first error.
+> On Exynos5422 this was reproduced on the v3.3 SysMMU at 13e90000
+> during 1080p-to-720p NV12 conversion. The immediate cause was a GSC
+> buffer-selection bug, which is fixed separately, but the resulting
+> PAGE fault still panicked the entire system.
+> 
+> Simply leaving the SysMMU blocked is not sufficient. About 45 seconds
+> later the system reports failed GSC power-domain shutdowns, then stops
+> making progress until the watchdog eventually reboots the board.
+> Simply unblocking it is not sufficient either: in our test the fault
+> was raised again at once (the log rate limiter suppressed 82
+> messages), and the board again ended with failed power-domain
+> shutdowns and a watchdog reboot.
+> 
+> Instead, install a scratch mapping for handler-less PAGE faults on
+> v1-v3 SysMMUs. The scratch page is initially zero-filled and writable.
+> Faulting reads and writes are redirected to this shared page.
 
-Fixes: cc52e15397cc ("scsi: ufs: ufs-exynos: Support ExynosAuto v9 UFS")
-Signed-off-by: Chanho Park <parkch98@gmail.com>
----
- drivers/ufs/host/ufs-exynos.c | 118 +++++++++++++++++++++++++++++-------------
- 1 file changed, 81 insertions(+), 37 deletions(-)
+IIRC pagetables may be shared between multiple SysMMU instances, so how 
+would this work for a write fault on a read-only page that someone else 
+is still legitimately reading?
 
-diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-index 0424edede80d..030457e6365c 100644
---- a/drivers/ufs/host/ufs-exynos.c
-+++ b/drivers/ufs/host/ufs-exynos.c
-@@ -295,58 +295,103 @@ static int exynos_ufs_get_available_lanes(struct exynos_ufs *ufs)
- 	return 0;
- }
- 
--static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
-+static int exynosauto_ufs_config_pcs(struct exynos_ufs *ufs)
- {
- 	struct ufs_hba *hba = ufs->hba;
--	int i, ret;
--	u32 tx_line_reset_period, rx_line_reset_period;
--
--	ret = exynos_ufs_get_available_lanes(ufs);
--	if (ret)
--		return ret;
-+	u32 tx_line_reset_period, rx_line_reset_period, period;
-+	int i, ret, err;
- 
--	rx_line_reset_period = (RX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
--	tx_line_reset_period = (TX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
--
--	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
-+	/* The V9 PCS period rounds half-nanosecond ties down. */
-+	period = (NSEC_PER_SEC + (ufs->mclk_rate - 1) / 2) / ufs->mclk_rate;
-+	rx_line_reset_period = div_u64((u64)RX_LINE_RESET_TIME * ufs->mclk_rate, USEC_PER_SEC);
-+	tx_line_reset_period = div_u64((u64)TX_LINE_RESET_TIME * ufs->mclk_rate, USEC_PER_SEC);
- 
--	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
-+	/* Keep another link startup from closing the override mid-sequence. */
-+	guard(mutex)(&ufs->phy_lock);
-+	ret = ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
-+	if (ret)
-+		goto disable_override;
- 	for_each_ufs_rx_lane(ufs, i) {
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD, i),
--			       DIV_ROUND_UP(NSEC_PER_SEC, ufs->mclk_rate));
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD_EN, i), 0x0);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD, i),
-+				     period);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD_EN, i), 0x0);
-+		if (ret)
-+			goto disable_override;
- 
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE2, i),
--			       (rx_line_reset_period >> 16) & 0xFF);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE1, i),
--			       (rx_line_reset_period >> 8) & 0xFF);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE0, i),
--			       (rx_line_reset_period) & 0xFF);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE2, i),
-+				     (rx_line_reset_period >> 16) & 0xFF);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE1, i),
-+				     (rx_line_reset_period >> 8) & 0xFF);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_VALUE0, i),
-+				     (rx_line_reset_period) & 0xFF);
-+		if (ret)
-+			goto disable_override;
- 
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x2f, i), 0x79);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x84, i), 0x1);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x25, i), 0xf6);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x2f, i), 0x79);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x84, i), 0x1);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x25, i), 0xf6);
-+		if (ret)
-+			goto disable_override;
- 	}
- 
- 	for_each_ufs_tx_lane(ufs, i) {
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD, i),
--			       DIV_ROUND_UP(NSEC_PER_SEC, ufs->mclk_rate));
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD, i),
-+				     period);
-+		if (ret)
-+			goto disable_override;
- 		/* Not to affect VND_TX_LINERESET_PVALUE to VND_TX_CLK_PRD */
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD_EN, i),
--			       0x02);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_CLK_PRD_EN, i),
-+				     0x02);
-+		if (ret)
-+			goto disable_override;
- 
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE2, i),
--			       (tx_line_reset_period >> 16) & 0xFF);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE1, i),
--			       (tx_line_reset_period >> 8) & 0xFF);
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE0, i),
--			       (tx_line_reset_period) & 0xFF);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE2, i),
-+				     (tx_line_reset_period >> 16) & 0xFF);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE1, i),
-+				     (tx_line_reset_period >> 8) & 0xFF);
-+		if (ret)
-+			goto disable_override;
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_TX_LINERESET_PVALUE0, i),
-+				     (tx_line_reset_period) & 0xFF);
-+		if (ret)
-+			goto disable_override;
- 
- 		/* TX PWM Gear Capability / PWM_G1_ONLY */
--		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x04, i), 0x1);
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(0x04, i), 0x1);
-+		if (ret)
-+			goto disable_override;
- 	}
- 
--	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x0);
-+disable_override:
-+	err = ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x0);
-+	return ret ? ret : err;
-+}
-+
-+static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
-+{
-+	struct ufs_hba *hba = ufs->hba;
-+	int ret;
-+
-+	ret = exynos_ufs_get_available_lanes(ufs);
-+	if (ret)
-+		return ret;
-+
-+	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
-+	ret = exynosauto_ufs_config_pcs(ufs);
-+	if (ret)
-+		return ret;
- 
- 	ufshcd_dme_set(hba, UIC_ARG_MIB(PA_LOCAL_TX_LCC_ENABLE), 0x0);
- 
-@@ -2261,7 +2306,6 @@ static const struct exynos_ufs_drv_data exynosauto_ufs_drvs = {
- 				  UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING,
- 	.opts			= EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL |
- 				  EXYNOS_UFS_OPT_SKIP_CONFIG_PHY_ATTR |
--				  EXYNOS_UFS_OPT_BROKEN_RX_SEL_IDX |
- 				  EXYNOS_UFS_OPT_NO_RX_SYNC_MASK |
- 				  EXYNOS_UFS_OPT_HCI_NEEDS_CORE_CLK,
- 	.iocc_mask		= UFS_EXYNOSAUTO_SHARABLE,
+Thanks,
+Robin.
 
--- 
-2.43.0
+> After installing the mapping, the handler invalidates TLB state,
+> clears all pending fault bits, and unblocks the SysMMU. Clearing only
+> bit 0 is not sufficient because a later bit 7 interrupt can trigger a
+> synchronous external abort when the fault-address register is read.
+> 
+> To keep the fault path usable from interrupt context, the handler uses
+> only a trylock on pgtablelock and allocates second-level tables with
+> GFP_ATOMIC. If trylock fails, the SysMMU is unblocked without installing
+> a mapping and a later fault retries the recovery path. When a valid
+> mapping is later installed for the same IOVA, the scratch mapping is
+> replaced and all client TLBs are invalidated.
+> 
+> Testing was performed on Exynos5422 using the original GSC fault
+> scenario rather than synthetic fault injection. After a PAGE fault,
+> the output MD5 matched the pre-fault result in 12/12 runs.
+> 
+> Correct replacement of scratch mappings was verified separately. A
+> fault-free conversion completed successfully after overwriting a scratch
+> mapping with a normal mapping in 3/3 tests, and an instrumented test
+> kernel observed 81 scratch-to-normal mapping replacements through the
+> DMA-IOMMU path, plus 20 for 1 MiB section mappings made directly by a
+> test hook.
+> 
+> The implementation also handled simultaneous faults from GSC0 and GSC1
+> while GPU workloads were running. On a debug kernel containing the
+> final implementation, lockdep and DMA_API_DEBUG reported no issues
+> while handling the reproduced GSC fault scenario.
+> In separate stress tests using an instrumented kernel, 1691 handled
+> faults completed without atomic-context, RCU or BUG reports. One
+> lockdep warning was observed and triggered by a dma-debug report
+> that the accompanying DMA unmap fix eliminates.
+> No slab leaks were observed and 12 module reload cycles completed
+> successfully.
+> 
+> The fault remains visible through a new ratelimited dev_err() report,
+> rather than terminating the system.
+> 
+> This approach has limitations. The reproduced fault came from GSC on a
+> v3.3 SysMMU; older v1.x/v2.x and v3.2 implementations share the same
+> code path but were not tested directly. Device detach scenarios were
+> not tested. Validation was performed on a 6.12.55-based kernel, while
+> 7.4-rc1 has only been build-tested.
+> 
+> The scratch page is also shared between devices. As a result, data
+> written by one bus master could be observed later by another bus
+> master, creating a potential information disclosure issue.
+> 
+> The code and this changelog were generated with Claude Code (Anthropic),
+> a coding assistant; I designed the experiments, reviewed the generated
+> changes, and verified the results on hardware.
+> 
+> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+> ---
+> RFC questions:
+> 
+> 1. Is avoiding a board-wide panic for PAGE faults on handler-less
+>     v1-v3 SysMMUs an acceptable direction, or should such faults remain
+>     fatal?
+> 
+> 2. Would it be preferable to require individual drivers to install
+>     fault handlers instead of providing a generic fallback in the
+>     Exynos IOMMU driver?
+> 
+> 3. The fallback uses a shared scratch page. Data written by one bus
+>     master could later be read by another bus master. Is this acceptable,
+>     or would a different recovery mechanism be preferred?
+> 
+> 4. If the overall approach is not acceptable, what alternative would
+>     be preferred for systems that still use devices without fault
+>     handlers?
+> 
+>   drivers/iommu/exynos-iommu.c | 113 +++++++++++++++++++++++++++++++++--
+>   1 file changed, 107 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
+> index 0d2e2a7986bb..93078c6f58de 100644
+> --- a/drivers/iommu/exynos-iommu.c
+> +++ b/drivers/iommu/exynos-iommu.c
+> @@ -579,19 +579,87 @@ static void show_fault_information(struct sysmmu_drvdata *data,
+>   	}
+>   }
+>   
+> +/*
+> + * A master whose domain has no fault handler cannot recover from a page fault:
+> + * stalling it (the System MMU stays blocked) hangs the bus when its power domain
+> + * is turned off, and plain unblocking faults again at once. Map the faulting page
+> + * to a scratch page instead, so that the transaction completes. The page is
+> + * zeroed once and shared by all System MMUs: data a master writes there stays
+> + * and can be read by a later faulting access. The map path replaces such entries.
+> + */
+> +static void *scratch_page;
+> +static phys_addr_t scratch_page_phys;
+> +
+> +static bool lv2ent_scratch(sysmmu_pte_t *pent)
+> +{
+> +	return scratch_page && lv2ent_small(pent) &&
+> +	       spage_phys(pent) == scratch_page_phys;
+> +}
+> +
+> +static inline void exynos_iommu_set_pte(sysmmu_pte_t *ent, sysmmu_pte_t val);
+> +static void exynos_iommu_tlb_invalidate_entry(struct exynos_iommu_domain *domain,
+> +					      sysmmu_iova_t iova, size_t size);
+> +
+> +/* Called with data->lock held. Returns 0, -EBUSY (retry) or another -errno. */
+> +static int sysmmu_map_scratch_page(struct sysmmu_drvdata *data, sysmmu_iova_t iova)
+> +{
+> +	struct exynos_iommu_domain *domain = data->domain;
+> +	sysmmu_pte_t *sent, *pent;
+> +	int ret = 0;
+> +
+> +	/* the map path takes pgtablelock before data->lock */
+> +	if (!spin_trylock(&domain->pgtablelock))
+> +		return -EBUSY;
+> +
+> +	sent = section_entry(domain->pgtable, iova);
+> +	if (lv1ent_section(sent)) {
+> +		ret = -EEXIST;
+> +		goto out;
+> +	}
+> +	if (lv1ent_fault(sent)) {
+> +		dma_addr_t handle;
+> +
+> +		pent = kmem_cache_zalloc(lv2table_kmem_cache, GFP_ATOMIC);
+> +		if (!pent) {
+> +			ret = -ENOMEM;
+> +			goto out;
+> +		}
+> +		handle = dma_map_single(dma_dev, pent, LV2TABLE_SIZE, DMA_TO_DEVICE);
+> +		if (dma_mapping_error(dma_dev, handle)) {
+> +			kmem_cache_free(lv2table_kmem_cache, pent);
+> +			ret = -ENOMEM;
+> +			goto out;
+> +		}
+> +		kmemleak_ignore(pent);
+> +		exynos_iommu_set_pte(sent, mk_lv1ent_page(virt_to_phys(pent)));
+> +		domain->lv2entcnt[lv1ent_offset(iova)] = NUM_LV2ENTRIES;
+> +	}
+> +	pent = page_entry(sent, iova);
+> +	if (lv2ent_fault(pent))
+> +		exynos_iommu_set_pte(pent,
+> +				     mk_lv2ent_spage(scratch_page_phys,
+> +						     IOMMU_READ | IOMMU_WRITE));
+> +out:
+> +	spin_unlock(&domain->pgtablelock);
+> +	return ret;
+> +}
+> +
+>   static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
+>   {
+>   	struct sysmmu_drvdata *data = dev_id;
+>   	unsigned int itype;
+>   	struct sysmmu_fault fault;
+>   	int ret = -ENOSYS;
+> +	u32 status, clear;
+>   
+>   	WARN_ON(!data->active);
+>   
+>   	spin_lock(&data->lock);
+>   	clk_enable(data->clk_master);
+>   
+> -	itype = __ffs(readl(SYSMMU_REG(data, int_status)));
+> +	status = readl(SYSMMU_REG(data, int_status));
+> +	itype = __ffs(status);
+> +	clear = 1 << itype;
+>   	ret = data->variant->get_fault_info(data, itype, &fault);
+>   	if (ret) {
+>   		dev_err(data->sysmmu, "Unhandled interrupt bit %u\n", itype);
+> @@ -602,12 +670,28 @@ static irqreturn_t exynos_sysmmu_irq(int irq, void *dev_id)
+>   	if (data->domain) {
+>   		ret = report_iommu_fault(&data->domain->domain, data->master,
+>   					 fault.addr, fault.type);
+> +		/* v1-v3 PAGE fault without a handler: use the scratch page */
+> +		if (ret && MMU_MAJ_VER(data->version) < 5 && itype == 0 &&
+> +		    scratch_page) {
+> +			ret = sysmmu_map_scratch_page(data, fault.addr);
+> +			if (!ret)
+> +				__sysmmu_tlb_invalidate_entry(data, fault.addr, 1);
+> +			if (!ret || ret == -EBUSY) {
+> +				dev_err_ratelimited(data->sysmmu,
+> +						    "%s: unhandled fault at %#x mapped to the scratch page%s\n",
+> +						    dev_name(data->master), fault.addr,
+> +						    ret ? " later (page table busy)" : "");
+> +				ret = 0;
+> +				/* the other pending bits belong to the same transaction */
+> +				clear = status;
+> +			}
+> +		}
+>   	}
+>   	if (ret)
+>   		panic("Unrecoverable System MMU Fault!");
+>   
+>   out:
+> -	writel(1 << itype, SYSMMU_REG(data, int_clear));
+> +	writel(clear, SYSMMU_REG(data, int_clear));
+>   
+>   	/* SysMMU is in blocked state when interrupt occurred */
+>   	sysmmu_unblock(data);
+> @@ -1209,7 +1293,7 @@ static int lv2set_page(sysmmu_pte_t *pent, phys_addr_t paddr, size_t size,
+>   		       int prot, short *pgcnt)
+>   {
+>   	if (size == SPAGE_SIZE) {
+> -		if (WARN_ON(!lv2ent_fault(pent)))
+> +		if (WARN_ON(!lv2ent_fault(pent) && !lv2ent_scratch(pent)))
+>   			return -EADDRINUSE;
+>   
+>   		exynos_iommu_set_pte(pent, mk_lv2ent_spage(paddr, prot));
+> @@ -1222,7 +1306,7 @@ static int lv2set_page(sysmmu_pte_t *pent, phys_addr_t paddr, size_t size,
+>   					sizeof(*pent) * SPAGES_PER_LPAGE,
+>   					DMA_TO_DEVICE);
+>   		for (i = 0; i < SPAGES_PER_LPAGE; i++, pent++) {
+> -			if (WARN_ON(!lv2ent_fault(pent))) {
+> +			if (WARN_ON(!lv2ent_fault(pent) && !lv2ent_scratch(pent))) {
+>   				if (i > 0)
+>   					memset(pent - i, 0, sizeof(*pent) * i);
+>   				return -EADDRINUSE;
+> @@ -1274,6 +1358,8 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
+>   	sysmmu_iova_t iova = (sysmmu_iova_t)l_iova;
+>   	unsigned long flags;
+>   	int ret = -ENOMEM;
+> +	bool had_scratch = false;
+> +	size_t off;
+>   
+>   	BUG_ON(domain->pgtable == NULL);
+>   	prot &= SYSMMU_SUPPORTED_PROT_BITS;
+> @@ -1283,6 +1369,9 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
+>   	entry = section_entry(domain->pgtable, iova);
+>   
+>   	if (size == SECT_SIZE) {
+> +		if (lv1ent_page(entry))
+> +			for (off = 0; off < NUM_LV2ENTRIES; off++)
+> +				had_scratch |= lv2ent_scratch(page_entry(entry, 0) + off);
+>   		ret = lv1set_section(domain, entry, iova, paddr, prot,
+>   				     &domain->lv2entcnt[lv1ent_offset(iova)]);
+>   	} else {
+> @@ -1291,11 +1380,14 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
+>   		pent = alloc_lv2entry(domain, entry, iova,
+>   				      &domain->lv2entcnt[lv1ent_offset(iova)]);
+>   
+> -		if (IS_ERR(pent))
+> +		if (IS_ERR(pent)) {
+>   			ret = PTR_ERR(pent);
+> -		else
+> +		} else {
+> +			for (off = 0; off < size / SPAGE_SIZE; off++)
+> +				had_scratch |= lv2ent_scratch(pent + off);
+>   			ret = lv2set_page(pent, paddr, size, prot,
+>   				       &domain->lv2entcnt[lv1ent_offset(iova)]);
+> +		}
+>   	}
+>   
+>   	if (ret)
+> @@ -1304,6 +1396,11 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
+>   	else
+>   		*mapped = size;
+>   
+> +	/* scratch entries replaced: drop their cached translations */
+> +	if (!ret && had_scratch)
+> +		for (off = 0; off < size; off += SPAGE_SIZE)
+> +			exynos_iommu_tlb_invalidate_entry(domain, iova + off, SPAGE_SIZE);
+> +
+>   	spin_unlock_irqrestore(&domain->pgtablelock, flags);
+>   
+>   	return ret;
+> @@ -1546,6 +1643,10 @@ static int __init exynos_iommu_init(void)
+>   		goto err_zero_lv2;
+>   	}
+>   
+> +	scratch_page = (void *)get_zeroed_page(GFP_KERNEL);
+> +	if (scratch_page)
+> +		scratch_page_phys = virt_to_phys(scratch_page);
+> +
+>   	ret = platform_driver_register(&exynos_sysmmu_driver);
+>   	if (ret) {
+>   		pr_err("%s: Failed to register driver\n", __func__);
 
