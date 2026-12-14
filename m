@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254871;
-	b=xBOD8m4ZB8Eb/RDm8+KaDOcC0XOE9xN1GhYsKO5lVvWYHj/ZvvGglgt9oDYfh7KOD3v4
-	 /Nlo8O9b0HF3xsEHq9+N4QZmF0R97ulFEgWVZJ5qM7vZ283reQDzQBpTWoEMtxCnEyOl4
-	 IIDj1UTUMNKpPjw2I7sCWcu0vXo3A2Nnx9NYNPoY9PC6p/X1WdoEojNUzEdDgQUGEqzl8
-	 OSQs6cexq56NZCv/LjqTZnXRF4mfAfJke8/EjCUCuPZSJY8FHIsOXHYNm54wZF85vunkt
-	 7dt+5LbbCpyJFPRWdEfaE3BZEyLXQ+3r/kE2oPzLcqiQsu0tzPSJ07KRksickWFbsXw==
+	t=1797257480;
+	b=oF0Afk7AKARZ9nMt/MCg6mP6g4r7a06QUx+PyUnMtyn0zN+81BM90MaUCNjSQkTsRJ2k
+	 5Qk2CydW96XiVnWdis9CIFADzjUPaSDD6n98smFBFM53ajtS62K6Fsaf/6pY9nicdTHjY
+	 BwYMtkqzyTNcYnXnxJv5jUNwkKDbIVv5UdmhusRJeAJs75Sodba9PPhj1L0pvQ5NzXvR7
+	 SMfC5NKXC4AYMeeyxh8SAugEjdT9/6T2oNUvv0v1MGRk5MfNkV0pMKDqar3kVZ8Ta9MS0
+	 KED4BKFtR5Ma6kXwT5x50Ust0fQWe4CmkU0r7nHNA7XdFvw9gVSjJlAidsOpMz1FGgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254871;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=W1mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=;
-	b=pWM1AFs3sdaxOKbsID/0nV+qwsT1bRa5Can42cz2g5H3K5ulOl2Mdc8NNR+XBF8rouEY
-	 2mLClhYVoD7UfFOegD9lUBTFhRViK1SeJu+kbQrEcEIXIx2uogdLuZ1F6hdPPFveZTj+N
-	 JG9C11aHy2cYzocExOQtgmGmYm5e2irhQaBWjj8MPU6Ne34blW7lMFuxoRTV1kuJ0s9Dk
-	 4cCQ3D7e3SYKF4bhTKP7HPNwO7VbVGFewBZof+vYwViXGgX3g/Bw1uVIA3HObAWZJDv2J
-	 TIoYyORvWxewlqFC1nc/nN1vyvtRPgpIwnx/4OHJwL7msRVrmGpR5zzjiLaAXqM2fkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257480;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vkXheD+MLabEOyuxW/kZjRY77s/c4shKHDBXG1UN0CQ=;
+	b=VXqnorFMkpyglXIgOt4xFuIAi9JZC0241zonMlpRLrdSq0sIFlLCAgdHRWDbFylCiUVI
+	 sSK8klQtoRXz2TJup06dM73XkT0qIGmx4W3MNQKoytd2tPeC1TKG6Wzj/5h8OLMM7QXWb
+	 0dCZbE7WO3tNvnuHET3F94Rw0pag1vxSvrR0VOEtZ6AZnF6VgM8b+Wz5DWgAwj+5mMjEc
+	 oiSMoySqBm9rmSLZrdMgGRM4Ko3z+wpnvx5yQ9r0lpWdW02OqVInUeqMXezmtd0nAg39d
+	 HiWA9MwFkM9lmdntYggt69RBnjDxhcgCA3hpAN28K3P0Hl50pu2D6JVa85DJxQ3sytQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="PWmhZ0/6";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rsAT9O2Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D8A606A31D;
-	Mon, 14 Dec 2026 13:27:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28D8A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20961606A327;
+	Mon, 14 Dec 2026 14:11:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PWmhZ0/6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W1
-	mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=; b=PWmhZ0/6Ppc2VoufDf
-	6CXalSLSLf+FnkB0TbaDsX3S0NlFhLa3jUmdzHHzIwcHEqz7GmRbBxSwKqFXeKdR
-	LerZfhROQYRMH5DptI0JyWTXmO98sxmG3biMmZK8JFzMTH7UA9ITCUZOMUo8SDpo
-	TS8HAd0bXSI14dcUpv93Robcg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXv7+z7h9rAmSWOA--.30893S2;
-	Mon, 14 Dec 2026 21:27:15 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/exynos: mixer: do not free devm-allocated ctx in mixer_bind()
-Date: Mon, 14 Dec 2026 21:27:15 +0800
-Message-ID: <20261214132715.227905-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rsAT9O2Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52BA1F01564;
+	Mon, 14 Dec 2026 14:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797257479;
+	bh=vkXheD+MLabEOyuxW/kZjRY77s/c4shKHDBXG1UN0CQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=rsAT9O2YIdrTkmj8b4C0eC0lI6k9E+t0eZTDXLrkhSVAfaNOXp8Ya6RglIBWamm25
+	 85T0xtJCEBo3S5fKK5HPSmDfQpBVAuTRXj8iP9WzKgiLbYlBG18k4iDnbx2S0iW1ye
+	 EOXuzADtawPzL5lqR/B23ZKlxgs0Fs4CP7K8JbKk=
+Date: Mon, 14 Dec 2026 15:04:32 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Tejas Narendra Joglekar <Tejas.Joglekar@synopsys.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"linux-samsung-soc@vger.kernel.org" <linux-samsung-soc@vger.kernel.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Neal Gompa <neal@gompa.dev>, Xu Yang <xu.yang_2@nxp.com>,
+	"asahi@lists.linux.dev" <asahi@lists.linux.dev>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	Fabio Estevam <festevam@gmail.com>
+Subject: Re: [PATCH v3] usb: dwc3: Allow glue drivers to override all
+ dwc3_properties
+Message-ID: <2026121416-glazing-reprint-87d0@gregkh>
+References: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -69,59 +73,42 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXv7+z7h9rAmSWOA--.30893S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WrW3tw1DCr45Cw18Jr15XFb_yoW8AF13pr
-	WxCFW5C3y0q3y0qFyjy3WIyFy3J3WxCFZ2g3s3C3s3ur1Yvr1Yyw1FkFy2v3W5Cr97Xr17
-	AF4kJry3Aw15CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jG38nUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RSL22sf7rQbQwAA3f
+In-Reply-To: <a032dea1c7ffd863af1480c763466f8b127f830c.1797040684.git.Thinh.Nguyen@synopsys.com>
 
-In mixer_bind(), ctx->planes[] are registered with the DRM device via
-exynos_plane_init() before exynos_drm_crtc_create() is called. When
-exynos_drm_crtc_create() fails, mixer_bind() jumps to free_ctx and calls
-devm_kfree(dev, ctx).
+On Sat, Dec 12, 2026 at 02:10:36AM +0000, Thinh Nguyen wrote:
+> struct dwc3_properties holds all glue-overridable properties, but glue
+> drivers can only set needs_full_reinit and gsbuscfg0_reqinfo.
+> 
+> Replace the properties value in struct dwc3_probe_data with a
+> fixup_properties() hook. The core calls it after reading the DT
+> properties, so glue drivers can set properties that DT does not
+> provide, or override DT values, including clearing them, to correct
+> broken SoC settings. Convert imx, ls1028a and qcom to the hook.
+> 
+> Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+> Tested-by: Xu Yang <xu.yang_2@nxp.com> # dwc3-imx.c
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Acked-by: Sven Peter <sven@kernel.org>
+> Tested-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> Reviewed-by: André Draszik <andre.draszik@linaro.org>
+> ---
+>  Changes in v3:
+>  - Rebase on Greg's usb-testing branch, which has patches 1-2 of v2
+>  - Remove DWC3_DEFAULT_PROPERTIES from the new dwc3-rockchip glue
+>  - Link to v2: https://lore.kernel.org/linux-usb/cover.1796406074.git.Thinh.Nguyen@synopsys.com/
 
-However, ctx is allocated in mixer_probe() and stored as driver data,
-while ctx->planes[].base remain linked into drm_dev->mode_config.plane_list
-until drm_mode_config_cleanup() runs during bind unwind, causing
-use-after-free in drm_mode_config_cleanup().
+I get the following build error with this applied:
 
-Match sibling Exynos drivers (such as exynos_drm_vidi.c) by dropping the
-devm_kfree(dev, ctx) error block and returning PTR_ERR(ctx->crtc) directly.
+  CC [M]  drivers/usb/dwc3/dwc3-generic-plat.o
+drivers/usb/dwc3/dwc3-generic-plat.c:280:10: error: ‘const struct dwc3_generic_config’ has no member named ‘properties’; did you mean ‘fixup_properties’?
+  280 |         .properties = DWC3_DEFAULT_PROPERTIES,
+      |          ^~~~~~~~~~
+      |          fixup_properties
+drivers/usb/dwc3/dwc3-generic-plat.c:280:23: error: ‘DWC3_DEFAULT_PROPERTIES’ undeclared here (not in a function)
+  280 |         .properties = DWC3_DEFAULT_PROPERTIES,
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~
 
-Compile-tested only on x86_64.
-
-Fixes: 93bca243ec96 ("drm/exynos: remove struct exynos_drm_manager")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/gpu/drm/exynos/exynos_mixer.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
-index 9b210ff7449f..7c59de2c887a 100644
---- a/drivers/gpu/drm/exynos/exynos_mixer.c
-+++ b/drivers/gpu/drm/exynos/exynos_mixer.c
-@@ -1201,15 +1201,10 @@ static int mixer_bind(struct device *dev, struct device *manager, void *data)
- 			EXYNOS_DISPLAY_TYPE_HDMI, &mixer_crtc_ops, ctx);
- 	if (IS_ERR(ctx->crtc)) {
- 		mixer_ctx_remove(ctx);
--		ret = PTR_ERR(ctx->crtc);
--		goto free_ctx;
-+		return PTR_ERR(ctx->crtc);
- 	}
- 
- 	return 0;
--
--free_ctx:
--	devm_kfree(dev, ctx);
--	return ret;
- }
- 
- static void mixer_unbind(struct device *dev, struct device *master, void *data)
--- 
-2.43.0
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
