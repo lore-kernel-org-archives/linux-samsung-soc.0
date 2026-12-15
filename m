@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797306303;
-	b=HK4a9LgvtfA+EBJkswQumMPje6DtKp7UnBFDN8XxtKq4aTgxAvyOC37dHaSPFYJVMw9D
-	 aNYyQAhmkIaQl0e2yh3bFuEg8CO4ES4Jk6jkpbuNKxJPph/hRnmE6lkIsKyIFcAuKj1K6
-	 2F7bEs9gB+NvkEQpKyxvMc8QGnObpUrs00vF3P7dRPmQrhWyKMkIYecHmwjaM5fqQNoEU
-	 YxtsVuYrcRjr/4FS86n2TkOlMtmEcxV7Qe/f+bB3xKTMy6eIp8EivA7GkEhsKp/184JnS
-	 gqhK3y3v9wYQr3I71UtlerAanDEFXqydc/OvuvUaYbpg8ELjJSRnaDdMtN7QGKNw9Uw==
+	t=1797307716;
+	b=CIq1F0E3zD93a7R6AkKfi5NoYD3ddPMS3zkdKwsMi/y04p22arJ+zZMGlOl4EStoVMgj
+	 1kWsax/ywm6p6M6nopB4bttXcd1j7AQ5XN3MjSrIy9B0QHsBqOWT8O26TBkrtkmVlI3cp
+	 IVcGGWPdAFtUmJO53GCCnWqwDavZVftnKFH+PuvvLM6YriyDZL+DpW2md/PJL1Do5kZcr
+	 mV7dCC/Cqw1hJ9crX1bDDvkJKjkeulbaPhooh9sqJ/yzN0B3hVluts6ZOHgKGFFZr4Kb7
+	 zNI7A6Rl8D8R9xcVjThpPVfsjLZsRSUgGSdXMowyTRRHyScmIgaDdhmhXMmikelq22w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797307716;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=QCpDCl0ddRk/FDtVaGrh8BaGUYEBm45ddkYddd9kmhM=;
-	b=zqw26f4YEavGfjrZuMbXCOqH6rn3ipeiAhHRMpQbL8sQtl4yfuMbcI8tiakuykJgUfBk
-	 CZ6p3WcqeE6cTQ4666xkYzLt2kjRPDQO4mVPLFExDLZAzlr7OwEbtRfwz7Lr0QTYk/Gsv
-	 zndvVVeXHXoM8Fudvq6+NS9Q7+coRF2aRTNA6ydWoRRWDXI2cKI94UzJY1k9CyE2V+vU/
-	 zGwYnZUJ5BMPCJoe+4wENL3PR2CcsOA4iZGzdNWb45nWMZ+4NrqbQtugEj+rzlU0HHMBh
-	 TUPIS2vh4EPTbIk8pxR9dLx7se0pE1s6fLWElAj2yoRLp8MTxC81hM5TLv/NFAd37Fw==
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S6WLUKNuJkBz35B7QL9OHN+t5HX4eXWjZ7BLa5QMG9g=;
+	b=MMASWcBrH9mrQf6cxlaT7lDRNVrKJbUxXUnSEuW4IV4ZhXDntmEOTppnxvgwE1L+yBfP
+	 cR6eHx5zQEtPH7gR5Y+wsLVmlM8T9VGc7iLwQ4O+5nylJTDCLqcGilaCbWQ53UOSC3w+W
+	 8HL8Au6jbkuUbk9lmhAcS/QBJkzo+mS+oXZybQ9U0mw9zdMD45L+2tht3cJlHpTekX4e6
+	 CQOkwhysOws/5ZH0SFGd71uy8TFklxPlllTDtfPnCQAw/QMKUPnBjnjnyUOLC/eDmM3TK
+	 frj3X7B12Cy+oc/vH9CEV3FBBzgCR3ROgN3CiYtFS4yyAyMHl5dmeo+sJSyWcH/NUBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXinZnDv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkLmz9KN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFB1606A32C;
-	Tue, 15 Dec 2026 03:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D9C606A31D;
+	Tue, 15 Dec 2026 04:08:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXinZnDv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkLmz9KN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797306302;
-	b=1cUgzLjneh30mco8GyGRB6mUgJXItIaxsKW+24GHP9/Vo/6oHnp/jhQ9iS/WwSEE+cmq
-	 0vGkXy5Sx6MNaBoSRJ8bVAbKAmRT5hSPPKlnKHB8TIOR/6C+4sWzqeUIZvBKcEsBKclcA
-	 bk6ysnd0OPc5hl8ubYYcASCkEIsCAZ1t+uhdO4yeTDlg0iKM4MfjJAK91UYnA7hCD1Bnp
-	 eY5DB81D8a9gMnptsn+N0YEgZ+H0TCE1049SBpYa39HAiRlGM39gVZloP5ynVXPNYlxg3
-	 d01GOEtIjp4t0OLLE4FgeYD93u6OXxyosUl+Ew4iTJBi1gxKQ7c7v6bUQxyMhuXRkgw==
+	t=1797307715;
+	b=MQuRIpu2uYpCGEvNo2mWCOzr4mss8Pz2n6e7+BKEYaa+COHfoOto9s0KkWozS+5yyNqF
+	 P7FfHTLgVQIQH1dHmvEWEVvDVwtzePTEwfTyovUNHRsw6Ar+JGc/nJ2sw8LKu66OzIkYi
+	 XHYKc2byoLnQGGoelaJ+uSzG9R50f8m9OvlK3jcXSQjNUyJSTbiVbJzo68LyAO5C6ze5F
+	 6mwcLPyBBhSb+Ctq+zGMCtdW9z4FCS+S/Di9r7u3TCBRWKHij9uCNjAzZmF1f8lMdw+nw
+	 Y6FEjBaT627bTNoJ8G58SohXF4tr7ATas9EahWIFBERFwA9wSnIdeyTxFBFtgt0D38A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797306302;
+	c=relaxed/relaxed; t=1797307715;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=QCpDCl0ddRk/FDtVaGrh8BaGUYEBm45ddkYddd9kmhM=;
-	b=ChkqPqqG1NtcXHC2b9WNXtylSirYwlxm0+UTeaYcdmxZiFwCfbkZy5hAOcazXtGNS5sa
-	 +1aHqi9/Ph4FEFgGlQIO9W4cHG84uH4ghVvZ+PSfuhW6hMtvqN4oxSpqvQQMl0t2MHPju
-	 /AQqtWchxvM+SlJsJY82hWaAB4xJZLNqLRTTwcLEBI38DBUwa0n0gEvsM490Q9sk+3tNN
-	 GKJwisJgauGE/ZPOfxapvgzwXSHMvplsVx0uUGZQY5FtxgZjoLMIe2lTNWqfO9GCdIyxv
-	 OwRNKvbCLbctxP0A7ChGR2pu8mpfPmwSlMrrWcjR3i2j9OFrLI5VlWyidzD82rZXmjA==
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S6WLUKNuJkBz35B7QL9OHN+t5HX4eXWjZ7BLa5QMG9g=;
+	b=yQamv5K9eCU4LChRGlKKInYlJrW/+pkBDL6QrxEn7mezFBJBcspCGzoxImFYl2u8NwyF
+	 xFVcxX/dlDrOh0tkiEPFUV/yfqtXSvQYYQCmXyqAPNqTSNmDI5kjat41Yc0OjRcw+X4lR
+	 IAE8D5FUOfjpDPju40WqV+VpOJS+vfGH0DM1C+6MDLW5ym38gtRX5XhamvguoMie4UtEO
+	 gMgejpfJ2DUTwX1EVaSaGIO49vSaVleRWq5beISfUpdP8iM6hWdzKmQrzX7diSnaFMNOH
+	 /BiQlx9FA1t7EyRPvo2bWmqGiPcwzzvuQWT34OVO3QS1urcgDc/SXsyo686GWXrjjdw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F2F81F00936;
-	Tue, 15 Dec 2026 03:45:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E400B1F00936;
+	Tue, 15 Dec 2026 04:08:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797306302;
-	bh=QCpDCl0ddRk/FDtVaGrh8BaGUYEBm45ddkYddd9kmhM=;
+	s=k20260515; t=1797307715;
+	bh=S6WLUKNuJkBz35B7QL9OHN+t5HX4eXWjZ7BLa5QMG9g=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YXinZnDvxNQvjcpO8qqg/x5bmTS77l/SbqHbCLAxDU6RAOJckpyUluy/9bs/EoG3n
-	 NHr3HXjYVMWCgJ9ZIxvEfZa8e5Vlud1K88jI47/uyq4ZpvDKK3PLxNVhw2WiwJNGGv
-	 Z32XQzjDKL3D26UVcqUhaGDYgi2lajUppIWDO7Y9IWOrecfjoV5BVXykztNY5BEwAt
-	 trLCSd4COLtuDJhux18jFiulTcXf6yAjjgijlQeq3cLAgfoJNhKQGXi1MmOFk027aa
-	 BkWpE3qc2jOeDDUR8rAfQjfDq3WEsJQOu9U94fB469T9NxGIm+cHmI2H4b5zLGSIEM
-	 lYe4MxAfsbxPQ==
+	b=OkLmz9KNHvOwlJFC4pLClNlErJPUN503rPIZjs5oD/BHpYsBASwMhwNWXmuT+oj/A
+	 MCKDKPJb/4zNeD3gYVDNIBTTeWjXMt4dCn5LVdMyYjnXmy6xphBrgymas4tCxXYcZu
+	 /0vx6QJbh4zOrEeZNd5u09e71pF30ny7O+HnRmHUb+DFrJsPgmwl9FXFSRaG+I5vch
+	 iCrsufh/biS1BgK7DujWa3vlbVqM+6E5/SMG0mPziTIWS5AT7+wrC/ACZOR8Nltc/5
+	 5XMhAsKRLzsqqm/CwLBftzrFJum0QlN7EQ2zWrB4VqO/6pSzHRVg5pnmOU0ADLdnuy
+	 /MqpbLVYiuY5w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E046453F51;
-	Tue, 15 Dec 2026 03:45:01 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4624953F6E;
+	Tue, 15 Dec 2026 04:08:34 +0000 (UTC)
 From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
-Date: Mon, 14 Dec 2026 19:44:56 -0800
-Subject: [PATCH RESEND] scsi: ufs: exynos: Access HCI regs only while
- core_clk is enabled
+Date: Mon, 14 Dec 2026 20:08:33 -0800
+Subject: [PATCH] tty: serial: samsung: Use clk_is_match() in set_termios()
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -84,22 +83,25 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-ufs_exynos_hci_order-v1-1-d9459b524f5b@tesla.com>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
+Message-Id: <20261214-samsung_tty_enable-v1-1-f361f7a27ad7@tesla.com>
+X-B4-Tracking: v=1; b=H4sIAEC9IGsC/yXMQQqDMBBA0avIrBtIQjHoVUQkxlFH2lgysSji3
+ Y26fIv/d2AMhAxltkPAPzHNPkG9MnCj9QMK6pJBS50rrd6C7ZcXPzQxbg16235QuMJJazqZGyM
+ hhb+APa33tKof89JO6OJ1guM4AQPgBGZ2AAAA
+X-Change-ID: 20261214-samsung_tty_enable-c9c0a7d06770
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
  Peter Griffin <peter.griffin@linaro.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Chanho Park <chanho61.park@samsung.com>
-Cc: linux-samsung-soc@vger.kernel.org, linux-scsi@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
  Charlie Jenkins <charjenkins@tesla.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797306301; l=2685;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797307714; l=1369;
  i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
- bh=QvmwO43ndmC0c1TPuln6iY123lLWMUlLyrirV9hb/mY=;
- b=qlDg5z+qFm5RdLp/uOM1wIdh7AecNwzamkY5T7z8teMfF07bjWbU/+/nRjDguNiR49qhKvA07
- +Rb2292xzSnBwvduX0G8dwIj/5N+f1KDWlZNpMJASvn69WTSUOsDCrk
+ bh=nS0MKt1nk4K37sUdWp30YtUCf2yR4dANDbwKyD3kZgQ=;
+ b=tzy9dqwH8N2dt55NzJzM8EIu+r/PLjlPitF++jGjB3xEaKF5n6gguLbxabRg4at5IyNk9idqh
+ lQSkwvYLLNaCO8KB+FVFcrNr/M9qoabTYrCa8nMQQ6Au3VOKtrRe8eZ
 X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
  pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
 X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
@@ -110,80 +112,41 @@ Content-Transfer-Encoding: 7bit
 
 From: Charlie Jenkins <charjenkins@tesla.com>
 
-The current clock setup attempts to program the HCI clock-stop registers
-after the core clock has already been brought down. With this ordering
-on a reboot, the HCI bus clock is stopped before the clock-stop
-accesses, triggering an SError on the power-down path.
+Each call of set_termios() on this samsung serial driver ends up calling
+clk_get() to populate the value of clk. clk_get() always returns a new
+struct clk. ourport->baudclk will never match clk since the clk reference
+is newly allocated. As a result, every set_termios() call needlessly
+prepares and enables the clock again, reprograms the clock source, and then
+disables and unprepares the old handle.
 
-SError Interrupt on CPU5, code 0x00000000bf000002 -- SError
-pc : readl+0x4/0x18
-lr : hci_readl.isra.0+0x14/0x20
-Kernel panic - not syncing: Asynchronous SError Interrupt
-Call trace:
- readl+0x4/0x18
- exynos_ufs_ctrl_clkstop+0x30/0xac
- exynos_ufs_setup_clocks+0x8c/0xa4
- ufshcd_setup_clocks+0x1c8/0x2a0
- ufshcd_suspend+0x4c/0xa8
- ufshcd_wl_shutdown+0x88/0xd4
- device_shutdown+0x158/0x1d8
- kernel_restart_prepare+0x40/0x4c
- kernel_restart+0x20/0x88
- __do_sys_reboot+0x198/0x218
+Use clk_is_match() to compare the underlying clocks so this is skipped when
+the clock source has not changed.
 
-This is visible on FSD, where the CMU gates are in manual mode so
-disabling core_clk really stops the clock.
-
-Ungate in POST_CHANGE when turning clocks on and gate in PRE_CHANGE
-when turning them off, so the HCI registers are only accessed while
-core_clk is running.
-
-Fixes: 91c49e7e82d7 ("scsi: ufs: ufs-exynos: Add setup_clocks callback")
 Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
 ---
-Found on a Tesla FSD board.
----
- drivers/ufs/host/ufs-exynos.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/tty/serial/samsung_tty.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-index 3bcbc9ebbb283..d2a79ebf193e3 100644
---- a/drivers/ufs/host/ufs-exynos.c
-+++ b/drivers/ufs/host/ufs-exynos.c
-@@ -1116,11 +1116,11 @@ static int exynos_ufs_setup_clocks(struct ufs_hba *hba, bool on,
- 	if (!ufs)
- 		return 0;
+diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
+index 782d0175cfe5e..8ab30074b0e66 100644
+--- a/drivers/tty/serial/samsung_tty.c
++++ b/drivers/tty/serial/samsung_tty.c
+@@ -1494,7 +1494,7 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
  
--	if (on && status == PRE_CHANGE) {
-+	if (on && status == POST_CHANGE) {
- 		if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
- 			exynos_ufs_disable_auto_ctrl_hcc(ufs);
- 		exynos_ufs_ungate_clks(ufs);
--	} else if (!on && status == POST_CHANGE) {
-+	} else if (!on && status == PRE_CHANGE) {
- 		exynos_ufs_gate_clks(ufs);
- 		if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
- 			exynos_ufs_enable_auto_ctrl_hcc(ufs);
-@@ -1139,7 +1139,9 @@ static int exynos_ufs_pre_link(struct ufs_hba *hba)
- 	exynos_ufs_config_intr(ufs, DFES_DEF_L4_ERRS, UNIPRO_L4);
- 	exynos_ufs_set_unipro_pclk_div(ufs);
+ 	/* check to see if we need  to change clock source */
  
--	exynos_ufs_setup_clocks(hba, true, PRE_CHANGE);
-+	if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
-+		exynos_ufs_disable_auto_ctrl_hcc(ufs);
-+	exynos_ufs_ungate_clks(ufs);
+-	if (ourport->baudclk != clk) {
++	if (!clk_is_match(ourport->baudclk, clk)) {
+ 		clk_prepare_enable(clk);
  
- 	/* unipro */
- 	exynos_ufs_config_unipro(ufs);
+ 		s3c24xx_serial_setsource(port, clk_sel);
 
 ---
-base-commit: e550f2b2b4aab4c5f12db89d04d8978ce4ed7b4e
-change-id: 20261110-ufs_exynos_hci_order-0ea9b8035f47
+base-commit: c1bfad76b83cd66f588688f3bed274c497bd9677
+change-id: 20261214-samsung_tty_enable-c9c0a7d06770
 
 Best regards,
---
-Charlie Jenkins <charjenkins@tesla.com>
--- 
+--  
 Charlie Jenkins <charjenkins@tesla.com>
 
 
