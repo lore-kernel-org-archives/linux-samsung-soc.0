@@ -1,104 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319477;
-	b=sjQeUb3/GrTwbQvcBoAeReTCT9BxqBdZO9rQDv4dGMrliagdRCNm+Nos4ysfy2LtfV1B
-	 Rmynw17jhZD60IOymi3BAJJq5ideLeaI6Lyk/QFNZmPW2Bwk9qQm4LyWtezqBvuse9Gap
-	 u7T6Q+RKXq1hOj/ipSyjmIBDV51BThlh8ECHVhy5xgh9RU0f1SyPcPOpJUQ71N9bTbACe
-	 pbrdQk9zTwk6tFNyFywIHc3hvoxdBKqITJs+uGWlWh7TK/FsqiuS19D6Pv3mCPa+na69l
-	 nia8X3SnRhtm4svVkZb+PT7pZP6FQjerJHYnEGB3gNVbhVe6NvHsDTqBsPi59i5S3tA==
+	t=1797328583;
+	b=MLR3sh4eL7bedGmj2qypyAYgj7y6swhiTWfgqQg0WUhbvqWQ0CkK2XrPi9roTRUfhanj
+	 kqksUkid6lmyI8Iy8jtOvXoZ0gk6w3nH6gz3HfYV/kYVDwDXSIjBn/a6mxTg3p6CWxvVf
+	 4ROCTeJQdgC/bhp3D+Ig7IKnqvj3MLxmPftaulqfZMeDMuVnhF15vnV7CECe//86TNW3V
+	 7ITZ6Bmw6umXieqJtj7ls79ImQe2uLeFrjAa0aaP/wRFW6fRqqlS/bQZ1laaPLAOxGSPv
+	 t85plsWbLyzwh+HSCMGpasIE2bRP+yy7HNhWyUOAb6GumXFxceE+5/YSsHOwu9GNgbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328583;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jToaG1UTebNkaUPbmGqX94EYWB2Wo2xGgU6T5YfijmQ=;
-	b=SXbcfOr/oUuz7GRB3apqmDh9Lo2iPYq09utl6aPfuSbnscRqvj3bw10/o76dQbOaKNUY
-	 NDCLVK16x8rp7g0eTo8BUhUMN+AUUz1mm4uqkrqn96TiMoEKw0xvjUeSYQFGwoD6CRpyn
-	 yJEh+Md3bVVmCkJb19Mzm7QPVLwVu0ikTj9pbooVGWqQwIoPcBJsTYvnQIb7a+N653moD
-	 0wpwfTXDBUAAjtpJV/wi73uRmpj13BAbilCDdJa6hdl17eaMWH/kPaVIi0EL136aypWU1
-	 Bf3Cx31UOjAQXSFck85sPXiemEriDgE3W6Naqo6uSo7T0iylHRhRumWoogQ3iGh3MsQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+	b=06YQJCc1LH3IrnFzZ+NLtYXJCfUNyJ9DOAia5DZElv32ZI1Z/PdOzEDT8IQXdUAKewYu
+	 3YdDYKwd8cB8BlaLQ/gCrAsOkXuMDZ6hFh0qRpucE7GPkCKirSRoI7Pu7rVdGEVkO0ETe
+	 DXS3xBYHIz96rE412ihDt5TtndxxWHpwiuqquqBsquBd6FaDhArgmsA1Ql/etY2PhroT0
+	 BzTZOSprD8nmmnp3O1CIPrbC2OfQhknlDbgdQOG3Kreec6KzdWjLVYF+zxSsoC3AO2sVB
+	 sRDJfawut7X0keQgdfeIveWNIWdryC3aH7yLedokjOtaOxlB66V0t0cB7ViCkNoOClQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="BdcmKF/D";
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YI61R8bd;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B826E606A337
-	for <linux-samsung-soc@vger.kernel.org>; Tue, 15 Dec 2026 07:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B826E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4B8606A322
+	for <linux-samsung-soc@vger.kernel.org>; Tue, 15 Dec 2026 09:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4B8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=BdcmKF/D
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso174266a12.3
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 14 Dec 2026 23:24:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YI61R8bd
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so4625805e9.0
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 15 Dec 2026 01:56:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797319476; x=1797924276; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jToaG1UTebNkaUPbmGqX94EYWB2Wo2xGgU6T5YfijmQ=;
-        b=BdcmKF/DLWnJd1mZPWTZ54n61uXrZx/6/VB7FQMyp8f5QR3cn3A3jpvcaDEkiznpWv
-         jFp3GYewD1C2UkRmD0VaFn1nwImeDqX8fgpUVj7zZy4EisGW3Q8O2JRxOfM06/yo+5zo
-         wwJzK7clCYhBdOjNkhzQcOj+DKFOM7EEzYoxo=
+        d=baylibre.com; s=google; t=1797328580; x=1797933380; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+        b=YI61R8bdsyqXoOihqaHgxgzP2yJPpi0Pohn9nEaRNOuw63qRPf3k72HKCPpkf9I08i
+         7V3QBWwzaw/DRdSWD+mDvExuvapwkXkw2WJtvJNvubWMAAHl184EBkfT3ZSzNeXMTuSd
+         c2PRnEgF9ARQ2ZdSs0VaeF93UcxDwBLeG24PycSDhnnqVvr9eVGz5twp5zjxxWaKKiFB
+         1E4w/dESbgdTU035928stKGusufeKYwcVIIwXnuv06vP2RRSuWPet5DPOy6uDM9Zt6e/
+         KuYED3XPc2w840X5B4Tq7u6Uh4RntHYd2ctWxn2NpTgmSKOri7XWVcboLRhIrdaSut9R
+         ZU2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797319476; x=1797924276;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jToaG1UTebNkaUPbmGqX94EYWB2Wo2xGgU6T5YfijmQ=;
-        b=mviCHH9rpxx1wjHfNK7tSyFeIpBmXAkbBemlRKPH+1VBWdyRraIUsKhFBVDoCTt5Yr
-         0Hei59D8JLN5k/SRQ/TrBOt8m9ItoqOWjCvkIwgOsUXH++bIlcoeQ/Wtk1EnyWScEhDg
-         RxeaSSGsk74NgciGgN5EALwJ++C/aRJbNRgvRvNkIWVFbF3aaQ+CeRgiig0YO+BHU2lt
-         xO2w8OH/PiIEleu2Ry3IeX5vSNKP29s5zUueSS8Z9dyzW7c4Q2Hum7FJ0rPeg18aNAae
-         fBco/J2S0Oat61vN1CR3X1WoNDfJ7CpPZxIArrKagyMbwgMl7Ljx4m/9ZNkeBRjhqkpY
-         +A3Q==
-X-Forwarded-Encrypted: i=1; AL+hErHaRMFG3rxNw2GMW2fFSW3aQITDN/vFdLi8s38lrMrpX7Bgg2TAlkIA3s/bw36SmDYj+qmJdARQRGD0FfkHSyjZwg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIV75HlRwLOTj/4qK4sOYhyAIildpHvjkEXgWWnU1Kvsju/5fu
-	zPB0ySkXuCTI4bJQQVg74l54GDh61td+RmU6BSZfE568sYlUOo9nh85z8chIGx7SQA==
-X-Gm-Gg: AZFdTZeeWBntybG4BQyKbESqD5bS1mWDXLygzkr1fP1ETNRtPd7F15+KgXZnXhqkgoy
-	rTMExfbbuzjt9QG9s+6Y12Xp/Fgmbi4tXa9bxdPw8zFVQ99O+skpmkXRLVV0/anJpqqllgQTxIG
-	oK+Xe0x289Bg1DiKqAW8agNpnVvqEK57Tyt8iRfnoE6guEDQxmGAk1Lm3w/jG8Ku/U1qkuWtgDE
-	B03EU4/er7xftrdomHJXqt4k7htH5HiYpRJYjKEsxwgu2GwuLYApSU+o+iIlSz7WfKIdUswFVZz
-	w+pLouSGX4c0N/i1WLLLhGeJYPq/AIAx8QRaUzajVUR8E03HMErEO9fN0kSjpEtWwj0J4PzYO2x
-	iVzMmQQUPH8/w5WhysWTSyDlssuHNcMmf088waURgHslHTQC4uK/EnHDPQnJI0lkUIHHMxHoncV
-	+KS4kzeBzZAyZtbNaNxC+6o+oD6V7CimkzJ1uoTbM3FR+DgndhK3lW1oA2RyD8vnHdPTcJ7/qLf
-	mnBqvB/JdvvdngvFJaJ6uxZ9SW1q9pYD/j3gNCUnBXYQWDRmJweuZAHln1I7R4Qso9WnrE+vgt0
-	7rTXpRG9cOpONcHFGtzIyP/nJoAyHwq5rUBXzbUIE5I+AYRg2tD09iqP5sDJPX2xaa0BxeWx8ck
-	dfMhnpw==
-X-Received: by 2002:a17:90b:314c:b0:3b7:dc53:d76c with SMTP id 98e67ed59e1d1-3b8e9fee66dmr7058522a91.30.1797319476029;
-        Mon, 14 Dec 2026 23:24:36 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:29a6:a57d:f4d4:52ff])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b934b95e13sm2057261a91.5.2026.12.14.23.24.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 23:24:35 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] drm/exynos: mixer: Validate VP framebuffer height in interlaced mode
-Date: Tue, 15 Dec 2026 15:24:14 +0800
-Message-ID: <20261215072415.2975393-4-wenst@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261215072415.2975393-1-wenst@chromium.org>
-References: <20261215072415.2975393-1-wenst@chromium.org>
+        d=1e100.net; s=20260707; t=1797328580; x=1797933380;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+        b=YskXJQZ6bpoGM2f/GR+0pu7Src4ywNE5louDZgiDNaL2sgBPljaF5q+vWDK45Fi5Kh
+         G9yoLlah+7SeDhl8fmszb8uql98yuxo0fLDYgK8QeGx6OfkX0fpzWcLH6FpuNtr58cWX
+         4KYkazywGp2sPNE42Zsno+WkAKaMSJNW2VEEWtV0uGAWUwDotIdl/fqAjZ0nb9Hjnk9d
+         hIKugz7SQ3+yr/pfMSk0etit8fRhcqAwD9S3EQwDWZiU6ll+phpvCqP2fGSYIlQDluhi
+         RqHCUIh/a2j/lpVI3BBA8qYMU4YeNV3buaZSuGPNmr8qhU2hxiH/KposaMURksHbbJlJ
+         MYsA==
+X-Forwarded-Encrypted: i=1; AL+hErFFDblRDde5fzT/OZkNdPPB8IttD2LRKbUZ/LaMhs5JVk45QsG8wMoBnE+PeZL8q1uFbUP2cWSwNGeOAP4Mx3O5bg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/weDmelBJSzADR/d9/yzIkWHjEqtlmqisGlyFhA2NFPEGt4sKC
+	dqB4lKxE1NDf82zmyMuNknChB1lv9UO4MN6xXwOiHAb/L+MI4JV5Epip5CJLHRQV3RY=
+X-Gm-Gg: AZFdTZfVcgPonr2E4NKI5kbqxDY4Q2cGe8ZhWIxfCTl/MslkBaBheEGhi1/NwyC0TxV
+	4RBfwO6ii+ePTSU6dUQsOJ2tgZOgFDA6+bDQEytiS0aGQsCF8kbcDOXzLcBod7IyQiIxNCV7f+G
+	fsff6Kf+D46FMe3LCS3scElkL3h+sbMRJooWBBfx9692kWd1aGG2sP/AhwLmLZVk4GtlvfKB9Cz
+	VkFgHvmYYponNjbu6pq0u5b0PubPCwHxnOORvneRhOcDdvNtgepvmxWQliEUzc39FzVFDn8h8Pq
+	3aCyzh3xgum2aulzdyARjXq7fRsaTUODtOi/a9UFFV6nkODRD0d7gxrnaQd4XR9DRvUz1stk61v
+	NREgN3oQptHeOjxWGzIiBCDQXs5lOJ4eZDNuoLIo6QJbIrM7FsIWcgE8V/nAFgZvqfxhmzojx6j
+	VIwHuRr7YbmMOurnDFlJUFJNifZaCfYzZNlNCObEFA/SPNBzMkLGSBF8dwnC8hrx5pT965pnVdH
+	qGS+OVuhv0eVj6kTXjMi8gKA3GYb2JzkqaFkF54CL2a5nsgNCvwjf1rD45RSit8hC48RbRXj8fY
+	c7xvOTz67xqprnzXfIeahthx5+Zu8CyMg0s8zvtBVsWV9BYOC08TZBO4FlOPazBBR+KM898a7VO
+	xnAYoPOgtygD2CHIcDnb3+jv7pp4Weo1e6IRRpw==
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr162845455e9.18.1797328580188;
+        Tue, 15 Dec 2026 01:56:20 -0800 (PST)
+Received: from localhost (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm91013855e9.15.2026.12.15.01.56.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 01:56:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:56:17 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
+	Mario Limonciello <mario.limonciello@amd.com>, "Mario Limonciello (AMD)" <superm1@kernel.org>, 
+	"Yo-Jung Leo Lin (AMD)" <Leo.Lin@amd.com>, Hugo Sales <hugo@hsal.es>, Wentao Liang <vulab@iscas.ac.cn>, 
+	Zhigang Luo <Zhigang.Luo@amd.com>, Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, 
+	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	Marcus Folkesson <marcus.folkesson@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	David Lechner <david@lechnology.com>, Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>, 
+	Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Dave Airlie <airlied@redhat.com>, 
+	Jani Nikula <jani.nikula@intel.com>, Kees Cook <kees+treewide@kernel.org>, 
+	Michael Walle <mwalle@kernel.org>, Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+	Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>, 
+	Iker Pedrosa <ikerpedrosam@gmail.com>, Lyude Paul <lyude@redhat.com>, 
+	Danilo Krummrich <dakr@kernel.org>, nouveau@lists.freedesktop.org, 
+	Dave Stevenson <dave.stevenson@raspberrypi.com>, =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>, 
+	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Jocelyn Falempe <jfalempe@redhat.com>, 
+	Yongbang Shi <shiyongbang@huawei.com>, Tian Tao <tiantao6@hisilicon.com>, 
+	Xinwei Kong <kong.kongxinwei@hisilicon.com>, Sasha Finkelstein <k@chaosmail.tech>, 
+	Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, asahi@lists.linux.dev, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, etnaviv@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org, 
+	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+	imagination@lists.freedesktop.org, linux-mips@vger.kernel.org, lima@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org, virtualization@lists.linux.dev, 
+	spice-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org, 
+	linux-rockchip@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+Message-ID: <ayEMMoFKaPA4fFuW@monoceros>
+References: <cover.1795002467.git.ukleinek@kernel.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -108,108 +126,97 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6wmesjc76ke5t6xp"
+Content-Disposition: inline
+In-Reply-To: <cover.1795002467.git.ukleinek@kernel.org>
 
-In interlaced mode, vp_video_buffer() programs VP_BOT_Y_PTR and
-VP_BOT_C_PTR one pitch past the top-field addresses (luma_addr[0] +
-fb->pitches[0] and chroma_addr[0] + fb->pitches[1]) for linear NV12/NV21
-framebuffers.
 
-However, nothing checks that the framebuffer contains at least two
-complete scanlines in both the luma and chroma planes (fb->height >=
-2 * vsub, i.e. 4 lines for 4:2:0 formats). A linear NV12/NV21
-framebuffer with height <= 2 has only one chroma scanline, so
-VP_BOT_C_PTR points past the chroma buffer and causes out-of-bounds DMA
-reads or SysMMU page faults (and height < 4 leaves VP_IMG_SIZE_C with
-fb->height / 2 < 2). When using drm_gem_fb_create(), a 1-line plane also
-drops pitches[i] from the (height - 1) * pitches[i] + min_pitch +
-offsets[i] GEM size check, leaving fb->pitches[i] bounded only by
-UINT_MAX - offsets[i] and widening the out-of-bounds read to an
-arbitrary 32-bit offset.
+--6wmesjc76ke5t6xp
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+MIME-Version: 1.0
 
-Add mixer_atomic_check() to reject interlaced modes when the VP plane is
-enabled with a framebuffer whose height is smaller than
-2 * fb->format->vsub. Requiring at least two scanlines per plane keeps
-both top- and bottom-field pointers within the validated GEM buffer
-bounds.
+Hello,
 
-This fix and commit message were drafted with an AI coding assistant
-(Antigravity / Gemini 4 Neon) in response to the Sashiko AI review
-report. Compile-tested for arm64 with LLVM=1 W=1; not runtime-tested on
-Exynos hardware.
+On Wed, Nov 18, 2026 at 01:08:07PM +0100, Uwe Kleine-K=F6nig wrote:
+> the motivation for this series is the wish to replace .driver_data in
+> various *_device_id structs by an anonymous union. See
+> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> for the idea behind that and the added benefit.
+>=20
+> This bases on top of yesterday's next. (Note:
+> https://lore.kernel.org/all/cover.1794469153.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> is also needed for my quest, but this is orthogonal to this series.)
+>=20
+> I didn't split the patches per driver or maintainer team, and I hope I
+> don't need to because that is quite some effort for very little gain.
+> I'm happy to provide a stable branch for the unsplit series if desired.
+> For that I'd rebase on top of v7.4-rc1 in the hope that there aren't too
+> many changes that were introduced after that point that need adaption
+> here.
+>=20
+> All but the last patch is necessary to progress with the quest pointed
+> out above. If you consider the last patch churn, that's fine for me,
+> just drop it then.
+>=20
+> I didn't add everyone to Cc: who was emitted by get_maintainer.pl to not
+> trigger mail server limits. Even only keeping maintainers and lists was t=
+oo
+> much.
 
-Fixes: d84083268bd7 ("drm/exynos: added hdmi display support")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-258431@kernel.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
----
- drivers/gpu/drm/exynos/exynos_mixer.c | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+I got mostly positive feedback for this series, only some concerns about
+patch #9 that I don't care about much (the patch, not the concerns) and
+which also isn't needed for my quest described above. What is the
+maintainer opinion here? Should these go in all together? Or should I
+prod the respective submaintainer given that the patches #1 - #8 have no
+interdependencies? Would you prefer a pull-request?
 
-diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
-index 840d6911043c..c10463389d90 100644
---- a/drivers/gpu/drm/exynos/exynos_mixer.c
-+++ b/drivers/gpu/drm/exynos/exynos_mixer.c
-@@ -24,6 +24,7 @@
- #include <linux/spinlock.h>
- #include <linux/wait.h>
- 
-+#include <drm/drm_atomic.h>
- #include <drm/drm_blend.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_fourcc.h>
-@@ -946,6 +947,42 @@ static void mixer_disable_vblank(struct exynos_drm_crtc *crtc)
- 	mixer_reg_writemask(mixer_ctx, MXR_INT_EN, 0, MXR_INT_EN_VSYNC);
- }
- 
-+static int mixer_atomic_check(struct exynos_drm_crtc *crtc,
-+			      struct drm_crtc_state *state)
-+{
-+	struct mixer_context *ctx = crtc->ctx;
-+	struct drm_plane *vp_plane;
-+	struct drm_plane_state *plane_state;
-+	struct drm_framebuffer *fb;
-+
-+	if (!test_bit(MXR_BIT_VP_ENABLED, &ctx->flags))
-+		return 0;
-+
-+	if (!(state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE))
-+		return 0;
-+
-+	vp_plane = &ctx->planes[VP_DEFAULT_WIN].base;
-+	plane_state = drm_atomic_get_new_plane_state(state->state, vp_plane);
-+	if (!plane_state || !plane_state->fb)
-+		return 0;
-+
-+	fb = plane_state->fb;
-+
-+	/*
-+	 * Interlaced VP scanout programs VP_BOT_Y_PTR and VP_BOT_C_PTR one
-+	 * pitch past the top field. Ensure both luma and chroma planes have
-+	 * at least two scanlines so the bottom-field pointers stay in bounds.
-+	 */
-+	if (fb->height < 2 * fb->format->vsub) {
-+		DRM_DEV_DEBUG_KMS(ctx->dev,
-+				  "fb height %u too small for interlaced VP\n",
-+				  fb->height);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- static void mixer_atomic_begin(struct exynos_drm_crtc *crtc)
- {
- 	struct mixer_context *ctx = crtc->ctx;
-@@ -1128,6 +1165,7 @@ static const struct exynos_drm_crtc_ops mixer_crtc_ops = {
- 	.atomic_disable		= mixer_atomic_disable,
- 	.enable_vblank		= mixer_enable_vblank,
- 	.disable_vblank		= mixer_disable_vblank,
-+	.atomic_check		= mixer_atomic_check,
- 	.atomic_begin		= mixer_atomic_begin,
- 	.update_plane		= mixer_update_plane,
- 	.disable_plane		= mixer_disable_plane,
--- 
-2.56.1.987.g2ec0ab4260-goog
+The series isn't applicable to next-20261214, due to commit
+86808ff9b455 ("drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2").
+The conflict is simple to resolve:
 
+diff --cc drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+index 0854c4cf7ebd,bdbe1fe9c879..000000000000
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+@@@ -3145,9 -2924,8 +3145,9 @@@ static const struct of_device_id ili988
+  	{ .compatible =3D "wanchanglong,w552946aba", .data =3D &w552946aba_desc =
+},
+  	{ .compatible =3D "waveshare,7.0-dsi-touch-a", .data =3D &waveshare_7inc=
+h_a_desc },
+  	{ .compatible =3D "ampire,am8001280g", .data =3D &am8001280g_desc },
+ +	{ .compatible =3D "mingjun,mj070bi30ia2", .data =3D &mj070bi30ia2_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-5inch", &rpi_5inch_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-7inch", &rpi_7inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-5inch", .data =3D &rpi_5inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-7inch", .data =3D &rpi_7inch_desc },
+  	{ }
+  };
+  MODULE_DEVICE_TABLE(of, ili9881c_of_match);
+
+Should I resend?
+
+Best regards
+Uwe
+
+--6wmesjc76ke5t6xp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmshDr8ACgkQj4D7WH0S
+/k6dIQf/dqWzmDeji8JGZBvyjBa4oTxO1dVRYHJLIBq2+K71lQ11B3wfKHoSHWLU
+89Eop+UNFSjGDW1yJPWMBtPDFDvyrJEZCdGkEbc6ho5rs+LFQz/ouBzgUrhSoBzt
+n1fq9qNS6KoGD0M3Q4+9rWm7/io9jmhQM62qEZuBIOugDdoOPPN/GdYDX04VAYMp
+NqlV8tBh00aUGjn4++UFXPboedKuk/Lc21fYDBr96+URWiFQn0g4KoUeUU9Qhyfp
+m0Es/A21O36hxMxPjL4ihctWe2oiBP1szPl7BEuUhWmFlS441V0nvI/8poJs1auj
+Ct9cPMsWIsbZpnCWKv3TSrkkMQhM8g==
+=0HY4
+-----END PGP SIGNATURE-----
+
+--6wmesjc76ke5t6xp--
