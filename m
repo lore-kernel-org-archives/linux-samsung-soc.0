@@ -1,72 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374616;
-	b=lA/usSOJR+G74daZkrEG3eI5cac7gjM+kBUnjqdkPZ1PiR00OL02EH6i7dEwkKGdlLGT
-	 XGRNV2APbb7nMd1nvGeiOH0/Ml0SvAtt+f5A3S0tgZAEyjBay3PyHUWOZcFurRdhfXIhu
-	 x5Ef45vGw7xSB0oAvOBdQTGp6G0e81UEONv2WF96ZrTcqqAlau0u3zUip7BQroXf+MRsa
-	 tLrEirKb5p1xIw5giQw54BdGRv3e7kDdfEMdb1YiQNScyxjaH/hG5O/dijHBP3r/4RU3I
-	 /WwIUhdQIPASz5aXFXCi1iUw+XeKeRyKdAXfk9ZxlQo9zhwZpOBHt4cFXBbN8On/DEw==
+	t=1797378230;
+	b=FCXJi3+ntnz37R+jcZd45rlXdLXf0bIeiTfHtS3xA/Krq4up5Rr2P2Ppy291Mg0LXlj5
+	 gUJc4PIEPtAq/qzVm1qj1G/iOWc/XeX/9BM4McLaVCHvYgyYg/6ps0/9o5e119hXBaMzB
+	 /3u61n+88hKxm5csbRyJp81fvm57l9fGeE11eGUc8Ag2o0dY37AUFWGBGDEeNX29nNot7
+	 Fj3vHh3/5RHFH9jGtZ0BDahKQ1/Fxix1MbdW0pfsAS+F2/n90kYc/0HJVrMUECYYaaN53
+	 8XeIKHW3hKIcL1PONqk7Ja4NAhrWTwJoB834tgh2K6HtHL8//ww1Amhuvxdt6o97pOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374616;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 DKIM-Signature;
-	bh=mShqVHdTSMsLVNtJY2W5oLB0394uNhw+tHDmEnboXGM=;
-	b=pW0nb/4/pDdR0AiTmOyGGX2ocfsZ6vrqajeJ6VCuMEDDX5yHrKPbPegkH4jbMiXHtjve
-	 1LRGilESnrwSi6reYBq4+8xK7KiERvp7Mm2f/S1I6MaR/m4v9clMJIvviT66takk7B3o1
-	 5UbWVL0ZpBziBH11cKnUqzA6iyqT9fKlKGv/sjUb+qPE5lJ9wsOmxgoqRHSK7n4ClAhS8
-	 XcXwBISkGrFm6s+7dkUPFIDKpGVu/I89cQ34OrdC4I5N/cn9ixPkV+MJ6Tyu0BasSi4Vf
-	 yQ6bdKHDFSb6QDmyPSfXr0amKvxA1xbQjjLrEVNRxZD6O65KLRPEmdk63QA+8OUm8dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378230;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=xKGSqiXWt5ysq+PDqKN3OzV258tjwgyF42OfO9pWrEc=;
+	b=KpeSCZDZCX38jAc878pqLoEPe3XaQr8xTmOfcRecfsnnZmJ5kSknQgr1KimBbF3yUznI
+	 vLsInXle/UrUzDSa2D0YHiMbZcDz2eQ3PBPmh5YMw6hgGazu+Q1Z+K6k8OvqjEtW98uPr
+	 F/1s/KVY2TE6fcl1cnqn6okcDIQW/vx1VV9nmfOHXpHeIAOOg/M6OVk2pjp2jejnRExz0
+	 d5IKfKTnjrhJddbFayCNlpZxicxOYpPMcJuIPRayAZcgdbCwWNtAVwFI9Vb57x2rp6Qq3
+	 BB1Qvo34OOpNIj8wKZIPZabIlgVPWFGdcqTqX9zM/uxGxR7RnvFHDT2jjf3xhxrQoFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=ZvgOyLZq;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7BbSlyj;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55762606A31D;
-	Tue, 15 Dec 2026 22:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55762606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5C4606A321;
+	Tue, 15 Dec 2026 23:43:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5C4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=ZvgOyLZq
-Received: from abreu (ip-095-090-245-083.vkd79.pools.vodafone-ip.de [95.90.245.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 580D74C5E4F28B;
-	Tue, 15 Dec 2026 23:41:35 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Robin Murphy <robin.murphy@arm.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7BbSlyj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797378228; x=1828914228;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=xKGSqiXWt5ysq+PDqKN3OzV258tjwgyF42OfO9pWrEc=;
+  b=h7BbSlyjLrljQzsaZVPnjhLH/e1CKR8IQc1ZQvhVok390VE73UNkJw6V
+   V4v+MtPblErK4gl9PkCYDWAZkcX9AzrzX0W+Bxfz8FbK9+F34xAbZutAN
+   q0tDlOVaawk8wzdrbZlh+5dWr5Ut50HBrpZvLdonnVAK/GH4I+A9li4S6
+   ExbF+xvMqzKU891I5x8d4BzQsnQwXARix3iFTeQrmTiuupe2GKkWQP0Ip
+   N90eys6EiulYRmb5KHKc2h1bbTJTRYuZAdBdh5DIGeQEnGiZWqdQCFJRu
+   nUOBmu4C3tR8uUEcrP78gpSG5n6edowjZJfaew7P+rIgSQPBnGU+GQ+LL
+   Q==;
+X-CSE-ConnectionGUID: 238ZvonvQ2mqJ1+zro1ruA==
+X-CSE-MsgGUID: CQkbb2RYSEiuJiKWnZw4UA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6475734"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6475734"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:43:47 -0800
+X-CSE-ConnectionGUID: yNyxY4UIQZeOScKto7T2eQ==
+X-CSE-MsgGUID: McI60CCFTG+Qnki1xy/Uig==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17088354"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:43:43 -0800
+Date: Wed, 16 Dec 2026 01:43:40 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Ajay Kumar <ajaykumar.rs1989@gmail.com>,
-	iommu@lists.linux.dev,
-	linux-media@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [RFC PATCH 2/2] arm64: dts: exynos: exynos7885: Reserve the IOVAs outside the MFC window
-Date: Tue, 15 Dec 2026 23:41:20 +0100
-Message-ID: <0978c38ad7128b03fa05fc15c14882030dd211fa.1797372665.git.pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1797370235.git.pmenzel@molgen.mpg.de>
-References: <cover.1797370235.git.pmenzel@molgen.mpg.de>
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Subject: Re: [PATCH 07/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
+Message-ID: <ayHQrCAtM1DkzFXJ@ashevche-desk.local>
+References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
+ <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -76,82 +92,169 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1797374496; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=mShqVHdTSMsLVNtJY2W5oLB0394uNhw+tHDmEnboXGM=; 
-	b=ZvgOyLZqbewyjqsF2dc3yFVgKhvWBQgRzGh66kwgf0uiU+fEqHtBOtG3V5erNDLkqU24byvAQuFq
-	fx3OS1hZcgsmP+7VcE+qAC6gmXLBr6O3YsVrFFIndAZZDIDmP71yU5KptTf23a/6WSzTjnL8ii5ZST
-	u9DttNGcTmdQpGj47SaDL8JZkW8Zwg/CpBvKY98/35XN5b7AzbgdIB56G9iFdBB8U4zuiT+QhBagRp
-	qgvKU39VaSQXuAEe1UeYfG6n6QeD+QsWV2w9pKdkB57GOncI+vIQ13kN+yBgF5cs8EWKZUV38PrcFy
-	IvTatjfvXYFo0z9fWC/XPOpGuEWinFCg==
+In-Reply-To: <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The MFC firmware rejects buffers below its own base address, and also
-far above it. With the firmware block at 0x00800000 and a stream buffer
-at 0xffe00000, parsing the HEVC header fails just like with a buffer
-below the firmware (the first line is a debug print):
+On Tue, Dec 15, 2026 at 03:44:17PM +0000, André Draszik wrote:
+> The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
+> measures up to eight inputs at a time using a multiplexed 12-bit ADC.
+> Inputs are the outputs of the PMIC's buck converters and LDOs, and three
+> external rails per PMIC that are sensed across shunt resistors. For each
+> slot the PMIC provides the latest current or power sample, and it
+> accumulates the power samples.
+> 
+> Add an IIO driver for the power meter that exposes channels for all
+> regulator outputs and for the external rails described in DT:
+>   * in_powerY_raw and in_currentY_raw perform a single-shot measurement
+>     using slot 0; the meter stays stopped while idle.
+>   * in_voltageY_raw reads the voltage on the VSEN_P pin of each
+>     external rail described in DT, numbered like that rail, and the
+>     battery voltage (in_voltage0_raw). The datasheet gives the VSENP
+>     LSB as 5.4 V / 4095 and no VBAT LSB; VBAT uses the same LSB.
+>   * Buffered capture supports up to eight inputs selected through the
+>     scan elements, with power and current of the same rail mutually
+>     exclusive because one slot reports only one of the two.
+>   * Energy is exposed only as a scan element, accumulated from the time
+>     the buffer is enabled. A delayed work latches the accumulators
+>     before the 20-bit sample counter overflows. The sample period for
+>     the energy is measured from the sample counter and the time between
+>     accumulator snapshots, because the PMIC sample clock can be several
+>     percent off nominal: between -5.9 % and +7.7 % on the six PMICs of
+>     two oriole and one raven.
+>   * A triggered buffer is used because the PMIC has no data-ready
+>     interrupt. Buffered timestamps are captured after acquiring the lock
+>     and checking that the meter is running, right before the ASYNC_RD
+>     latch and bus reads, so they align with the accumulator latch
+>     without fsleep or bus-read jitter. A top half such as
+>     iio_pollfunc_store_time() is not used for them, because it does not
+>     run when a trigger is polled with iio_trigger_poll_nested().
+>   * sampling_frequency sets the internal ADC rate for all inputs, and
+>     in_currentY_sampling_frequency sets the delta-sigma rate for the
+>     external rails. Writes are only allowed while not buffering.
+> 
+> The datasheets give the bus-voltage resolution as 5.4 V / 4095 and the
+> maximum measurable shunt voltage as at least 30 mV, but do not print the
+> shunt or external power LSB. Measurements on Pixel 6 (oriole) confirmed
+> the 3-bit right shift between the I*V product and the 21-bit power
+> register against the battery voltage. For the shunt LSB, the driver uses
+> 32.5 mV / 4095 (0.7936508 mA per LSB with a 10 mΩ shunt), about 0.01 %
+> above the downstream driver's 0.7935698 mA. On-device measurements
+> favour a full scale of at least 32.5 mV: computed with a 30 mV full
+> scale, display load steps on the display rail were 0.897 (95 %
+> confidence interval 0.866 to 0.930) of the steps measured by the battery
+> fuel gauge on oriole, with all three EXT_CH_EN bits set, and 0.875
+> (0.848 to 0.904) on Pixel 6 Pro (raven), with two bits set, against
+> 0.923 expected for a 32.5 mV full scale. All other PMIC rails together
+> changed by less than 0.3 % (oriole) and by 1 to 2 % (raven) of the
+> display step. The fuel gauge's accuracy and the shunt tolerance are not
+> known.
+> 
+> The external inputs are not accurate at small currents. The S2MPG10
+> datasheet specifies an input-referred shunt offset voltage of up to
+> 100 µV RMS (about 13 LSB) and a shunt gain error of up to 3 %, and
+> marks these values as based on simulation. With a 10 mΩ shunt, the
+> offset alone corresponds to 10 mA.
+> 
+> On S2MPG10, the factory delta-sigma modulator (DSM) offset trim split
+> across S2MPG10_METER_DSM_TRIM_OFFSET[5:0] and
+> S2MPG10_METER_BUCK_METER_TRIM3[7:6] sits too low, clipping low external
+> shunt currents to zero (measured as -26 at boot on oriole, where each
+> step shifts S2MPG10 external shunt current by about 1 LSB while leaving
+> voltages and internal rails unchanged). Following the downstream driver,
+> add 28 (saturated at 127) to the 8-bit signed trim on probe, and restore
+> the original value on unbind and shutdown so rebinding or kexec does not
+> apply the shift twice.
+> 
+> With a single EXT_CH_EN bit set, an external rail reads differently than
+> with all three bits set. On oriole and raven, display load steps with a
+> single bit set read 0.87 to 0.88 of those with all three bits set, and
+> black-screen readings were 285 to 475 mW higher. Against the battery
+> fuel gauge, the steps read 3 to 4 % low with all three bits set. With a
+> single bit set, three load cycles on raven read between 12 and 25 % low,
+> 18 % on average. The driver therefore enables all three external
+> channels whenever it measures an external rail. This does not hide the
+> other rails: on oriole, a load step of about 5 mA on the WLAN/BT rail
+> read 0.90 as much with only that rail's bit set as with all three bits
+> set.
+> 
+> After an increase of the internal sampling rate, the meter reads zero
+> for a while, regardless of the previous rate (seen on 7.8125 -> 1000,
+> 500 -> 1000 and 125 -> 250 Hz). On 500 -> 1000 Hz, waits of 130 ms and
+> 132 ms after setting METER_EN still gave zeros, while waits of 134 ms to
+> 146 ms gave none. Writing INT_SAMP_RATE before setting METER_EN does not
+> avoid this. The driver therefore waits 2 sample periods after starting
+> the meter, plus 140 ms after a rate increase. When an external rail is
+> measured, it waits at least 150 ms plus 6 periods of the external
+> sampling rate, which covers startup of the external rails and rate
+> increases from 7.628125 to 122.05 Hz.
+> 
+> The power meter is stopped during system suspend if a buffer is active,
+> because the driver can not latch the accumulators then, and on system
+> shutdown. Energy consumed while suspended is not counted.
 
-    s5p-mfc 12c30000.codec: TEST iova mode 1: 8 MiB firmware block at 0x0000000000800000
-    s5p_mfc_set_dec_stream_buffer_v6:601: inst_no: 0, buf_addr: 0xffe00000,
-    s5p_mfc_init_decode_v6:1784: BUFs: ffe00000 ffe00000 ffe00000
-    s5p_mfc_irq:681: Int reason: 32 (err: 00000037)
+Nice, but please, split this most likely AI generated code to a few phases.
+Start with bare minimum to support one type of the device (I see there are at
+least two supported) and add feature-by-feature in a form of a patch series.
 
-The vendor kernel gives the MFC the IOVAs 0x10000000-0x7fffffff
-(dma-window = <0x10000000 0x70000000>) and puts the firmware at the
-bottom. Reserve the IOVAs outside this window for the MFC, so s5p-mfc
-puts the firmware at 0x10000000 and every other buffer above it.
+1700 lines is hard to review from scratch.
 
-Tested on a Samsung Galaxy Tab A 10.1 (SM-T510, Exynos7885, MFC v11.2,
-firmware 2019-02-08) with ffmpeg 9.1 (v4l2m2m): the firmware block is at
-0x10000000, all buffers are below 0x80000000, and H.264, HEVC, VP8 and
-VP9 decode bit-exact with the software decoders; encoding works.
+Also make a commit message readable, and not a Dostoevsky novel.
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+...
 
-Notes:
-    Written with an LLM (Claude Code, claude-opus-5-5), see the cover
-    letter.
+> +#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
+> +#include <linux/align.h>
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bitops.h>
+> +#include <linux/bits.h>
+> +#include <linux/build_bug.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/device.h>
+> +#include <linux/device-id/of.h>
+> +#include <linux/devm-helpers.h>
+> +#include <linux/iio/buffer.h>
+> +#include <linux/iio/iio.h>
+> +#include <linux/iio/trigger_consumer.h>
+> +#include <linux/iio/triggered_buffer.h>
+> +#include <linux/iio/types.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/jiffies.h>
+> +#include <linux/limits.h>
+> +#include <linux/lockdep.h>
+> +#include <linux/math64.h>
+> +#include <linux/mfd/samsung/s2mpg10.h>
+> +#include <linux/mfd/samsung/s2mpg11.h>
+> +#include <linux/minmax.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm.h>
+> +#include <linux/property.h>
+> +#include <linux/regmap.h>
+> +#include <linux/string.h>
+> +#include <linux/time64.h>
+> +#include <linux/timekeeping.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/units.h>
+> +#include <linux/workqueue.h>
 
- arch/arm64/boot/dts/exynos/exynos7885.dtsi | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+It's way too much. Read the mailing list archives of linux-iio@ to find the
+usual comments given against AI-generated contributions.
 
-diff --git a/arch/arm64/boot/dts/exynos/exynos7885.dtsi b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-index 7ac1c20361df7..1c64b95b018c8 100644
---- a/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-+++ b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-@@ -171,6 +171,22 @@ oscclk: osc-clock {
- 		};
- 	};
- 
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <1>;
-+
-+		/*
-+		 * The MFC firmware rejects buffers below its own base and far
-+		 * above it. Leave the MFC the IOVA window of the vendor kernel,
-+		 * 0x10000000-0x7fffffff, with the firmware at its bottom.
-+		 */
-+		mfc_iova: mfc-iova {
-+			iommu-addresses = <&mfc 0x0 0x10000000>,
-+					  <&mfc 0x80000000 0x80000000>;
-+		};
-+	};
-+
- 	soc: soc@0 {
- 		compatible = "simple-bus";
- 		#address-cells = <1>;
-@@ -253,6 +269,7 @@ mfc: codec@12c30000 {
- 			clocks = <&cmu_mfcmscl CLK_GOUT_MFCMSCL_MFC_CLK>;
- 			clock-names = "mfc";
- 			iommus = <&sysmmu_mfcmscl>;
-+			memory-region = <&mfc_iova>;
- 			power-domains = <&pd_mfcmscl>;
- 		};
- 
+...
+
+While deleting the code for this email to be shorter I briefly looked at it and
+it is not so bad, but due to length it's hard to review.
+
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
