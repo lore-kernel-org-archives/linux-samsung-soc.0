@@ -1,98 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797412071;
-	b=NtFEy332p/WbTb6MUtes8+6cGoiTK4DHrzTZT/A6FJnQyaoOQZIZ4ZdOgT9HaGOC9I2Q
-	 jp5GJ2i4y8j58kMuAioqPGQbnPNkHUwgb1K5hnrwUz6SsQK4XMxDmX0sIsDo0Cvj8frUH
-	 suAp2gF3ZU10FzPxzAzuPGg2fV51Z+lzut4whlgbqX5Z0ZLdq7PJOqv4ZLSfwvJc9ygAs
-	 6DcrXBJnCkqqhL2RUz6ftNtP9VqNpPh6Cy/9CEFBuAZMV7KtoIo1HquNahfaKkTvQPFQb
-	 /eV+2PXBMCyO0QlMsxUGhTxMWl/1SXH/av3N9YcWIC4RBXrzCiG1qjBU63pDthaUBJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412071;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797414237;
+	b=uZe9f+MSw9r85I83Nnk/aTl5EvupO11ZFpflQ3Gq1c1FhEaC0Cin5qLmIw6l+6pBBYkT
+	 zhAgbbNq+JyfVEfi3U8Xw8gs1ETCdqdAPZMJJGdsfd/fwpYvuAPKRv6K+T2LM4qCY2pF3
+	 WvNpteJaiEl2Lrw7+ymb4T5Ut9VBNKuTm1WKq1rl8aZgftWQa6eRd/1IBcbBtLqqmPGdb
+	 Y2Yy4wQOHQVspz3B+cHWiHHIR7rGkCLIl0IDdZLYAbUFRMmTRS6UaXCuRyy5ISLLAHFj+
+	 N75L4mEs2hIho8efaYgAn6GzBB6lrUOE5lZc4lDg5yX3DB9Z7uLWWhpSpnchR8qE5mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414237;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0q8l+HCXjxy2RnUHQF5qmaRxe04MLXeNSY6u8rU/e0Y=;
-	b=NRYkj6CfR/EJRzIOPmxfapia4NpL8noQdu32XP390har7NMuFgotYMrDXkkxOUX009xT
-	 w6Tefei1Jnz9Fb000MRDeJugVm85gN0qfgK/AbqoWx62zclgYcH2DYs1XEC2lQma5p35p
-	 u1f3BpmXlO2AsUhq+vWqqDyAmCSbqZPyGUvtj9xHIF8SuhrIwzgjR3blORtr7rfSLB46y
-	 ZC5/cqCHYM7ISMZKTIz7l2lNB8FUYUEUyNDx0ISi7Ou2BqtywRfy6cy0rxpSu27q3cLL6
-	 BhEXMi9h5GoPiCcf1nJnA/BkYAg7ZyM8vS3A/Jfd3p6XTsI+DwUUjtp4Y+OlGVF14MA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="TnadyX/Z";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=w83MKPg0A/CKPbOuOfdFAmMIx3UrF8xXhrhiyiSpak8=;
+	b=y4Vo6l3P/Zpow6BHs+75GUtjsrbiFsngbb0Yr0yxe7plmXfBXeWWMEw6/paOaqxzu4fL
+	 4qa9Bmsuoxyqb6Eq9HAF72w5NEx25iiMrxiOSAmZTLhFIjbGJtt+OyDaD8dvIpMzkJjIS
+	 AZl4i3oDs/enHh6tJcnaTEfbpkfKTKWfm5Bhso8Xco3dzdElLhWxEbAJfuDwX6Jfwp27Y
+	 qibpsYkGOx4s6anHxSeOuGAMlxseDCqGYfDk2E2d8YrEXz/u32hsCLpkz9vCrddfnWPNt
+	 p0xFkcgqF1TE6iOTDQTAe0GoVS0e7r49rioIukFlaY3PZINOco0ver6KwxU9uDw8x5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--vamshigajjela.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H86H0FaE;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82499606A321
-	for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 09:07:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82499606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8FE606A321
+	for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 09:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8FE606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vamshigajjela.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TnadyX/Z
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67990a45e02so1807723d50.3
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 01:07:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797412069; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rU4CBjGLNOeOz/QDPF6p3VAuHpVqjxy7//EahoJL65Z7dGfZlFDiKauCrUWI9ThnKq
-         T5bSN9C/hLIG1pLZ7nBytVmqrMEZ/k9hJYtprWKDcRY+N40FWsV1A89zpOjwSxdQdDVR
-         woXvoZBHBqK6/6SYN0JPz1hKeqeHeChK4GZ9kjHucJI1k2z4qaTiMPf81+T4Eqg62VQf
-         77ywcHBgssReOs3BAlpRjnrNQ4M5+0uLHN/6igBanXnUZNlWUDi/eL9z8awVN188LmDf
-         Y7KBXTozcT+vwywHmABo9t1oyDC7sAn2oWcEs5COfT6OqVFso77y0YEcBt+KfX4wpeUA
-         ho4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0q8l+HCXjxy2RnUHQF5qmaRxe04MLXeNSY6u8rU/e0Y=;
-        fh=CGqVqWWsfrwg3PYUl5dQeK6GZ5+OhpR05ZStI1EaPMU=;
-        b=JJgcYgBl7hqzQyV7SNPXvxD0Om2KXBAcvIgY3K52+9mvppaqmxJtmfYpyw55OhlDuZ
-         VeVEXT6nZnFa/0cE3jy5mkExYlYu5LT3ECFDVVqfEcyfa8V8Br5Y2iEqp1X/DYQgYUqQ
-         ulS404F4EEmVnFQwHPkqzCgy4M0WTv2UoHSPaY6ov7vnKYJFIGILVMYEGJl2a7IUbEUM
-         OfCez15OsB11TQ1RbrfL4crZUIVLCCbZF6gK495B9DhxC4Rc3+k3tQycxaavwe2iPO/i
-         y4MVEsPYq48fwhlg6T5wyX5YGMqg2DZVhFiSH62RFxgpL5do5lPbT7ZfTuccBGvXhIcd
-         Mldg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H86H0FaE
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-862a543c4bcso1931296a34.0
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 01:43:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797412069; x=1798016869; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0q8l+HCXjxy2RnUHQF5qmaRxe04MLXeNSY6u8rU/e0Y=;
-        b=TnadyX/ZATmSPVNGdJkMZTR9/sfRdMp9E4O48xb7iiYQIVNL8b13I7hN+KDLjnBYCe
-         2DURD5jM9g519lafAHakkRGHqdY9fUXst5FP6LO1BaZdsJyhv5z1DFjLQv4Ayk1yGrL3
-         U3oRX9h64nzHn1hSFI8jYt/38y5DuGkUZYUZg=
+        d=google.com; s=20260707; t=1797414236; x=1798019036; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w83MKPg0A/CKPbOuOfdFAmMIx3UrF8xXhrhiyiSpak8=;
+        b=H86H0FaETIaR1tILQxhL3ZUrrrjVIR0QK3tgNYi/XRX9jn4mbv0Ifz4a7hh+u4PQfb
+         gvTIwQ+qapRIzm7dwlRH2pfgvfgWBkwRbxi2i8oIh3c/tF/+6VVq8KlxK0B20eIZFxrv
+         +cyYSLof6PiOTHicgMDS7zeF0NMtK081wO98wgdhbDrwIvKMPDVnKRqJ/e8VKhUoLeeQ
+         VSnGUuYLQOcI2Z3eCX/ICosdmxsAaZsqUxOsOZeDcVI/nPUitt8MapQAXoBpdKan/cBI
+         wTysqjwzEOvsEYsaUBARVhw2WZJ0WfFFRxUCfbgtg5rMDllb7pktpQ1S3vFzddDkxWzD
+         dqIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412069; x=1798016869;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797414236; x=1798019036;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0q8l+HCXjxy2RnUHQF5qmaRxe04MLXeNSY6u8rU/e0Y=;
-        b=HjL011oygxI9qA5BOst08vzazAEW1q2955tbxXcGtx7dxr5ybvY1ZhixZU5uN0CmOo
-         uEhEt4RZ7TpEqI+7dSGuFE9ayo6/W8ElJmDiw0/CZEwF3uuMo6EWPpRekkQ961/AZBSN
-         dc6BW26lopryu3u1JDtW3hv5f+hyWVSYHhs/uJgQJdRFVhBPIpvmwjBRSRtWawCO1kId
-         mDR5jQ5iDaDk+4H0CaxuO61WLIhHmJxNDkO0d/4cuuJ8sauQf0XQKyU2KrxpgzhjN/Y8
-         BcUpIwWDNzXJxqqfwn8qiEQRDulbo05SkVFKJ4SsKnNFH03dSgXybm8EeLiuU8XzJ1zP
-         EhAg==
-X-Forwarded-Encrypted: i=1; AL+hErE87BhXzCphDZZo4pmtFQZtgzZ5JHA7GnWE1ikc9WrWuPfuF/kp8uYai9bzn34VGNPUaCDL7ORUgAiq497r6ibQvg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRHnMob3q21L/e7xnp8xfYbq0yDplu1scGy3eZo4AKV7ISNE/1
-	F5pGRDym+2KEnjEipxKilWcepZ56ldi6X8ZzU5Lgnzz90yJaU07uW6olkSUjdzgYqokTwHXCkpW
-	AJEFm0Hq59YKKQ6u2/wa8Sl4yyJVO9GJD0hyha1QgJHGV1sqP6y0RPfqU
-X-Gm-Gg: AZFdTZcoDDR2zH+OhXI+NxEJZsPnG01Y/yt0YALhmpQZK+vGPEAQ8BSKuCCxaq51tsm
-	Qo0Zh3nESHstFUuCOSQuzTMUXLQMbDlmwM444OTRPbk8nG0vhwnQbtXK3s9w5eZ4UkXcx1qVxtK
-	5z+Xq0P39zRQyTwgxEcjNHDzGOfQ4gBAqC2e9JY0JPy5/Ynx9N2t+owY4OQeU2Yfr+4vdw6CstI
-	na15AxwcBrXQrxveNIViZfKOSpSNv9u5yk8QNFVP76sVMXpBeMcjB+C9rxckizur0hmpy4eBSWF
-	Na/B/ZwtWq5JJA8cKHNI7/ZeZl6j/T3r6nwzJRFGlYAHzT3geMxOgCg5MDfxTuOnpaXGJcPLlt+
-	8K7S8e68mWOa1lmZim4X8OiEtBKqlTaSZK818FlAYIRZ1e6qpkzD3CvLzHITVOYmLiDBD3W0UZK
-	ThD2fpl6g2gqEY
-X-Received: by 2002:a05:690e:4193:b0:67d:c29e:944e with SMTP id
- 956f58d0204a3-680a445da40mr591527d50.48.1797412069508; Wed, 16 Dec 2026
- 01:07:49 -0800 (PST)
+        bh=w83MKPg0A/CKPbOuOfdFAmMIx3UrF8xXhrhiyiSpak8=;
+        b=2NVV8Vh7oaKvnkrOvi6C6Tr1Sp83lZ+TbZKxyZ85RrYl+WFCBSQBGrtirKq0WgGCpH
+         qTIc8fMJ1g/H75pSY4HQ7hOMLS1g7B14V68ZauG/moJiw/PoZ+Y3rIfZS8KIDgI/Q7hT
+         DSlVKHU6gK/SFSaEHvRJbTcERvqueZaV+W8PSVVMHsfL5KPr4E4/Jd5SR4navBX9seCl
+         nCpbLq6rS/oDuBlxDfkpwukuRQ7OEw8rPJ4wT/Q2tgrPL+Iho2nViCe/M2q/gnQl/xR7
+         LSnptnDOwzG1ifpiqs7Zn+U0WLMguMLdU2lAjBcDe0aXJ97xm6yP9AngFMDiEkrXK5Zc
+         pmWA==
+X-Forwarded-Encrypted: i=1; AL+hErGBJrLc5HAtUpp+487n3fVglPWUmJ3YzUpDhrR282NRGEijg3ztud2O5duZqtyqQ1YkW052Q4/54kNJNcJAcR+bng==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1V8IwtvaNdosn/tp3VaTQ6CWYtbJLR0zgLTUdeVv/OEf8GxmM
+	NlmJtOQRxP1wbR5eqJMxZK+PFSHxxHZ+LpT3x+dhk8MOGm1kfuzMhg27WYGJXbHIx9Xyy6X+IGY
+	sEu1IsfsVHsyHxZFat1lBYspyexLF9AUl8A==
+X-Received: from jagi13-n2.prod.google.com ([2002:a05:6639:4d:20b0:624:42b6:ddc4])
+ (user=vamshigajjela job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:1e8c:b0:71a:fb0f:810b with SMTP id 006d021491bc7-71ff0dcef59mr964801eaf.29.1797414236313;
+ Wed, 16 Dec 2026 01:43:56 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:11:41 +0530
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -101,198 +75,114 @@ List-Subscribe: <mailto:linux-samsung-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261215072415.2975393-1-wenst@chromium.org> <20261215072415.2975393-2-wenst@chromium.org>
- <CAAQKjZOwYXDZBnDju9D_kdqJEdaFfH5ARbfTuPOtL5MWvx-bSg@mail.gmail.com>
-In-Reply-To: <CAAQKjZOwYXDZBnDju9D_kdqJEdaFfH5ARbfTuPOtL5MWvx-bSg@mail.gmail.com>
-From: Chen-Yu Tsai <wenst@chromium.org>
-Date: Wed, 16 Dec 2026 17:07:37 +0800
-X-Gm-Features: Aa3M54q0eIKBDOvUiU3Da--5W26GtUy7paIfuPiaUthegwYcBFZs8qWDulUsXe4
-Message-ID: <CAGXv+5EfD8Cyze3Pzqx36NtgSHyf_3=FooCSVFhDYYg-89Ti4A@mail.gmail.com>
-Subject: Re: [PATCH 1/3] drm/exynos: hdmi: Convert hdmi_mode_fixup() to atomic_check
-To: Inki Dae <daeinki@gmail.com>
-Cc: Seung-Woo Kim <sw0312.kim@samsung.com>, Kyungmin Park <kyungmin.park@samsung.com>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Andrzej Hajda <andrzej.hajda@intel.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216094143.440240-1-vamshigajjela@google.com>
+Subject: [PATCH v3 0/2] spmi: Add SmartDV SPMI controller driver and bindings
+From: Vamshi Gajjela <vamshigajjela@google.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: Doug Anderson <dianders@chromium.org>, 
+	"=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=" <u.kleine-koenig@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Peter Griffin <peter.griffin@linaro.org>, 
+	"=?UTF-8?q?Andr=C3=A9=20Draszik?=" <andre.draszik@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Jim Wylder <jwylder@google.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	google-soc@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Vamshi Gajjela <vamshigajjela@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 4:50=E2=80=AFPM Inki Dae <daeinki@gmail.com> wrote:
->
-> Hi Chen-Yu Tsai,
->
-> 2026=EB=85=84 12=EC=9B=94 15=EC=9D=BC (=ED=99=94) =EC=98=A4=ED=9B=84 4:24=
-, Chen-Yu Tsai <wenst@chromium.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
-> >
-> > hdmi_mode_fixup() currently scans all connectors looking for one whose
-> > legacy connector->encoder matches the HDMI encoder, and runs on every
-> > atomic commit that includes the connector.
-> >
-> > This causes two issues under atomic modesetting:
-> > - On an initial enable from a disabled CRTC, legacy connector->encoder
-> >   is still NULL during atomic check, so hdmi_mode_fixup() skips mode
-> >   adjustment on the first modeset.
-> > - drm_atomic_helper_check_modeset()'s mode_fixup() invokes encoder
-> >   ->mode_fixup() even when neither mode_changed nor connectors_changed
-> >   is set. On a subsequent non-modeset commit that includes the
-> >   connector, connector->encoder now matches and hdmi_mode_fixup() can
-> >   silently replace crtc_state->adjusted_mode with a fallback mode from
-> >   connector->modes without triggering a modeset, leaving hardware state
-> >   (such as Mixer's MXR_BIT_INTERLACE) out of sync with adjusted_mode an=
-d
-> >   skipping drm_atomic_add_affected_planes().
-> >
-> > Convert hdmi_mode_fixup() to .atomic_check(), use &hdata->connector
-> > directly instead of scanning legacy connector->encoder pointers, and
-> > return early when neither mode_changed nor connectors_changed is set so
-> > adjusted_mode is only modified during actual modesets. Also call
-> > drm_mode_set_crtcinfo() after copying a fallback mode into
-> > adjusted_mode.
-> >
-> > This bug was identified and the fix and commit message were drafted wit=
-h
-> > an AI coding assistant (Antigravity / Gemini 4 Neon). Compile-tested fo=
-r
-> > arm64 with LLVM=3D1 W=3D1; not runtime-tested on Exynos hardware.
-> >
-> > Fixes: 47a7deff3606 ("drm/exynos: atomic phase 3: use atomic .set_confi=
-g helper")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
-> > ---
-> >  drivers/gpu/drm/exynos/exynos_hdmi.c | 40 ++++++++++------------------
-> >  1 file changed, 14 insertions(+), 26 deletions(-)
-> >
-> > diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exy=
-nos/exynos_hdmi.c
-> > index ad36446c6bbb..a961bf3718e3 100644
-> > --- a/drivers/gpu/drm/exynos/exynos_hdmi.c
-> > +++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
-> > @@ -993,34 +993,24 @@ static int hdmi_create_connector(struct drm_encod=
-er *encoder)
-> >         return ret;
-> >  }
-> >
-> > -static bool hdmi_mode_fixup(struct drm_encoder *encoder,
-> > -                           const struct drm_display_mode *mode,
-> > -                           struct drm_display_mode *adjusted_mode)
-> > +static int hdmi_atomic_check(struct drm_encoder *encoder,
-> > +                            struct drm_crtc_state *crtc_state,
-> > +                            struct drm_connector_state *conn_state)
-> >  {
-> > -       struct drm_device *dev =3D encoder->dev;
-> > -       struct drm_connector *connector;
-> > +       struct hdmi_context *hdata =3D encoder_to_hdmi(encoder);
-> > +       struct drm_display_mode *adjusted_mode =3D &crtc_state->adjuste=
-d_mode;
-> > +       struct drm_connector *connector =3D &hdata->connector;
->
-> Using the HDMI connector directly fixes the first enable, when the
-> legacy connector->encoder pointer may still be NULL.
->
-> >         struct drm_display_mode *m;
-> > -       struct drm_connector_list_iter conn_iter;
-> >         int mode_ok;
-> >
-> > -       drm_mode_set_crtcinfo(adjusted_mode, 0);
-> > -
-> > -       drm_connector_list_iter_begin(dev, &conn_iter);
-> > -       drm_for_each_connector_iter(connector, &conn_iter) {
-> > -               if (connector->encoder =3D=3D encoder)
-> > -                       break;
-> > -       }
-> > -       if (connector)
-> > -               drm_connector_get(connector);
-> > -       drm_connector_list_iter_end(&conn_iter);
-> > +       if (!crtc_state->mode_changed && !crtc_state->connectors_change=
-d)
-> > +               return 0;
->
-> This early return preserves adjusted_mode on commits that leave the
-> mode and connector configuration unchanged.
->
-> >
-> > -       if (!connector)
-> > -               return true;
-> > +       drm_mode_set_crtcinfo(adjusted_mode, 0);
-> >
-> >         mode_ok =3D hdmi_mode_valid(connector, adjusted_mode);
-> > -
-> >         if (mode_ok =3D=3D MODE_OK)
-> > -               goto cleanup;
-> > +               return 0;
-> >
-> >         /*
-> >          * Find the most suitable mode and copy it to adjusted_mode.
->
-> The fallback below walks connector->modes. That list is protected by
-> mode_config.mutex, which the encoder atomic check need not hold.
-> Connector probing can sort the list after dropping the connection
-> lock. If we keep the fallback, how do we protect this walk against
-> reprobe?
->
-> > @@ -1032,20 +1022,18 @@ static bool hdmi_mode_fixup(struct drm_encoder =
-*encoder,
-> >                         DRM_INFO("desired mode doesn't exist so\n");
-> >                         DRM_INFO("use the most suitable mode among mode=
-s.\n");
-> >
-> > -                       DRM_DEV_DEBUG_KMS(dev->dev,
-> > +                       DRM_DEV_DEBUG_KMS(hdata->dev,
-> >                                           "Adjusted Mode: [%d]x[%d] [%d=
-]Hz\n",
-> >                                           m->hdisplay, m->vdisplay,
-> >                                           drm_mode_vrefresh(m));
-> >
-> >                         drm_mode_copy(adjusted_mode, m);
-> > +                       drm_mode_set_crtcinfo(adjusted_mode, 0);
->
-> This updates adjusted_mode, but hdmiphy_conf_apply() still looks up
-> state->mode.clock. The check can therefore pass with a fallback mode
-> and fail to find a PHY configuration at enable time. Could v2 validate
-> the clock the PHY will use and return -EINVAL if it is unsupported?
->
-> That would also let us drop the fallback walk. If we keep it, the PHY
-> and HDMI timings both need to use the selected mode.
+This series adds Device Tree bindings and a controller driver for the
+SmartDV Technologies MIPI System Power Management Interface (SPMI) master
+controller.
 
-Indeed this is what v2 (sent a few minutes before your reply) does.
-The list is no longer walked, and invalid clocks are rejected in
-hdmi_mode_valid(), which is now an encoder callback.
+This IP is integrated in Google Tensor SoCs starting with the G5
+generation (codename: laguna, canonically written as "lga",
+"google,lga-spmi") to communicate with on-board Power Management ICs
+(PMICs).
 
-v2: https://lore.kernel.org/all/20261216084621.861491-1-wenst@chromium.org/
+The controller supports MIPI SPMI v1.0 and v2.0 non-data bus commands
+(RESET, SLEEP, SHUTDOWN, WAKEUP), register read/write, extended register
+read/write, and extended register read/write long transfers up to 16 bytes.
 
+Patch 1/2 documents the Device Tree bindings for the Google LGA SmartDV
+SPMI controller ("google,lga-spmi").
+Patch 2/2 adds the spmi-smartdv controller driver.
 
-> >                         break;
-> >                 }
-> >         }
-> >
-> > -cleanup:
-> > -       drm_connector_put(connector);
-> > -
-> > -       return true;
-> > +       return 0;
->
-> If the fallback stays, please return an error when the loop finds no
-> usable mode. This return currently reports success in that case too.
->
-> >  }
-> >
-> >  static void hdmi_reg_acr(struct hdmi_context *hdata, u32 freq)
-> > @@ -1580,7 +1568,7 @@ static const struct drm_encoder_funcs exynos_hdmi=
-_encoder_funcs =3D {
-> >  };
-> >
-> >  static const struct drm_encoder_helper_funcs exynos_hdmi_encoder_helpe=
-r_funcs =3D {
-> > -       .mode_fixup     =3D hdmi_mode_fixup,
-> > +       .atomic_check   =3D hdmi_atomic_check,
-> >         .enable         =3D hdmi_enable,
-> >         .disable        =3D hdmi_disable,
-> >  };
-> > --
-> > 2.56.1.987.g2ec0ab4260-goog
-> >
-> >
+Changes in v3:
+- Binding (google,lga-spmi.yaml & MAINTAINERS; dropped Krzysztof's
+  Reviewed-by due to schema changes for re-review):
+  - Relaxed "resets" from required to optional (Tensor G5 has two
+    instances of this controller IP: one exposes a reset line to the AP,
+    while the other has its reset managed internally by firmware; in v2
+    only the AP-reset-exposed instance was considered when marking it
+    required) (Doug Anderson).
+  - Added optional "interrupts" (maxItems: 1) and "power-domains"
+    (maxItems: 1) properties (Doug Anderson).
+  - Updated example node to an actual Tensor G5 controller address
+    (spmi@3a1b0000, reg = <0x3a1b0000 0x200>) and exercised interrupts,
+    clocks, resets, and power-domains in the example (Doug Anderson).
+  - Added google,lga-spmi.yaml under "GOOGLE TENSOR SoC SUPPORT" in
+    MAINTAINERS while keeping "SMARTDV SPMI CONTROLLER DRIVER" for this
+    third-party IP (Doug Anderson).
+- Driver (spmi-smartdv.c & Kconfig):
+  - Scoped Kconfig with "depends on ARCH_GOOGLE || COMPILE_TEST"
+    (Doug Anderson).
+  - Switched reset acquisition to
+    devm_reset_control_get_optional_exclusive_deasserted() (Doug Anderson).
+  - Replaced hardcoded prescaler in smartdv_spmi_config with max_scl_freq
+    (2.4 MHz for google,lga-spmi, defaulting to the 26 MHz controller/MIPI
+    SPMI limit) and compute prescaler dynamically from clk_get_rate()
+    (Doug Anderson).
+  - Lowered busy-poll timeout (REQ_COMMAND_TIMEOUT_MS) from 100 ms to
+    10 ms (Doug Anderson).
+  - Cleared stale command/error RW1C bits in IRQ_STATUS in probe() and
+    after disabling MASTER_EN on transfer timeout (Doug Anderson).
+  - Added defensive transfer length bounds checks (1..16 bytes), cleared
+    RD_ERR_INDEX before reads, renamed __buf to buf, used
+    guard(spinlock_irqsave)(), and aligned invalid-command log messages in
+    read/write/cmd paths (Doug Anderson).
+  - Logged sid, opc, saddr, bc, and irq_status on timeout and dropped
+    trailing period (Doug Anderson).
+  - Trimmed probe-only fields from struct smartdv_spmi and dropped unused
+    platform_set_drvdata() (Doug Anderson).
+  - Dropped "_MASK" suffix from single-bit BIT() register field macros
+    (Doug Anderson).
+
+Changes in v2:
+- Dropped v1 patch 1/3 (vendor-prefixes.yaml) since no "smartdv,*"
+  compatibles or properties remain in Device Tree.
+- Dropped standalone and fallback "smartdv,spmi" compatible; use only the
+  SoC-specific "google,lga-spmi" compatible and renamed the binding to
+  google,lga-spmi.yaml (Conor Dooley).
+- Dropped all seven "smartdv,*" DT properties and moved the per-SoC
+  CONTROL register parameters into of_device_id match data
+  (struct smartdv_spmi_config) in spmi-smartdv.c (Conor Dooley,
+  Krzysztof Kozlowski).
+- Dropped "clock-frequency" and free-form clock text; made "clocks" and
+  "resets" required alongside "compatible" and "reg", and switched the
+  driver to devm_clk_get_enabled() and
+  devm_reset_control_get_exclusive_deasserted() (Conor Dooley,
+  Krzysztof Kozlowski).
+- Updated company name in descriptions/Kconfig to "SmartDV Technologies"
+  (Krzysztof Kozlowski).
+- Removed <linux/mod_devicetable.h> include and changed sentinel to "{ }"
+  in smartdv_spmi_of_match[] (Uwe Kleine-Koenig).
+
+Link: https://lore.kernel.org/lkml/20261115180147.1208082-1-vamshigajjela@google.com/
+
+Vamshi Gajjela (2):
+  dt-bindings: spmi: Add Google LGA SPMI controller
+  spmi: Add SmartDV SPMI controller driver
+
+ .../bindings/spmi/google,lga-spmi.yaml        |  68 +++
+ MAINTAINERS                                   |   8 +
+ drivers/spmi/Kconfig                          |  11 +
+ drivers/spmi/Makefile                         |   1 +
+ drivers/spmi/spmi-smartdv.c                   | 517 ++++++++++++++++++
+ 5 files changed, 605 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml
+ create mode 100644 drivers/spmi/spmi-smartdv.c
+
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
