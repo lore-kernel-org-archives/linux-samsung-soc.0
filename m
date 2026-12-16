@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414237;
-	b=uZe9f+MSw9r85I83Nnk/aTl5EvupO11ZFpflQ3Gq1c1FhEaC0Cin5qLmIw6l+6pBBYkT
-	 zhAgbbNq+JyfVEfi3U8Xw8gs1ETCdqdAPZMJJGdsfd/fwpYvuAPKRv6K+T2LM4qCY2pF3
-	 WvNpteJaiEl2Lrw7+ymb4T5Ut9VBNKuTm1WKq1rl8aZgftWQa6eRd/1IBcbBtLqqmPGdb
-	 Y2Yy4wQOHQVspz3B+cHWiHHIR7rGkCLIl0IDdZLYAbUFRMmTRS6UaXCuRyy5ISLLAHFj+
-	 N75L4mEs2hIho8efaYgAn6GzBB6lrUOE5lZc4lDg5yX3DB9Z7uLWWhpSpnchR8qE5mg==
+	t=1797414243;
+	b=TD7iGz1gv0JkGfs5AytW4inJFIFSqveV7fTHOMvNHrFMR6HuCs+HnksTQ6lR5DFXknVS
+	 UkJJf2AOhw0/eEGNh0nEB+rodOTkDl5HllNvMAzrTwtOVcayahzsdmjde0elDdtHCWLuG
+	 XsjKH1Nf/UECcXw8XBydVi2LqNIHyVrmRNjTc1Vn/cYH3h18xdjNIV+H4zinf5FTwRy77
+	 JqC68m3NB4wpWw1B3Uk80XkKgrGEu/9kq42aCuGhJzrIbMX1y0ftsl0ZexLVseikxRbxX
+	 YfKRGgYfTHlFm4OqTIhFris2kDIZKr4k9lB/c8UgOq0Wq0J000LCps5/FgGZ5pFrs0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414243;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=w83MKPg0A/CKPbOuOfdFAmMIx3UrF8xXhrhiyiSpak8=;
-	b=y4Vo6l3P/Zpow6BHs+75GUtjsrbiFsngbb0Yr0yxe7plmXfBXeWWMEw6/paOaqxzu4fL
-	 4qa9Bmsuoxyqb6Eq9HAF72w5NEx25iiMrxiOSAmZTLhFIjbGJtt+OyDaD8dvIpMzkJjIS
-	 AZl4i3oDs/enHh6tJcnaTEfbpkfKTKWfm5Bhso8Xco3dzdElLhWxEbAJfuDwX6Jfwp27Y
-	 qibpsYkGOx4s6anHxSeOuGAMlxseDCqGYfDk2E2d8YrEXz/u32hsCLpkz9vCrddfnWPNt
-	 p0xFkcgqF1TE6iOTDQTAe0GoVS0e7r49rioIukFlaY3PZINOco0ver6KwxU9uDw8x5g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=lLpbPrw5URDl6NZaYdJcWgbljmCoWOYHnkFLE4kze+o=;
+	b=wuHko7U1Lc4NlfidvMlimHWhbzuKbBYlXS1izA2anP+R/VWLnFYVs8HABlhv3CBX0GB9
+	 p0bSLibLI5sbeUsjLE3oRwd0DQ+zGQ4Oj9z0XdrWMywCRi/ssVZA+PzpBJfcGVFAVcXdS
+	 ut+GRMMYwevN0EXvXp0/tVyHQhyqA7rb+RcAb++bAWv0H4a+jwCD6kvt4pvyJT54iVV2J
+	 qEMJaulemdVBPE8j2SfTszxy6KGBRydaiE3WJCac8cuzVW7MkpcY/9KckxXxrXEhLWJ3A
+	 ehPZYLY25gG1G+QtZ67Ud3LWM0bifGtROsYnZlz+hc+38udPqjd4xjXvQvN9e7/ybqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vamshigajjela.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H86H0FaE;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YIzC7nxY;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8FE606A321
-	for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 09:43:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8FE606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF336606A324
+	for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 09:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF336606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vamshigajjela.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H86H0FaE
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-862a543c4bcso1931296a34.0
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 01:43:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YIzC7nxY
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8643c9b5b74so1436408a34.1
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 01:44:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797414236; x=1798019036; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w83MKPg0A/CKPbOuOfdFAmMIx3UrF8xXhrhiyiSpak8=;
-        b=H86H0FaETIaR1tILQxhL3ZUrrrjVIR0QK3tgNYi/XRX9jn4mbv0Ifz4a7hh+u4PQfb
-         gvTIwQ+qapRIzm7dwlRH2pfgvfgWBkwRbxi2i8oIh3c/tF/+6VVq8KlxK0B20eIZFxrv
-         +cyYSLof6PiOTHicgMDS7zeF0NMtK081wO98wgdhbDrwIvKMPDVnKRqJ/e8VKhUoLeeQ
-         VSnGUuYLQOcI2Z3eCX/ICosdmxsAaZsqUxOsOZeDcVI/nPUitt8MapQAXoBpdKan/cBI
-         wTysqjwzEOvsEYsaUBARVhw2WZJ0WfFFRxUCfbgtg5rMDllb7pktpQ1S3vFzddDkxWzD
-         dqIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414236; x=1798019036;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797414242; x=1798019042; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w83MKPg0A/CKPbOuOfdFAmMIx3UrF8xXhrhiyiSpak8=;
-        b=2NVV8Vh7oaKvnkrOvi6C6Tr1Sp83lZ+TbZKxyZ85RrYl+WFCBSQBGrtirKq0WgGCpH
-         qTIc8fMJ1g/H75pSY4HQ7hOMLS1g7B14V68ZauG/moJiw/PoZ+Y3rIfZS8KIDgI/Q7hT
-         DSlVKHU6gK/SFSaEHvRJbTcERvqueZaV+W8PSVVMHsfL5KPr4E4/Jd5SR4navBX9seCl
-         nCpbLq6rS/oDuBlxDfkpwukuRQ7OEw8rPJ4wT/Q2tgrPL+Iho2nViCe/M2q/gnQl/xR7
-         LSnptnDOwzG1ifpiqs7Zn+U0WLMguMLdU2lAjBcDe0aXJ97xm6yP9AngFMDiEkrXK5Zc
-         pmWA==
-X-Forwarded-Encrypted: i=1; AL+hErGBJrLc5HAtUpp+487n3fVglPWUmJ3YzUpDhrR282NRGEijg3ztud2O5duZqtyqQ1YkW052Q4/54kNJNcJAcR+bng==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1V8IwtvaNdosn/tp3VaTQ6CWYtbJLR0zgLTUdeVv/OEf8GxmM
-	NlmJtOQRxP1wbR5eqJMxZK+PFSHxxHZ+LpT3x+dhk8MOGm1kfuzMhg27WYGJXbHIx9Xyy6X+IGY
-	sEu1IsfsVHsyHxZFat1lBYspyexLF9AUl8A==
-X-Received: from jagi13-n2.prod.google.com ([2002:a05:6639:4d:20b0:624:42b6:ddc4])
+        bh=lLpbPrw5URDl6NZaYdJcWgbljmCoWOYHnkFLE4kze+o=;
+        b=YIzC7nxYNKccW5dpf1g6PdSJm9EhKPZYCJWv1RM6/1Maxe9EZZI3ExFC7poEX2RT5Q
+         kdcTyjBE2DioHaGHFHToR5t0rwSWGGsgachN/eWG8PEu2hq5ENYmXGpcnAlxQUxt0nQN
+         eKsBY6FO0EXL/912l091xRZOwA9fNvURtBE6WmfqNzIs9o7em2v5HntpzlcZ86DtclyV
+         atPlYaUPK14eJDSlspvbztPkSBvtHrBjbXncp7Xwy2p5da7+AkIdNbOAim1uj5PERgjT
+         Wvs7irGwcHu6K1MIXyw5Z5pruNl/bLdoXEMME+ofyOPVln4+qWhigrKTmCnF/8bCSCz6
+         /pjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414242; x=1798019042;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lLpbPrw5URDl6NZaYdJcWgbljmCoWOYHnkFLE4kze+o=;
+        b=qL7SRX5DUteijrPFTcg/q88aPj2NrxTPgbZxQVSb+X+ayVAWzG7PxhOkGjIEv0mOM1
+         TIDciV7T1cZd7GQJtITTSO/bgOM7VRyIPSF51G0MjpKORyfxPIG7XEz8TOJeeJC0ZjDT
+         FvnsADkXtUG+VnWrhwEWAuQU2ZNF4ZncD2LHrb//iZMHC06sna2wUszscvHNPTJRoR3F
+         yoivstXNByVk5yHKsc2lwhXN6OtMwJ+Z5vVy7RAEPWHi3c9dy1O9qip5bQSu/yHoR4wJ
+         lYmWBD/aehYmiERhqKkNZWggVb9j/3br70EfoYHLyqqmhYt6cIyYUzF8sD0yBuYdx/KE
+         0zrA==
+X-Forwarded-Encrypted: i=1; AL+hErHSqYdqhLBuIxISEuzdftJ392u+hLR1UwdQViWfu5khddIm5oKZ6qzcQyrqvhxex9o8+vGxENtAe1hIZuZaKyItQg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQUh5tC51mkVOxSfBAoFds4OeziKSA8k4iIYNKQVWz2HdmUZmi
+	LBWGWlxZ8+T+oLdnPlE8cqGf7ZY1EOWdx9WFBZRI0mciSfbifB79ICSYKdAUO5NcKnUYIPkiOj0
+	7elhT0ONM0mNU0pfH13l9+/UT4pNx32Gu3Q==
+X-Received: from jabeh26.prod.google.com ([2002:a05:6638:299a:b0:61f:f104:408])
  (user=vamshigajjela job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1e8c:b0:71a:fb0f:810b with SMTP id 006d021491bc7-71ff0dcef59mr964801eaf.29.1797414236313;
- Wed, 16 Dec 2026 01:43:56 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:11:41 +0530
+ 2002:a05:6820:a78b:10b0:71b:c012:423a with SMTP id 006d021491bc7-71f6d8563f8mr1182797eaf.84.1797414241539;
+ Wed, 16 Dec 2026 01:44:01 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:11:42 +0530
+In-Reply-To: <20261216094143.440240-1-vamshigajjela@google.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261216094143.440240-1-vamshigajjela@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216094143.440240-1-vamshigajjela@google.com>
-Subject: [PATCH v3 0/2] spmi: Add SmartDV SPMI controller driver and bindings
+Message-ID: <20261216094143.440240-2-vamshigajjela@google.com>
+Subject: [PATCH v3 1/2] dt-bindings: spmi: Add Google LGA SPMI controller
 From: Vamshi Gajjela <vamshigajjela@google.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
@@ -92,97 +96,127 @@ Cc: Doug Anderson <dianders@chromium.org>,
 	Vamshi Gajjela <vamshigajjela@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series adds Device Tree bindings and a controller driver for the
-SmartDV Technologies MIPI System Power Management Interface (SPMI) master
-controller.
+Document the device tree bindings for the SmartDV Technologies MIPI SPMI
+master controller integrated in Google Tensor SoCs starting with the G5
+generation (codename: laguna, canonically written as "lga").
 
-This IP is integrated in Google Tensor SoCs starting with the G5
-generation (codename: laguna, canonically written as "lga",
-"google,lga-spmi") to communicate with on-board Power Management ICs
-(PMICs).
+Signed-off-by: Vamshi Gajjela <vamshigajjela@google.com>
+---
+Changes in v3 (dropped Krzysztof's Reviewed-by for re-review):
+- Make "resets" optional (not required): Tensor G5 has two instances of
+  this controller IP: one exposes a reset line to the AP, while the
+  other has its reset managed internally by firmware. In v2 I had focused
+  on the AP-reset-exposed instance when marking "resets" required.
+- Add optional "interrupts" and "power-domains" properties.
+- Update example node to spmi@3a1b0000 (reg = <0x3a1b0000 0x200>) and
+  include interrupts, clocks, resets, and power-domains.
+- Also list google,lga-spmi.yaml under "GOOGLE TENSOR SoC SUPPORT" in
+  MAINTAINERS while keeping "SMARTDV SPMI CONTROLLER DRIVER".
 
-The controller supports MIPI SPMI v1.0 and v2.0 non-data bus commands
-(RESET, SLEEP, SHUTDOWN, WAKEUP), register read/write, extended register
-read/write, and extended register read/write long transfers up to 16 bytes.
-
-Patch 1/2 documents the Device Tree bindings for the Google LGA SmartDV
-SPMI controller ("google,lga-spmi").
-Patch 2/2 adds the spmi-smartdv controller driver.
-
-Changes in v3:
-- Binding (google,lga-spmi.yaml & MAINTAINERS; dropped Krzysztof's
-  Reviewed-by due to schema changes for re-review):
-  - Relaxed "resets" from required to optional (Tensor G5 has two
-    instances of this controller IP: one exposes a reset line to the AP,
-    while the other has its reset managed internally by firmware; in v2
-    only the AP-reset-exposed instance was considered when marking it
-    required) (Doug Anderson).
-  - Added optional "interrupts" (maxItems: 1) and "power-domains"
-    (maxItems: 1) properties (Doug Anderson).
-  - Updated example node to an actual Tensor G5 controller address
-    (spmi@3a1b0000, reg = <0x3a1b0000 0x200>) and exercised interrupts,
-    clocks, resets, and power-domains in the example (Doug Anderson).
-  - Added google,lga-spmi.yaml under "GOOGLE TENSOR SoC SUPPORT" in
-    MAINTAINERS while keeping "SMARTDV SPMI CONTROLLER DRIVER" for this
-    third-party IP (Doug Anderson).
-- Driver (spmi-smartdv.c & Kconfig):
-  - Scoped Kconfig with "depends on ARCH_GOOGLE || COMPILE_TEST"
-    (Doug Anderson).
-  - Switched reset acquisition to
-    devm_reset_control_get_optional_exclusive_deasserted() (Doug Anderson).
-  - Replaced hardcoded prescaler in smartdv_spmi_config with max_scl_freq
-    (2.4 MHz for google,lga-spmi, defaulting to the 26 MHz controller/MIPI
-    SPMI limit) and compute prescaler dynamically from clk_get_rate()
-    (Doug Anderson).
-  - Lowered busy-poll timeout (REQ_COMMAND_TIMEOUT_MS) from 100 ms to
-    10 ms (Doug Anderson).
-  - Cleared stale command/error RW1C bits in IRQ_STATUS in probe() and
-    after disabling MASTER_EN on transfer timeout (Doug Anderson).
-  - Added defensive transfer length bounds checks (1..16 bytes), cleared
-    RD_ERR_INDEX before reads, renamed __buf to buf, used
-    guard(spinlock_irqsave)(), and aligned invalid-command log messages in
-    read/write/cmd paths (Doug Anderson).
-  - Logged sid, opc, saddr, bc, and irq_status on timeout and dropped
-    trailing period (Doug Anderson).
-  - Trimmed probe-only fields from struct smartdv_spmi and dropped unused
-    platform_set_drvdata() (Doug Anderson).
-  - Dropped "_MASK" suffix from single-bit BIT() register field macros
-    (Doug Anderson).
-
-Changes in v2:
-- Dropped v1 patch 1/3 (vendor-prefixes.yaml) since no "smartdv,*"
-  compatibles or properties remain in Device Tree.
-- Dropped standalone and fallback "smartdv,spmi" compatible; use only the
-  SoC-specific "google,lga-spmi" compatible and renamed the binding to
-  google,lga-spmi.yaml (Conor Dooley).
-- Dropped all seven "smartdv,*" DT properties and moved the per-SoC
-  CONTROL register parameters into of_device_id match data
-  (struct smartdv_spmi_config) in spmi-smartdv.c (Conor Dooley,
-  Krzysztof Kozlowski).
-- Dropped "clock-frequency" and free-form clock text; made "clocks" and
-  "resets" required alongside "compatible" and "reg", and switched the
-  driver to devm_clk_get_enabled() and
-  devm_reset_control_get_exclusive_deasserted() (Conor Dooley,
-  Krzysztof Kozlowski).
-- Updated company name in descriptions/Kconfig to "SmartDV Technologies"
-  (Krzysztof Kozlowski).
-- Removed <linux/mod_devicetable.h> include and changed sentinel to "{ }"
-  in smartdv_spmi_of_match[] (Uwe Kleine-Koenig).
-
-Link: https://lore.kernel.org/lkml/20261115180147.1208082-1-vamshigajjela@google.com/
-
-Vamshi Gajjela (2):
-  dt-bindings: spmi: Add Google LGA SPMI controller
-  spmi: Add SmartDV SPMI controller driver
-
- .../bindings/spmi/google,lga-spmi.yaml        |  68 +++
- MAINTAINERS                                   |   8 +
- drivers/spmi/Kconfig                          |  11 +
- drivers/spmi/Makefile                         |   1 +
- drivers/spmi/spmi-smartdv.c                   | 517 ++++++++++++++++++
- 5 files changed, 605 insertions(+)
+ .../bindings/spmi/google,lga-spmi.yaml        | 68 +++++++++++++++++++
+ MAINTAINERS                                   |  7 ++
+ 2 files changed, 75 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml
- create mode 100644 drivers/spmi/spmi-smartdv.c
 
+diff --git a/Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml b/Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml
+new file mode 100644
+index 000000000000..8098f79eb777
+--- /dev/null
++++ b/Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml
+@@ -0,0 +1,68 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/spmi/google,lga-spmi.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Google Tensor G5 (Laguna) SmartDV SPMI Controller
++
++maintainers:
++  - Vamshi Gajjela <vamshigajjela@google.com>
++
++description:
++  SmartDV Technologies MIPI System Power Management Interface (SPMI) master
++  controller integrated in Google Tensor SoCs starting with the G5 generation
++  (laguna / lga), supporting MIPI SPMI Specification versions 1.0 and 2.0.
++
++allOf:
++  - $ref: spmi.yaml#
++
++properties:
++  compatible:
++    const: google,lga-spmi
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  resets:
++    description:
++      Controller reset line. Optional for instances whose reset is managed
++      internally by firmware rather than exposed to the AP.
++    maxItems: 1
++
++  power-domains:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/spmi/spmi.h>
++
++    spmi@3a1b0000 {
++        compatible = "google,lga-spmi";
++        reg = <0x3a1b0000 0x200>;
++        interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>;
++        clocks = <&spmi_clk>;
++        resets = <&spmi_rst>;
++        power-domains = <&spmi_pd>;
++        #address-cells = <2>;
++        #size-cells = <0>;
++
++        pmic@f {
++            reg = <0xf SPMI_USID>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index eaeb60c1e1c2..68d515a382d0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -11161,6 +11161,7 @@ C:	irc://irc.oftc.net/pixel6-kernel-dev
+ F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
+ F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
+ F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
++F:	Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml
+ F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
+ F:	arch/arm64/boot/dts/exynos/google/
+ F:	drivers/clk/samsung/clk-gs101.c
+@@ -25243,6 +25244,12 @@ T:	git https://github.com/cschaufler/smack-next.git
+ F:	Documentation/admin-guide/LSM/Smack.rst
+ F:	security/smack/
+ 
++SMARTDV SPMI CONTROLLER DRIVER
++M:	Vamshi Gajjela <vamshigajjela@google.com>
++L:	linux-kernel@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml
++
+ SMBDIRECT (RDMA Stream Transport with Read/Write-Offload, MS-SMBD)
+ M:	Steve French <smfrench@gmail.com>
+ M:	Steve French <sfrench@samba.org>
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
+
