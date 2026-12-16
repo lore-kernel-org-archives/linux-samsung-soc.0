@@ -1,88 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378230;
-	b=FCXJi3+ntnz37R+jcZd45rlXdLXf0bIeiTfHtS3xA/Krq4up5Rr2P2Ppy291Mg0LXlj5
-	 gUJc4PIEPtAq/qzVm1qj1G/iOWc/XeX/9BM4McLaVCHvYgyYg/6ps0/9o5e119hXBaMzB
-	 /3u61n+88hKxm5csbRyJp81fvm57l9fGeE11eGUc8Ag2o0dY37AUFWGBGDEeNX29nNot7
-	 Fj3vHh3/5RHFH9jGtZ0BDahKQ1/Fxix1MbdW0pfsAS+F2/n90kYc/0HJVrMUECYYaaN53
-	 8XeIKHW3hKIcL1PONqk7Ja4NAhrWTwJoB834tgh2K6HtHL8//ww1Amhuvxdt6o97pOA==
+	t=1797386304;
+	b=PH/7k60BPYj/ax7q6ixMmKq7KaJspjI3lZeM1DaTxpB51PBD5bkrOlxOeN0YG3LLwGJP
+	 GZ0ZP3Ox+X0sD2jpgIj1pBcVNPHaln9gJcC2oT8wNZh8t7vKkVRprRKE3IjrhRv8rcYCi
+	 PzCs2+OiDl8/O6eaNZR1p0sSO1mVZpOI3RDnrfHwI+m75/LKUMq1cmlWm8iTsMNcklh6z
+	 ZlRZNyKwJdAi3HNBbXn9Gnyfnd1xMxJvnQ4ABb9pX+jzC8aAYwAOnZztx9ZD2n58L0S8o
+	 i8uru7/6neoccqcqVE7g37Zzls7TASq7k5PE2+NWa8+JoZDYs/nmHP/mVkNxa2OW7Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378230;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=xKGSqiXWt5ysq+PDqKN3OzV258tjwgyF42OfO9pWrEc=;
-	b=KpeSCZDZCX38jAc878pqLoEPe3XaQr8xTmOfcRecfsnnZmJ5kSknQgr1KimBbF3yUznI
-	 vLsInXle/UrUzDSa2D0YHiMbZcDz2eQ3PBPmh5YMw6hgGazu+Q1Z+K6k8OvqjEtW98uPr
-	 F/1s/KVY2TE6fcl1cnqn6okcDIQW/vx1VV9nmfOHXpHeIAOOg/M6OVk2pjp2jejnRExz0
-	 d5IKfKTnjrhJddbFayCNlpZxicxOYpPMcJuIPRayAZcgdbCwWNtAVwFI9Vb57x2rp6Qq3
-	 BB1Qvo34OOpNIj8wKZIPZabIlgVPWFGdcqTqX9zM/uxGxR7RnvFHDT2jjf3xhxrQoFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386304;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ttYAq9toVxsOU+cbooeQ5SQDk22s5AqdfsVVa+ioxPk=;
+	b=L3TiUNRcx7zeqF+wMh/l3pcleZz8WendTmZ9epQ4eOhJfTSF8Z8eRjq5G76c0YfMIGzi
+	 OBFka1suviEQAEEWIpY/woqZC4bnl+o8kHAExcjE2KHbjtF34y7SoVBeL5i5xQAZJvdk3
+	 dHeB2UrnIxFimliDMFHMeT7uUQN31rU5lc8VDlpAX6DZSXzdppHG0m260DY1rZL/WsgbQ
+	 A6veeLHVP4WuEDNvXjuBfkWWvUdNYrlTV/cjXX7fqgR5vVV8hJmV1ezTphj70RdqBd1Qo
+	 XS7JBWhnjJR+Wg8YcFJ6QmASk1knbMHW1nsjQBKKdY4pynXuLk3dfbofcOlXBXASMZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7BbSlyj;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=samsung.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RW2afSrw;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5C4606A321;
-	Tue, 15 Dec 2026 23:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5C4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF618606A33F
+	for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 01:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF618606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7BbSlyj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RW2afSrw
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1027831a91.1
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 15 Dec 2026 17:58:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797378228; x=1828914228;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=xKGSqiXWt5ysq+PDqKN3OzV258tjwgyF42OfO9pWrEc=;
-  b=h7BbSlyjLrljQzsaZVPnjhLH/e1CKR8IQc1ZQvhVok390VE73UNkJw6V
-   V4v+MtPblErK4gl9PkCYDWAZkcX9AzrzX0W+Bxfz8FbK9+F34xAbZutAN
-   q0tDlOVaawk8wzdrbZlh+5dWr5Ut50HBrpZvLdonnVAK/GH4I+A9li4S6
-   ExbF+xvMqzKU891I5x8d4BzQsnQwXARix3iFTeQrmTiuupe2GKkWQP0Ip
-   N90eys6EiulYRmb5KHKc2h1bbTJTRYuZAdBdh5DIGeQEnGiZWqdQCFJRu
-   nUOBmu4C3tR8uUEcrP78gpSG5n6edowjZJfaew7P+rIgSQPBnGU+GQ+LL
-   Q==;
-X-CSE-ConnectionGUID: 238ZvonvQ2mqJ1+zro1ruA==
-X-CSE-MsgGUID: CQkbb2RYSEiuJiKWnZw4UA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6475734"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6475734"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:43:47 -0800
-X-CSE-ConnectionGUID: yNyxY4UIQZeOScKto7T2eQ==
-X-CSE-MsgGUID: McI60CCFTG+Qnki1xy/Uig==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17088354"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:43:43 -0800
-Date: Wed, 16 Dec 2026 01:43:40 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: Re: [PATCH 07/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
-Message-ID: <ayHQrCAtM1DkzFXJ@ashevche-desk.local>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
- <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
+        d=gmail.com; s=20260707; t=1797386303; x=1797991103; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ttYAq9toVxsOU+cbooeQ5SQDk22s5AqdfsVVa+ioxPk=;
+        b=RW2afSrwQrZfJ3CL9HwUJXxd7+LSKS1GQP0aFwaUkgsgEiagdkyi0KTv8HPxYStRwp
+         QE1+wsb0lo4ezgo2Vh6aAOGRXwFMEF742I2KUGW/+1vp+9hGKjjrPSLeZG5Jsp1OMCbI
+         2TO6F30Pnia1famopDHZlr+l2JFLhRU4t97Utqzf/fr/bXFiVsQLt2aXjx4H5InThhSx
+         NNtnKHPNL9wISvQfb4BPTEnUMhhY4fgE8fKuI2y19EdLoQ5WR+eQDhUs8C0M8YHR9Oee
+         KeSp+d2r5vB72QbqVrdViq/ujFx36LcXUE7nVgcAf1qTV29Kt7TkS/TAA90jBzNQSahB
+         9Gng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797386303; x=1797991103;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ttYAq9toVxsOU+cbooeQ5SQDk22s5AqdfsVVa+ioxPk=;
+        b=l9YR1bkaSgGRDUjYq3ZBDDFaXK2bRlyiTwUTQ9K9ZDD0WiIX6LyOUVrtK2sdF/jOU5
+         R/KSLMnsPCe9Zjuoknc8hInFCTjXbeWhy7FeIrQ3MXQfSo65aC94dgbl8pEhveXs5oD2
+         7gxLbZQYNzzKk/d/gq4GhbwNkBJEUunvFzzJiG9mxHv3kroRUR79xAnDqcKuwTTsIM2N
+         blgd0+l6g5bAm+GpHEITQ/dm3djiLE00XQjInLGGh1Mj1tSN17DQo61j//51FnTgV0vX
+         g6/P+ryjSBYyw8EQfYy/BHDZ0RegWxSH8U5BRqM/LKvFzP6CPzxbM/ecFIydgeb7uGT8
+         MEVg==
+X-Forwarded-Encrypted: i=1; AL+hErHe4zhra2y2uKTINtXWGQPFL3urDo5d+1kx+s1rjqXq3HuW8XZrUZk9gcP/7BwPBSxvI00VwHnJT+Pee5gsaq/tNA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3gAKuTRoFbZ9gOKqKNZrb3GICIqArGebjW2+eqfiOHgue259P
+	+HdFxVGCAmeuwtkunKvTFA+0XXa3tOHLjdmdhtVPWi/OOmEbLHrFQQG3
+X-Gm-Gg: AZFdTZeYt9A7pXtbQFRIcZOIjEcn5CtJ64prQ+OUH4tcj4zAE17Qs+ftTfvMW6O0+0m
+	qEoL75ejRcQ+lghM9go7tIcMS52NfGAnZYjBkWooAG6somizJxCk1Y2fLs8tw/1o1oh61CXWFA2
+	8RaXPBQLCH2eUlzSfi7Q15Ot+DFV83NWvmHCNUaMGFvhSklJsL2hl/DBKwiIaP8uNgMTI11MIPt
+	cFBOKpv5+kQuHKmY5UOlJOY5eWWiM61NH9/ClpDPgYmWqskj2U1NxdyKVZrVvDqhle0QimR3e3S
+	a1JHwsXWPfD7TvKGdZiec8FWJmhwi04hRQmlH8oUOvTK4zOIpmsaj5IEb2QCN0iegXS6C0qjLGH
+	yNmEdoHfbLRxTqdV5p55AtT6RssOWRw8l9Ye33qM+sKDqaPIM8txopihTlQDv0DNhLffTCIDTJ3
+	HyaO0T7B7U2Bwt5eJt3ycNFxokJIAdDuO3l67zgSg+Y83nbTgpFZNZ5oHUe0F5vONdZWLJDz5tr
+	r9BsVwZZ8YYfX9Gfl8rmX7cE+G+yrERrl0dIfX6Y7Vbz+ioKo9t1ybbH7UK5QTUEBSBkd17rMHR
+	Q01kL2g9dh+VJ8776LodBhpI+DDgbbTcEgVhvMEZDhi2gEYnvetjiZSk26aTuuEpgBclMiIRI25
+	pvlDisPj9hKoB48OQdzmaJRRZKgRLW00rbcuyZjkRzzeE/y0Yag==
+X-Received: by 2002:a17:90b:4a90:b0:3b9:440a:704e with SMTP id 98e67ed59e1d1-3b94c9dac39mr412095a91.50.1797386303182;
+        Tue, 15 Dec 2026 17:58:23 -0800 (PST)
+Received: from daeinki-virtual-machine.localdomain ([58.124.60.88])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352f1945sm6355364a91.14.2026.12.15.17.58.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 17:58:22 -0800 (PST)
+Sender: Inki Dae <daeinki@gmail.com>
+From: Inki Dae <inki.dae@samsung.com>
+To: airlied@linux.ie,
+	simona@ffwll.ch
+Cc: dri-devel@lists.freedesktop.org,
+	linux-samsung-soc@vger.kernel.org
+Subject: [GIT PULL] exynos-drm-fixes for v7.4
+Date: Wed, 16 Dec 2026 10:58:18 +0900
+Message-Id: <20261216015818.29997-1-inki.dae@samsung.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -92,169 +98,92 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 15, 2026 at 03:44:17PM +0000, André Draszik wrote:
-> The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
-> measures up to eight inputs at a time using a multiplexed 12-bit ADC.
-> Inputs are the outputs of the PMIC's buck converters and LDOs, and three
-> external rails per PMIC that are sensed across shunt resistors. For each
-> slot the PMIC provides the latest current or power sample, and it
-> accumulates the power samples.
-> 
-> Add an IIO driver for the power meter that exposes channels for all
-> regulator outputs and for the external rails described in DT:
->   * in_powerY_raw and in_currentY_raw perform a single-shot measurement
->     using slot 0; the meter stays stopped while idle.
->   * in_voltageY_raw reads the voltage on the VSEN_P pin of each
->     external rail described in DT, numbered like that rail, and the
->     battery voltage (in_voltage0_raw). The datasheet gives the VSENP
->     LSB as 5.4 V / 4095 and no VBAT LSB; VBAT uses the same LSB.
->   * Buffered capture supports up to eight inputs selected through the
->     scan elements, with power and current of the same rail mutually
->     exclusive because one slot reports only one of the two.
->   * Energy is exposed only as a scan element, accumulated from the time
->     the buffer is enabled. A delayed work latches the accumulators
->     before the 20-bit sample counter overflows. The sample period for
->     the energy is measured from the sample counter and the time between
->     accumulator snapshots, because the PMIC sample clock can be several
->     percent off nominal: between -5.9 % and +7.7 % on the six PMICs of
->     two oriole and one raven.
->   * A triggered buffer is used because the PMIC has no data-ready
->     interrupt. Buffered timestamps are captured after acquiring the lock
->     and checking that the meter is running, right before the ASYNC_RD
->     latch and bus reads, so they align with the accumulator latch
->     without fsleep or bus-read jitter. A top half such as
->     iio_pollfunc_store_time() is not used for them, because it does not
->     run when a trigger is polled with iio_trigger_poll_nested().
->   * sampling_frequency sets the internal ADC rate for all inputs, and
->     in_currentY_sampling_frequency sets the delta-sigma rate for the
->     external rails. Writes are only allowed while not buffering.
-> 
-> The datasheets give the bus-voltage resolution as 5.4 V / 4095 and the
-> maximum measurable shunt voltage as at least 30 mV, but do not print the
-> shunt or external power LSB. Measurements on Pixel 6 (oriole) confirmed
-> the 3-bit right shift between the I*V product and the 21-bit power
-> register against the battery voltage. For the shunt LSB, the driver uses
-> 32.5 mV / 4095 (0.7936508 mA per LSB with a 10 mΩ shunt), about 0.01 %
-> above the downstream driver's 0.7935698 mA. On-device measurements
-> favour a full scale of at least 32.5 mV: computed with a 30 mV full
-> scale, display load steps on the display rail were 0.897 (95 %
-> confidence interval 0.866 to 0.930) of the steps measured by the battery
-> fuel gauge on oriole, with all three EXT_CH_EN bits set, and 0.875
-> (0.848 to 0.904) on Pixel 6 Pro (raven), with two bits set, against
-> 0.923 expected for a 32.5 mV full scale. All other PMIC rails together
-> changed by less than 0.3 % (oriole) and by 1 to 2 % (raven) of the
-> display step. The fuel gauge's accuracy and the shunt tolerance are not
-> known.
-> 
-> The external inputs are not accurate at small currents. The S2MPG10
-> datasheet specifies an input-referred shunt offset voltage of up to
-> 100 µV RMS (about 13 LSB) and a shunt gain error of up to 3 %, and
-> marks these values as based on simulation. With a 10 mΩ shunt, the
-> offset alone corresponds to 10 mA.
-> 
-> On S2MPG10, the factory delta-sigma modulator (DSM) offset trim split
-> across S2MPG10_METER_DSM_TRIM_OFFSET[5:0] and
-> S2MPG10_METER_BUCK_METER_TRIM3[7:6] sits too low, clipping low external
-> shunt currents to zero (measured as -26 at boot on oriole, where each
-> step shifts S2MPG10 external shunt current by about 1 LSB while leaving
-> voltages and internal rails unchanged). Following the downstream driver,
-> add 28 (saturated at 127) to the 8-bit signed trim on probe, and restore
-> the original value on unbind and shutdown so rebinding or kexec does not
-> apply the shift twice.
-> 
-> With a single EXT_CH_EN bit set, an external rail reads differently than
-> with all three bits set. On oriole and raven, display load steps with a
-> single bit set read 0.87 to 0.88 of those with all three bits set, and
-> black-screen readings were 285 to 475 mW higher. Against the battery
-> fuel gauge, the steps read 3 to 4 % low with all three bits set. With a
-> single bit set, three load cycles on raven read between 12 and 25 % low,
-> 18 % on average. The driver therefore enables all three external
-> channels whenever it measures an external rail. This does not hide the
-> other rails: on oriole, a load step of about 5 mA on the WLAN/BT rail
-> read 0.90 as much with only that rail's bit set as with all three bits
-> set.
-> 
-> After an increase of the internal sampling rate, the meter reads zero
-> for a while, regardless of the previous rate (seen on 7.8125 -> 1000,
-> 500 -> 1000 and 125 -> 250 Hz). On 500 -> 1000 Hz, waits of 130 ms and
-> 132 ms after setting METER_EN still gave zeros, while waits of 134 ms to
-> 146 ms gave none. Writing INT_SAMP_RATE before setting METER_EN does not
-> avoid this. The driver therefore waits 2 sample periods after starting
-> the meter, plus 140 ms after a rate increase. When an external rail is
-> measured, it waits at least 150 ms plus 6 periods of the external
-> sampling rate, which covers startup of the external rails and rate
-> increases from 7.628125 to 122.05 Hz.
-> 
-> The power meter is stopped during system suspend if a buffer is active,
-> because the driver can not latch the accumulators then, and on system
-> shutdown. Energy consumed while suspended is not counted.
+Hi Dave and Sima,
 
-Nice, but please, split this most likely AI generated code to a few phases.
-Start with bare minimum to support one type of the device (I see there are at
-least two supported) and add feature-by-feature in a form of a patch series.
+Please pull these Exynos DRM fixes for v7.4.
 
-1700 lines is hard to review from scratch.
+The main fix moves Exynos DP pipe clock control to the encoder enable and disable callbacks. Marek tested it on an Exynos5250 Snow Chromebook, and Alexandre tested it on a Nexus 10. This also clears the Exynos dependency for the follow-up Analogix DP runtime PM fixes.
 
-Also make a commit message readable, and not a Dostoevsky novel.
+The other fixes handle FIMD runtime resume failures, fix resource leaks in the HDMI, scaler, and DPI drivers, and reject zero-sized plane destinations.
 
-...
+If there’s still time, please include these fixes in this week’s DRM pull. Otherwise, I can resend them against drm-next for the v7.5 merge window.
 
-> +#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
-> +#include <linux/align.h>
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-> +#include <linux/bits.h>
-> +#include <linux/build_bug.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-> +#include <linux/device-id/of.h>
-> +#include <linux/devm-helpers.h>
-> +#include <linux/iio/buffer.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/trigger_consumer.h>
-> +#include <linux/iio/triggered_buffer.h>
-> +#include <linux/iio/types.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/limits.h>
-> +#include <linux/lockdep.h>
-> +#include <linux/math64.h>
-> +#include <linux/mfd/samsung/s2mpg10.h>
-> +#include <linux/mfd/samsung/s2mpg11.h>
-> +#include <linux/minmax.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/string.h>
-> +#include <linux/time64.h>
-> +#include <linux/timekeeping.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +#include <linux/units.h>
-> +#include <linux/workqueue.h>
+Thanks,
+Inki Dae
 
-It's way too much. Read the mailing list archives of linux-iio@ to find the
-usual comments given against AI-generated contributions.
+P.S. It looks like my November 9 pull request [1] wasn’t picked up. I’ve included all four fixes from that pull here.
 
-...
+[1] https://www.mail-archive.com/dri-devel%40lists.freedesktop.org/msg652097.html (https://www.mail-archive.com/dri-devel%40lists.freedesktop.org/msg652097.html?utm_source=chatgpt.com)
 
-While deleting the code for this email to be shorter I briefly looked at it and
-it is not so bad, but due to length it's hard to review.
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
--- 
-With Best Regards,
-Andy Shevchenko
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
+are available in the Git repository at:
 
+  git://git.kernel.org/pub/scm/linux/kernel/git/daeinki/drm-exynos tags/exynos-drm-fixes-for-v7.4
+
+for you to fetch changes up to da9b42f6ff546bef4e49f757b3c48ecc78908baa:
+
+  drm/exynos: dp: Enable pipe clock from encoder enable/disable callbacks (2026-12-16 10:24:48 +0900)
+
+----------------------------------------------------------------
+Exynos FIMD and DP fixes
+- Preserve the FIMD DP clock state if runtime resume fails.
+- Switch the FIMD-to-DP pipe clock in the encoder enable and disable callbacks to restore video after system resume.
+
+Exynos HDMI and DPI fixes
+- Free the HDMI EDID if the connector update fails.
+- Release the DPI panel node reference after panel lookup and on error paths.
+
+Exynos scaler fix
+- Drop the runtime PM reference if the scaler reset fails.
+
+Exynos plane fix
+- Reject a zero destination width or height during atomic plane validation to prevent division by zero.
+
+Exynos FIMC and GSC cleanup
+- Embed each formats array in its driver context as a flexible array member annotated with __counted_by for bounds checking.
+
+Exynos GEM fix
+- Remove the duplicate 0x prefix from DMA address output.
+
+----------------------------------------------------------------
+Avi Weiss (1):
+      drm/exynos: hdmi: free EDID on connector update failure
+
+Chen-Yu Tsai (1):
+      drm/exynos/gem: Drop extra "0x" prefix in front of "%pad" format
+
+Jiale Yao (1):
+      drm/exynos: fimd: handle runtime resume failure for DP clock
+
+Marek Szyprowski (1):
+      drm/exynos: dp: Enable pipe clock from encoder enable/disable callbacks
+
+Rosen Penev (2):
+      drm/exynos: fimc: allocate formats as a flexible array member
+      drm/exynos: gsc: allocate formats as a flexible array member
+
+Shirong Zhao (1):
+      drm/exynos: reject zero-sized plane destination
+
+Wentao Liang (1):
+      drm/exynos: dpi: fix panel node reference leak
+
+Xiangwu Lai (1):
+      drm/exynos: scaler: Fix runtime PM reference leak in scaler_commit
+
+ drivers/gpu/drm/exynos/exynos_dp.c         | 41 +++++++-----------------------
+ drivers/gpu/drm/exynos/exynos_drm_dpi.c    |  7 ++++-
+ drivers/gpu/drm/exynos/exynos_drm_fimc.c   | 16 ++++--------
+ drivers/gpu/drm/exynos/exynos_drm_fimd.c   | 10 ++++++--
+ drivers/gpu/drm/exynos/exynos_drm_gem.c    |  2 +-
+ drivers/gpu/drm/exynos/exynos_drm_gsc.c    | 17 +++++--------
+ drivers/gpu/drm/exynos/exynos_drm_plane.c  |  7 +++++
+ drivers/gpu/drm/exynos/exynos_drm_scaler.c |  4 ++-
+ drivers/gpu/drm/exynos/exynos_hdmi.c       |  4 ++-
+ 9 files changed, 48 insertions(+), 60 deletions(-)
