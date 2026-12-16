@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797432497;
-	b=v7vGqu6yicq8z2UtKVZTgkA0S+UD6BUxcLGZT9Wv9hTBe7Jr4O7C+sUK/rfRE4/vdXEd
-	 UEdVVWixbqhDd/ScZOMjvEFarad8c6oOcPkF4vfqN1q7dsLzlCbAg8IQf0RdBa6GoQDsy
-	 h3bnFc62Zs725DChOR+x2vkqt6v9jJWuRtWWs9rX0lKOD6zofAV8WsnNR9XNYXWaFExA8
-	 U7eLbING5PEYIzupfkZk/bxTChu2a47LWKX880L9a4+y4zhhwRPKRZxSZ5MQPTqYZNI1i
-	 zb8w3RH/7ly2dKPHHVMAWcFXhbSt52JBbi8E+bZe/h/LGeS6s7SobWTJsjSrfEfqKgw==
+	t=1797438004;
+	b=w5We+sOkb1q2WBDqoHuRHUY2dTqzq78jIaweAUPh94U3M+lQoqeAPo75lDOUScepBk+e
+	 I5b2//F1HYAw6DIg8DZLOS1GRx1FpXaBhBuCeiMDmlte8kEC7B+LnXhrwdwPqqDM1pcrn
+	 OcyloRatEKo7OkgO6A3QENiADGNZ1xdMdcOqA4RZUbeMnsx0L3a7LnzCXVEkESERKYW1y
+	 KzS9TfIHt9ssCeqaLUgbeevI+I/nnhBQHlDejnxvM0GLnczNy5YiE/7GX7OOvM5BgQUOb
+	 XpphCzFXNYeiOhAC2ILDJ9u7skwIGbiRZhdT5B3wwFpZf94EpqAyvgs8qpSBBO34Ggg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432497;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zdYJqioTGZLQUkeR/9xzK625nNkEZ/foZuSD43hECoQ=;
-	b=GvJ1DsPOWJwCCqXiJ+fMzSD2yEI9/n7rHbplULVa6GLemGIuLnfewUfZcDGlrUcLsA1b
-	 ildEZ7JufYwFZLmnaM8afinMPzSFlXHNKSISUMgf7TKqvNuawQt9ruIhRuxzPVt7tOXqN
-	 rWINd9MpPcpmLr44VQ9aSN/d74/XTapQixIFOCGuf5/jSLa94zride/aSQVzQjgcvT8bX
-	 na7m1gGKdIk1xbJqqMAONKM1phMYQl5mtWZrTOK0g4zmT53sQGveSLq8+jYB3idJXpELM
-	 eo9pWn83hx/uJssq0/MnSJiamAerWQzY6M5vHbLovADp1UfQVUMTUHC6AatFgRyB+1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pR7F6w8zA0+FGkVvWLmE3cCLzOeqnZ3PvJ7fl0h4Nxg=;
+	b=B9f4E457X2IbDy/yw6XtA81hBCGAeYkpoVh1iCPqBq1OuaokOV/rWmhnTjWv1hJgdxTf
+	 piZQcsKoWgi9QY/RreBcRNkK8LYEw67d4NtJYRlP9KpBqq2tOmAouycwAcOyD2pAJwvVO
+	 nbuYP6Yw5RNhghq6hAzhuqzSNCGBsVEit6olFMrRmbz0ILa6ecYN9gC8k8S3BbQqmb7At
+	 SG8kH+HcsNlGtyBm2miaSLai2p8K3c/oeUuOi2EgIgFYddv3ccNDrto3mBdUGmqCjZpy6
+	 BoS27BAj8W5G7vBuzpvWukUEkERmvLPsZzPRpvshUPaHPslwWepmeEzI/nzZh47Q3AQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E3MET/jx";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4EC606A336;
-	Wed, 16 Dec 2026 14:48:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3MET/jx
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797432496;
-	b=MUZqyMmPVRGUD0aVt1wlJ/F4vXJpTxHtGV05sbour2XMmVHCCn7XZvbmL29b3q05UU12
-	 50a2x4Lq0Jl3MKDjQQZyO+XFroS3otGC60v+eSPW+21uFzP5srFjG/Vo3h/PAEE4/MMBQ
-	 +25KImvsKKdFLzlLVEWfD//88mkFa8zUgrKrszDvtpfO7S5Kn/1S1AcEXwcVZoghcWsIc
-	 jIu53XSjGV8Uf3qqeGKecqnXC+YqbJ6VyBy6ueFZNbXFFhvdqYrjXeN1gR1yeGOyr9g62
-	 b7JA21jmivpmkr9TOikcR8loKj2H9q+PI078p0sPcSmkjPd3H9tmzdn65iwhAyo9a2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797432496;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zdYJqioTGZLQUkeR/9xzK625nNkEZ/foZuSD43hECoQ=;
-	b=xzdC3qsfTqftTZ4jUZiPVH4+s6Q5w/qyXCki2jRc/kytuX17W/LheZiGC08LgXrZux6q
-	 8GsOHujz6gmpb4YGZt7nRTdXEwWpWgakAwhyDsk0h+E5Pxxo2opGcuPQa9XgybPnBMl+0
-	 zENruN4JnXJzk+5Aq15ySz5HF5UsHmRLaV7Xx1uYbLWWivCRlVemmvDsKn5oFdlfsDRHR
-	 ++EgVcyG8A1Fx8BsHKmY8qx/xnRLw05NQObShP6i75RDWloi0Na1TkQLDbGyyEenO+0aF
-	 iTOfwoGryTh8e02dTqDDu2MYgPnYOZeFghqWYRKPNPoyLneQzKxBJO8QzMoW5Irdx3Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pxgFG99c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F0121F01579;
-	Wed, 16 Dec 2026 14:48:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797432496;
-	bh=zdYJqioTGZLQUkeR/9xzK625nNkEZ/foZuSD43hECoQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E3MET/jxgUwdVkyVd5+OxXaEbaQk8Ky0pyByC779hbb6kV/Qguy47XC3GZbLTgdRz
-	 iFh+VYmaeEnuDjVoI6lbJXVNaLDbF6rlBqzsnRCfKcYXrXiQK4ag55WFCGPbIHxA1n
-	 9FZdOU33p5nJdiqyebl12UeWgf1s83clrvgPSnX5jeHIfKwQ/RwMh3D40LM73wv6bG
-	 hOk/xLNQZP+lo3Ww0Jzk6J5fR247+ax47Lh8ePWeUptwNXwIxUGSenoAnQ9WHB/Mkl
-	 1jZpZkUSlPZYwjZwuftOEQDeZmc+Fh6OdQUZNE+ngTQvTHbhNqM7xCpb73mUtvGEYC
-	 qG+LtCAtFRImQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3304A5477A;
-	Wed, 16 Dec 2026 14:48:11 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Wed, 16 Dec 2026 16:47:45 +0200
-Subject: [PATCH v2 09/11] drm/panel: read the panel orientation in the core
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9790F606A322
+	for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 16:20:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9790F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pxgFG99c
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so2553211a12.3
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 08:20:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797438002; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p5Dh7iW42PYk+WT6nJCcepsz47liBNLgfBA1RqZf/iwgAwvvS27zLARxQKPk2zEwmv
+         saPgJs6CWWBzwz+kM26p1a3y/IrXWemdqLRVlrUdBv8EE5Ds3/uIIVmigJnD02PpBgSm
+         uf8rsycgiapTHfIQcO98OYUErPF5xjVFQrCw1VUjpIx5SV+y1KqJ0F4Wbm85DMhLA/KN
+         dtE+XBGFR0d1o/B8e3Af/bWSxpYQmBcD7H5vEHBzJwD3WOyJJCC/0kSQEcBNCW7XFmbR
+         8Lu1yT//nliDpYgQ86HU6T1ZQQy7ZO4QIOTKZmQRPdFl71Qom8Uc7NJww4BqaC918wVC
+         cJQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pR7F6w8zA0+FGkVvWLmE3cCLzOeqnZ3PvJ7fl0h4Nxg=;
+        fh=VVC39cmW3HaHFTfmrLouAnILus05yuxxhjnRGVeEGzQ=;
+        b=BDXwOeUJYce8foJMsUHL3fpdAW0Q082hvm/BJ8N8J3plDgNE8L0CPYRkrV89l9QPbv
+         rg+TjJevG0lc4fHXtGlMdWCD3wmSCppBl1vif/cpBGPixt0bU7ZxmN3ojX5zZpEx7i5v
+         pEkvBOcitbBDxxTovescs3eawpBJ0qMyMDkeec9PEjtMSJV/h4yWzx4miZGspDhvyBJ1
+         Yfdrs2i02QFvjkxvI8yPQeonMloIllG48pciw9icaQKiTN9UuXe0GdkdrgJyYGt0mwwl
+         xMmkQrtbqXKb+wk7+7YnHA7XobnzrQuqIYC4fTTh/LAj2viPBDqhx9IVn1eawQzOYGj4
+         HtMA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797438002; x=1798042802; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pR7F6w8zA0+FGkVvWLmE3cCLzOeqnZ3PvJ7fl0h4Nxg=;
+        b=pxgFG99c4H2KKYoYCL1vOWXPZ4BOROdADWvqnKWbWIQ9Ipg7lRlLWT7X59uVPF3J/N
+         NRSYhAp0NXNgazTD5BjxUtoYLrT/9iNaQmCAIjO45Dv8OIk1kCi/YHoaPwF+lqnjqY3i
+         pxOgx7kVq0x8omT00+zb677186kEukAaaB1hBMb2DhTHM1gvLNtu++f3w/uW5+1sTWix
+         Pm7xfvtJqczfOdXR7AiFpzov7Km0/f/Ioq7RxPSEk+/LkwQCX5/Lihf7ayNH4t/EW9o0
+         hmr6Hmpdq9Q4v70XvKYQbBDf7UxIhfs9xlcZl9tIcIrqE1ZnnoVVBaRHwhXCskU1g3DM
+         xs0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797438002; x=1798042802;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pR7F6w8zA0+FGkVvWLmE3cCLzOeqnZ3PvJ7fl0h4Nxg=;
+        b=J6GES6Ov06ppvTRoxbo/Xbd6eMROHbvjTirk4CQzWnZd7DhjxjQtfnn8hEFJxVS338
+         0iwSEheHU5TSTGS3fh0M9i16FRGKoGLYtrimPLFOQi0lAJV7GrGXw49mxs0jxx5G3Rhf
+         IMvbCt7Cg2PEbAxXOLoEOVuvrlzGgp8drPPUw5SrFfw+9bM/sZejNHo+aykXAL2vmIGY
+         F8ym6il+T5V6W0wPK7hbA8zFNZ8StjdUkeORY+zlcd/tnmoFyG9fKuIXGBuBPUl9GKD7
+         8v0yyk9ukHZnRnfBv0QT+M/fDftjYIHZlXIZ9i7cO7boPaXVX74shf8IfNnkn0uqwDDd
+         Bbuw==
+X-Forwarded-Encrypted: i=1; AL+hErEYA2ZWDmhIhbIda8/8u8xOEwi+v1+kyNT1f62EkbJ5T2jfUNMaHiMuoyKWd7/log+17wAQcIOAu5vOaiM8ljeVPw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uESe/zYWF4fackFt40l2I+6ZvZdX45kqXrwrdIRnqf6iqcDMqky
+	LW651NNLlLytn1ZxUKdMWkv+NvpLvwiduoAI4SzjSmxXzcMD+gp4C/hsTPL2xNl/vbSxcbwq8fx
+	FG7+nBplx/CBUJC9ZOpAxzYa4dr15JhTQ5KPYDHs/mw20jSj6CHE6+eE=
+X-Gm-Gg: AZFdTZdCLLWgw+nnxI3Uytl6d+XQAJxTRuVTntAWv3WyxDE2x3xmXq/29jft2qw1A26
+	yXXiWXIFnym9ScBdJJToyueDbcrvOKH1RIHBvb0Y+22l6BT4gtHJJ06Vw/bJ9mV6x0EKeMIIZID
+	PkrbkzTLGOotRvZxJS6ZPvnBxjs7buY3i1ItmXXllGRnihBqofNBatu0+pfT9NsDuPvi4c50ZPP
+	N3R643/95sYGrRCNcCxAWw1wNK9fSUG0mg3Mz0eNSg5CghXrRbObUeEHhR3gg1TZeJargPYtfQi
+	T0Htv99GDzGgIcwgDHqBk0ZL69rzqjZ0YMYk4ENRyrY26EIBtm7zivE+31fT8uGeJMkQfVQdIRc
+	zdYMaXv0l8pze1tXfq2UX4xB89wr/YzNATKBnkeTZs6rep4MeNWjH1EbgKArce5kWtQF5fxS6mZ
+	ynfI9bzTllB8NoqH2J
+X-Received: by 2002:a05:6402:60c:b0:6c8:4534:b242 with SMTP id
+ 4fb4d7f45d1cf-6c931ea9792mr1756258a12.13.1797438001803; Wed, 16 Dec 2026
+ 08:20:01 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -82,153 +105,108 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
-References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
-In-Reply-To: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Stefan Agner <stefan@agner.ch>, 
- Alison Wang <alison.wang@nxp.com>, Paul Kocialkowski <paulk@sys-base.io>, 
- Yannick Fertre <yannick.fertre@foss.st.com>, 
- Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
- Philippe Cornu <philippe.cornu@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Douglas Anderson <dianders@chromium.org>, Ondrej Jirman <megi@xff.cz>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Igor Reznichenko <igor@reznichenko.net>, Michael Walle <mwalle@kernel.org>, 
- Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
- Jagan Teki <jagan@edgeble.ai>, Jianhua Lu <lujianhua000@gmail.com>, 
- =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
- Purism Kernel Team <kernel@puri.sm>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
- linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3262;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=o4s0B8MX6RZkRJjh7lp1FA6k8D7jsYo+8NJKf/MjDec=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIqSlifHCHc3c6+HgpYcG4HFnDS7yl4/44Da0Z
- WvrOhzQ2l6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayKkpQAKCRCLPIo+Aiko
- 1fukB/9CTXg0hPpAKyN5RvHd4TJOWB3otQK2H6qVK6brymVIYw5Y+XanFg0RXg3kUjpBLEJYUAQ
- nPTNntHW8oA3jc+dId3KqjclIjWXIZ7ulj/H5zGVzfW5PxJdAh23GAqHel8UK4xMXZ1SHw3LWPo
- jvwV0mpR/DgHFG+4fBwJgnUQf8nXWLbQkscARIWe209RkLk0+cwnV9+FaZwKAo03Nsg0TlaAAv4
- d6J7WFl74qxpYA548DHK+4yPcGNdsHvYBDHf7whZzspO8jm3SlNDZx0CZYDCeNjdoY1SfTn5LTW
- CLdGYWpvlQFZK6z//0GArIGlBgAqnW/W3wlvd5GaNbWSXVPw
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+References: <20261216-sec-acpm-fixes-v2-0-6f20d64def7a@linaro.org> <20261216-sec-acpm-fixes-v2-1-6f20d64def7a@linaro.org>
+In-Reply-To: <20261216-sec-acpm-fixes-v2-1-6f20d64def7a@linaro.org>
+From: Peter Griffin <peter.griffin@linaro.org>
+Date: Wed, 16 Dec 2026 16:19:50 +0000
+X-Gm-Features: Aa3M54rXfmMcHNBrFrRk3Bwsj3Gpz3zvkeoDQMbwcC4LF29dYx9xrlIh22hLd_4
+Message-ID: <CADrjBPpxdZRgqB4Z_sPUZnEjy9FZB_==y2ZcRL5wc+iWP-h8Cg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] mfd: sec: Mark s2mpg1x METER_CTRL2 as volatile
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On Wed, 16 Dec 2026 at 14:17, Andr=C3=A9 Draszik <andre.draszik@linaro.org>=
+ wrote:
+>
+> The meter regmaps of the S2MPG10 and S2MPG11 cache the METER_CTRL2
+> register. METER_CTRL2 contains the ASYNC_RD and ONESHOT_RD bits though.
+> Setting one of them makes the PMIC transfer measurement data into the
+> readable data registers, and the PMIC clears the bit afterwards.
+>
+> With the register cached, regmap doesn't notice that the PMIC has
+> cleared the bit: it skips the write when the bit is set a second time,
+> and reads return the stale cached value. Measurement data can therefore
+> be latched only once.
+>
+> Mark METER_CTRL2 as volatile.
+>
+> Fixes: 5338709089b7 ("mfd: sec: Add support for S2MPG10 PMIC")
+> Fixes: 3a17ba6557e2 ("mfd: sec: Add support for S2MPG11 PMIC via ACPM")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
 
-Panel orientation describes how the panel is mounted and comes from the
-common "rotation" DT property, yet each driver has to parse it and hand
-it back through get_orientation(). 24 drivers carry an identical copy of
-that code and the rest silently ignore the property.
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 
-Parse it once in devm_drm_panel_alloc(). The callback still takes
-precedence until the drivers are converted. An invalid value fails the
-allocation, just as it fails probe in those drivers today.
-
-As a side effect all panels honour "rotation" now. Among the in-tree DTs
-this only changes the Motorola Mapphone panel (panel-dsi-cm,
-rotation = <90>).
-
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/gpu/drm/drm_connector.c |  5 ++++-
- drivers/gpu/drm/drm_panel.c     |  9 +++++++++
- include/drm/drm_panel.h         | 10 ++++++++++
- 3 files changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index da0b16f25ac4..91a0d4ad409f 100644
---- a/drivers/gpu/drm/drm_connector.c
-+++ b/drivers/gpu/drm/drm_connector.c
-@@ -3392,7 +3392,8 @@ EXPORT_SYMBOL(drm_connector_set_panel_orientation_with_quirk);
-  * @panel: panel that can provide orientation information.
-  *
-  * Drm drivers should call this function before drm_dev_register().
-- * Orientation is obtained from panel's .get_orientation() callback.
-+ * Orientation is obtained from panel's .get_orientation() callback, falling
-+ * back to &drm_panel.orientation if the panel doesn't implement it.
-  *
-  * Returns:
-  * Zero on success, negative errno on failure.
-@@ -3405,6 +3406,8 @@ int drm_connector_set_orientation_from_panel(
- 
- 	if (panel && panel->funcs && panel->funcs->get_orientation)
- 		orientation = panel->funcs->get_orientation(panel);
-+	else if (panel)
-+		orientation = panel->orientation;
- 	else
- 		orientation = DRM_MODE_PANEL_ORIENTATION_UNKNOWN;
- 
-diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-index 26d9378563f5..a858c77ab03d 100644
---- a/drivers/gpu/drm/drm_panel.c
-+++ b/drivers/gpu/drm/drm_panel.c
-@@ -895,6 +895,15 @@ void *__devm_drm_panel_alloc(struct device *dev, size_t size, size_t offset,
- 
- 	drm_panel_init(panel, dev, funcs, connector_type);
- 
-+	panel->orientation = DRM_MODE_PANEL_ORIENTATION_UNKNOWN;
-+	if (dev->of_node) {
-+		err = drm_of_get_panel_orientation(dev->of_node,
-+						   &panel->orientation);
-+		if (err)
-+			return ERR_PTR(dev_err_probe(dev, err,
-+						     "failed to get orientation\n"));
-+	}
-+
- 	return container;
- }
- EXPORT_SYMBOL(__devm_drm_panel_alloc);
-diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-index d9059a9606fc..23170f806ded 100644
---- a/include/drm/drm_panel.h
-+++ b/include/drm/drm_panel.h
-@@ -236,6 +236,16 @@ struct drm_panel {
- 	 */
- 	struct drm_connector connector;
- 
-+	/**
-+	 * @orientation:
-+	 *
-+	 * Orientation of the panel, used to set the panel orientation property
-+	 * of the connector. It is read from the "rotation" property of the
-+	 * panel's device tree node by devm_drm_panel_alloc(). Drivers can
-+	 * override it before calling drm_panel_add().
-+	 */
-+	enum drm_panel_orientation orientation;
-+
- 	/**
- 	 * @list:
- 	 *
-
--- 
-2.47.3
-
-
+>  drivers/mfd/sec-acpm.c | 18 ++++++++++++++----
+>  1 file changed, 14 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/mfd/sec-acpm.c b/drivers/mfd/sec-acpm.c
+> index dfba9e08e09e..b62372235a88 100644
+> --- a/drivers/mfd/sec-acpm.c
+> +++ b/drivers/mfd/sec-acpm.c
+> @@ -187,6 +187,11 @@ static const struct regmap_range s2mpg10_meter_ro_re=
+gisters[] =3D {
+>         regmap_reg_range(0x40, 0x8a), /* Meter data */
+>  };
+>
+> +static const struct regmap_range s2mpg10_meter_volatile_registers[] =3D =
+{
+> +       regmap_reg_range(0x01, 0x01), /* METER_CTRL2 (self-clearing bits)=
+ */
+> +       regmap_reg_range(0x40, 0x8a), /* Meter data */
+> +};
+> +
+>  static const struct regmap_access_table s2mpg10_meter_wr_table =3D {
+>         .yes_ranges =3D s2mpg10_meter_registers,
+>         .n_yes_ranges =3D ARRAY_SIZE(s2mpg10_meter_registers),
+> @@ -200,8 +205,8 @@ static const struct regmap_access_table s2mpg10_meter=
+_rd_table =3D {
+>  };
+>
+>  static const struct regmap_access_table s2mpg10_meter_volatile_table =3D=
+ {
+> -       .yes_ranges =3D s2mpg10_meter_ro_registers,
+> -       .n_yes_ranges =3D ARRAY_SIZE(s2mpg10_meter_ro_registers),
+> +       .yes_ranges =3D s2mpg10_meter_volatile_registers,
+> +       .n_yes_ranges =3D ARRAY_SIZE(s2mpg10_meter_volatile_registers),
+>  };
+>
+>  static const struct regmap_config s2mpg10_regmap_config_meter =3D {
+> @@ -336,6 +341,11 @@ static const struct regmap_range s2mpg11_meter_ro_re=
+gisters[] =3D {
+>         regmap_reg_range(0x40, 0x9c), /* Meter data */
+>  };
+>
+> +static const struct regmap_range s2mpg11_meter_volatile_registers[] =3D =
+{
+> +       regmap_reg_range(0x01, 0x01), /* METER_CTRL2 (self-clearing bits)=
+ */
+> +       regmap_reg_range(0x40, 0x9c), /* Meter data */
+> +};
+> +
+>  static const struct regmap_access_table s2mpg11_meter_wr_table =3D {
+>         .yes_ranges =3D s2mpg11_meter_registers,
+>         .n_yes_ranges =3D ARRAY_SIZE(s2mpg11_meter_registers),
+> @@ -349,8 +359,8 @@ static const struct regmap_access_table s2mpg11_meter=
+_rd_table =3D {
+>  };
+>
+>  static const struct regmap_access_table s2mpg11_meter_volatile_table =3D=
+ {
+> -       .yes_ranges =3D s2mpg11_meter_ro_registers,
+> -       .n_yes_ranges =3D ARRAY_SIZE(s2mpg11_meter_ro_registers),
+> +       .yes_ranges =3D s2mpg11_meter_volatile_registers,
+> +       .n_yes_ranges =3D ARRAY_SIZE(s2mpg11_meter_volatile_registers),
+>  };
+>
+>  static const struct regmap_config s2mpg11_regmap_config_meter =3D {
+>
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
