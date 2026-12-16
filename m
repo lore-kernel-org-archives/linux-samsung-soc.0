@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797432490;
-	b=t495G3NhLkck1SNkD7y/pn8ojG6GP8mtOJPO5NKhG/RxWrs5f3Hzi8UhMDosCY5+iEGR
-	 OyvcPa+sz/0FyVkIAGdaMK3pmVTVcKeII0FrPM4+PkRkNaZM6LKiXa+QPpRDUTvO/vrYq
-	 ywFiAuNDqZPNRgq7ZxwQdQPxWf0PzS+YWuIX5ylXLKvVtClpNgcGrpmkKrWYsrkqUtwLS
-	 xPPVASCdT6dS7Fs1fejPlZLAQBoXCytyT5B1TDoazBYHD3SH5mgT+Hdeaivq3T4rvKY1f
-	 xLA7f3LbCPTnNVMOz/YZHUWBJF8L4+KAz16UGqy2n7NFYwH+deKr1JkrVauHQs3vrhg==
+	t=1797432499;
+	b=0yM+lNBHfNwWfCvNCkZ6wLnyD6vhgfRAbKir4PaUGegxKuYIvI+lOC0dOUINljw3jE0u
+	 cc0Bzt0jw9+RiwaoZ9Bel1e+M4qvhCAb9P6SP9W1ZSo0EJrkkiQzbHzkrS0Bzuag98xNc
+	 QF4x4EGJkZS6/BOptHkDdZfYAgLFSt1rnQ5+cdmdQt2S+Pd6m3NGT45L5xhif9MInRJiB
+	 IcIKxys8SwSh+LygxWIYKq9cJPM2FwknFu7Mb5Pmy4cF59tdgD/7NF7O/WZHjOogYbUu3
+	 uVY6oR9IYNeLBoNTHy9Wa+e+bkSFKuRdldPCrdrc/jidwxezC+lz1z7RAIlRi95lkkQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432499;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y5pmD2R9Momn/UA//MfzND9ZYZS49lZ4d8ezvQZZ8mU=;
-	b=KvJ+HQv2InZcFQ5VjvDtSbB16JXoSkUxQDAf1D0GpG6gXnES1MT4V58iH6hJ8GTT/gf4
-	 ZH7lMvxFxdKAOAcc2QKUQg0bvwIypH2WpUYV8U/2UVAN09qzXfflN093buEKJdG1rA7e3
-	 k95EevHolCKWXsA5ZgeFVspuaB+Mp2JLDwkdGpI3XmA6J6wJCQmMWVHhQBMzBRBQLpLPF
-	 5l1mXrB4r/P2dMNvqjjc30JJBfsUgqxK4NIRDsUeBsmAt1D5a2ppG0/uS4u1zSdj+rm5f
-	 yCM5gatcT2kwDjLW6yUJlrxWq+glSjA8lHwBsqlontDUJGlmaF4RjiA/Bbaf65QrUcw==
+	bh=4+BaMWmV3z/cuiJTzWiQFYFhSeNx4xaGoUnP4+GbFWA=;
+	b=nh0K9Qt2DUf8lK1FlJ0+lyBNg5/LQYHuseBThP6ztwneoVbGLfw3RygZ4PfGXNV+IWwF
+	 NgIharMhvNf9N9dDUYG0pfAEwuAlaDeW0yyK6h8f/rhuG+6Tm3yaLF9OA/4XOeAjkKjXc
+	 Z4C2oY5L/TT55OQXV5iMz4zGJwDJxp2EB6o6XSORXqbzQnAFZ0ugSBcIKdj+8k9PknRdB
+	 OPDxPBfFVAPq/CPJF8ufYoecIYhAXKIxi/yWySoKPKOSWYVwqXM4xJtOtmDXUhAp/3DVe
+	 bswd9auNfPQYst74DWHdeGLlA69tHl/ZiB2XroaZHMUbofRYFRCNJLslfpP0hDeb4TQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dzh1LMBz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjBEvDKM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58CC606A322;
-	Wed, 16 Dec 2026 14:48:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E388606A6A8;
+	Wed, 16 Dec 2026 14:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dzh1LMBz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjBEvDKM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797432490;
-	b=OlP27HWofKJ/2/OnXay6fLvme2n5N7lx2b7BSbhS8lJpV2WxKuX44M72CdR1T17GDc0u
-	 vO9UaqKBKzJMCpb96byWHQ34ya6jTs/lgasHnsh/5PHWw45YF8J3jeB13QZiCkbY3WT25
-	 Dlu7Czn15SC0VXPMgsAJuW1s0GK3KT7uEM9KesNgfn292fbIDB9oczSDddbdM7KyZpo+M
-	 EqkVnqV3pchgnswS66ZcEQMZSq/91hpskheNvAGcaVXyqhd5iOAYeix8WKa5GVg1n2J5/
-	 b74GWTY7kc9gbveyBoBV7ZeTwbLjI2tzTd9rQgGx+Mvh33W6aPJvYkzbdzroUWtMQCQ==
+	t=1797432498;
+	b=WvmZK+VpnEr5Ns1+4rUKTBT8uSnBnInjxKQlJ+6jOhuGsQnbHWENoadPwWaufjQ7j69+
+	 OUlPoNRclKZYIE64CIm+uKhMhxvwj6QaNDZi8gerxchhYuoClJ8v+h6AOHEtHGoLK7LwX
+	 pBmiYtAE0n6+rrzRYheB11dpmNzMmEK3p83q/QRtKs3WD3RwPMjG6Jve1ZPX2Ryf0IQ8y
+	 gKZsuO351oGsX1WRXzrR24QN8OXz/3r/92gdxSmzigOed9z5n6voEib96+DfAjP5kDYs/
+	 3u8NZ1kr+2rJGZWlIx51m+/JbojZNBJE2pzmsbysgojtO0Joxr9cvABelMzLfF077jg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797432490;
+	c=relaxed/relaxed; t=1797432498;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y5pmD2R9Momn/UA//MfzND9ZYZS49lZ4d8ezvQZZ8mU=;
-	b=DoVUcRrbM1OwCTZerqyjwS1UO03tMlN6WUsFuaRml77MIWxquRYgVTEVy31DDz1bYNfB
-	 2ZH3hyCNEoIzIAIqWucUHtKP1MCAG6rSa9Hwos5dBjJRZ5Y5uo0PcTOaWCcWSGGeYs23H
-	 OFTS3xn50zlqhIo+CnKB7v1yS5i81M26XaPBu/vtx5JIaO46dVsVesxtQ73T12KNKwcN/
-	 w0t0M4tBsPldidKTihrveWXfMSGZDFHad5/zPvIc5DdzkxQEJJ50Oedf73ZPbxLFwI/Sh
-	 ymWi4YYwTmgHfgtuwzaJz+GDG1hap7zjI+zyntaNvDeB2/A/jTFfRAp9jxigtre53cA==
+	bh=4+BaMWmV3z/cuiJTzWiQFYFhSeNx4xaGoUnP4+GbFWA=;
+	b=OpmktTQXKVT5MKnq3R+VPpB6PnrOhScTKLCX7KimbBdcHL3DJh9mmR3iz2ToM06hvY3y
+	 kyY30Pg0zyu5EJaL0AjEKMRsREQbrshucLw1hSlc1xNc4J6C6txVCYU2sx36SEke0Aard
+	 O4f50m5eV7qtOEyQqaCWhC/XNsThB1Z3syHd+d0MRBuvdOon6wpmDzj45obakhzVof6zn
+	 ZM9F/hDb0af4QvdYXy2tKaGJlVJCJ76gwlKpJtvR09Y3557V0G7SuXC8QKzPehhW6TEBr
+	 MJvrvxfAjJFgH2mcAKO6bSxUFjEDQCFh/SEYqdIqBDWlPvFCs3qaLsVtfEahoFEaBfQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BFE3D1F01565;
-	Wed, 16 Dec 2026 14:48:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 865B51F01801;
+	Wed, 16 Dec 2026 14:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797432490;
-	bh=Y5pmD2R9Momn/UA//MfzND9ZYZS49lZ4d8ezvQZZ8mU=;
+	s=k20260515; t=1797432498;
+	bh=4+BaMWmV3z/cuiJTzWiQFYFhSeNx4xaGoUnP4+GbFWA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Dzh1LMBzK38WePp+0qjsPxshq0S2LaDRX2TGCr0KnmjRVhtTcrPQ8z+uT1dyWPc7x
-	 9/uopy1xPxHG3VPMiOq8nYnM84IOyaTk3Dh6YFRWqZUGQLR60+JKEtYrt05XS/z6BH
-	 JGtRiWbsZZvqI4qZKVQsGektZcD10bj0CLT0xIx8zfiBcfqQrAyvCoSeNUX2FfonkU
-	 17pYqlzqS6oaCOoaiWDumMEWRCXKO3Y6iaGr286ckgxoyqY3/hakDKoJgqpYp6qMAR
-	 xxxcxD0oGNleDdeTW7Jxdo+0AtWLTa3fD71LnhUlnHnyjsP5gB1JLrOxOAEQb0j+UU
-	 juRo0gy0Z6VZQ==
+	b=WjBEvDKM5MKHuWSyciX5oJccdeHDeDr1Ex+qrsVNYrF6GRMyudrRXkJKToPzIE3xc
+	 B2gMMI6NZSv+cEAGbfAt4HXP9MI3W2VPhxiju0R2LFVg/oU5WwF43bTxVRGIWUCWip
+	 krtZgvCiSWM/A5nmrI0aaEQXqJ80aOf8gIkTAjws7N8a88eXdtg6XrdKo/+RAPgizz
+	 BbHvfyg2gsIEyfIwSb8tqkMWEr5fCBBIg1D3stE7MRqjEvFj4WFDuV4gdDV5j+MpvU
+	 A0OMwfaYoUQAoqyJsL9DnCUvYfPkj2rAXHSfWRo5esdtX1sd6ij6RViS8gOERYANxr
+	 rrNn+Ft/KdBdw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 44C6C54742;
-	Wed, 16 Dec 2026 14:48:09 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 692F45477E;
+	Wed, 16 Dec 2026 14:48:11 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Wed, 16 Dec 2026 16:47:37 +0200
-Subject: [PATCH v2 01/11] drm/bridge: anx6345: set the panel orientation on
- the connector
+Date: Wed, 16 Dec 2026 16:47:46 +0200
+Subject: [PATCH v2 10/11] drm/panel: use the orientation from the panel
+ core
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-drm-panel-orientation-v2-1-10f900a0d5c8@oss.qualcomm.com>
+Message-Id: <20261216-drm-panel-orientation-v2-10-10f900a0d5c8@oss.qualcomm.com>
 References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
 In-Reply-To: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -124,16 +124,16 @@ Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
  linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
  linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1112;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=45574;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=y9b5QfiKRZfsyuHAfhQpkrb7QG29//svx4HsfIfsK5c=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIqShR7UQaMXp/lozs4fw1hNNf5HJ2aEVvuo9L
- 3vTRJGsRYyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayKkoQAKCRCLPIo+Aiko
- 1dvLB/9/KQi+U+xNxrvUc+2cRMbhKTFbp13IlWE6EJGEOba/rIxCWQ1FlT4RUlvWn3Oqav0GQqa
- hzw5tYF1NP//7DBygal/+lJlFGN11Gs8AmXIfUFjp3t2DYV1fnZvutRIVflse66tcRJOTeF4L1D
- SVtaO+NV1vk4ftV55YbaXbEDFtKCUXf7vrF5Y5APdjt01nE00v09w0TsLcS3aQDPQgEB/wnGTpo
- b4ELwdyiqCN/ZcM2IL5uULNgo/M9Nx+yNChu8nyjMFU5P4pVA4JWxY0d1hx8/1x2eiOb5LujvM1
- rz1WCIYKLa6rDkwhvdaHTScvMeJOeEZhdh6jgz4hMUq3wDGW
+ bh=nJTqaklPcmsYpkqEB/xVZmX++ww65+qCDZlVJNHQIWI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIqSmuIitfu/H2Qa2J38s9bHJ9t/HsWTGtdxKs
+ ZAnbU+5vSqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayKkpgAKCRCLPIo+Aiko
+ 1f8SB/4gNX/RBGrXntvzh1C0mQBd+n1czRbZQb+QnQePOWGog0ypcRCVUbBfBQdIPmgt7zSousP
+ xBs24fP8rmo9yED/OB2Ft/SZ/sgIIJId4RzCtdylfWa0VRtTohnCWedDCX/wn+iX6ALMCO+bi9p
+ o5wymKva+aTm2NIPWa/4LJDtQwpxQYOMHVmytGAJatb8Xi6WLLjH5//1wNx888ty6gy9BdZlEpx
+ YQ6G09kYmZ4vT8FLRuP2u324XUHI/RKzEZZ0EbISM7p8QgFVXhz5VpA8vkktTTD0u0QbA5hJKXm
+ mxH38GBCENSk9gD3LTNenCvmMOJYbaUfqdtlC0hl30T5Ytr8
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -144,33 +144,1335 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The panel is used directly, without the panel bridge, so nothing sets
-its orientation on the connector apart from the workaround in the
-get_modes() of some panel drivers, which runs too late.
+The panel core handles the "rotation" property now, so the drivers' own
+copies are redundant.
+
+ili9881c keeps overriding the value for the 180 degree rotation, the
+panel performs that one in the hardware. The -ENODEV exemption in
+renesas-r63419 was dead code, drm_of_get_panel_orientation() never
+returns that.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/bridge/analogix/analogix-anx6345.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/panel/panel-anbernic-td4310.c       | 14 --------------
+ .../gpu/drm/panel/panel-boe-th101mb31ig002-28a.c    | 19 -------------------
+ drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c      | 16 ----------------
+ drivers/gpu/drm/panel/panel-chipone-icna35xx.c      | 16 ----------------
+ drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c   | 16 ----------------
+ drivers/gpu/drm/panel/panel-edp.c                   | 16 ----------------
+ drivers/gpu/drm/panel/panel-elida-kd35t133.c        | 16 ----------------
+ drivers/gpu/drm/panel/panel-focaltech-ota7290b.c    | 17 -----------------
+ drivers/gpu/drm/panel/panel-himax-hx83102.c         | 14 --------------
+ drivers/gpu/drm/panel/panel-himax-hx8394.c          | 16 ----------------
+ drivers/gpu/drm/panel/panel-ilitek-ili7836a.c       | 16 ----------------
+ drivers/gpu/drm/panel/panel-ilitek-ili9488.c        | 14 --------------
+ drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c   | 14 --------------
+ drivers/gpu/drm/panel/panel-ilitek-ili9881c.c       | 21 ++-------------------
+ drivers/gpu/drm/panel/panel-ilitek-ili9882t.c       | 16 ----------------
+ drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c    | 13 -------------
+ drivers/gpu/drm/panel/panel-lvds.c                  | 15 ---------------
+ drivers/gpu/drm/panel/panel-novatek-nt36523.c       | 16 ----------------
+ drivers/gpu/drm/panel/panel-novatek-nt36850.c       | 15 ---------------
+ drivers/gpu/drm/panel/panel-renesas-r63419.c        | 17 -----------------
+ drivers/gpu/drm/panel/panel-simple.c                | 15 ---------------
+ drivers/gpu/drm/panel/panel-sitronix-st7701.c       | 14 --------------
+ drivers/gpu/drm/panel/panel-sitronix-st7703.c       | 14 --------------
+ drivers/gpu/drm/panel/panel-sitronix-st7789v.c      | 14 --------------
+ drivers/gpu/drm/panel/panel-visionox-vtdr6130.c     | 16 ----------------
+ 25 files changed, 2 insertions(+), 388 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c b/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
-index 0cff9ff0265a..9baa1c446f59 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
-@@ -525,6 +525,13 @@ static int anx6345_bridge_attach(struct drm_bridge *bridge,
+diff --git a/drivers/gpu/drm/panel/panel-anbernic-td4310.c b/drivers/gpu/drm/panel/panel-anbernic-td4310.c
+index 3b6de1b2fbc6..89e5698e1094 100644
+--- a/drivers/gpu/drm/panel/panel-anbernic-td4310.c
++++ b/drivers/gpu/drm/panel/panel-anbernic-td4310.c
+@@ -12,7 +12,6 @@
+ #include <linux/regulator/consumer.h>
  
- 	anx6345->connector.polled = DRM_CONNECTOR_POLL_HPD;
+ #include <drm/drm_mipi_dsi.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
  
-+	err = drm_connector_set_orientation_from_panel(&anx6345->connector,
-+						       anx6345->panel);
-+	if (err) {
-+		DRM_ERROR("Failed to set panel orientation: %d\n", err);
-+		goto connector_cleanup;
-+	}
-+
- 	err = drm_connector_attach_encoder(&anx6345->connector,
- 					   encoder);
- 	if (err) {
+@@ -42,7 +41,6 @@ struct anbernic_panel_td4310 {
+ 	struct gpio_desc *reset_gpio;
+ 	struct gpio_desc *enable_gpio;
+ 	struct regulator *vdd;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static inline struct anbernic_panel_td4310 *panel_to_anbernic_panel_td4310(struct drm_panel *panel)
+@@ -134,18 +132,10 @@ static int panel_anbernic_td4310_get_mode(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, panel_info->display_mode);
+ }
+ 
+-static enum drm_panel_orientation panel_anbernic_td4310_get_orientation(struct drm_panel *panel)
+-{
+-	struct anbernic_panel_td4310 *ctx = panel_to_anbernic_panel_td4310(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs panel_anbernic_td4310_funcs = {
+ 	.prepare = panel_anbernic_td4310_prepare,
+ 	.unprepare = panel_anbernic_td4310_unprepare,
+ 	.get_modes = panel_anbernic_td4310_get_mode,
+-	.get_orientation = panel_anbernic_td4310_get_orientation,
+ };
+ 
+ static int panel_anbernic_td4310_probe(struct mipi_dsi_device *dsi)
+@@ -166,10 +156,6 @@ static int panel_anbernic_td4310_probe(struct mipi_dsi_device *dsi)
+ 	if (!ctx->panel_info)
+ 		return -EINVAL;
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "Failed to get panel orientation\n");
+-
+ 	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+ 	if (IS_ERR(ctx->reset_gpio))
+ 		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
+diff --git a/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c b/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
+index 4c6813d68e0d..8dd044ee9ce5 100644
+--- a/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
++++ b/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
+@@ -15,7 +15,6 @@
+ #include <drm/drm_connector.h>
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -46,7 +45,6 @@ struct boe_th101mb31ig002 {
+ 	struct gpio_desc *enable;
+ 	struct gpio_desc *reset;
+ 
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static void boe_th101mb31ig002_reset(struct boe_th101mb31ig002 *ctx)
+@@ -321,22 +319,11 @@ static int boe_th101mb31ig002_get_modes(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, desc_mode);
+ }
+ 
+-static enum drm_panel_orientation
+-boe_th101mb31ig002_get_orientation(struct drm_panel *panel)
+-{
+-	struct boe_th101mb31ig002 *ctx = container_of(panel,
+-						      struct boe_th101mb31ig002,
+-						      panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs boe_th101mb31ig002_funcs = {
+ 	.prepare = boe_th101mb31ig002_prepare,
+ 	.unprepare = boe_th101mb31ig002_unprepare,
+ 	.disable = boe_th101mb31ig002_disable,
+ 	.get_modes = boe_th101mb31ig002_get_modes,
+-	.get_orientation = boe_th101mb31ig002_get_orientation,
+ };
+ 
+ static int boe_th101mb31ig002_dsi_probe(struct mipi_dsi_device *dsi)
+@@ -375,12 +362,6 @@ static int boe_th101mb31ig002_dsi_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(&dsi->dev, PTR_ERR(ctx->reset),
+ 				     "Failed to get reset GPIO\n");
+ 
+-	ret = drm_of_get_panel_orientation(dsi->dev.of_node,
+-					   &ctx->orientation);
+-	if (ret)
+-		return dev_err_probe(&dsi->dev, ret,
+-				     "Failed to get orientation\n");
+-
+ 	ret = drm_panel_of_backlight(&ctx->panel);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c b/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
+index 6a16bc21f53d..2620639eb233 100644
+--- a/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
++++ b/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
+@@ -13,7 +13,6 @@
+ #include <drm/drm_connector.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_mipi_dsi.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #include <video/mipi_display.h>
+@@ -47,7 +46,6 @@ struct boe_panel {
+ 
+ 	const struct panel_desc *desc;
+ 
+-	enum drm_panel_orientation orientation;
+ 	struct regulator *pp3300;
+ 	struct regulator *pp1800;
+ 	struct regulator *avee;
+@@ -1669,20 +1667,12 @@ static int boe_panel_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation boe_panel_get_orientation(struct drm_panel *panel)
+-{
+-	struct boe_panel *boe = to_boe_panel(panel);
+-
+-	return boe->orientation;
+-}
+-
+ static const struct drm_panel_funcs boe_panel_funcs = {
+ 	.disable = boe_panel_disable,
+ 	.unprepare = boe_panel_unprepare,
+ 	.prepare = boe_panel_prepare,
+ 	.enable = boe_panel_enable,
+ 	.get_modes = boe_panel_get_modes,
+-	.get_orientation = boe_panel_get_orientation,
+ };
+ 
+ static int boe_panel_add(struct boe_panel *boe)
+@@ -1717,12 +1707,6 @@ static int boe_panel_add(struct boe_panel *boe)
+ 
+ 	boe->base.prepare_prev_first = true;
+ 
+-	err = drm_of_get_panel_orientation(dev->of_node, &boe->orientation);
+-	if (err < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
+-		return err;
+-	}
+-
+ 	err = drm_panel_of_backlight(&boe->base);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/gpu/drm/panel/panel-chipone-icna35xx.c b/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
+index 2cc16494a4ce..e58d66ef9c5b 100644
+--- a/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
++++ b/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
+@@ -21,7 +21,6 @@
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -30,7 +29,6 @@ struct panel_info {
+ 	struct drm_connector *connector;
+ 	struct mipi_dsi_device *dsi;
+ 	struct panel_desc *desc;
+-	enum drm_panel_orientation orientation;
+ 
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator_bulk_data *supplies;
+@@ -284,19 +282,11 @@ static int icna35xx_get_modes(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, pinfo->desc->modes);
+ }
+ 
+-static enum drm_panel_orientation icna35xx_get_orientation(struct drm_panel *panel)
+-{
+-	struct panel_info *pinfo = to_panel_info(panel);
+-
+-	return pinfo->orientation;
+-}
+-
+ static const struct drm_panel_funcs icna35xx_panel_funcs = {
+ 	.disable = icna35xx_disable,
+ 	.prepare = icna35xx_prepare,
+ 	.unprepare = icna35xx_unprepare,
+ 	.get_modes = icna35xx_get_modes,
+-	.get_orientation = icna35xx_get_orientation,
+ };
+ 
+ static int icna35xx_bl_update_status(struct backlight_device *bl)
+@@ -375,12 +365,6 @@ static int icna35xx_probe(struct mipi_dsi_device *dsi)
+ 	pinfo->dsi = dsi;
+ 	mipi_dsi_set_drvdata(dsi, pinfo);
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &pinfo->orientation);
+-	if (ret < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
+-		return ret;
+-	}
+-
+ 	pinfo->panel.prepare_prev_first = true;
+ 
+ 	pinfo->panel.backlight = icna35xx_create_backlight(dsi);
+diff --git a/drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c b/drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c
+index e72636919d5a..b59a1a571377 100644
+--- a/drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c
++++ b/drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c
+@@ -13,7 +13,6 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #include <video/mipi_display.h>
+@@ -31,7 +30,6 @@ struct ch13726a_panel {
+ 	struct regulator_bulk_data *supplies;
+ 	struct gpio_desc *reset_gpio;
+ 	struct ch13726a_desc *desc;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ struct ch13726a_desc {
+@@ -191,19 +189,11 @@ static int ch13726a_get_modes(struct drm_panel *panel,
+ 	return ctx->desc->num_modes;
+ }
+ 
+-static enum drm_panel_orientation ch13726a_get_orientation(struct drm_panel *panel)
+-{
+-	struct ch13726a_panel *ctx = to_ch13726a_panel(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs ch13726a_panel_funcs = {
+ 	.prepare = ch13726a_prepare,
+ 	.unprepare = ch13726a_unprepare,
+ 	.disable = ch13726a_disable,
+ 	.get_modes = ch13726a_get_modes,
+-	.get_orientation = ch13726a_get_orientation,
+ };
+ 
+ static int ch13726a_bl_update_status(struct backlight_device *bl)
+@@ -269,12 +259,6 @@ static int ch13726a_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
+ 				     "Failed to get reset-gpios\n");
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (ret < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
+-		return ret;
+-	}
+-
+ 	ctx->dsi = dsi;
+ 	mipi_dsi_set_drvdata(dsi, ctx);
+ 
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index cf857b6a31f1..82ac40c44502 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -40,7 +40,6 @@
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_device.h>
+ #include <drm/drm_edid.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ /**
+@@ -254,7 +253,6 @@ struct panel_edp {
+ 
+ 	struct drm_display_mode override_mode;
+ 
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static inline struct panel_edp *to_panel_edp(struct drm_panel *panel)
+@@ -640,13 +638,6 @@ static int panel_edp_get_modes(struct drm_panel *panel,
+ 	return num;
+ }
+ 
+-static enum drm_panel_orientation panel_edp_get_orientation(struct drm_panel *panel)
+-{
+-	struct panel_edp *p = to_panel_edp(panel);
+-
+-	return p->orientation;
+-}
+-
+ static int detected_panel_show(struct seq_file *s, void *data)
+ {
+ 	struct drm_panel *panel = s->private;
+@@ -675,7 +666,6 @@ static const struct drm_panel_funcs panel_edp_funcs = {
+ 	.prepare = panel_edp_prepare,
+ 	.enable = panel_edp_enable,
+ 	.get_modes = panel_edp_get_modes,
+-	.get_orientation = panel_edp_get_orientation,
+ 	.debugfs_init = panel_edp_debugfs_init,
+ };
+ 
+@@ -863,12 +853,6 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
+ 		return dev_err_probe(dev, PTR_ERR(panel->enable_gpio),
+ 				     "failed to request GPIO\n");
+ 
+-	err = drm_of_get_panel_orientation(dev->of_node, &panel->orientation);
+-	if (err) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
+-		return err;
+-	}
+-
+ 	ddc = of_parse_phandle(dev->of_node, "ddc-i2c-bus", 0);
+ 	if (ddc) {
+ 		panel->ddc = of_get_i2c_adapter_by_node(ddc);
+diff --git a/drivers/gpu/drm/panel/panel-elida-kd35t133.c b/drivers/gpu/drm/panel/panel-elida-kd35t133.c
+index cc09ef9ac91c..cf6668d618bc 100644
+--- a/drivers/gpu/drm/panel/panel-elida-kd35t133.c
++++ b/drivers/gpu/drm/panel/panel-elida-kd35t133.c
+@@ -21,7 +21,6 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ /* Manufacturer specific Commands send via DSI */
+@@ -43,7 +42,6 @@ struct kd35t133 {
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator *vdd;
+ 	struct regulator *iovcc;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static inline struct kd35t133 *panel_to_kd35t133(struct drm_panel *panel)
+@@ -187,18 +185,10 @@ static int kd35t133_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation kd35t133_get_orientation(struct drm_panel *panel)
+-{
+-	struct kd35t133 *ctx = panel_to_kd35t133(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs kd35t133_funcs = {
+ 	.unprepare	= kd35t133_unprepare,
+ 	.prepare	= kd35t133_prepare,
+ 	.get_modes	= kd35t133_get_modes,
+-	.get_orientation = kd35t133_get_orientation,
+ };
+ 
+ static int kd35t133_probe(struct mipi_dsi_device *dsi)
+@@ -234,12 +224,6 @@ static int kd35t133_probe(struct mipi_dsi_device *dsi)
+ 		return ret;
+ 	}
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (ret < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
+-		return ret;
+-	}
+-
+ 	mipi_dsi_set_drvdata(dsi, ctx);
+ 
+ 	ctx->dev = dev;
+diff --git a/drivers/gpu/drm/panel/panel-focaltech-ota7290b.c b/drivers/gpu/drm/panel/panel-focaltech-ota7290b.c
+index bbc870b8fda8..25ae76a5ad48 100644
+--- a/drivers/gpu/drm/panel/panel-focaltech-ota7290b.c
++++ b/drivers/gpu/drm/panel/panel-focaltech-ota7290b.c
+@@ -17,7 +17,6 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -31,7 +30,6 @@ struct ota7290b {
+ 	struct regulator *vdd;
+ 	struct regulator *vcc;
+ 
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static inline struct ota7290b *panel_to_ota(struct drm_panel *panel)
+@@ -135,18 +133,10 @@ static int ota7290b_get_modes(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, &waveshare_dsi_touch_8_8_a_mode);
+ }
+ 
+-static enum drm_panel_orientation ota7290b_get_orientation(struct drm_panel *panel)
+-{
+-	struct ota7290b *ctx = panel_to_ota(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs ota7290b_funcs = {
+ 	.prepare = ota7290b_prepare,
+ 	.unprepare = ota7290b_unprepare,
+ 	.get_modes = ota7290b_get_modes,
+-	.get_orientation = ota7290b_get_orientation,
+ };
+ 
+ static int ota7290b_probe(struct mipi_dsi_device *dsi)
+@@ -182,13 +172,6 @@ static int ota7290b_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(&dsi->dev, PTR_ERR(ctx->vdd),
+ 					"Couldn't get our VDD supply\n");
+ 
+-	ret = drm_of_get_panel_orientation(dsi->dev.of_node, &ctx->orientation);
+-	if (ret) {
+-		dev_err(&dsi->dev, "%pOF: failed to get orientation: %d\n",
+-			dsi->dev.of_node, ret);
+-		return ret;
+-	}
+-
+ 	ret = drm_panel_of_backlight(&ctx->panel);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/gpu/drm/panel/panel-himax-hx83102.c b/drivers/gpu/drm/panel/panel-himax-hx83102.c
+index 3ef052571ce0..02c887c5adbc 100644
+--- a/drivers/gpu/drm/panel/panel-himax-hx83102.c
++++ b/drivers/gpu/drm/panel/panel-himax-hx83102.c
+@@ -17,7 +17,6 @@
+ #include <drm/drm_connector.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_mipi_dsi.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #include <video/mipi_display.h>
+@@ -62,7 +61,6 @@ struct hx83102 {
+ 
+ 	const struct hx83102_panel_desc *desc;
+ 
+-	enum drm_panel_orientation orientation;
+ 	struct regulator *pp1800;
+ 	struct regulator *avee;
+ 	struct regulator *avdd;
+@@ -1173,20 +1171,12 @@ static int hx83102_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation hx83102_get_orientation(struct drm_panel *panel)
+-{
+-	struct hx83102 *ctx = panel_to_hx83102(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs hx83102_drm_funcs = {
+ 	.disable   = hx83102_disable,
+ 	.unprepare = hx83102_unprepare,
+ 	.prepare   = hx83102_prepare,
+ 	.enable    = hx83102_enable,
+ 	.get_modes = hx83102_get_modes,
+-	.get_orientation = hx83102_get_orientation,
+ };
+ 
+ static int hx83102_bl_update_status(struct backlight_device *bl)
+@@ -1265,10 +1255,6 @@ static int hx83102_panel_add(struct hx83102 *ctx)
+ 
+ 	ctx->base.prepare_prev_first = true;
+ 
+-	err = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (err < 0)
+-		return dev_err_probe(dev, err, "failed to get orientation\n");
+-
+ 	err = drm_panel_of_backlight(&ctx->base);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/gpu/drm/panel/panel-himax-hx8394.c b/drivers/gpu/drm/panel/panel-himax-hx8394.c
+index 4180d4aadf5e..2d4eac396b41 100644
+--- a/drivers/gpu/drm/panel/panel-himax-hx8394.c
++++ b/drivers/gpu/drm/panel/panel-himax-hx8394.c
+@@ -21,7 +21,6 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #define DRV_NAME "panel-himax-hx8394"
+@@ -71,7 +70,6 @@ struct hx8394 {
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator *vcc;
+ 	struct regulator *iovcc;
+-	enum drm_panel_orientation orientation;
+ 
+ 	const struct hx8394_panel_desc *desc;
+ };
+@@ -959,20 +957,12 @@ static int hx8394_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation hx8394_get_orientation(struct drm_panel *panel)
+-{
+-	struct hx8394 *ctx = panel_to_hx8394(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs hx8394_drm_funcs = {
+ 	.disable   = hx8394_disable,
+ 	.unprepare = hx8394_unprepare,
+ 	.prepare   = hx8394_prepare,
+ 	.enable	   = hx8394_enable,
+ 	.get_modes = hx8394_get_modes,
+-	.get_orientation = hx8394_get_orientation,
+ };
+ 
+ static int hx8394_probe(struct mipi_dsi_device *dsi)
+@@ -992,12 +982,6 @@ static int hx8394_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
+ 				     "Failed to get reset gpio\n");
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (ret < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
+-		return ret;
+-	}
+-
+ 	mipi_dsi_set_drvdata(dsi, ctx);
+ 
+ 	ctx->dev = dev;
+diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili7836a.c b/drivers/gpu/drm/panel/panel-ilitek-ili7836a.c
+index f6331129dadf..0aa245947514 100644
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili7836a.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili7836a.c
+@@ -11,7 +11,6 @@
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -29,7 +28,6 @@ struct ili7836a_panel {
+ 	struct regulator_bulk_data *supplies;
+ 	struct gpio_desc *reset_gpio;
+ 	struct ili7836a_desc *desc;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ struct ili7836a_desc {
+@@ -172,19 +170,11 @@ static int ili7836a_get_modes(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, ctx->desc->modes);
+ }
+ 
+-static enum drm_panel_orientation ili7836a_get_orientation(struct drm_panel *panel)
+-{
+-	struct ili7836a_panel *ctx = to_ili7836a_panel(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs ili7836a_panel_funcs = {
+ 	.prepare = ili7836a_prepare,
+ 	.unprepare = ili7836a_unprepare,
+ 	.disable = ili7836a_disable,
+ 	.get_modes = ili7836a_get_modes,
+-	.get_orientation = ili7836a_get_orientation,
+ };
+ 
+ static int ili7836a_bl_update_status(struct backlight_device *bl)
+@@ -250,12 +240,6 @@ static int ili7836a_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
+ 				     "Failed to get reset-gpios\n");
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (ret < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
+-		return ret;
+-	}
+-
+ 	ctx->dsi = dsi;
+ 	mipi_dsi_set_drvdata(dsi, ctx);
+ 
+diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9488.c b/drivers/gpu/drm/panel/panel-ilitek-ili9488.c
+index 6ab8ae72abbf..31120c560834 100644
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9488.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9488.c
+@@ -13,7 +13,6 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -34,7 +33,6 @@ struct ili9488 {
+ 	struct gpio_desc *reset;
+ 	struct regulator_bulk_data supplies[2];
+ 	const struct ili9488_desc *desc;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static const char * const regulator_names[] = {
+@@ -193,18 +191,10 @@ static int ili9488_get_modes(struct drm_panel *panel, struct drm_connector *conn
+ 	return drm_connector_helper_get_modes_fixed(connector, mode);
+ }
+ 
+-static enum drm_panel_orientation ili9488_get_orientation(struct drm_panel *panel)
+-{
+-	struct ili9488 *ili = panel_to_ili9488(panel);
+-
+-	return ili->orientation;
+-}
+-
+ static const struct drm_panel_funcs ili9488_funcs = {
+ 	.prepare	= ili9488_prepare,
+ 	.unprepare	= ili9488_unprepare,
+ 	.get_modes	= ili9488_get_modes,
+-	.get_orientation = ili9488_get_orientation,
+ };
+ 
+ static int ili9488_dsi_probe(struct mipi_dsi_device *dsi)
+@@ -238,10 +228,6 @@ static int ili9488_dsi_probe(struct mipi_dsi_device *dsi)
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret, "failed to get regulators\n");
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ili->orientation);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to get orientation\n");
+-
+ 	ret = drm_panel_of_backlight(&ili->panel);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to get backlight\n");
+diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c b/drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c
+index 086393ddcab7..32a0e59e1081 100644
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c
+@@ -9,7 +9,6 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -28,7 +27,6 @@ struct ili9806e_dsi_panel_desc {
+ struct ili9806e_dsi_panel {
+ 	struct mipi_dsi_device *dsi;
+ 	const struct ili9806e_dsi_panel_desc *desc;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static int ili9806e_dsi_on(struct ili9806e_dsi_panel *ili9806e)
+@@ -99,18 +97,10 @@ static int ili9806e_dsi_get_modes(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, mode);
+ }
+ 
+-static enum drm_panel_orientation ili9806e_dsi_get_orientation(struct drm_panel *panel)
+-{
+-	struct ili9806e_dsi_panel *ctx = ili9806e_get_transport(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs ili9806e_dsi_funcs = {
+ 	.prepare = ili9806e_dsi_prepare,
+ 	.unprepare = ili9806e_dsi_unprepare,
+ 	.get_modes = ili9806e_dsi_get_modes,
+-	.get_orientation = ili9806e_dsi_get_orientation,
+ };
+ 
+ static int ili9806e_dsi_probe(struct mipi_dsi_device *dsi)
+@@ -132,10 +122,6 @@ static int ili9806e_dsi_probe(struct mipi_dsi_device *dsi)
+ 	dsi->format = ctx->desc->format;
+ 	dsi->lanes = ctx->desc->lanes;
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "Failed to get orientation\n");
+-
+ 	ret = ili9806e_probe(dev, ctx, &ili9806e_dsi_funcs,
+ 			     DRM_MODE_CONNECTOR_DSI);
+ 	if (ret)
+diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+index d026e3a2234e..38ec26922180 100644
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+@@ -16,7 +16,6 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #include <video/mipi_display.h>
+@@ -56,7 +55,6 @@ struct ili9881c {
+ 	struct regulator	*iovcc;
+ 	struct gpio_desc	*reset;
+ 
+-	enum drm_panel_orientation	orientation;
+ 	u8 address_mode;
+ };
+ 
+@@ -2941,18 +2939,10 @@ static int ili9881c_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation ili9881c_get_orientation(struct drm_panel *panel)
+-{
+-	struct ili9881c *ctx = panel_to_ili9881c(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs ili9881c_funcs = {
+ 	.prepare	= ili9881c_prepare,
+ 	.unprepare	= ili9881c_unprepare,
+ 	.get_modes	= ili9881c_get_modes,
+-	.get_orientation = ili9881c_get_orientation,
+ };
+ 
+ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
+@@ -2987,17 +2977,10 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(&dsi->dev, PTR_ERR(ctx->reset),
+ 				     "Couldn't get our reset GPIO\n");
+ 
+-	ret = drm_of_get_panel_orientation(dsi->dev.of_node, &ctx->orientation);
+-	if (ret) {
+-		dev_err(&dsi->dev, "%pOF: failed to get orientation: %d\n",
+-			dsi->dev.of_node, ret);
+-		return ret;
+-	}
+-
+ 	ctx->address_mode = ctx->desc->default_address_mode;
+-	if (ctx->orientation == DRM_MODE_PANEL_ORIENTATION_BOTTOM_UP) {
++	if (ctx->panel.orientation == DRM_MODE_PANEL_ORIENTATION_BOTTOM_UP) {
+ 		ctx->address_mode ^= 0x03;
+-		ctx->orientation = DRM_MODE_PANEL_ORIENTATION_NORMAL;
++		ctx->panel.orientation = DRM_MODE_PANEL_ORIENTATION_NORMAL;
+ 	}
+ 
+ 	ctx->panel.prepare_prev_first = true;
+diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c b/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c
+index bea5ca70c775..e4d88d6085eb 100644
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9882t.c
+@@ -13,7 +13,6 @@
+ #include <drm/drm_connector.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_mipi_dsi.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #include <video/mipi_display.h>
+@@ -52,7 +51,6 @@ struct ili9882t {
+ 
+ 	const struct panel_desc *desc;
+ 
+-	enum drm_panel_orientation orientation;
+ 	struct regulator *pp3300;
+ 	struct regulator *pp1800;
+ 	struct regulator *avee;
+@@ -978,20 +976,12 @@ static int ili9882t_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation ili9882t_get_orientation(struct drm_panel *panel)
+-{
+-	struct ili9882t *ili = to_ili9882t(panel);
+-
+-	return ili->orientation;
+-}
+-
+ static const struct drm_panel_funcs ili9882t_funcs = {
+ 	.disable = ili9882t_disable,
+ 	.unprepare = ili9882t_unprepare,
+ 	.prepare = ili9882t_prepare,
+ 	.enable = ili9882t_enable,
+ 	.get_modes = ili9882t_get_modes,
+-	.get_orientation = ili9882t_get_orientation,
+ };
+ 
+ static int ili9882t_add(struct ili9882t *ili)
+@@ -1024,12 +1014,6 @@ static int ili9882t_add(struct ili9882t *ili)
+ 
+ 	gpiod_set_value_cansleep(ili->enable_gpio, 0);
+ 
+-	err = drm_of_get_panel_orientation(dev->of_node, &ili->orientation);
+-	if (err < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
+-		return err;
+-	}
+-
+ 	err = drm_panel_of_backlight(&ili->base);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c b/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
+index b6fadab7cfec..1607979a5307 100644
+--- a/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
++++ b/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
+@@ -45,7 +45,6 @@ struct jadard {
+ 	struct drm_panel panel;
+ 	struct mipi_dsi_device *dsi;
+ 	const struct jadard_panel_desc *desc;
+-	enum drm_panel_orientation orientation;
+ 	struct regulator *vdd;
+ 	struct regulator *vccio;
+ 	struct gpio_desc *reset;
+@@ -164,19 +163,11 @@ static int jadard_get_modes(struct drm_panel *panel,
+ 		return drm_connector_helper_get_modes_fixed(connector, jadard->desc->mode_4ln);
+ }
+ 
+-static enum drm_panel_orientation jadard_panel_get_orientation(struct drm_panel *panel)
+-{
+-	struct jadard *jadard = panel_to_jadard(panel);
+-
+-	return jadard->orientation;
+-}
+-
+ static const struct drm_panel_funcs jadard_funcs = {
+ 	.disable = jadard_disable,
+ 	.unprepare = jadard_unprepare,
+ 	.prepare = jadard_prepare,
+ 	.get_modes = jadard_get_modes,
+-	.get_orientation = jadard_panel_get_orientation,
+ };
+ 
+ static int radxa_display_8hd_ad002_init_cmds(struct jadard *jadard)
+@@ -3235,10 +3226,6 @@ static int jadard_dsi_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(&dsi->dev, PTR_ERR(jadard->vccio),
+ 				"failed to get vccio regulator\n");
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &jadard->orientation);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "failed to get orientation\n");
+-
+ 	ret = drm_panel_of_backlight(&jadard->panel);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/gpu/drm/panel/panel-lvds.c b/drivers/gpu/drm/panel/panel-lvds.c
+index 92d397b131ba..127011807390 100644
+--- a/drivers/gpu/drm/panel/panel-lvds.c
++++ b/drivers/gpu/drm/panel/panel-lvds.c
+@@ -37,7 +37,6 @@ struct panel_lvds {
+ 	struct gpio_desc *enable_gpio;
+ 	struct gpio_desc *reset_gpio;
+ 
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static inline struct panel_lvds *to_panel_lvds(struct drm_panel *panel)
+@@ -101,18 +100,10 @@ static int panel_lvds_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation panel_lvds_get_orientation(struct drm_panel *panel)
+-{
+-	struct panel_lvds *lvds = to_panel_lvds(panel);
+-
+-	return lvds->orientation;
+-}
+-
+ static const struct drm_panel_funcs panel_lvds_funcs = {
+ 	.unprepare = panel_lvds_unprepare,
+ 	.prepare = panel_lvds_prepare,
+ 	.get_modes = panel_lvds_get_modes,
+-	.get_orientation = panel_lvds_get_orientation,
+ };
+ 
+ static int panel_lvds_parse_dt(struct panel_lvds *lvds)
+@@ -120,12 +111,6 @@ static int panel_lvds_parse_dt(struct panel_lvds *lvds)
+ 	struct device_node *np = lvds->dev->of_node;
+ 	int ret;
+ 
+-	ret = drm_of_get_panel_orientation(np, &lvds->orientation);
+-	if (ret < 0) {
+-		dev_err(lvds->dev, "%pOF: failed to get orientation %d\n", np, ret);
+-		return ret;
+-	}
+-
+ 	ret = of_get_drm_panel_display_mode(np, &lvds->dmode, &lvds->bus_flags);
+ 	if (ret < 0) {
+ 		dev_err(lvds->dev, "%pOF: problems parsing panel-timing (%d)\n",
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+index 34b9123d3fd7..69f5aa7ead9a 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -19,7 +19,6 @@
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #define DSI_NUM_MIN 1
+@@ -28,7 +27,6 @@ struct panel_info {
+ 	struct drm_panel panel;
+ 	struct mipi_dsi_device *dsi[2];
+ 	const struct panel_desc *desc;
+-	enum drm_panel_orientation orientation;
+ 
+ 	struct gpio_desc *reset_gpio;
+ 	struct backlight_device *backlight;
+@@ -1087,19 +1085,11 @@ static int nt36523_get_modes(struct drm_panel *panel,
+ 	return pinfo->desc->num_modes;
+ }
+ 
+-static enum drm_panel_orientation nt36523_get_orientation(struct drm_panel *panel)
+-{
+-	struct panel_info *pinfo = to_panel_info(panel);
+-
+-	return pinfo->orientation;
+-}
+-
+ static const struct drm_panel_funcs nt36523_panel_funcs = {
+ 	.disable = nt36523_disable,
+ 	.prepare = nt36523_prepare,
+ 	.unprepare = nt36523_unprepare,
+ 	.get_modes = nt36523_get_modes,
+-	.get_orientation = nt36523_get_orientation,
+ };
+ 
+ static int nt36523_bl_update_status(struct backlight_device *bl)
+@@ -1207,12 +1197,6 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ 	pinfo->dsi[0] = dsi;
+ 	mipi_dsi_set_drvdata(dsi, pinfo);
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &pinfo->orientation);
+-	if (ret < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
+-		return ret;
+-	}
+-
+ 	pinfo->panel.prepare_prev_first = true;
+ 
+ 	if (pinfo->desc->has_dcs_backlight) {
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36850.c b/drivers/gpu/drm/panel/panel-novatek-nt36850.c
+index 0d1eeba539db..a649bf9c93a4 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36850.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36850.c
+@@ -27,7 +27,6 @@ struct panel_info {
+ 	struct drm_panel panel;
+ 	struct mipi_dsi_device *dsi[2];
+ 	const struct panel_desc *desc;
+-	enum drm_panel_orientation orientation;
+ 
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator *vddio;
+@@ -222,19 +221,11 @@ static int nt36850_get_modes(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, pinfo->desc->mode);
+ }
+ 
+-static enum drm_panel_orientation nt36850_get_orientation(struct drm_panel *panel)
+-{
+-	struct panel_info *pinfo = to_panel_info(panel);
+-
+-	return pinfo->orientation;
+-}
+-
+ static const struct drm_panel_funcs nt36850_panel_funcs = {
+ 	.disable = nt36850_disable,
+ 	.prepare = nt36850_prepare,
+ 	.unprepare = nt36850_unprepare,
+ 	.get_modes = nt36850_get_modes,
+-	.get_orientation = nt36850_get_orientation,
+ };
+ 
+ static int nt36850_probe(struct mipi_dsi_device *dsi)
+@@ -298,12 +289,6 @@ static int nt36850_probe(struct mipi_dsi_device *dsi)
+ 	pinfo->dsi[0] = dsi;
+ 	mipi_dsi_set_drvdata(dsi, pinfo);
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &pinfo->orientation);
+-	if (ret < 0) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
+-		return ret;
+-	}
+-
+ 	pinfo->panel.prepare_prev_first = true;
+ 
+ 	ret = drm_panel_of_backlight(&pinfo->panel);
+diff --git a/drivers/gpu/drm/panel/panel-renesas-r63419.c b/drivers/gpu/drm/panel/panel-renesas-r63419.c
+index ff3846d574e5..c3a4f06502fd 100644
+--- a/drivers/gpu/drm/panel/panel-renesas-r63419.c
++++ b/drivers/gpu/drm/panel/panel-renesas-r63419.c
+@@ -20,7 +20,6 @@
+ #include <drm/drm_connector.h>
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -32,7 +31,6 @@ struct renesas_r63419_panel {
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator_bulk_data *vdd_supplies;
+ 	struct regulator_bulk_data *vcc_supplies;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ /* VDDIO/VDD Supplies */
+@@ -215,20 +213,11 @@ static int renesas_r63419_get_modes(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, mode);
+ }
+ 
+-static enum drm_panel_orientation
+-renesas_r63419_get_orientation(struct drm_panel *panel)
+-{
+-	struct renesas_r63419_panel *ctx = to_renesas_r63419_panel(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs renesas_r63419_panel_funcs = {
+ 	.disable = renesas_r63419_disable,
+ 	.prepare = renesas_r63419_prepare,
+ 	.unprepare = renesas_r63419_unprepare,
+ 	.get_modes = renesas_r63419_get_modes,
+-	.get_orientation = renesas_r63419_get_orientation,
+ };
+ 
+ static int renesas_r63419_probe(struct mipi_dsi_device *dsi)
+@@ -292,12 +281,6 @@ static int renesas_r63419_probe(struct mipi_dsi_device *dsi)
+ 	ctx->dsi[0] = dsi;
+ 	mipi_dsi_set_drvdata(dsi, ctx);
+ 
+-	/* Get panel orientation */
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (ret < 0 && ret != -ENODEV)
+-		return dev_err_probe(dev, ret,
+-				     "Failed to get panel orientation\n");
+-
+ 	ctx->panel.prepare_prev_first = true;
+ 
+ 	ret = drm_panel_of_backlight(&ctx->panel);
+diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
+index 09ecc9e47f0e..e3945698eb8a 100644
+--- a/drivers/gpu/drm/panel/panel-simple.c
++++ b/drivers/gpu/drm/panel/panel-simple.c
+@@ -161,7 +161,6 @@ struct panel_simple {
+ 
+ 	struct drm_display_mode override_mode;
+ 
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ static inline struct panel_simple *to_panel_simple(struct drm_panel *panel)
+@@ -393,20 +392,12 @@ static int panel_simple_get_modes(struct drm_panel *panel,
+ 	return num;
+ }
+ 
+-static enum drm_panel_orientation panel_simple_get_orientation(struct drm_panel *panel)
+-{
+-	struct panel_simple *p = to_panel_simple(panel);
+-
+-	return p->orientation;
+-}
+-
+ static const struct drm_panel_funcs panel_simple_funcs = {
+ 	.disable = panel_simple_disable,
+ 	.unprepare = panel_simple_unprepare,
+ 	.prepare = panel_simple_prepare,
+ 	.enable = panel_simple_enable,
+ 	.get_modes = panel_simple_get_modes,
+-	.get_orientation = panel_simple_get_orientation,
+ };
+ 
+ static struct panel_desc *panel_dpi_probe(struct device *dev)
+@@ -663,12 +654,6 @@ static struct panel_simple *panel_simple_probe(struct device *dev)
+ 		return dev_err_cast_probe(dev, panel->enable_gpio,
+ 					  "failed to request GPIO\n");
+ 
+-	err = drm_of_get_panel_orientation(dev->of_node, &panel->orientation);
+-	if (err) {
+-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
+-		return ERR_PTR(err);
+-	}
+-
+ 	ddc = of_parse_phandle(dev->of_node, "ddc-i2c-bus", 0);
+ 	if (ddc) {
+ 		panel->ddc = of_get_i2c_adapter_by_node(ddc);
+diff --git a/drivers/gpu/drm/panel/panel-sitronix-st7701.c b/drivers/gpu/drm/panel/panel-sitronix-st7701.c
+index 651710f6a89f..d97167ba27fe 100644
+--- a/drivers/gpu/drm/panel/panel-sitronix-st7701.c
++++ b/drivers/gpu/drm/panel/panel-sitronix-st7701.c
+@@ -7,7 +7,6 @@
+ #include <drm/drm_mipi_dbi.h>
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #include <linux/bitfield.h>
+@@ -139,7 +138,6 @@ struct st7701 {
+ 	struct regulator_bulk_data supplies[2];
+ 	struct gpio_desc *reset;
+ 	unsigned int sleep_delay;
+-	enum drm_panel_orientation orientation;
+ 
+ 	int (*write_command)(struct st7701 *st7701, u8 cmd, const u8 *seq,
+ 			     size_t len);
+@@ -638,20 +636,12 @@ static int st7701_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation st7701_get_orientation(struct drm_panel *panel)
+-{
+-	struct st7701 *st7701 = panel_to_st7701(panel);
+-
+-	return st7701->orientation;
+-}
+-
+ static const struct drm_panel_funcs st7701_funcs = {
+ 	.disable	= st7701_disable,
+ 	.unprepare	= st7701_unprepare,
+ 	.prepare	= st7701_prepare,
+ 	.enable		= st7701_enable,
+ 	.get_modes	= st7701_get_modes,
+-	.get_orientation = st7701_get_orientation,
+ };
+ 
+ static const struct drm_display_mode ts8550b_mode = {
+@@ -1290,10 +1280,6 @@ static int st7701_probe(struct device *dev, int connector_type)
+ 		return PTR_ERR(st7701->reset);
+ 	}
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &st7701->orientation);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "Failed to get orientation\n");
+-
+ 	st7701->panel.prepare_prev_first = true;
+ 
+ 	/**
+diff --git a/drivers/gpu/drm/panel/panel-sitronix-st7703.c b/drivers/gpu/drm/panel/panel-sitronix-st7703.c
+index 57b964e939fb..28d5cfbb7356 100644
+--- a/drivers/gpu/drm/panel/panel-sitronix-st7703.c
++++ b/drivers/gpu/drm/panel/panel-sitronix-st7703.c
+@@ -20,7 +20,6 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #define DRV_NAME "panel-sitronix-st7703"
+@@ -62,7 +61,6 @@ struct st7703 {
+ 
+ 	struct dentry *debugfs;
+ 	const struct st7703_panel_desc *desc;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ struct st7703_panel_desc {
+@@ -986,20 +984,12 @@ static int st7703_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation st7703_get_orientation(struct drm_panel *panel)
+-{
+-	struct st7703 *st7703 = panel_to_st7703(panel);
+-
+-	return st7703->orientation;
+-}
+-
+ static const struct drm_panel_funcs st7703_drm_funcs = {
+ 	.disable   = st7703_disable,
+ 	.unprepare = st7703_unprepare,
+ 	.prepare   = st7703_prepare,
+ 	.enable	   = st7703_enable,
+ 	.get_modes = st7703_get_modes,
+-	.get_orientation = st7703_get_orientation,
+ };
+ 
+ static int allpixelson_set(void *data, u64 val)
+@@ -1077,10 +1067,6 @@ static int st7703_probe(struct mipi_dsi_device *dsi)
+ 		return dev_err_probe(dev, PTR_ERR(ctx->iovcc),
+ 				     "Failed to request iovcc regulator\n");
+ 
+-	ret = drm_of_get_panel_orientation(dsi->dev.of_node, &ctx->orientation);
+-	if (ret < 0)
+-		return dev_err_probe(&dsi->dev, ret, "Failed to get orientation\n");
+-
+ 	ctx->panel.prepare_prev_first = true;
+ 
+ 	ret = drm_panel_of_backlight(&ctx->panel);
+diff --git a/drivers/gpu/drm/panel/panel-sitronix-st7789v.c b/drivers/gpu/drm/panel/panel-sitronix-st7789v.c
+index 4d28efeafd64..410bf43175ab 100644
+--- a/drivers/gpu/drm/panel/panel-sitronix-st7789v.c
++++ b/drivers/gpu/drm/panel/panel-sitronix-st7789v.c
+@@ -14,7 +14,6 @@
+ 
+ #include <drm/drm_device.h>
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ 
+ #define ST7789V_RAMCTRL_CMD		0xb0
+@@ -130,7 +129,6 @@ struct st7789v {
+ 	struct spi_device *spi;
+ 	struct gpio_desc *reset;
+ 	struct regulator *power;
+-	enum drm_panel_orientation orientation;
+ };
+ 
+ enum st7789v_prefix {
+@@ -364,13 +362,6 @@ static int st7789v_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation st7789v_get_orientation(struct drm_panel *p)
+-{
+-	struct st7789v *ctx = panel_to_st7789v(p);
+-
+-	return ctx->orientation;
+-}
+-
+ static int st7789v_prepare(struct drm_panel *panel)
+ {
+ 	struct st7789v *ctx = panel_to_st7789v(panel);
+@@ -601,7 +592,6 @@ static const struct drm_panel_funcs st7789v_drm_funcs = {
+ 	.disable = st7789v_disable,
+ 	.enable	= st7789v_enable,
+ 	.get_modes = st7789v_get_modes,
+-	.get_orientation = st7789v_get_orientation,
+ 	.prepare = st7789v_prepare,
+ 	.unprepare = st7789v_unprepare,
+ };
+@@ -641,10 +631,6 @@ static int st7789v_probe(struct spi_device *spi)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to get backlight\n");
+ 
+-	ret = drm_of_get_panel_orientation(spi->dev.of_node, &ctx->orientation);
+-	if (ret)
+-		return dev_err_probe(&spi->dev, ret, "Failed to get orientation\n");
+-
+ 	drm_panel_add(&ctx->panel);
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/panel/panel-visionox-vtdr6130.c b/drivers/gpu/drm/panel/panel-visionox-vtdr6130.c
+index d0db128cda81..85c1f44691ac 100644
+--- a/drivers/gpu/drm/panel/panel-visionox-vtdr6130.c
++++ b/drivers/gpu/drm/panel/panel-visionox-vtdr6130.c
+@@ -11,7 +11,6 @@
+ #include <drm/display/drm_dsc.h>
+ #include <drm/display/drm_dsc_helper.h>
+ #include <drm/drm_mipi_dsi.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_modes.h>
+ #include <drm/drm_panel.h>
+ 
+@@ -22,7 +21,6 @@ struct visionox_vtdr6130 {
+ 	struct mipi_dsi_device *dsi;
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator_bulk_data *supplies;
+-	enum drm_panel_orientation orientation;
+ 	struct visionox_vtdr6130_desc *desc;
+ };
+ 
+@@ -370,18 +368,10 @@ static int visionox_vtdr6130_get_modes(struct drm_panel *panel,
+ 	return 1;
+ }
+ 
+-static enum drm_panel_orientation visionox_vtdr6130_get_orientation(struct drm_panel *panel)
+-{
+-	struct visionox_vtdr6130 *ctx = to_visionox_vtdr6130(panel);
+-
+-	return ctx->orientation;
+-}
+-
+ static const struct drm_panel_funcs visionox_vtdr6130_panel_funcs = {
+ 	.prepare = visionox_vtdr6130_prepare,
+ 	.unprepare = visionox_vtdr6130_unprepare,
+ 	.get_modes = visionox_vtdr6130_get_modes,
+-	.get_orientation = visionox_vtdr6130_get_orientation,
+ };
+ 
+ static int visionox_vtdr6130_bl_update_status(struct backlight_device *bl)
+@@ -447,12 +437,6 @@ static int visionox_vtdr6130_probe(struct mipi_dsi_device *dsi)
+ 	dsi->mode_flags = ctx->desc->mode_flags;
+ 	ctx->panel.prepare_prev_first = true;
+ 
+-	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
+-	if (ret < 0) {
+-		dev_err(dev, "Failed to get orientation %d\n", ret);
+-		return ret;
+-	}
+-
+ 	ctx->panel.backlight = visionox_vtdr6130_create_backlight(dsi);
+ 	if (IS_ERR(ctx->panel.backlight))
+ 		return dev_err_probe(dev, PTR_ERR(ctx->panel.backlight),
 
 -- 
 2.47.3
