@@ -1,103 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797475499;
-	b=ofPC0undHKWguN4ONcaFSDDtKrYl4KO9e6egtbO7Ur/6pVJaPLE6t6Kd1nH/A2GjCg2X
-	 f2dwidNZPmfOt75H8zX9eNYAnu/iu1hsYfp9n7Y87icp1gCvW3guJmRgINehRAeeulIMe
-	 bJlYD5Rk/xYTMuajDL3kqP2H+K2YzwyyAqxrvdeUC3D+854PSITEUx4rWSgMDsWKh9eYf
-	 NwEX6y4JFn2ZDNeoeBY+/MDseF2pTiAcDUHPQ1xHx3Q+15UTke7tDsIcJxl/TvTrON06d
-	 2SKthORlZiTm09jpSm+LC8qoNQP3N9zPL696F2Olec37JtYCrxJ9K9o4gDiBcjgLWOg==
+	t=1797491249;
+	b=eMGV1EnyumG7jfECbM488vjJWTNfYRxqXzoZ4N5XE06PS10QYFOee/lwLXC+jujBgtAJ
+	 iPX2AOaEuWif7k6TiaFeHGbAGUujCgKXJI9hXuYrNiGJzvAGTcXZbCv/PGl5sxyXzfOdb
+	 NZZ1XBSRamUJnCRqDnZoHz+74lBNtUvBRzKswLDe5wzwb6hxa0euz6SDE/Nra/+7lCKTA
+	 WrWLUVPXp0uyaslDJiGccH15Tp26PEcloLbnBCZ2hByVOG3SacImJahju46VGVy0FIlTe
+	 2SSXC/PHJbVFQROcJtHmz27fzCkj14+clL+JrtQIBwnDhTqzqzZapd0zYqw/XQ2B26A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
-	b=a6g2DarRGB64BNXgMUCfsQc2rjM/LTfHnpo5sdcCitEOFVRTytFoOhx352Tk5ei3yF/N
-	 wi+aCT/mtbLUwTSYLwZnbypgRhM5JQ+ewhImezLsN3lPWKV/VXU6n6Ssr8j+LQlCcDPoA
-	 lC0VOCZF3HFpgv8HUcVqgHNQ5KiGbv7I7nb7H8/nS1vjSU7SdDLjK6rpPBT9Pd37sP5br
-	 IjNRCFJdnBsi93oSHNjbxd/8fouxNM2X/Gi1D3rS/aKV/il8UWqbnVgOK7NWdR7v6A/o+
-	 IDBOzGgN9Jr+q6TEG87HbteLP2uNAWmRwIlgsKKGaWwgl9a4Chfm56AH2fbxroaZdcw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=JF/yfQDzFOgrmceqsucw/FcnZkdnYEqPA1OoTgqQ+Ag=;
+	b=QwQGoQVBixw5nuOeWJJrauyzkoee6iAn1B1RSNWZIdpP2LfHYdOoium6HlV/wdL0r9qO
+	 Pk+a7gbcnHP8f9nn43gIckab7zNBzs3tsJwb4rIjkUbuHRDgTD5cPIcOxB4kIlOys6dJF
+	 S0MBJd4HpBQy/nhrohCSRTrYn8EcNMhNlMXJIMAdYqgyLwYe2G5mwekdMSewoyTSSorG5
+	 m85ptWgVDFjgX4QL+3/D1B1vxdIKjSpYR6uBv+3ysjjMbq6amV4dDveGPf9fJSTtyy9f/
+	 PJLljHnPReEVmN74cSmE2c7DQqnxjSLl0dqYYEuYslxLx14TmwJS/LBvJ3jFo+0HwIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH77UFqp;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBr9KItU;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8322C606A320
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 02:44:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8322C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A451606A329
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 07:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A451606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH77UFqp
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso1853635e9.1
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 18:44:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBr9KItU
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c527383d51eso74454766b.0
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 23:07:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797475498; x=1798080298; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
-        b=kH77UFqpHA+qyhG2TcT7XOnm7CfJB67kG5kV+yfl3VYcRsIvyteID87u2JejSLVdY+
-         Q3cUSP8XOpXclcuuuzEj7mQy/QkG9AVMaidTXhDZlOEdyzGxBom7epVAPQMWcMS4zg0A
-         3UBM5FZXh1kdurfrNF3wQ2O67ReH5EmsA2UT+4D4TA8j4dnuaNqQkTu6zuchX93rccMy
-         44ZpP/1MDV6FuLoLj30SGfDjgiDso9EPwJeEms5wmiv+0cGNGYpgDYgiWK9NQiG5G7hi
-         dgEODoEdI9W9yZowcZisj260mY/hA+R5v8/0fMYjtltU15ZekmOteKSfo8NGkT39ltz8
-         acgg==
+        d=gmail.com; s=20260707; t=1797491246; x=1798096046; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JF/yfQDzFOgrmceqsucw/FcnZkdnYEqPA1OoTgqQ+Ag=;
+        b=CBr9KItUO+s7jmXqcgXsh8seaaSg646PvOe4u+H0LmUK8185x7USqLD4cbXkoKYuwT
+         a1AFoA47fON/EUEjV4EEeZw+t1nZ/UnGJKfxs0NvLzDLH+MA5nq5/ZC+aYcZ6+TTvV7m
+         VytCp21wbW3I4dV8KPbMMUA072MIo7s21Or3G3NvaVbKDyqFYNINN1t08Kyl6PRB2qGb
+         29WprM07H4ZO31AKv47mY1DQJYg9atOJa+k2U/ITpsKYV3alMRWtoQYBVcnbXIAu5c6O
+         m9bYD4lPoNv/LrGb1Exv0it66IbFc/nk/GBiqyAXzv4WmwoY6NVytr+NT2CR2Zc2Mqe4
+         vIZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797475498; x=1798080298;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
-        b=vc03/bWvAERw+g3cJzqp5Z/VKFpTSa05bMRtpc6XsK7yOYIrVCTINdLhmHQ/BfRIr5
-         weyf1MWnEdP2NuQ+PF4iUQeia9wJiGC1BVWrP4XHJ7Bhu7X/AhiEaTkeN6afYa2XrdeE
-         LAVxL8KL1ZuvO134LiFz5jhQqAvbMbSyie9n5/bGyzWdoPAF4UVu3FP5ck9npWCeo/MQ
-         pqF6Xrv//UIWA2HsZSKdGPJ5TS83QuPyASaPQXnVENFigytEqmyuZNSPNd1CFKqqyEuX
-         7Pt1Dg6fPClRLIT6FGysCmp1y45CuOAk8/46fzvt5vt69nF7mibFUj/tsQLo4cArYDHN
-         hGOg==
-X-Forwarded-Encrypted: i=1; AL+hErH5HM1Bvg296MzqaDbBTEE/a5EOq7R+p/T43rg9lOQtzc9KlCa5RqpcB5QwBkrHLcEeKkEsukiSeh/xm8p1j+4aPQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoAZPolgTPptACBmfiVjiFM1vFOh3YZZDC30YAche9K34VTurB
-	UQ/giOzZv0ioqiYSakYhlLlGwBgmuQ8X+yMOxh4o6qxTW+4oE9H4DF3Q
-X-Gm-Gg: AZFdTZdwAOeHKOYc78s3tIjpNgq8nhnndncCYmvWrMsq1x4rvQx5jD0fWK8YN07rau5
-	+ea0AADkaFB7c3nCGZXthU0uwROp9NU9zDwwKt6xEsPgGHt53H76dEh5QXD8ShJdwEjU932dAcs
-	8IPuZNWNEtldF8octpEYtXET2zWauHEOO7ubin5h64cX+IE/pHRN4p+Yj3KDiwX0TNa3RvAJJQ8
-	0gFlcBXvT9T+J2FhcdC7/1f+QOe+b/kB57Gclws/NiOLbRT+saPRjCPz1kOEf4d1o9A4++tFO08
-	kpfUnjLu+EylgSoUMJod+961I9Urp41nmKYJlcGAw7DLjSP7+rTghu2F7me4BefvHUXbtLEO3HI
-	GjHkkCIzWTbt/295IE/h14ixzX10MOVWYcgy9JVR0POKVJzE5tnDGR3zBLL802t01z3hwQl/yFt
-	P0uJCLLAeKkBQ/Jlu8Ss+NjtEYXXxTSAf01ofXQVTzIUlvLYB0Mw/V2BS7isctLQ1TXq+j9u9fN
-	B/O93jEmi09Ncx2UF0VBurSpE4aaWdD2y7cIEwHJh1ZXj/3fhfMe6FUYgQr72unhmqZ8ySoYxD1
-	f5TRC711La4jB7TcoD+9e6QT3zXidZNn2mJK+rZX9rYo+1r3GylymRAluZ7nrEcHEgfuPGyRhrf
-	UbpTxco8QEEEl/J2/7sZMFXiL9wbSaO1eAYPRP8pcVT3ZbdH4diclqJaZU+zEjta+1YgKhtg=
-X-Received: by 2002:a05:600c:46cc:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bd9e139c9amr6810865e9.33.1797475497836;
-        Wed, 16 Dec 2026 18:44:57 -0800 (PST)
-Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9281374esm46556505e9.0.2026.12.16.18.44.56
+        d=1e100.net; s=20260707; t=1797491246; x=1798096046;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=JF/yfQDzFOgrmceqsucw/FcnZkdnYEqPA1OoTgqQ+Ag=;
+        b=P1aZKAU5Al5Tkc1eOlccpqLAZ8DZi8aDk5IctyhqznD08NKmAg7WjUOpBxo2tZSScd
+         nU18pri9XKX4rsIERXfJz/0T5O1Cz3TNEa1bIX7sCQ1EwPdKov6IYiUpG/XSi11+AqD/
+         evVFoFee17Xgy8D7Mvaz10UMszyk+CWr5uf9anVKm9teoWd1L6PAxmfwD2vjQ/ifxauM
+         PA9pqEzXrSYUi3lR7SriGcgHER6SLhP7cnyqUr8Jv3uHcbvm4m4vL+3+wflpusAt4EbW
+         0BsrOO666qGtWUGtas21xdG8K4sVQnAQTLhpyFk4AQSJf5PrD2JWuWjPOdp3UJiUx+uM
+         Vp4g==
+X-Forwarded-Encrypted: i=1; AL+hErHx+9KEmLRqSnIFTMtyGT8KJl97/QzxZFkCVRaH/L0Nx0YPEjnXAvPLNAI2ZtzK51DdIf7CAwwhMAt5dVqP2LX9zw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhOvL1PxU0/6phDCNaE8b90FF8OkmjC6V+mdv2IvQTgEnIINdj
+	hduFikkpoh6T/y5fDL36ZZCKQwVqYmReQqjfS3Z6TODJWNwlCINjBMvV
+X-Gm-Gg: AZFdTZcT31WyApSAX1Rl9OHT4pF7ySW/RIIYgzkzTLbfCdqMBS9NNa5COViyxiOhOnT
+	DHFASXzEAQ9mPDLCDEBIMgQx+lk1UOaRTgSjN1ennytKGZFs+CjE35kYv8I+bRsNnwvqkAwt32u
+	p4xDMXCO1MnibIfey9qmEldRFG8PB8eyQKL+hEyqK1vxpEU66U2v5Jpc6lD+lmP4YJKciEb7CF9
+	+KaP5NUf/AiwQPJNVLDYFI9kGr1Q6Hcjq+3AIE0du4yUvTvdsCSzUuI6eiAojLjiP0YIleiyrIN
+	NMVSi/ubhBJwjhJFSAABgI1HbAgcTq0cFTTvQhv7zfOjh4at1hgAARxURDNO5Bu2omFwTTG4SkZ
+	GACoB7MurqLrURVHDuNOX41V4YCSag8siT6AMJFyIL8R0FZFQmpfEN5ElJuLf50KGy+bAz1vfwn
+	ZINqPdvX/c0oJvQwzz0ImLXOGlaQ/PmjpKHV6nGMX2N//Sn11od++49vWyOQaeOuMiC7uzr5hOr
+	FmKRqBRN63m7QRtNFTqaLO/ztvD1KRBUYsHPOAZxQDFZzB7CB3NH/0ATpc3OwCzSNJWib7crfdu
+	XW7Pq/kBJqetHt77U71I9yh4Sm3kwYDCgUXim922EJLFpw6P+fjkiLxR5I4DWK7EJ5bZXc4JfPB
+	H
+X-Received: by 2002:a17:906:794e:b0:c56:854f:f80 with SMTP id a640c23a62f3a-c56a36d9d72mr65605066b.10.1797491246042;
+        Wed, 16 Dec 2026 23:07:26 -0800 (PST)
+Received: from [127.0.1.1] ([195.155.168.196])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90815sm144427666b.17.2026.12.16.23.07.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 18:44:57 -0800 (PST)
-Message-ID: <3ba843337e865b11718f41720c48bf9010569c44.camel@gmail.com>
-Subject: Re: [PATCH v2 2/3] watchdog: s3c2410_wdt: Add Exynos7885 support
-From: David Virag <virag.david003@gmail.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>, Wim Van Sebroeck	
- <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Krzysztof
- Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim
- Akhtar	 <alim.akhtar@samsung.com>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Umer
- Uddin <umer.uddin@mentallysanemainliners.org>,
- linux-watchdog@vger.kernel.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-samsung-soc@vger.kernel.org
-Date: Thu, 17 Dec 2026 03:44:56 +0100
-In-Reply-To: <20261214211201.1020786-6-pmenzel@molgen.mpg.de>
-References: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
-	 <20261214211201.1020786-6-pmenzel@molgen.mpg.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+        Wed, 16 Dec 2026 23:07:25 -0800 (PST)
+From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Date: Thu, 17 Dec 2026 10:07:23 +0300
+Subject: [PATCH v2] clk: samsung: exynos850: keep APM RTC PCLK always on
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -107,61 +91,86 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-clk-exynos850-rtc-pclk-v2-1-07194bd01b80@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhaQYwr72FYlGGAKrSkRQIh3
+ N0WD+Dy/bz//waenWYP92QDx7P22poA8pQAdcq0jLoODDKVVyFFhtS/kZfVWH/LU3QT4RijLK2
+ rIkikRAGhPDpu9HIMP8sf+0/1YpriWjQ67Sfr1uN5FtH7ezILFNiwpLzJLoWS/GgHpfsz2QHKf
+ d+/MH6wZs4AAAA=
+X-Change-ID: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
+To: Sam Protsenko <joe.skb7@gmail.com>, 
+ Alexey Klimov <alexey.klimov@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+X-Mailer: b4 0.16.0
 
-On Mon, 2026-12-14 at 22:11 +0100, Paul Menzel wrote:
-> The Exynos7885 has two watchdogs, WDT_CLUSTER0 at 0x10050000 and
-> WDT_CLUSTER1 at 0x10060000. Both are controlled through the same PMU
-> registers as on Exynos7 (DISABLE_WDT 0x408, MASK_WDT_RESET 0x40c,
-> RST_STAT 0x404), with bit 23 for cluster 0 and bit 24 for cluster 1.
-> Select the variant with samsung,cluster-index, as on Exynos850.
->=20
-> Samsung=E2=80=99s vendor kernel for the Galaxy Tab A 10.1 (2019) uses onl=
-y
-> the
-> cluster 1 watchdog, through its "samsung,exynos8-wdt" variant (mask
-> and
-> reset status bit 24), and that kernel=E2=80=99s log on the SM-T510 shows =
-it:
->=20
-> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:=C2=
-=A0 ffffffff,
-> MASK_WDT_RESET reg val: ffffffff
-> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:=C2=
-=A0 feffffff,
-> MASK_WDT_RESET reg val: feffffff
-> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: Mask_wdt_reset set fals=
-e done,
-> mask =3D 0
->=20
-> The cluster 0 watchdog runs from reset (WTCON 0x8021) with its reset
-> masked by bit 23; clearing that bit and letting it expire resets the
-> SoC with RST_STAT 0x00800000.
->=20
-> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with
-> both watchdogs enabled and `s3c2410_wdt.tmr_atboot=3D1
-> s3c2410_wdt.tmr_margin=3D60`: both probe,
->=20
-> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10050000.watchdog: watchdog active, reset =
-enabled,
-> irq disabled
-> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: watchdog active, reset =
-enabled,
-> irq disabled
->=20
-> and DISABLE_WDT and MASK_WDT_RESET then read 0xfe7fffff. Closing one
-> of them without the magic character, while the other is still petted,
-> resets the SoC 60 s later; in the next boot, RST_STAT reads
-> 0x00800000
-> for cluster 0 and 0x01000000 for cluster 1, against 0x20000000 after
-> a
-> software reset.
->=20
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+The APM (ACPM) firmware on Exynos850 reads the RTC tick counter (RTC
+CURTICCNT) over APB in its handler for coprocessor MIF requests, i.e.
+whenever WLBT, GNSS, CP or CHUB power up. The s3c-rtc driver gates
+gout_rtc_pclk after probe, and with the gate off that APB read never
+completes: the APM microcontroller stalls without a fault and the SoC is
+warm-reset about one second later by the APM watchdog. The firmware is a
+consumer the kernel cannot see.
 
-Tested-by: David Virag <virag.david003@gmail.com>
+Mark the clock CLK_IS_CRITICAL, as is already done for the APM I3C PCLK
+and the APM PMU ALIVE PCLK.
 
-Tested on jackpotlte (Samsung Galaxy A8 (2018)/SM-A530F) with both
-watchdogs enabled in DTS, both with soft_noboot=3D0 and soft_noboot=3D1.
+Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+---
+On Exynos850 the APM firmware periodically reads the RTC tick counter
+(CURTICCNT) over APB. gout_rtc_pclk gates that bus access, so once the
+clock is disabled the read stalls and the APM watchdog warm-resets the
+SoC roughly a second later. Mark the gate CLK_IS_CRITICAL so it is never
+turned off.
+
+This is a single-patch resend addressing Alexey Klimov's review of v1.
+---
+Changes in v2:
+- Drop the "Cortex-M" description of the APM core; I could not confirm it
+  from public documentation, so the comment and commit message now just
+  say "the APM microcontroller". No functional change.
+- Link to v1: https://patch.msgid.link/20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com
+---
+ drivers/clk/samsung/clk-exynos850.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/clk/samsung/clk-exynos850.c b/drivers/clk/samsung/clk-exynos850.c
+index ebcdde93bd4..a97098a1331 100644
+--- a/drivers/clk/samsung/clk-exynos850.c
++++ b/drivers/clk/samsung/clk-exynos850.c
+@@ -681,8 +681,16 @@ static const struct samsung_gate_clock apm_gate_clks[] __initconst = {
+ 	GATE(CLK_GOUT_CLKCMU_CHUB_BUS, "gout_clkcmu_chub_bus",
+ 	     "mout_clkcmu_chub_bus",
+ 	     CLK_CON_GAT_GATE_CLKCMU_CHUB_BUS, 21, 0, 0),
++	/*
++	 * The ACPM firmware reads the RTC tick counter (CURTICCNT) over APB in
++	 * its handler for coprocessor (WLBT/GNSS/CP/CHUB) MIF requests. rtc-s3c
++	 * gates gout_rtc_pclk after probe; with it off that APB read never
++	 * completes and the APM microcontroller stalls, resetting the SoC about
++	 * one second after any coprocessor power-up. Keep the gate on; the
++	 * firmware is a consumer the kernel cannot see.
++	 */
+ 	GATE(CLK_GOUT_RTC_PCLK, "gout_rtc_pclk", "dout_apm_bus",
+-	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, 0, 0),
++	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, CLK_IS_CRITICAL, 0),
+ 	GATE(CLK_GOUT_TOP_RTC_PCLK, "gout_top_rtc_pclk", "dout_apm_bus",
+ 	     CLK_CON_GAT_GOUT_APM_APBIF_TOP_RTC_PCLK, 21, 0, 0),
+ 	/* TODO: Should be dealt with or enabled in PMIC ACPM driver */
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
 
 Best regards,
-David
+--  
+Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+
