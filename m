@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510337;
-	b=NH7HYM9VJ149N21H68eGhBMvlm47zQWTB2NIFjSDyuWN1MDCUljW+vMpx6O0F5mT2FuK
-	 lQBg5J3G3q6I9ZIAErSI1RYgx8o2aLhHCTiL3hsPXsQBVQ7T8/31zPgFkKrEVZDmddXSV
-	 r0bqBdp0NX8gG4WSBBr2Tk2tH6xncHW/D0N+djgOFKg/0Guu12u6eWk3uHRsKFV5reo+t
-	 kT1waSZaOC/JPT2C/eLmTpQxlKfTGkqd36afk9+9An9oR3R71ZRwdwtdmlqH/svA/J4Au
-	 9OJRvgm2cg3y/5UTYaVH7fPQZsvyDmsIX+D23fzXTbmAzHORUNKcX+1tXZX7RFRVKIA==
+	t=1797510564;
+	b=uV7m+KkK4xeOczOURbuvIzRe9DIFzCo/d8tCuMMv5AZSmcjSzAl/QFk9DCHvZevm80mK
+	 aRwSlSw88YrKHO+hFXJLmLQeXhcdrDrxMX2giNgVou50NjkVw60Jux4QlZOWQfXPN+oZd
+	 71dQSrev3RU80hjhY/D47MzER2EcNlFJCwo4SWoV4TJSjDBKSSGo3mmz4r9QJCmDIotp/
+	 ZE7pZ+5iv4AyBuBCLrMxuW3AkjzwehqGTnwKJIfVzE1IUub2k0G5GQvuJue08av+Z0dxN
+	 QnWITJqC3YpRMBLobHiMkYnFMZ2FLkSk6ntuk2lU+QgKAf1zt6hAZi3b/mlK7sa79ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510564;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=BzIUV7e/HKw469jcJbKLzOpiQrbNWsdAZ6uJGvf/10g=;
-	b=QTe+sQTagxBQ4FpA8tHD6o8vmP5wlfz+Ak4VwjhBWtIbOlUZATgoJi1AFF+v8GBcmFgd
-	 rEdb+Quq9r5hHdAQ4u7W7V+zfZY5crVSxiBDjBpHFKPiPWs2jHAL4Bd64EIvvUcrWOLpJ
-	 jlaf2CtvHgaha0rl2ZGESH8A1zy8xQFA3V3KhsRp2QTOLyT5toX4V5KuNe6zzyXk2/Cs8
-	 Rqhfc7IkZFbzgkrQFXT6Ep8qkDezIWm0Ffe8AYOt2JZhc2wxrlkbEglleDI6/z116I0PN
-	 AeSG0Pa2W0SuWCDIeSb2h2MKSee9rgyrIR/oO4JkSYmig2kQp+vcSdGuKU4mr8hc1DQ==
+	bh=dJc2rNNL44hOHIKsSRpsl6G45oeAHuhKQenYHm2gXiw=;
+	b=DIV1RyNSFHjCV7Na3lN/fzlnd+GspyZm0Iao/fCjSXuG03ztxfvnKVtEasyuKXmtjLzS
+	 2WjdBGp1qYkTbmlVQkY5RT9lBRyRHGrpJHKfHFo2+So9ph3Jus6KlSar1fy818vF9Q0Ip
+	 ofP1ybLi/rgTVsKwZDLuPkSdNCvUEsXSNj8OPedm1S3tcxtkKFn+6ddBiEVJvBk4Ql7Fv
+	 hhtsRXqIQABJheiY0fX3ICBl/jQCjKmzHZ3CmcaO+iC1Lw5+9sE+WYUGpsMRi1sTf4Z4L
+	 tudYfdWrxYLw61aTUzT3RROIrWfATafkgTnk+tX6fYWCuW7go1c/UzGfDRG6vf9Y/vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FhGSxDk0;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gI2ekmwl;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F7A606A31D
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 12:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F7A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8DA606A323
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 12:29:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F8DA606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FhGSxDk0
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a42b34e930so545516f8f.2
-        for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 04:25:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gI2ekmwl
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-49d05d51553so4884645e9.2
+        for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 04:29:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797510335; x=1798115135; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797510561; x=1798115361; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=BzIUV7e/HKw469jcJbKLzOpiQrbNWsdAZ6uJGvf/10g=;
-        b=FhGSxDk0SnUsHDToXZHLmWSe0u69/qmCX04mpC1PA6PAHV2CbDWeZc/PdkqE56vL7M
-         Q/0XYF6eVxgZTzDI6eggPlRvs4Z6Y6q/qWvGBaHILz3FWengsgRN6cYaEvtrMvhauww2
-         nikS8INf/I96cBQ4jAkixKb1t5vPJNraC4p0hUdFzfW3+29stYxMnzwv7qBSzA3EfCWR
-         heEyQSJ+Tw194wkvC/c4bR5HQ8vA0Y4WpjSmayuHn0mczIVEHPbsACmC0PKnLE9JOHcJ
-         /kdR+6DQA7nKuIsOD7fBab3nQpmlrLNT7tuWnMJuYB6Gp4Nx+CCDsQwc9mio21bCyffT
-         bEtw==
+        bh=dJc2rNNL44hOHIKsSRpsl6G45oeAHuhKQenYHm2gXiw=;
+        b=gI2ekmwlX0lPeJxj8UlUPETM9pCD0LchO+gpSSbOr41zAD7iGj+IWd2t4mW8ezH+Yb
+         RUkCu0M30lljOmwDh4oBppzM65gzo+W4BcA07A047+z3ND98W9W/uL/DYkMxXXVmK4Gb
+         MdU0BjFnuaC0K0HmplFDpOM3akZrjyazEPgx6RB4JIqKDmHLI51pNZ/ls/Tf8Fe8x0td
+         W+DQx/ktzOapFhxxCmNfoN04XQHTsELpV6H90ATxirsrwQbTEgeoETIyigau0bMyQ3f0
+         V3NTgQ1NQIYj22hZVvxvYcDna0aFpEOzBsiZmO81H4uHOyMdJT/QpvqVTQLSTsTJ1ihA
+         vkAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510335; x=1798115135;
+        d=1e100.net; s=20260707; t=1797510561; x=1798115361;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BzIUV7e/HKw469jcJbKLzOpiQrbNWsdAZ6uJGvf/10g=;
-        b=Tmd/mLqzIp0v0KGKgKk6/LykXLG0tmLwEk6VZ56bgX0JR6/0fnc45tRUwxTAkJEFE5
-         PIfBM5XSFs5iohUK7wf/eMmznfukQKEIFfiHi7eE2J6EVLoUxeuegoiCj3TfTYcmLH38
-         p83i7Vva9WlsRR1Iblu6J75q9yyzCyc8Qbq/adrEQoVppUsUw2o4w7PWKlL6kzhwau+r
-         RvfcGE6UHiN4hHWw1D0ORiZqsJzR7QiiyN62LBHfcAgDvADdm3D4sJOoMO+LWrANTlI5
-         Uzl7s8Jcn4Wk/kpnf0SkLGnXRXGuJ3X3o4N8URdPgaKuyMrRMtR+HO8I/DNBqjiyI0PE
-         cogQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUAgeApffesgU36CrrAShmEVaenG18rge4528OHihF7FSThlPmovygQj/Zf4bouVexXpmqwDtpN35gPKO0RfwdVQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNrpvXO5vsW7/EP9Lf2UkGV0jAbKCryvmp7TavVyieZVCEFzLc
-	Tovtn1j1J+YQGe9iiasGEFZaXGaqCtAzdUdH6BK3XMt/RDMw6iX1I4XeqbSvuI7ra0duPLbiYb0
-	kfDiuJYBnHw==
-X-Gm-Gg: AZFdTZe++UwMukRMMsqC3RaFX4mb5ACmvrq3KDZWUfN0OKpMJdUsQ3GQtpbQUE7Ml1w
-	qchrkyycto6WK0ZrZJTyP137jBY8ahjyazj2o6bjzIOhOW122zr7Pj1/S5J4iFjNCgSoaB1ilx5
-	uYYmX+X73AEtFNO6nbEYtJxYb/fuPYRwfn1rWB4Xaje5pHLIjY439jcj3LZspa93JpVlccoH08Y
-	VLfsx/R8vpoTVOWwcDe5H8Wklz7CCcngn9WJvtk8Rn9tbaS0KuxfJGoGk4kd7gI8rf3pQx9aZ3I
-	LPYFgIYzWvJyrFBbjv3GfPQrJiJFZ9p2bt2IIL+HSeM2cwyYfvfrSZaCqR0QA0gZOjGnUc08GtI
-	GBOjuXOv3fdmGLAzEmdSHKGXbCBGTsJ17F7PU147Lsl8hbGfgbK5ftOc0JcI9qtiVfgdwDHyJyR
-	RuPUh838hb0scOAtAHmvgxqYdY3+qxRP2EgYV91GoK6WgX+IIzecZ8lAvX6MDeGzCBD6xhI4YGc
-	8Rn2QF+URd52NIiveoCD09taXr5XlWKnCDnRoqt8JFDYRHgjAGN/+Pe/kgbfVHzkjrM4I1i+Exg
-	LixMRiAomeLxXmW1WIXl1eY88NRApC6z3mFgv2m4aw9Rnd+lqsHM7pMlYCxPK17hX7x3b3l79Ru
-	+
-X-Received: by 2002:a05:6000:2282:b0:490:9fe2:6a39 with SMTP id ffacd0b85a97d-4ec1d79c50dmr2507563f8f.20.1797510322234;
-        Thu, 17 Dec 2026 04:25:22 -0800 (PST)
+        bh=dJc2rNNL44hOHIKsSRpsl6G45oeAHuhKQenYHm2gXiw=;
+        b=gb1S50lAKarm2h8atuuWLhUt1gLBraMNsjd5s/SuWz8pE/PtmB69mQv96a3bjrIY8a
+         HBhSpZ2M89+q1/iGw/dSBwYTvS+BJl1gHx4Ds6sk3c+JiqqTb66V4dmarbIOLaL8lw78
+         pze3P9IEvQsKVsmXBhgIuq8QlZS+Eczsab4aXPLEbyqvJuoto0iFQVbUSWAqmyofbFih
+         2jmpmcoANjZo2r9QBZQRgMkO15BYN4u3G5KjdThUkZTnr0yiW5MYXlZWSgGSoLCU3SRe
+         UNEON2wK0zPYIWbkKm60wmdZbv917+q/1a5RIjwp8Kp11bTkCbNC2l5hRm4eiwvXhGsI
+         x0bQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLJIdTvdtnN5BaOMtWaJ6hcJvGAZujPQNZ2AXX2UkHdJENmoBlZ4U4C1XPO1XDgSYyK9Tsr6Gu34fwx3rZ0hbNLw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGj/o4BxfbmXJ9SbVHqnLbeK+YzsyYbHIuuxmTkkFLf2ISbjwZK
+	IMFN6wlRIpDcy5Fmx4O4CtMFVUJ76ZwlbiM89OkFGzLiCb0xAUDdPakzDlkfGP7EG6Q=
+X-Gm-Gg: AZFdTZeQNxmGQCLB0fl+2utsmJSDB9Irvuv5vgZnap+1vtg+emrIosk8AADAQOeUEwr
+	qvsTLdIFnqx9PjLWx2j85xno9Ukn+8n6K8m6Y6HqoWhMJT3wFaGCofEGtYB8dfiZpTdKmzIKDQd
+	HNVmolN6rO39H6zY/zl4wc7Nhu0LVOBDby60HLO+AGNr2hbgsjDhYsX1wRE7WNifUQOqot/u910
+	6WdjMEoQJxakLY7nJ5Vltm1+kjPMD9L2biVIJrr1/PX3rg0sBRZtF36C2Adv+eLFWmc3jTdKeak
+	zwWtSmIZN/Rhpz52BIJJky6RCcxJvUtNJZIr9fJ32hVJrGR7OeFQTgJbN1jBqoYfKeH6bwikkJB
+	YnVUFYLoHqUN9e3LSt4xaGJJ3t7W1Erw65sXqnVhOF8uMoxkaphZ5gwAKcuJ9gDhxYJI0xX1e6z
+	7I+iOGh+Gxg7q90cim2xXCE0vQh5URoPtGLrdqprM5HkFPFuFarPmNlVouSjg/uQYKjEyCTOsHs
+	+THjJIOmqlhx7HWzmP2NB5eqJ659C0rR3t6sej8Iwc5Cjz2/VoP/HN7cPeDTQINCvrbY99lCuKw
+	nQudPqMS/vUxCGP6M/gczeyAyq0GOus9VwwNrqv6liqtnODlpIZKiIexvtENDGK2QLyN2WT3+9+
+	O
+X-Received: by 2002:a05:600c:3f14:b0:4bc:2f60:29e4 with SMTP id 5b1f17b1804b1-4bd9e0ec4a3mr32996075e9.34.1797510561539;
+        Thu, 17 Dec 2026 04:29:21 -0800 (PST)
 Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecab643c23sm1273402f8f.12.2026.12.17.04.25.21
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c573sm12629074f8f.22.2026.12.17.04.29.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:25:21 -0800 (PST)
-Message-ID: <e567c00a3821f864ad13b3c59bba4fa7c8d84d82.camel@linaro.org>
-Subject: Re: [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in
+        Thu, 17 Dec 2026 04:29:21 -0800 (PST)
+Message-ID: <cbc53fd1e55ed05bcdb3f696461e7361d03ea7c4.camel@linaro.org>
+Subject: Re: [PATCH 6.12.y] regulator: s2mps11: fix use-after-free in
  devm_of_regulator_put_matches()
 From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
 To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>, stable@vger.kernel.org
 Cc: Mark Brown <broonie@kernel.org>, linux-samsung-soc@vger.kernel.org
-Date: Thu, 17 Dec 2026 12:26:01 +0000
-In-Reply-To: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
+Date: Thu, 17 Dec 2026 12:30:01 +0000
+In-Reply-To: <20261208173114.589411-2-jbt24@mails.tsinghua.edu.cn>
+References: <20261208173114.589411-2-jbt24@mails.tsinghua.edu.cn>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-9+build1 
@@ -110,7 +109,7 @@ e
 > regulator core handle DT parsing, dropping rdata and of_regulator_match()=
 .
 > Because that refactoring is a large feature change unsuitable for stable
-> backporting, this is a minimal stable-only fix for 6.18.y.
+> backporting, this is a minimal stable-only fix for 6.12.y.
 >=20
 > In s2mps11_pmic_probe(), rdata is allocated with kcalloc() + __free(kfree=
 )
@@ -123,7 +122,8 @@ e
 > When devres_release_all() later runs -- on probe failure or device
 > unbind -- devm_of_regulator_put_matches() iterates over the freed rdata
 > array and calls of_node_put() on stale pointers, causing a slab
-> use-after-free:
+> use-after-free. Observed on 6.18.y (which shares the same kcalloc() +
+> __free(kfree) probe implementation):
 >=20
 > =C2=A0 BUG: KASAN: slab-use-after-free in devm_of_regulator_put_matches+0=
 x107/0x130
@@ -153,9 +153,9 @@ x107/0x130
 > rdata is added to devres before of_regulator_match(), LIFO teardown
 > ensures devm_of_regulator_put_matches() runs before rdata is freed.
 >=20
-> Reproduced and verified on 6.18.y under ARCH=3Dum with CONFIG_KASAN=3Dy o=
-n
-> both probe failure and normal device unbind paths.
+> The identical UAF was reproduced and verified fixed on 6.18.y under
+> ARCH=3Dum with CONFIG_KASAN=3Dy on both probe failure and normal device
+> unbind paths.
 >=20
 > Fixes: 13b3fde808ed ("regulator: core: Use devres for releasing of_regula=
 tor_match of_nodes")
