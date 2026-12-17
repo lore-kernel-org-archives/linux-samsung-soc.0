@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797524695;
-	b=zl5q7tYTUghMwiKyJKciBiR4r9QyDtb1T2I856ZZemWAi7YyZW3mKhosEwVEdFClU+2B
-	 qqAACH9vYupac7UnBZDIsigz8/7XSrRhj1BsjhlDPqx12clNu/rgCBTNrC35OzyLwARLf
-	 gL6a+kNwNuG8VC1+1VgbywOnJ2gQ7tGF4TOzgynYKgG5Oqwb2i2HEbbZIQtsZg6wu/Wna
-	 JkLCoEh5NlkVe/7dR8ZleIcZH1ujtUouceACaTBN3VLCviMUFr+3UjQO5Q83cyttSj+PX
-	 UdPWHLDKEo74Uhh9VSs214W27M6yqKoGJa8hAIoygx7jHVTVBgkROTWnIOKK8VRX/JQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524695;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=hbK8G5S2jrCFdp19sS9YCsh6j2yBVfd7GQgWIms2dVo=;
-	b=gzUEcoisr/KQyx0QltFFGTNeJhYAEVCCCZzbufjzVlpDoth5wGBdnFzMyeAL2G7bqld6
-	 ScVYzKY6dCgXkezlwFpx83B4FBFRCuBBMIBlQRnoTRgz+jWc6bTLHQV9nTvqKaLSl9dWL
-	 RoW6vcCpvkidUaDLoKK0hHMX4q2V5yKThEn55t5ZDZsv07UAx+H+/+vXCRJJii002QWXY
-	 SUyf3KQjpDnNOEm9TSksx5VX57+lwOWfrNT1XNWRT1Q3MClMxH5lJha0PyCOI1PiHWe4P
-	 gu0bO1+lZS/hYjPlUHPLBiNTYoQ5aMsGV84sKaRxdIUrut3ngJDk4+f+8BXqNwgKmnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nKzGgvf/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.69
-Received: from mail-ed2-f5.google.com (mail-ed2-f5.google.com [74.125.228.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797527671;
+	b=a1gnMmoZtQZ7sYKdF1Tp047A9ozC5XVwvKFrlKczU0OY19A4UXoNCWY1P8WDQZeGcadf
+	 7GVtC4BlFLwwUvzn+3D3n5UKOQyxVMvAKm3Vfwy8EnTj0N9NiOr3XjHq256zqBWAybzZI
+	 jskUcPw/uoJhISL+EfHxIimoYDIsJrcvkFnPTU/6JrPzstR77XeGSBKx+MIvBJT5CgAE9
+	 rXYeA63zatxvQ1ecL1lC9D++QK2h3mcUye61tgIusZnrQx/j35kTC+d41eJlhsMiToOaw
+	 4kaS6nyNI/O4pOCFy0rnQK50Y4FCkqv5u2i/pOsOpBjkXU8dDRV0tAOgHpzGnFqGj5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527671;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=aEy8ET+PMUyEDYKdn5bi3sv2ae3ulZqByIHOCN7R3ZM=;
+	b=Vyv83cPPZFZJW7CuI/9gpVVxNpWHVOGgXTdPniqXvtbE00/r29NE+F3RI0dDrzPamdhN
+	 ahrxaTQ86izP/tm+lJCwUQemtJ07oSlo1tPf9ZwreIfrp+Nc5JkzJkLTBmgPNjyl1utjX
+	 qZMiqlPajCCGys0uja/9bRMTO/OlGxneUXj6hA/UA6Jy6wtFwz7qVsODz+lQIu/B5DnQk
+	 0QoulZynNTnM786e3Q9UI4Qnz1zf3qmGtymHxlNYWwuAV7O8H2SvnZzy9M3os6QBCHpcb
+	 kfifZKmN/K/dv+3WezmEwKhG4IPIwJbl2hzl7tDztcMFXkrXeOgwrvYwJ99lkJOTn7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YmObbuv0;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25118606A688
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 16:24:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25118606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04EFD606A31D;
+	Thu, 17 Dec 2026 17:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04EFD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nKzGgvf/
-Received: by mail-ed2-f5.google.com with SMTP id 4fb4d7f45d1cf-6c41c2b12fbso357129a12.1
-        for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 08:24:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797524692; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W51IPSngR1iJN5aA1rzMlut6kSPij34ssV4OuvV18SyziM2zlHsnL/sIfb3fEMZ8Mm
-         cCzeGwxDu77nCBEhO6v+JlrnYg2xq171wk0GBYvErB7kksKTw9K2fTIcI+baIA+DBvBA
-         iOCuzAwAtwBDTIGRLZ7Q2PzQsS+JHo6EKIc/KPirTFB6aZt7tQY3POmU9xxmlUvTD2Ri
-         H3zSTB7qK+ZTuIjoclCu7+eGOrXY2pHExYs5d7QdZZDavODgNP0SwJCU0AKGt4WOZYJ/
-         q17LCbBXK0fsWITnRJAgWjNOdseCg7UqHlgcs/RLEOA3hrmmwwbDjKOwYuQxy2wKTwCq
-         BbTQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=hbK8G5S2jrCFdp19sS9YCsh6j2yBVfd7GQgWIms2dVo=;
-        fh=G/ZAZko+5aHkmPZ7sg6Diedk//IsWcbboISMCRqn9YA=;
-        b=LEUGKcOLa7IhU0FRhpty50kXXJWSq7WFS9AytjiakbsXKUXIhhb33a9A090RSbEUGY
-         apJhg66PlQPPcI696xhteRIetwug1zcMygBXGI1oYFqRQ02L6Lm2A/cdI7287eqCDVpE
-         TyGt2G0gfJNCin1Mqxne/VyvRwPsS3Lm91yNiYZeFIEXam2OZInM6GW6TeBiTA5Ibr2L
-         mFCMfyH0l133dsd8Mzd2NXQaGe78jG6qEu11iHaRPwQaiHpJ4tKgeXSRZGZwZ3IOaLeL
-         I4fALm5EWLzlJkZ0wklBxsChijpwe3mVYI9FCJZn7ns/w2UBISlrXhHE9uoTtIsDAuO+
-         Dalw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797524692; x=1798129492; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hbK8G5S2jrCFdp19sS9YCsh6j2yBVfd7GQgWIms2dVo=;
-        b=nKzGgvf/xoNb/IZc+Vw3e4Drced0RatOape7RPyNpXKECigZv2ZctF733R3/ScQo14
-         lAGzt0RnJQ5l70sDlO8gvTMZ7HQkRk8nws094C/Ulh5BimEJ5un8aJeGkiwWq+GsOwMZ
-         nc3kSTzH3r1T0lfAeJt/oHmOtLSa/OdsrJRxjMLdX0U5zH3HteU8RveVunkJEei5o+FM
-         qIWgtW5JV/O+8avjf6HaORrasmuw/JIspFowK+QTodQ/Z50GErJobG6QiSMyJAXKWgbh
-         RRhkYnIv+Vqc2BeY4AVrFL2ux2bD1YYeRl6p47BKUhM+a0xwkVel50gt9NrVPDzYuSh/
-         dU4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524692; x=1798129492;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hbK8G5S2jrCFdp19sS9YCsh6j2yBVfd7GQgWIms2dVo=;
-        b=TEBMluLU+haKsYBMkbuX7y/Gte2iZv/b4k1fgLHT2jKMpwMouq+eVUaxU5Z6fsqUpC
-         Z53OnXsTQpvc+F5aD9VMnaQ48F6aJM+nTOYieGnSCDpIuOO3GrxI8K9VH29FFrhnRqRW
-         7fFpOzKFmj781Wcael8y5ZuhDspve0JJap5Sh7Ce1MIgE1lvK1uuq3j+/KXL/MEyQBin
-         3Vz+4l64tZmX1UC+LdZeZnpUoO35sRoNPfOg0qFVh7fV3tC/dCmqoWl6CBZ8qwGYudYJ
-         +B/Lmk4zHk7rnHQ5lcaESEs7i63OEpzY/oemKHbWwIwiwNCTFvaHt3olCGKHUFhygMOn
-         ABkg==
-X-Forwarded-Encrypted: i=1; AL+hErGx7dbqJij799aljfTFYolfEoMViM3U4VosgfvrgXhbbhqogjW1ALrTg0rtc2bh4juym5iMZLOGsBZNEfE4ORVq6w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHS1wM+Fnz8LGcMhcgfcAhRnZeo6d/MZOhBKLg07Oz5b98o/MON
-	BE9n9fxD65tMS1VMhuQPXQIkKVYcQ7EUivD/S/h6+TI3C4i0ela1K8suI5HhQLI8lwSP1dzsysd
-	mBD8uxcxxHOfOywzRCaaEhln3Kk67Npc=
-X-Gm-Gg: AZFdTZcedM1CCPbRW87wkF7SBX7QP/+6XNacgcJPE9AaiZg/6sytQDMz6HlzTXHCIY+
-	jXgvLORbq2tHxRj4bjiDbSX68YVFTsmDCPFDeN/P1D3O9L1QNhPKfPUdzrksfnzHe5f9pwMSqzF
-	+mBZuhGNUCcP5P6KuF9BzoqtKuTDPeZstWz19D3yZNy9XYt0FI/7Qi9YZJmRfQ72ga3AH2Z7mbv
-	Ad2+NWn/8CMr9feHhi/Ynv8Ua+QdEkMv5OH3e8e85C+4Qjagc0McM8Hj+RhlingRxPHI32qpNPv
-	p5dOfj5aOitdkuOxAswCO61nEKZgXre5OgjOxpDuxWalIuH3XiAowMcKyDZ44S4bRgXMX2D8INY
-	T8FHGqUAkzOT3unBlDlmVIrvPaPi0UY+zzFy225oo+3jn1Cdbl0WMd9yrqQ==
-X-Received: by 2002:a05:6402:c542:b0:6ba:128d:24c with SMTP id
- 4fb4d7f45d1cf-6cb35d3e226mr1014466a12.34.1797524692288; Thu, 17 Dec 2026
- 08:24:52 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 11:24:51 -0500
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YmObbuv0
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 1B0561A1B03;
+	Thu, 17 Dec 2026 17:14:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CAB1860439;
+	Thu, 17 Dec 2026 17:14:28 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6E617103C125F;
+	Thu, 17 Dec 2026 18:14:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797527661; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=aEy8ET+PMUyEDYKdn5bi3sv2ae3ulZqByIHOCN7R3ZM=;
+	b=YmObbuv0THrU3FbvSp0XGQiFJfqSvbU6e/TCQZCUeyYpFyQ+z2ZB3sTeHj3umbQep1vsDz
+	TlX7XPrzRHsbxwPXj8c07jOSazLnHDvZ4lAl44yCnxSmPm+HFn7mNu2WuBNlrQWqOkDLux
+	vtsrxMzF2T6ChVr9kszA2/zRCm7fYcOeBNTwhO09+j2ktpApM3fj97Jj7D0WxYON973o+E
+	ea3F0ATqRYzyah9KBdG4anj4v8B/sWjmmsGtbzq4dQdAaQbyHeTLxjr+eDTs5LBAlUX3O0
+	3nXyY0Jb8SnZL0Ik0ehp8HOPjkt2RBzij+OcYbhKHex7OEluRhkPeCazB+kSOg==
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -103,61 +59,72 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Thu, 17 Dec 2026 11:24:51 -0500
-X-Gm-Features: Aa3M54rqW7IsDX4KwBxSSe1zCfq8k3RW64VoGzus-PNop6cxBzlBHA0sMnthz_8
-Message-ID: <CANiBRxcAUNe-2Xz+daGksOb++ytEzLjM17_5e+ooRYNmd-TGCA@mail.gmail.com>
-Subject: [PATCH] iommu/exynos: clean up runtime PM and dma_dev on probe error
-To: m.szyprowski@samsung.com, joro@8bytes.org, will@kernel.org
-Cc: robin.murphy@arm.com, krzk@kernel.org, peter.griffin@linaro.org, 
-	alim.akhtar@samsung.com, iommu@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 09/11] drm/panel: read the panel orientation in the
+ core
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Stefan Agner <stefan@agner.ch>, 
+ Alison Wang <alison.wang@nxp.com>, Paul Kocialkowski <paulk@sys-base.io>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Douglas Anderson <dianders@chromium.org>, Ondrej Jirman <megi@xff.cz>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Igor Reznichenko <igor@reznichenko.net>, Michael Walle <mwalle@kernel.org>, 
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+ Jagan Teki <jagan@edgeble.ai>, Jianhua Lu <lujianhua000@gmail.com>, 
+ =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+ Purism Kernel Team <kernel@puri.sm>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org, 
+ Romain TISSERAND <romain.tisserand@gmail.com>
+In-Reply-To: <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
+References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
+ <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 18:13:59 +0100
+Message-Id: <179752763941.808129.17450117833742944322.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-In exynos_sysmmu_probe(), if iommu_device_register() fails after
-pm_runtime_enable() and assigning the global dma_dev pointer, the error
-path jumps directly to err_dma_set_mask and only removes sysfs entries.
+On Wed, 16 Dec 2026 16:47:45 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
+> Panel orientation describes how the panel is mounted and comes from the
+> common "rotation" DT property, yet each driver has to parse it and hand
+> it back through get_orientation(). 24 drivers carry an identical copy of
+> that code and the rest silently ignore the property.
+> 
+> Parse it once in devm_drm_panel_alloc(). The callback still takes
+> precedence until the drivers are converted. An invalid value fails the
+> allocation, just as it fails probe in those drivers today.
+> 
+> [...]
 
-This leaves runtime PM enabled on a failed probe and leaves dma_dev
-pointing to an unprobed device. Disable runtime PM and clear dma_dev when
-it references the failing device.
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Tested-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/iommu/exynos-iommu.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-index 7c337ba..86908fb 100644
---- a/drivers/iommu/exynos-iommu.c
-+++ b/drivers/iommu/exynos-iommu.c
-@@ -829,7 +829,7 @@ static int exynos_sysmmu_probe(struct platform_device *pdev)
- 		ret = dma_set_mask(dev, DMA_BIT_MASK(36));
- 		if (ret) {
- 			dev_err(dev, "Unable to set DMA mask: %d\n", ret);
--			goto err_dma_set_mask;
-+			goto err_sysfs_remove;
- 		}
- 	}
-
-@@ -844,11 +844,15 @@ static int exynos_sysmmu_probe(struct
-platform_device *pdev)
-
- 	ret = iommu_device_register(&data->iommu, &exynos_iommu_ops, dev);
- 	if (ret)
--		goto err_dma_set_mask;
-+		goto err_runtime_disable;
-
- 	return 0;
-
--err_dma_set_mask:
-+err_runtime_disable:
-+	pm_runtime_disable(dev);
-+	if (dma_dev == dev)
-+		dma_dev = NULL;
-+err_sysfs_remove:
- 	iommu_device_sysfs_remove(&data->iommu);
- 	return ret;
- }
 -- 
-2.56.1
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
