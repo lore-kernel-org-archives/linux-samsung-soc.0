@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516499;
-	b=LsQPglD/T3xBkkINDJuT1WJcvHY8YYyT9my1YwIl2bSQTXLQPB9mdsc37pXEehsnbOPL
-	 0tc7JlDIKUO1VbjquBaQg6FrKEKnM64LaZ9DxpPAJURuox475bDpdo4kYAitMvuZZvGic
-	 S/YYf6H+4yVPK2+VCyaJIZySnCi4rL+FpZqDaL3W6rGXzp4oxLQ1lGDSKdLpKpE7dNQJT
-	 l+rtqIJg4Rjdg5/oO0d0TbZkNV5rvimlmN+IO1RuIFlrLdHJr4zn+MHI8SqCyDLA/FDiK
-	 WdW9NH674FnHbVLtQ6Oo2haCDjg/tVc68OjUXY+nUYic11IPG4rDeCXcyVyoEEeCBiw==
+	t=1797518146;
+	b=RdQWzX9xjR27kX4clhbf6QTZIF9QKyL/G+2dZg/eNlLdo3g31nQHEkqvE6hqdePuJRy6
+	 i2EHYDJ3qN3kmQrI18y/UgtZub9AXb4c6/6ULPwWw1gM9OAJoHi+gfGIC1zC9KlR8vB7B
+	 KorW3kixEH2gotXRP9Eg63OXmwCHNsDcCwQM5rNa3k6st8bbMeyaqcHvDhTF2OQ2cRXLn
+	 iPn10KDhzxUAW0cl8DbdxJ+k/92GL0llNpLUUC5s5GltPWjJceBz7/OgMxxnkUs6r43yl
+	 Z9qlya3hthhmJeCmRCbeBBrpddiKuQbLwUR71UpmVt/v5E0323xdp4JqEpq0hMNie+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516499;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=0X72EfbvBzhQ1Z5kP2b/S0bpAbm0fghDcnC8/OfLGoA=;
-	b=TmRg8TvqedGq733ql7uGomgdDih6YvDCVjzG1XF4Fmk195L5NF1Awkj9hGjL7q0GgWwW
-	 y0D7fiSb3KHDCKfcTV4N/w7tKh1f9Wt+At4fWEHUOUSjnjK3xWgzyeYR97NoOol2TI6vB
-	 8S2fI7tKn02YKqf2VEtnSblAnI/G4IIsbGihw30wMBPteCn/YDxndOMFWnA0BipJVK7tf
-	 49MRDvdBECSatms9gvYwoT8Dr6x00zYnMuX/E29kEh+eYeuYevujRMb2LUJ24rql/v9gb
-	 jzKHyCP1GjiFCk9MVlFkl791oBD0Pp+6jfTRVM2NTB/lfgwS4oFfxekITHt5GK4BJrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518146;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BlrRNE0XrcMjNufy1391gVACXYlYOkB366bo/TMI8lg=;
+	b=ml9KydldpyPv1eLAXZGx1LU4sy1ttVfwpkbb1vlJVNNUzIvA0bFFwGYP43HX0YHRlwMf
+	 6aM34dU1zQMcQRUcdFObKT31ms3R9R++YT+ygYl9+SVJCyeMJrie9JSRU0zK4OsWl7veU
+	 dBzfD2xAKTOdtRkVET/skGbeTQwo3Gmr81iph5680SUUKEDZbzdhpAG/OX7dm4FAIYepC
+	 i8TckpAx2nxnpPYCL5zTYCdriDONQwC2kxzBOXskVI3Tw+Sxp12h6dw+5i6RGEQx1p+qx
+	 qKzy8yu6pwG94YeB1mdEFF3kaqgqPrisC8Idy2pPjXCix+NdUjNPRcMZfWvAGhmGmOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JD7Mctci;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B48606A31D
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 14:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B48606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tVB7etCi;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57A48606A31D
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 14:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A48606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JD7Mctci
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261217140816euoutp022963235eaa3f1f75bc14657bed3173e7~yD7rJklC12841328413euoutp02m
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 14:08:16 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261217140816euoutp022963235eaa3f1f75bc14657bed3173e7~yD7rJklC12841328413euoutp02m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797516496;
-	bh=0X72EfbvBzhQ1Z5kP2b/S0bpAbm0fghDcnC8/OfLGoA=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=JD7MctciTgdP2JVunlA3jo/BZKCrfXSm9v3HgoehIv4xMk8Z2Nggb9NcUp5WgyBrh
-	 5gAXVLvicPdtlMJOBgQxlbiEHSexCqqwnaX6YFIh5jS2HtsDECTDwYRxQChsfwCvlE
-	 b3vl9nu5nHIR5qD5Iouo4iudIn8G5XNuqRmmVabI=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261217140815eucas1p27a72b1bf03ede0347600b4f5fa35bc7a~yD7q1y3cY3107831078eucas1p2y;
-	Thu, 17 Dec 2026 14:08:15 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217140815eusmtip150153c9b554fb013bfa7315fc3e63d57~yD7qZ7iHO0800608006eusmtip1O;
-	Thu, 17 Dec 2026 14:08:15 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: iommu@lists.linux.dev, linux-samsung-soc@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, "Joerg Roedel (AMD)"
-	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin
-	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>
-Subject: [PATCH] iommu/exynos: Limit domain aperture to the 32-bit IOVA
- space
-Date: Thu, 17 Dec 2026 15:08:08 +0100
-Message-ID: <20261217140809.2272447-1-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tVB7etCi
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E4A2E143D;
+	Thu, 17 Dec 2026 06:35:41 -0800 (PST)
+Received: from [10.57.35.237] (unknown [10.57.35.237])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6B57B3F628;
+	Thu, 17 Dec 2026 06:35:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797518144; bh=gcWXtii/Gb6QqQiZEjhL+/5YmBIUB2pji81904RawmA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=tVB7etCiR+5rQi2bVKlIjBn4f70PU40NPLv6d2qF7nfywImEM4Cwwa7nVj+45U5oi
+	 Ei3RfloNFqgjmDIJiuRqFdjVjihAclU37l8krG1kWcMFqS/UbJlBaG/SQW2yqk0pq9
+	 QoMqtD9ZuK45U9rZNuw+vXQegdnmsrl5a4E9hJr4=
+Message-ID: <9af96131-0176-4c99-8a55-5b9b5b423d9a@arm.com>
+Date: Thu, 17 Dec 2026 14:35:42 +0000
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -72,49 +53,68 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217140815eucas1p27a72b1bf03ede0347600b4f5fa35bc7a
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261217140815eucas1p27a72b1bf03ede0347600b4f5fa35bc7a
-X-EPHeader: CA
-X-CMS-RootMailID: 20261217140815eucas1p27a72b1bf03ede0347600b4f5fa35bc7a
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu/exynos: Limit domain aperture to the 32-bit IOVA
+ space
+To: Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev,
+ linux-samsung-soc@vger.kernel.org
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>
 References: <CGME20261217140815eucas1p27a72b1bf03ede0347600b4f5fa35bc7a@eucas1p2.samsung.com>
+ <20261217140809.2272447-1-m.szyprowski@samsung.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261217140809.2272447-1-m.szyprowski@samsung.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-exynos_iommu_domain_alloc_paging() sets geometry.aperture_end to ~0UL,
-which on 64-bit systems allows IOVAs at or above 4 GiB to reach a driver
-whose page tables only address 32 bits (sysmmu_iova_t is u32). Because
-aperture_end is ULONG_MAX, iopt_table_add_domain() also skips reserving
-the addresses above 4 GiB for iommufd domains.
+On 2026-12-17 2:08 pm, Marek Szyprowski wrote:
+> exynos_iommu_domain_alloc_paging() sets geometry.aperture_end to ~0UL,
+> which on 64-bit systems allows IOVAs at or above 4 GiB to reach a driver
+> whose page tables only address 32 bits (sysmmu_iova_t is u32). Because
+> aperture_end is ULONG_MAX, iopt_table_add_domain() also skips reserving
+> the addresses above 4 GiB for iommufd domains.
+> 
+> Such an IOVA is truncated to sysmmu_iova_t in exynos_iommu_map(),
+> exynos_iommu_unmap() and exynos_iommu_iova_to_phys_length(), so it
+> silently wraps modulo 4 GiB and aliases entries in the lower 32 bits of
+> the same domain. This can unmap unrelated entries, corrupt translations
+> or fail with -EADDRINUSE and kernel warnings.
+> 
+> Limit aperture_end to the maximum value representable by sysmmu_iova_t.
+> 
+> Fixes: 3177bb76a8c5 ("iommu/exynos: Implement DOMAIN_ATTR_GEOMETRY attribute")
 
-Such an IOVA is truncated to sysmmu_iova_t in exynos_iommu_map(),
-exynos_iommu_unmap() and exynos_iommu_iova_to_phys_length(), so it
-silently wraps modulo 4 GiB and aliases entries in the lower 32 bits of
-the same domain. This can unmap unrelated entries, corrupt translations
-or fail with -EADDRINUSE and kernel warnings.
+Technically,
 
-Limit aperture_end to the maximum value representable by sysmmu_iova_t.
+Fixes: 740a01eee9ad ("iommu/exynos: Add support for v5 SYSMMU")
 
-Fixes: 3177bb76a8c5 ("iommu/exynos: Implement DOMAIN_ATTR_GEOMETRY attribute")
-Closes: https://sashiko.dev/#/bug/linux-84920b6a-a6ab-42b3-b89b-e31bf39418f8
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
----
- drivers/iommu/exynos-iommu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+since at the time of 3177bb76a8c5 the driver was only buildable for 
+32-bit ARM so ULONG_MAX wasn't strictly wrong ;)
 
-diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-index 18a5360081ad..5c2b38082ec9 100644
---- a/drivers/iommu/exynos-iommu.c
-+++ b/drivers/iommu/exynos-iommu.c
-@@ -962,7 +962,7 @@ static struct iommu_domain *exynos_iommu_domain_alloc_paging(struct device *dev)
- 	domain->domain.pgsize_bitmap = SECT_SIZE | LPAGE_SIZE | SPAGE_SIZE;
- 
- 	domain->domain.geometry.aperture_start = 0;
--	domain->domain.geometry.aperture_end   = ~0UL;
-+	domain->domain.geometry.aperture_end   = (sysmmu_iova_t)~0;
- 	domain->domain.geometry.force_aperture = true;
- 
- 	return &domain->domain;
--- 
-2.43.0
+However by now it's not like 3.6 vs. 4.6 makes any practical difference...
+
+Reviewed-by: Robin Murphy <robin.murphy@arm.com>
+
+> Closes: https://sashiko.dev/#/bug/linux-84920b6a-a6ab-42b3-b89b-e31bf39418f8
+> Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+> ---
+>   drivers/iommu/exynos-iommu.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
+> index 18a5360081ad..5c2b38082ec9 100644
+> --- a/drivers/iommu/exynos-iommu.c
+> +++ b/drivers/iommu/exynos-iommu.c
+> @@ -962,7 +962,7 @@ static struct iommu_domain *exynos_iommu_domain_alloc_paging(struct device *dev)
+>   	domain->domain.pgsize_bitmap = SECT_SIZE | LPAGE_SIZE | SPAGE_SIZE;
+>   
+>   	domain->domain.geometry.aperture_start = 0;
+> -	domain->domain.geometry.aperture_end   = ~0UL;
+> +	domain->domain.geometry.aperture_end   = (sysmmu_iova_t)~0;
+>   	domain->domain.geometry.force_aperture = true;
+>   
+>   	return &domain->domain;
 
