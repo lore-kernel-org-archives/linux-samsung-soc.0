@@ -1,71 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523770;
-	b=neNXcuzVj+yRyO+ZdJiG7HfENi2SKtPFmN279/mqwM9vIzxN7QpwHJw5VypgtHdsCTcA
-	 ffT+Hjn0wCPXAQ+lsVMPM42t3UrGGoSP8sC+3j9fYm1if6GE+L/871k61HHW8GaNyHmAM
-	 MnrOSzMXNyN9Tb4a3aakpg21brNKyCV7bUnYj1JKxUXm6W02vjswiKp+64oogjBJyj89p
-	 wiJlPFDuRoic9cSuwAQKdeB2AOgUvZN4YZ2ohTmOhXjD6jkpSGUcVcBiSV1CbQ4aVhU/O
-	 m2z5vg3GeiCqb/eM37WxyujCf9DAwwH4uVFSNEAPLX5gKGQrnIQxs6Mmp33Mx+rJXZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523770;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
-	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=+d0+81SfOCjK84vKe0TbFBuGfN4WgcGDCV32w4sgJs4=;
-	b=C96MBbESt7/nMzasEE9VjHj1c4+jjoGeV74B5T4Q/dEwONDGKx3HadodsKY1iyohVdTq
-	 J4yXO2CVepdoUUrsRdrACob+3rVEY/eDDOc5zXDybuFY8WpqmU1iPNS8gLMoNYy1c4nua
-	 GuuJy3IlWpqbeV2vXTKq24HMTEdRNx+SsYMnot8V4IJskgi3MyD7iEemv8/e8xJyLQwbP
-	 g3VybeCmJzvwh3iPw+VDd/CR+QZVJ+8M6+cfbkqDzh2r9UOE5oD2ZcG+Tg55zS+7bx2MT
-	 tF1a6x9pMiK9Zx6rKOPK4cqB8pwDagrAigB+Luvu7BEvH6h4o6NCEMK5E1VrR92Hg9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="rqEcNCY/";
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797524691;
+	b=N3SWerwAGymLAvyKLxb7eqmE7nqpi+HDQ/1INBSqRM/foT/GByk7iPrP3aECz0kerS6k
+	 6PZggriKxBJEAL3eS9/CsbSikkAK2ZeFSpsjjKTZI2SpbYmvBDcZA+OmQmcFSVCapJKgX
+	 8hu4JJy8gX9VzIi51nj2pOQdGA3dj1hj5NjF7/i6KBwvIoMIdbfjZw/2PmORuMOqOiskw
+	 2Tf/vgXJgNbGOLEI/5wExEcheQF75O+5H04BUq53IRywJonJy6YtgCtT0DzKDZB+R39D7
+	 3nCgjpTa1GEriGpX2S/quRHbTJuXB9q+QcCVh6WKshXHOWoOiqljo92mXT+hQPx7Wpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=isZjzNG3ll84ZNcS3INpU572NmAFwprg0mVYdVjhKmE=;
+	b=2Qc2hg3eSYkCWy8ybx8ZD38OylL0JvyRMU5w1UGTxjOAhLCW4UKXtt0BOEgO1jeqlH29
+	 A8Yy+nCojD84Thk6S2iU8gLVVHC7Sm6OaK2Ez8eh7VTNrC38XcNwAMe8lEGS1M9+SdcEl
+	 ev8JE0thho3KrVVqRlpMzOmcxNyedPZKQOxhowOEVlul1NB1mtsvZx50+aFm82xgSLfAp
+	 8iaVnE7NzxXBB1/jielTcF9GHHRfVzTFr6i2JhF0E42V4IOQijAAT5Y+j4X4x+dsVwfhX
+	 eWK/HUwBDOI4oHi3fLoRGvhMlry4wJ4cTTSKo75awgKGBq599sSvMOEbvGrJhyfCLTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSj4TqJa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.228.69
+Received: from mail-ed2-f5.google.com (mail-ed2-f5.google.com [74.125.228.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517B4606A329
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 16:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517B4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D252C606A338
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 16:24:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D252C606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rqEcNCY/
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261217160927euoutp026b3ae86892a2c9de48f796c3c9cb61e1~yFlfgvLMg3067930679euoutp02R
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 16:09:27 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261217160927euoutp026b3ae86892a2c9de48f796c3c9cb61e1~yFlfgvLMg3067930679euoutp02R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797523768;
-	bh=+d0+81SfOCjK84vKe0TbFBuGfN4WgcGDCV32w4sgJs4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=rqEcNCY/x9BlbT4StqJVvjq9Izz3Yyll0dUQ4V6Yk6gPGsosav0VPSVogfiW87Pp3
-	 mfBVd1xxSn/0kAWzipSkFKfWB3f7U118LlVxr0F7AYsn/Np9SY3sYZ2GxUSfXAaaJz
-	 o8REwMZLcmU3rC5g0qLg/GB/6r+nFsvk9jlkLoRo=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217160927eucas1p13a3777687c697a23298c21dfb3e6bfc4~yFler7Udc2351623516eucas1p1A;
-	Thu, 17 Dec 2026 16:09:27 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217160926eusmtip1b105148c71d82336a7b43e4b8406e305~yFleIAlbo2703727037eusmtip1D;
-	Thu, 17 Dec 2026 16:09:26 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Inki Dae
-	<inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, Andrzej
-	Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>, Simona
-	Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
-	Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
-	Maxime Ripard <mripard@kernel.org>
-Subject: [PATCH v2 2/2] drm/exynos: dsi: Add the component from the DSI host
- attach hook
-Date: Thu, 17 Dec 2026 17:09:15 +0100
-Message-ID: <20261217160917.2405309-3-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217160917.2405309-1-m.szyprowski@samsung.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSj4TqJa
+Received: by mail-ed2-f5.google.com with SMTP id 4fb4d7f45d1cf-6c41c2b12fbso357106a12.1
+        for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 08:24:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797524689; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TjGPs0HyvPt2WRtWYCxKqvj5rokwo2NdH06zkS+OzB8ytgI1SLsR6O8hCNvH69ycs1
+         Kdu+XDBbDoCUpWC4C44QsJkMYNnHGgn0WSUJDagVY58q1NzuFNN1L3a8PGgIUAH5WB0D
+         p5xupDDcwzPx5e0HAm+iBQYIEQMmBm//zcPqAqhfL66D2JlmPpxDjkw4xiNxmn7c5xMu
+         rLVX5Kas9ZMPLLsIvIhMv3H1AxgtAt9xLgkHLA1+5leKrAtkpwa8uLxXyfbYnYCy4acp
+         quOjSVLI+l6n9QmMfW/1DvKYdZQrSIydThRBKpbMJ5GWhk09hNqEK+9ZHOiDgMi0s0ly
+         98IQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=isZjzNG3ll84ZNcS3INpU572NmAFwprg0mVYdVjhKmE=;
+        fh=LwRXdgwVFjUckvENCqaeSVbxR5fslxOkUg4wJy8vvjk=;
+        b=auZiZXKWrKvpp+5AO/YmbNv9ldR3Rh/f20JlBRS7M7sgh89o8LVm+10O6o/uE9QOwc
+         UK1EbX+q7rbrpP5Z2wFeZB7ItYpS6k510T5DDcZ7/s8EzX3qtoR0nMW9EJQF5Bj8VAg7
+         lzeFDP7ng5bE10cHmYbri/spU4LJ3fJYaVC2tnrLAb+63fBh8Xm6ELJzHGsw1HxWW6h2
+         ERuc2b8mP+e9GNHVuxtkoiMh3urRmOdJnUCY8WyQFMyzw4b6T5/CvUUPV/n5/pxHv8Ua
+         1qk/U5JsskC/1XmQ6H5Nv8EVBWKUPbTr5bQ/6hxoEFIzGmWNP2+DuMjVOwCPEL+XbW87
+         vRiw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797524689; x=1798129489; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=isZjzNG3ll84ZNcS3INpU572NmAFwprg0mVYdVjhKmE=;
+        b=KSj4TqJaM2eBBviFMjLXYPgGWKlH6OeYpdyNymcCg+BEv2tjFLynjr6g0hsd66Q5jb
+         HRCXXgzSnrjv+ed1sKuvMWjRdSJcTsGpoi9sMpkw4lmJ0bk4s6sLIFwyUg+aImtIIoqH
+         scP7xvpqOVY6PNmDcVRz58Lb+xs9hCNxMW1f1KYgAyCUCl4a28m+jp/ROmVW2XwSuac1
+         smyWbewGVVG19eY1pelpQWwIK0hu6DhEnPGSyRHelfSXIa98u73ei+VRuyyunlKcOACo
+         m+uVqyVvwTmEXcDNfMgo2Qi4lOx1KQK2ifAuRrmlG7pVsgQCXOjlZQpqOLPT11OpupjW
+         oY5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797524689; x=1798129489;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=isZjzNG3ll84ZNcS3INpU572NmAFwprg0mVYdVjhKmE=;
+        b=Tz3lZMD1ib9HBPZb1dK7uXAiAmMCyXL/BO7JTZ+4jOCECHhrMvGuXbl4ek9/SjtL8U
+         CZwBNW4o/mz5IcRpY5Hz1IUe+KroTJV39oZGWfYFxtE718ruBFZ1Ufo6ztdAPYbcLP37
+         dL/H+5ovkCL6skC6GwTZnHdSpJ7adOCncOUA2qY1ZEnysFZcWnB7YEtuR64Tp//pYRYM
+         Sg/+vW2/+7ZMkBCKSFBrYeTEkbxjAx56o1dvDfuTmBm3mZjM5HscCPfqGbJVGuR8yVyI
+         wKGmrwefEQKPI/e05BvSEXOAz0/9AV4nS3rh8+VJSR3flGbG4HzecYWYVzmTqVLGWc19
+         R4xQ==
+X-Forwarded-Encrypted: i=1; AL+hErHOjCrM4nYDCByi+9RgypZDGcSzW2SBPJGIVAiUf5ywtewFCf2+w4Q9G2o2vMMtNPYruH2Sfk4ev5QNXKFfaGHLVw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6l2Wlgu9KGXbfh2nrVqpX6GXGPLagWQH/NaKZ4cci6Zi4RtVM
+	Vf8/4ZGxogpXaB7f5AUHpBFMZNwtmTss8+dFywEMQgzAeYlfKwwobqJSyMmfG5uWnAHCVh4WuB9
+	7ambQenoJ53GlAUcMZaQZ2nTjxosBlvQ=
+X-Gm-Gg: AZFdTZf4AHHVIIHMxx+75VxxTe/KNULQ1z/XxvoX5LM2UJuV0X5pq0V0R5CTucy7+eF
+	avVAkCNbZib2yxYlAWaZCJ7afYGV2Fd1rTHA2zArTn1MpdLXFSoj7HMriZZC0qqmQDcpemxdIzm
+	BbB3zfZgqsujcZw389LCoDXLsZ80MY2gsVhlDSq0628uvndRQ4FqfipnLzWFbB4pSD4yrTGgm+x
+	pjQctLdNtkQMGG7u+uTa4v9BrSxpmp/JETggbJg2edAPvTDU62aGr2yORCLrBrrnbGRGqgv5fcw
+	WkLqNKyUO5aRpiPJcNzmRlruRIwo1QLGD5FbIrV5WXt3/V6A9wB+e2A/B7RkQNtGJWcYMslOWAP
+	KYfWmInXbOvXmkRgnlm7/DMZDgMSIsaxJ9DPQkRKJhgyjciKNHnRNCppO1ElixP4dOfjv0mL0G1
+	4vOKg=
+X-Received: by 2002:a05:6402:4506:b0:6c3:ad9d:f3d1 with SMTP id
+ 4fb4d7f45d1cf-6cb34c9aa31mr1523805a12.15.1797524689152; Thu, 17 Dec 2026
+ 08:24:49 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 11:24:48 -0500
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -75,178 +104,69 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217160927eucas1p13a3777687c697a23298c21dfb3e6bfc4
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261217160927eucas1p13a3777687c697a23298c21dfb3e6bfc4
-X-EPHeader: CA
-X-CMS-RootMailID: 20261217160927eucas1p13a3777687c697a23298c21dfb3e6bfc4
-References: <20261217160917.2405309-1-m.szyprowski@samsung.com>
-	<CGME20261217160927eucas1p13a3777687c697a23298c21dfb3e6bfc4@eucas1p1.samsung.com>
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Thu, 17 Dec 2026 11:24:48 -0500
+X-Gm-Features: Aa3M54rvI-hInycHeA2oi9APSjad5cojwcipfGivgbV4qbfBrC0kTw6pDRWQ-NI
+Message-ID: <CANiBRxddcuzwQLyD25sr_vewG1qxnENYCO3i9Emvg7NqSoe9cg@mail.gmail.com>
+Subject: [PATCH] pinctrl: samsung: exynos: populate muxed EINT banks before
+ registering handler
+To: krzk@kernel.org, s.nawrocki@samsung.com, peter.griffin@linaro.org, 
+	linusw@kernel.org
+Cc: alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Register the MIPI-DSI host from the probe function and add the component
-to the DRM master only once a downstream panel or bridge has attached to
-the host, as described in the "special care dsi" section of drm_bridge.c
-and done by vc4_dsi. The bind hook then initializes the encoder and
-attaches the whole bridge chain, so the downstream device is always known
-and attached before the DRM device is registered.
+exynos_eint_wkup_init() allocates muxed_data with devm_kzalloc(), sets
+nr_banks, and calls irq_set_chained_handler_and_data() before filling the
+muxed_data->banks[] array.
 
-Until now the host was registered from the bind hook and the bridge chain
-was attached from the host attach hook, which runs whenever the
-downstream device probes, for example when its module gets loaded. That
-could happen at any point after the bind, including between the creation
-of the initial KMS state and drm_dev_register(). Together with the panel
-bridge only creating the connector state if the DRM device is already
-registered, this left the connector without a state.
+If a wakeup EINT is already pending when the chained GIC interrupt is
+unmasked and registered, exynos_irq_demux_eint16_31() runs immediately,
+sees eintd->nr_banks != 0, reads eintd->banks[0] (still NULL), and
+dereferences b->drvdata->pclk in clk_enable(), causing a NULL pointer
+dereference.
 
-The DSI parameters are now stored in the host attach hook, before the
-component can be bound. The hotplug event sent from attach and detach is
-not needed any more: removing the downstream device removes the component
-and with it the DRM device.
+Populate muxed_data->banks[] and nr_banks before calling
+irq_set_chained_handler_and_data().
 
-This changes when the Exynos DRM device is created: it now waits for the
-downstream device of every enabled DSI host to attach, so a missing panel
-driver delays or prevents the whole device, including other outputs such
-as HDMI.
-
-Suggested-by: Maxime Ripard <mripard@kernel.org>
-Link: https://lore.kernel.org/all/ax_zOgxXKQbFDkx4@houat/
-Closes: https://lore.kernel.org/all/20261210142645.374219-1-m.szyprowski@samsung.com/
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/gpu/drm/exynos/exynos_drm_dsi.c | 78 +++++++++++--------------
- 1 file changed, 33 insertions(+), 45 deletions(-)
+ drivers/pinctrl/samsung/pinctrl-exynos.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_dsi.c b/drivers/gpu/drm/exynos/exynos_drm_dsi.c
-index b4d06cac20cb..067643a20895 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_dsi.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_dsi.c
-@@ -13,7 +13,6 @@
- 
- #include <drm/bridge/samsung-dsim.h>
- #include <drm/drm_encoder.h>
--#include <drm/drm_probe_helper.h>
- 
- #include "exynos_drm_crtc.h"
- #include "exynos_drm_drv.h"
-@@ -37,44 +36,6 @@ static irqreturn_t exynos_dsi_te_irq_handler(struct samsung_dsim *dsim)
- 	return IRQ_HANDLED;
+diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c
+b/drivers/pinctrl/samsung/pinctrl-exynos.c
+index c45da9f..a7bd47c 100644
+--- a/drivers/pinctrl/samsung/pinctrl-exynos.c
++++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
+@@ -849,10 +849,6 @@ __init int exynos_eint_wkup_init(struct
+samsung_pinctrl_drv_data *d)
+ 		+ muxed_banks*sizeof(struct samsung_pin_bank *), GFP_KERNEL);
+ 	if (!muxed_data)
+ 		return -ENOMEM;
+-	muxed_data->nr_banks = muxed_banks;
+-
+-	irq_set_chained_handler_and_data(irq, exynos_irq_demux_eint16_31,
+-					 muxed_data);
+
+ 	bank = d->pin_banks;
+ 	idx = 0;
+@@ -862,6 +858,15 @@ __init int exynos_eint_wkup_init(struct
+samsung_pinctrl_drv_data *d)
+
+ 		muxed_data->banks[idx++] = bank;
+ 	}
++	muxed_data->nr_banks = muxed_banks;
++
++	/*
++	 * Register the chained handler only after banks[] is populated: if a
++	 * wakeup interrupt is already pending, exynos_irq_demux_eint16_31()
++	 * runs immediately and dereferences eintd->banks[0].
++	 */
++	irq_set_chained_handler_and_data(irq, exynos_irq_demux_eint16_31,
++					 muxed_data);
+
+ 	return 0;
  }
- 
--static int exynos_dsi_host_attach(struct samsung_dsim *dsim,
--				  struct mipi_dsi_device *device)
--{
--	struct exynos_dsi *dsi = dsim->priv;
--	struct drm_encoder *encoder = &dsi->encoder;
--	struct drm_device *drm = encoder->dev;
--
--	drm_bridge_attach(encoder, &dsim->bridge,
--			  list_first_entry_or_null(&encoder->bridge_chain,
--						   struct drm_bridge,
--						   chain_node), 0);
--
--	mutex_lock(&drm->mode_config.mutex);
--
--	dsim->lanes = device->lanes;
--	dsim->format = device->format;
--	dsim->mode_flags = device->mode_flags;
--	exynos_drm_crtc_get_by_type(drm, EXYNOS_DISPLAY_TYPE_LCD)->i80_mode =
--			!(dsim->mode_flags & MIPI_DSI_MODE_VIDEO);
--
--	mutex_unlock(&drm->mode_config.mutex);
--
--	if (drm->mode_config.poll_enabled)
--		drm_kms_helper_hotplug_event(drm);
--
--	return 0;
--}
--
--static void exynos_dsi_host_detach(struct samsung_dsim *dsim,
--				   struct mipi_dsi_device *device)
--{
--	struct exynos_dsi *dsi = dsim->priv;
--	struct drm_device *drm = dsi->encoder.dev;
--
--	if (drm->mode_config.poll_enabled)
--		drm_kms_helper_hotplug_event(drm);
--}
--
- static int exynos_dsi_bind(struct device *dev, struct device *master, void *data)
- {
- 	struct samsung_dsim *dsim = dev_get_drvdata(dev);
-@@ -90,9 +51,21 @@ static int exynos_dsi_bind(struct device *dev, struct device *master, void *data
- 
- 	ret = exynos_drm_set_possible_crtcs(encoder, EXYNOS_DISPLAY_TYPE_LCD);
- 	if (ret < 0)
--		return ret;
-+		goto err_encoder_cleanup;
- 
--	return mipi_dsi_host_register(&dsim->dsi_host);
-+	exynos_drm_crtc_get_by_type(drm_dev, EXYNOS_DISPLAY_TYPE_LCD)->i80_mode =
-+			!(dsim->mode_flags & MIPI_DSI_MODE_VIDEO);
-+
-+	ret = drm_bridge_attach(encoder, &dsim->bridge, NULL, 0);
-+	if (ret)
-+		goto err_encoder_cleanup;
-+
-+	return 0;
-+
-+err_encoder_cleanup:
-+	drm_encoder_cleanup(encoder);
-+
-+	return ret;
- }
- 
- static void exynos_dsi_unbind(struct device *dev, struct device *master, void *data)
-@@ -100,8 +73,6 @@ static void exynos_dsi_unbind(struct device *dev, struct device *master, void *d
- 	struct samsung_dsim *dsim = dev_get_drvdata(dev);
- 
- 	dsim->bridge.funcs->atomic_disable(&dsim->bridge, NULL);
--
--	mipi_dsi_host_unregister(&dsim->dsi_host);
- }
- 
- static const struct component_ops exynos_dsi_component_ops = {
-@@ -109,6 +80,23 @@ static const struct component_ops exynos_dsi_component_ops = {
- 	.unbind	= exynos_dsi_unbind,
- };
- 
-+static int exynos_dsi_host_attach(struct samsung_dsim *dsim,
-+				  struct mipi_dsi_device *device)
-+{
-+	/* The DSI parameters have to be known when the component gets bound. */
-+	dsim->lanes = device->lanes;
-+	dsim->format = device->format;
-+	dsim->mode_flags = device->mode_flags;
-+
-+	return component_add(dsim->dev, &exynos_dsi_component_ops);
-+}
-+
-+static void exynos_dsi_host_detach(struct samsung_dsim *dsim,
-+				   struct mipi_dsi_device *device)
-+{
-+	component_del(dsim->dev, &exynos_dsi_component_ops);
-+}
-+
- static int exynos_dsi_register_host(struct samsung_dsim *dsim)
- {
- 	struct exynos_dsi *dsi;
-@@ -120,12 +108,12 @@ static int exynos_dsi_register_host(struct samsung_dsim *dsim)
- 	dsim->priv = dsi;
- 	dsim->bridge.pre_enable_prev_first = true;
- 
--	return component_add(dsim->dev, &exynos_dsi_component_ops);
-+	return mipi_dsi_host_register(&dsim->dsi_host);
- }
- 
- static void exynos_dsi_unregister_host(struct samsung_dsim *dsim)
- {
--	component_del(dsim->dev, &exynos_dsi_component_ops);
-+	mipi_dsi_host_unregister(&dsim->dsi_host);
- }
- 
- static const struct samsung_dsim_host_ops exynos_dsi_exynos_host_ops = {
 -- 
-2.43.0
-
+2.56.1
