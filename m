@@ -1,67 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520352;
-	b=f2h6MFIV8QOnki1wsY7ZVB8ai0sd3Ucl4zl/p7dTPCIxc25zhMvbaetN4+H2ie9TQYLE
-	 J/dFV8uYziZ5cAbPKXKwRp1TUEiuEwdRS5pCYjqUE7l8Cq11dYJdtPGVdgRLo71DSB1Hb
-	 ZhBRRJ64hlG1365jYySISVDiENydKHlthNPvfW2aDoieB+RB9oR4a89lYyPdi4I0SVSe2
-	 2phNn4aQeBPS/hy5xjq3Y/6Edi99rlNLyfmwFhF2Q/6vhm44ykggp8f01vej9zSLSsZ0V
-	 Vpvuy55db4Od9njuaxu5tX/qap6dBw7FjzYAxnS+ut0ZcQmy54brxntQnNrW0doJMNw==
+	t=1797523769;
+	b=KyLF93LhekcU1vxuXV4H4Dfcj6c5U91T0SXL4LdUEjN76eYVL14eEajzqy5A7aYvBW1x
+	 0aX2jqxr3WpuxIT/7hCVqtN4du1S9FPhaKnuL1XaTWas62cWcJ/t5sJosFh33wcFei/Ir
+	 EO4zQtBBhMOQ1UEjwc73fUrVO0gwKVXgTkO537CCBpzus5f7YwAyTmhWUtqbzsWnmyjFW
+	 KwnTVvHXZ0omHbKy0SiAPq0atMCJl7F7GTOfysw0daoabbsOP+3SxGN+bpERn1tnYjPkI
+	 obIiW85PsViC9Jxl12V1r/bcw197OfmHSxDzupC7dLPKWR9Eab8WH1ZyUXeRAqIAz1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520352;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dxlGVbyqD+EtSwi9656FIEXNX/jh6LAPxtQdPoEPqPU=;
-	b=sUMTSRsuKpTspYWJYzGeHiz04vBl81zgNA2sCmxfd/xqiZ1LDP5QHMEj5Wwxf9RBtTYW
-	 6Z67CoNtvVSM+x9PhOytG3gxsujI9Hb5izPM5Ik17p68+pVgPnCIfzoItaSH/RGhbKFLK
-	 KW5QvsBrP2+Do/RJf08UQfs3SWJFsNTWzAmaTsHVRua1e3AmA8hvwBd+CgkKLKF/xHyXF
-	 CHObD+oNwrBgf2u6EBwlKQZBsTz8Jw+eZrFb/uWDaa+q1tG9NdGgqQa0PJ0/dz7f4X7oH
-	 0MQq/13aWL2UjQMsydvkd0a6h5GF8ghQ1niNvrUCo0tYuzYNSx2myESXo04qOU2QAoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523769;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
+	bh=HPr46Y9dBQEfeH2HUeq8gvjGlpDM2aJlu5tv61vdlJ0=;
+	b=kjyFLjMfUOMLjP1jWlpn6xan0YcT/6TaMGRzFx5651576WfFVC4Cjdzbyig0OSfTT03g
+	 qWsqDYQvPixfqNTkpLSUOcIym/9nPy7uCmWpbeHkMh/J5Yxo0FAABAuHiahdw1aLyBY4u
+	 0sZRaYzL5hV/YZi/awtQACo7UK55lw9LUiHRo9+wkI3HhzobKubFp4MHcepa5BkZvBHit
+	 c6tIOcmRzuEGmPVYiywkQI+qpj8y0k48H3CfTaIPDOpI92szxSc5U6IC6+IcPp9fwC+v4
+	 w1F8D8CycgQSylHGxNKiEN3vvWOlOzaQVOtFcV5yEidrEpoW5agrGf/1/jOZg9U2Eug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSzrKb86;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="XP6f7/ad";
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D45606A31D;
-	Thu, 17 Dec 2026 15:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382E4606A31D
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 16:09:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSzrKb86
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D9D81F000D9;
-	Thu, 17 Dec 2026 15:12:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520352;
-	bh=dxlGVbyqD+EtSwi9656FIEXNX/jh6LAPxtQdPoEPqPU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fSzrKb866lwAMoGA5igQww1gTUJZV4A6Y4JiuvO+gvpl21pYbAoiXBT41pOMMvbsV
-	 nloU3FEWe2s8hWxWttaWZYxhMNwJNxDEri+WtC2eqthtcIX5c6v9qYlyo1rF+/wGO/
-	 0uh6t76crwSUKoQskr75xemN0QIK5d1PnFb4OEfObNnp5PnFDjLq75g6SkrI0irTCV
-	 4ISytcAoOO7zVyRg0TnwvR6X/ibgLzTlJZnvagdfMWF8XMGNqcWmkE3ogtpz5cmjYh
-	 5Y7rtPzrIibbi0O4a1NpMUiPqq1mbXq9sxzoiNQOiY+kvlkV5T+ox3o8cnp+b+3zmN
-	 1AKIYbwjQGWSA==
-Date: Thu, 17 Dec 2026 09:12:30 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Douglas Anderson <dianders@chromium.org>
-Cc: Peter Griffin <peter.griffin@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Brian Norris <briannorris@chromium.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Lucas Wei <lucaswei@google.com>,
-	Joonwon Kang <joonwonkang@google.com>,
-	linux-samsung-soc@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Subhash Jadavani <sjadavani@google.com>,
-	linux-kernel@vger.kernel.org,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>
-Subject: Re: [PATCH v5 1/2] dt-bindings: mailbox: Add Google Laguna MailBox
- Array
-Message-ID: <179752035046.166709.9021499022816335159.robh@kernel.org>
-References: <20261214193959.1899277-1-dianders@chromium.org>
- <20261214113855.v5.1.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XP6f7/ad
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261217160926euoutp02fc8801dc50af71260ce5244de4cf2834~yFldzbybp0337403374euoutp02D
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 16:09:26 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261217160926euoutp02fc8801dc50af71260ce5244de4cf2834~yFldzbybp0337403374euoutp02D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797523766;
+	bh=HPr46Y9dBQEfeH2HUeq8gvjGlpDM2aJlu5tv61vdlJ0=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=XP6f7/adCZ5JqnQHN3nx3wQv5aDgdR3mz+st4TsgDeQcnRyTeBwWtdrfXE1wpUjhn
+	 i38FdWEpmZdQXRjBSlWHynTtvOh/Pf6oviDqLK1N8G/zCdQqFL8MxJ9lpgyMByBr3M
+	 6C9ObOxxmvzF+EjW980c2YF4HDqzUnGT0NtVu3Fk=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242~yFlddZte00165201652eucas1p2a;
+	Thu, 17 Dec 2026 16:09:25 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261217160925eusmtip116726e7cd62f458fedc291073e4867cc~yFlc1QDfw2588825888eusmtip1Z;
+	Thu, 17 Dec 2026 16:09:25 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Inki Dae
+	<inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, Andrzej
+	Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>, Simona
+	Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
+	Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+	Maxime Ripard <mripard@kernel.org>
+Subject: [PATCH v2 0/2] drm/exynos: dsi: Add the component from the DSI host
+ attach hook
+Date: Thu, 17 Dec 2026 17:09:13 +0100
+Message-ID: <20261217160917.2405309-1-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -71,77 +74,66 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214113855.v5.1.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242
+X-EPHeader: CA
+X-CMS-RootMailID: 20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242
+References: <CGME20261217160925eucas1p23f25d54f3bbce738fcfe3c7f87f57242@eucas1p2.samsung.com>
+
+Hi,
+
+This series reworks the Exynos DSI glue to follow the preferred design
+described in the "special care dsi" section of drivers/gpu/drm/drm_bridge.c
+and implemented by vc4_dsi: the MIPI-DSI host is registered in probe and
+the component is added to the DRM master only once a downstream panel or
+bridge has attached to the host. The bind hook then attaches the whole
+bridge chain, so the downstream device is always attached before the DRM
+device is registered.
+
+The current design lets the panel or bridge attach at any time after the
+bind, including between the creation of the initial KMS state and
+drm_dev_register(). Together with panel_bridge_attach() only creating the
+connector state on an already registered device, this can leave the panel
+connector without a state.
+
+The first patch fixes a TE interrupt ordering issue that the rework would
+otherwise expose, the second one is the rework itself.
+
+This patchset has been developed with an aid of LLM under my supervision.
+It has been tested on real Trats, Trats2, Arndale and TM2e boards.
+
+Best regards
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
 
-On Mon, 14 Dec 2026 11:39:03 -0800, Douglas Anderson wrote:
-> Introduce bindings for the MailBox Array IP block present in Laguna
-> SoCs (AKA "lga", AKA "Google Tensor G5").
-> 
-> Note that the parent node uses the generic "mailbox" node name even
-> though it is only a container for the array and is not itself a mailbox
-> provider; each child sub-node is an individual mailbox provider with its
-> own `#mbox-cells` property.
-> 
-> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
-> Signed-off-by: Douglas Anderson <dianders@chromium.org>
-> ---
-> 
-> Changes in v5:
-> - Add convention-to-property mapping table to description (Tudor).
-> - Add maximum: 0x1000 constraint on child reg size (Tudor).
-> - Remove blank lines between properties in the example (Tudor).
-> - Collect Tudor's Reviewed-by tag.
-> 
-> Changes in v4:
-> - Drop redundant "bindings" and stale "goog-mba" from subject (Sashiko).
-> - Order reg before ranges in required (Sashiko).
-> - Clarify that global registers are read-only for clients (Tudor).
-> - Drop client-inaccessible host region from parent reg, keeping only
->   the global registers (Tudor).
-> - Constrain ranges to maxItems: 1 (Tudor).
-> - Enforce 0x1000-byte alignment on child mailbox node names and reg
->   offsets (Tudor).
-> - Drop redundant default value wording from google,rx-payload-words
->   description (Tudor).
-> - Replace google,mba-queue-mode and google,tx-payload-words with
->   mutually exclusive google,tx-queue-payload-words,
->   google,rx-queue-payload-words, and google,rx-payload-words (Tudor).
-> - Use generic mailbox@ parent node name in the example and note that
->   the parent is not itself a mailbox provider (Tudor).
-> - Add comments describing the non-queued example sub-nodes (Tudor).
-> - Update copyright year to 2025-2026.
-> 
-> Changes in v3:
-> - Use core.yaml# instead of base.yaml# for $schema (Sashiko).
-> - Use 4-space indentation in the example DTS (Sashiko).
-> - Require both Host and Global reg entries for google,lga-mailbox-array
->   and drop "(if they exist)" / "(not present on newer IP blocks)"
->   wording (Krzysztof).
-> - Document the 0x1000-byte stride between mailbox sub-nodes and how
->   each offset maps to its index in the global registers (Jassi).
-> - Expand the example to show a mailbox array with sparse slots and
->   mixed queued, non-queued, and doorbell-only mailboxes (Krzysztof).
-> - Enforce that google,mba-queue-mode requires exactly one of non-zero
->   google,rx-payload-words or google,tx-payload-words, and set minimum: 1
->   for google,tx-payload-words.
-> - Move the binding's MAINTAINERS entry into this patch.
-> - Fix typos in queued RX/TX descriptions ("fixed-size" and
->   "fixed-sized payload" -> "fixed-size payload").
-> 
-> Changes in v2:
-> - Rename binding file to google,lga-mailbox-array.yaml.
-> - Drop generic "google,mailbox-array" fallback compatible.
-> - Add "google,tx-payload-words" property for queue-mode TX message size.
-> - Remove unused labels in DT example.
-> 
->  .../mailbox/google,lga-mailbox-array.yaml     | 271 ++++++++++++++++++
->  MAINTAINERS                                   |   1 +
->  2 files changed, 272 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
-> 
+Changelog:
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+v2:
+- Added patch 1/2: unregister the TE interrupt before the platform detach
+  hook runs, as the hook now removes the component and tears down the DRM
+  objects the TE handler uses, as pointed out by the Sashiko review
+- Attach the bridge in the bind hook without a previous bridge instead of
+  looking at the encoder's bridge chain, which is empty at that point, as
+  pointed out by the Sashiko review
+- Dropped the unused drm/drm_probe_helper.h include
+
+v1: https://lore.kernel.org/all/20261217131257.2270956-1-m.szyprowski@samsung.com/
+
+
+Patch summary:
+
+Marek Szyprowski (2):
+  drm/bridge: samsung-dsim: Unregister the TE interrupt before detaching
+  drm/exynos: dsi: Add the component from the DSI host attach hook
+
+ drivers/gpu/drm/bridge/samsung-dsim.c   |  8 ++-
+ drivers/gpu/drm/exynos/exynos_drm_dsi.c | 78 +++++++++++--------------
+ 2 files changed, 39 insertions(+), 47 deletions(-)
+
+-- 
+2.43.0
 
