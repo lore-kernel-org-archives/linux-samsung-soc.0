@@ -1,87 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491249;
-	b=eMGV1EnyumG7jfECbM488vjJWTNfYRxqXzoZ4N5XE06PS10QYFOee/lwLXC+jujBgtAJ
-	 iPX2AOaEuWif7k6TiaFeHGbAGUujCgKXJI9hXuYrNiGJzvAGTcXZbCv/PGl5sxyXzfOdb
-	 NZZ1XBSRamUJnCRqDnZoHz+74lBNtUvBRzKswLDe5wzwb6hxa0euz6SDE/Nra/+7lCKTA
-	 WrWLUVPXp0uyaslDJiGccH15Tp26PEcloLbnBCZ2hByVOG3SacImJahju46VGVy0FIlTe
-	 2SSXC/PHJbVFQROcJtHmz27fzCkj14+clL+JrtQIBwnDhTqzqzZapd0zYqw/XQ2B26A==
+	t=1797491535;
+	b=tVZPJ+MoICvXy/4RhBiu6UZlg3Ze1qxEa7dwwjhZpbhpRAspWBx+Xnq+jVW+K1kyJ4Nl
+	 ajRAebAGDP9Q4uWOB+21pn4HcahG+mcYlkrsMQZ1N2wfbCCrirXylS6qEqVKG6gWhz0v5
+	 RA3Sj2wO/p++aWD40Xj9AiEDM6s16lNFJq3k9I/yableBZxT6C/hOLcuiuf6WerGCCOKB
+	 CVnqV9+/Hc0BfyY0BAwMws03+nFFMExj5TC4zo2xQ7rUszQRCTN0TE6z3k/qqgzm2Fmng
+	 ER9r+0zAsZQnvPxeQtNIq6zglZCRjDtEBqaERNif7OzH8uLN21tV9kerJPIOtOSUZ8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=JF/yfQDzFOgrmceqsucw/FcnZkdnYEqPA1OoTgqQ+Ag=;
-	b=QwQGoQVBixw5nuOeWJJrauyzkoee6iAn1B1RSNWZIdpP2LfHYdOoium6HlV/wdL0r9qO
-	 Pk+a7gbcnHP8f9nn43gIckab7zNBzs3tsJwb4rIjkUbuHRDgTD5cPIcOxB4kIlOys6dJF
-	 S0MBJd4HpBQy/nhrohCSRTrYn8EcNMhNlMXJIMAdYqgyLwYe2G5mwekdMSewoyTSSorG5
-	 m85ptWgVDFjgX4QL+3/D1B1vxdIKjSpYR6uBv+3ysjjMbq6amV4dDveGPf9fJSTtyy9f/
-	 PJLljHnPReEVmN74cSmE2c7DQqnxjSLl0dqYYEuYslxLx14TmwJS/LBvJ3jFo+0HwIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491535;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=O1kF0CG1En8ab8tPAPJ3tZrg4wOd3821MzMrPZW5WaM=;
+	b=AEoNdVgkZ6jMYUPRSFMEEaMrdu0plsBS5/5aYuN/oDH+rp+PcWAU3taaGdWdHyQNYlB8
+	 r8PmmCsLrc8V8dugVfQhQkKRKJ58LNwha0y3xBy49xOU7RU8K2kmTfEIyn0tssbF1Bjcn
+	 MEjl/Go/rAIjwrjaeQGncOhBcVI39nOTxqobat3BPEKnUdD4VRKgVn2tFB4Zlvp4/RluC
+	 RD5KGag6z6v0v7/anU4I9EkekcDZ6gv5cZAIcrkCLAK5SHk8TaA3+yU20xPTS3HDI8/qq
+	 E8zteBN9rT2O8N2p2Onuouo998a9LZiqHp99UXKLvAzAkiaBFQYWiBkQTSYMzNtMyvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBr9KItU;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLsBWLov;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A451606A329
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 07:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A451606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EECA606A31D;
+	Thu, 17 Dec 2026 07:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBr9KItU
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c527383d51eso74454766b.0
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 23:07:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797491246; x=1798096046; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JF/yfQDzFOgrmceqsucw/FcnZkdnYEqPA1OoTgqQ+Ag=;
-        b=CBr9KItUO+s7jmXqcgXsh8seaaSg646PvOe4u+H0LmUK8185x7USqLD4cbXkoKYuwT
-         a1AFoA47fON/EUEjV4EEeZw+t1nZ/UnGJKfxs0NvLzDLH+MA5nq5/ZC+aYcZ6+TTvV7m
-         VytCp21wbW3I4dV8KPbMMUA072MIo7s21Or3G3NvaVbKDyqFYNINN1t08Kyl6PRB2qGb
-         29WprM07H4ZO31AKv47mY1DQJYg9atOJa+k2U/ITpsKYV3alMRWtoQYBVcnbXIAu5c6O
-         m9bYD4lPoNv/LrGb1Exv0it66IbFc/nk/GBiqyAXzv4WmwoY6NVytr+NT2CR2Zc2Mqe4
-         vIZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797491246; x=1798096046;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=JF/yfQDzFOgrmceqsucw/FcnZkdnYEqPA1OoTgqQ+Ag=;
-        b=P1aZKAU5Al5Tkc1eOlccpqLAZ8DZi8aDk5IctyhqznD08NKmAg7WjUOpBxo2tZSScd
-         nU18pri9XKX4rsIERXfJz/0T5O1Cz3TNEa1bIX7sCQ1EwPdKov6IYiUpG/XSi11+AqD/
-         evVFoFee17Xgy8D7Mvaz10UMszyk+CWr5uf9anVKm9teoWd1L6PAxmfwD2vjQ/ifxauM
-         PA9pqEzXrSYUi3lR7SriGcgHER6SLhP7cnyqUr8Jv3uHcbvm4m4vL+3+wflpusAt4EbW
-         0BsrOO666qGtWUGtas21xdG8K4sVQnAQTLhpyFk4AQSJf5PrD2JWuWjPOdp3UJiUx+uM
-         Vp4g==
-X-Forwarded-Encrypted: i=1; AL+hErHx+9KEmLRqSnIFTMtyGT8KJl97/QzxZFkCVRaH/L0Nx0YPEjnXAvPLNAI2ZtzK51DdIf7CAwwhMAt5dVqP2LX9zw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhOvL1PxU0/6phDCNaE8b90FF8OkmjC6V+mdv2IvQTgEnIINdj
-	hduFikkpoh6T/y5fDL36ZZCKQwVqYmReQqjfS3Z6TODJWNwlCINjBMvV
-X-Gm-Gg: AZFdTZcT31WyApSAX1Rl9OHT4pF7ySW/RIIYgzkzTLbfCdqMBS9NNa5COViyxiOhOnT
-	DHFASXzEAQ9mPDLCDEBIMgQx+lk1UOaRTgSjN1ennytKGZFs+CjE35kYv8I+bRsNnwvqkAwt32u
-	p4xDMXCO1MnibIfey9qmEldRFG8PB8eyQKL+hEyqK1vxpEU66U2v5Jpc6lD+lmP4YJKciEb7CF9
-	+KaP5NUf/AiwQPJNVLDYFI9kGr1Q6Hcjq+3AIE0du4yUvTvdsCSzUuI6eiAojLjiP0YIleiyrIN
-	NMVSi/ubhBJwjhJFSAABgI1HbAgcTq0cFTTvQhv7zfOjh4at1hgAARxURDNO5Bu2omFwTTG4SkZ
-	GACoB7MurqLrURVHDuNOX41V4YCSag8siT6AMJFyIL8R0FZFQmpfEN5ElJuLf50KGy+bAz1vfwn
-	ZINqPdvX/c0oJvQwzz0ImLXOGlaQ/PmjpKHV6nGMX2N//Sn11od++49vWyOQaeOuMiC7uzr5hOr
-	FmKRqBRN63m7QRtNFTqaLO/ztvD1KRBUYsHPOAZxQDFZzB7CB3NH/0ATpc3OwCzSNJWib7crfdu
-	XW7Pq/kBJqetHt77U71I9yh4Sm3kwYDCgUXim922EJLFpw6P+fjkiLxR5I4DWK7EJ5bZXc4JfPB
-	H
-X-Received: by 2002:a17:906:794e:b0:c56:854f:f80 with SMTP id a640c23a62f3a-c56a36d9d72mr65605066b.10.1797491246042;
-        Wed, 16 Dec 2026 23:07:26 -0800 (PST)
-Received: from [127.0.1.1] ([195.155.168.196])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90815sm144427666b.17.2026.12.16.23.07.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:07:25 -0800 (PST)
-From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-Date: Thu, 17 Dec 2026 10:07:23 +0300
-Subject: [PATCH v2] clk: samsung: exynos850: keep APM RTC PCLK always on
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLsBWLov
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2691C1F00936;
+	Thu, 17 Dec 2026 07:12:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797491534;
+	bh=O1kF0CG1En8ab8tPAPJ3tZrg4wOd3821MzMrPZW5WaM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=SLsBWLoviyORB/7IiXpJcDcRLqxs1y2bom3T8GPeQDDdR+SMwaYgOgVbfxug0oZKj
+	 7xj+TQtlbmdrp5A7lFa4TeKPX6u3HW5/hxPtOUvU1iqDSNGWHZ2l58tgiLBtt18AYa
+	 QhzYp6A56G9TUuQjC/FsAaLLWyVL1mpMGRdXSnULX42cBAvt8fmqsWXfQSJfGhAe8u
+	 +3I9nhtSAcJxygErvaGPLaqQAzNhgXcc5GeuEOfE6CeJj1hcXVWWyMEtm6PF2qic2w
+	 24YbicjEiA4D76fc3AzcWkgkss8o/dIp6QlXpg87LjMoXjOzl8IGjO3o0jt4fHUx5f
+	 dAY53GmiGFAZg==
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -92,85 +50,48 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-clk-exynos850-rtc-pclk-v2-1-07194bd01b80@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhaQYwr72FYlGGAKrSkRQIh3
- N0WD+Dy/bz//waenWYP92QDx7P22poA8pQAdcq0jLoODDKVVyFFhtS/kZfVWH/LU3QT4RijLK2
- rIkikRAGhPDpu9HIMP8sf+0/1YpriWjQ67Sfr1uN5FtH7ezILFNiwpLzJLoWS/GgHpfsz2QHKf
- d+/MH6wZs4AAAA=
-X-Change-ID: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
-To: Sam Protsenko <joe.skb7@gmail.com>, 
- Alexey Klimov <alexey.klimov@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, 
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/2] dt-bindings: spmi: Add Google LGA SPMI
+ controller
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Vamshi Gajjela <vamshigajjela@google.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Doug Anderson <dianders@chromium.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
  Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-X-Mailer: b4 0.16.0
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Jim Wylder <jwylder@google.com>, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, google-soc@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216094143.440240-2-vamshigajjela@google.com>
+References: <20261216094143.440240-1-vamshigajjela@google.com>
+ <20261216094143.440240-2-vamshigajjela@google.com>
+Date: Thu, 17 Dec 2026 08:12:11 +0100
+Message-Id: <179749153113.21796.693056214841981390.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-The APM (ACPM) firmware on Exynos850 reads the RTC tick counter (RTC
-CURTICCNT) over APB in its handler for coprocessor MIF requests, i.e.
-whenever WLBT, GNSS, CP or CHUB power up. The s3c-rtc driver gates
-gout_rtc_pclk after probe, and with the gate off that APB read never
-completes: the APM microcontroller stalls without a fault and the SoC is
-warm-reset about one second later by the APM watchdog. The firmware is a
-consumer the kernel cannot see.
+On 2026-12-16 15:11 +0530, Vamshi Gajjela wrote:
+> Document the device tree bindings for the SmartDV Technologies MIPI SPMI
+> master controller integrated in Google Tensor SoCs starting with the G5
+> generation (codename: laguna, canonically written as "lga").
+> 
+> Signed-off-by: Vamshi Gajjela <vamshigajjela@google.com>
+> ---
+> Changes in v3 (dropped Krzysztof's Reviewed-by for re-review):
+> - Make "resets" optional (not required): Tensor G5 has two instances of
+>   this controller IP: one exposes a reset line to the AP, while the
+>   other has its reset managed internally by firmware. In v2 I had focused
+>   on the AP-reset-exposed instance when marking "resets" required.
+> - Add optional "interrupts" and "power-domains" properties.
 
-Mark the clock CLK_IS_CRITICAL, as is already done for the APM I3C PCLK
-and the APM PMU ALIVE PCLK.
-
-Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
----
-On Exynos850 the APM firmware periodically reads the RTC tick counter
-(CURTICCNT) over APB. gout_rtc_pclk gates that bus access, so once the
-clock is disabled the read stalls and the APM watchdog warm-resets the
-SoC roughly a second later. Mark the gate CLK_IS_CRITICAL so it is never
-turned off.
-
-This is a single-patch resend addressing Alexey Klimov's review of v1.
----
-Changes in v2:
-- Drop the "Cortex-M" description of the APM core; I could not confirm it
-  from public documentation, so the comment and commit message now just
-  say "the APM microcontroller". No functional change.
-- Link to v1: https://patch.msgid.link/20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com
----
- drivers/clk/samsung/clk-exynos850.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/clk/samsung/clk-exynos850.c b/drivers/clk/samsung/clk-exynos850.c
-index ebcdde93bd4..a97098a1331 100644
---- a/drivers/clk/samsung/clk-exynos850.c
-+++ b/drivers/clk/samsung/clk-exynos850.c
-@@ -681,8 +681,16 @@ static const struct samsung_gate_clock apm_gate_clks[] __initconst = {
- 	GATE(CLK_GOUT_CLKCMU_CHUB_BUS, "gout_clkcmu_chub_bus",
- 	     "mout_clkcmu_chub_bus",
- 	     CLK_CON_GAT_GATE_CLKCMU_CHUB_BUS, 21, 0, 0),
-+	/*
-+	 * The ACPM firmware reads the RTC tick counter (CURTICCNT) over APB in
-+	 * its handler for coprocessor (WLBT/GNSS/CP/CHUB) MIF requests. rtc-s3c
-+	 * gates gout_rtc_pclk after probe; with it off that APB read never
-+	 * completes and the APM microcontroller stalls, resetting the SoC about
-+	 * one second after any coprocessor power-up. Keep the gate on; the
-+	 * firmware is a consumer the kernel cannot see.
-+	 */
- 	GATE(CLK_GOUT_RTC_PCLK, "gout_rtc_pclk", "dout_apm_bus",
--	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, 0, 0),
-+	     CLK_CON_GAT_GOUT_APM_APBIF_RTC_PCLK, 21, CLK_IS_CRITICAL, 0),
- 	GATE(CLK_GOUT_TOP_RTC_PCLK, "gout_top_rtc_pclk", "dout_apm_bus",
- 	     CLK_CON_GAT_GOUT_APM_APBIF_TOP_RTC_PCLK, 21, 0, 0),
- 	/* TODO: Should be dealt with or enabled in PMIC ACPM driver */
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261214-clk-exynos850-rtc-pclk-40db7202ca17
+Please send complete bindings, not partial ones which receive review
+being later dropped.
 
 Best regards,
---  
-Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+Krzysztof
 
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
