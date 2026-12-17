@@ -1,88 +1,103 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471113;
-	b=s8P2iabJbWweI0JgWk/2Rtq43VvvAUdXj/hgmCldl29HU4Su+6O6R+q4Ay3IYmyvZSpF
-	 6m3OffiToJsCgDYwrCZqH3JYOyIFrh1wzqEGLkG/ePtic1NZt3KsmcieE6Rorsj93ujQj
-	 xIRhGuy463fOkjYKd+Rs0RAxY7SsjTWu6aIenf7koUczIWTFFro5KOkcY3rFuFiInXidx
-	 vZIc0XV073PZkH5pV82Z4oit3KC+XpLidoFu1RBMR+ef3G/wQxHYeBVKLqOl0PsXXPdVI
-	 UAkQ7BIMF0lL6Am0npfVoVcnJS70vtxoFspbL62FJoa9AVCEevdWxy2xSFRUz41ushw==
+	t=1797475499;
+	b=ofPC0undHKWguN4ONcaFSDDtKrYl4KO9e6egtbO7Ur/6pVJaPLE6t6Kd1nH/A2GjCg2X
+	 f2dwidNZPmfOt75H8zX9eNYAnu/iu1hsYfp9n7Y87icp1gCvW3guJmRgINehRAeeulIMe
+	 bJlYD5Rk/xYTMuajDL3kqP2H+K2YzwyyAqxrvdeUC3D+854PSITEUx4rWSgMDsWKh9eYf
+	 NwEX6y4JFn2ZDNeoeBY+/MDseF2pTiAcDUHPQ1xHx3Q+15UTke7tDsIcJxl/TvTrON06d
+	 2SKthORlZiTm09jpSm+LC8qoNQP3N9zPL696F2Olec37JtYCrxJ9K9o4gDiBcjgLWOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797475499;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-	b=uVYk85jNY7hV5Ku9lk78AjC91uRrGpNhQYdDFGdYXaMI4hUmwGG0gtBJetMRArVGPs+m
-	 qvwHnETIqCHDlYJrkNSScBFgi5grC7f6eJLAgXHKJnOjCfmztQ52FH6dfRH+vy5vJn9EV
-	 +1YxN27xlPM5b93UdAVJqqieu3va5Z9asj5r9gGNdJMLzkp/C5IbmGobGVlDnXsJSjNXa
-	 XkYOWQmdNRlD9fuqinve5euuIVWVtwL63f3Azp+lDs9tWJZ02M6o/TjwrQnqBcGqUB50j
-	 j+3PVIDtSdqEZ3G0LaXgiseObH6DhbGANLUJPDBJiRHmBHqjhrFSWEEn3BhibcSnSDg==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+	b=a6g2DarRGB64BNXgMUCfsQc2rjM/LTfHnpo5sdcCitEOFVRTytFoOhx352Tk5ei3yF/N
+	 wi+aCT/mtbLUwTSYLwZnbypgRhM5JQ+ewhImezLsN3lPWKV/VXU6n6Ssr8j+LQlCcDPoA
+	 lC0VOCZF3HFpgv8HUcVqgHNQ5KiGbv7I7nb7H8/nS1vjSU7SdDLjK6rpPBT9Pd37sP5br
+	 IjNRCFJdnBsi93oSHNjbxd/8fouxNM2X/Gi1D3rS/aKV/il8UWqbnVgOK7NWdR7v6A/o+
+	 IDBOzGgN9Jr+q6TEG87HbteLP2uNAWmRwIlgsKKGaWwgl9a4Chfm56AH2fbxroaZdcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jusCxrtw;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH77UFqp;
 	arc=none smtp.remote-ip=209.85.128.49
 Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42AF606A32C
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 01:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C42AF606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8322C606A320
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 02:44:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8322C606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jusCxrtw
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd999df950so1725555e9.3
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 17:31:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH77UFqp
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso1853635e9.1
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 16 Dec 2026 18:44:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797471111; x=1798075911; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-        b=jusCxrtwotJjvQ0VBt8ycvbWG4PSqngqjjVQz21dLoH5TIPvbnoWRJqAjwJ/ohG0NY
-         MgKrviU5QUFUPXGIZHsLVpe40PvQsLaI98xIetR4lhAC2tfXQgGyIuZMrGSKEUlSZ/RX
-         N52XdssQ7ED+CDzF4JIHsGuocc4C1mDRiQKfJOoUxgLTxa/8Z1VUmgDnjZAtwPmybHRV
-         /QYlMtQ3OQ8UBV7xACsSKAoI6mgaRtiUToslFtOYSlNRqRxsT8klG8HaJwHDDIApGBEb
-         HKwhxJaloOjdcW7MAhyW4wPFi82XNS5ruPMG4DpGTCLeWWIdwYsqjyTecAsGyqY9cC/5
-         UjPw==
+        d=gmail.com; s=20260707; t=1797475498; x=1798080298; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+        b=kH77UFqpHA+qyhG2TcT7XOnm7CfJB67kG5kV+yfl3VYcRsIvyteID87u2JejSLVdY+
+         Q3cUSP8XOpXclcuuuzEj7mQy/QkG9AVMaidTXhDZlOEdyzGxBom7epVAPQMWcMS4zg0A
+         3UBM5FZXh1kdurfrNF3wQ2O67ReH5EmsA2UT+4D4TA8j4dnuaNqQkTu6zuchX93rccMy
+         44ZpP/1MDV6FuLoLj30SGfDjgiDso9EPwJeEms5wmiv+0cGNGYpgDYgiWK9NQiG5G7hi
+         dgEODoEdI9W9yZowcZisj260mY/hA+R5v8/0fMYjtltU15ZekmOteKSfo8NGkT39ltz8
+         acgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797471111; x=1798075911;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797475498; x=1798080298;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-        b=1Ac3xPDX4RPF3R7pVwwWPOelulbkSIXbveSMWawfbHinxwEE+lvmCjarBFAwQl3mPw
-         GYPlj93GUHFOZAMctAZCJEWe1WJtWTAxcrb+qE0uBGXPcLZYUfAPGFlDf6X3YZ+gDHc7
-         KUE7xvFwstxEmlITH/ySHWNpPFQRv/dabFtw67a8dnKjXY3/ZDZDrmEQOn0mQGdJpoa0
-         YmGiQqy9IQhbE0IiSA9Mr7hENo+n+fQXetwG5EfP+no7N9ac7+d3kWdhtVNiXMV2mN/O
-         PuVghBDgwlXWLit67+wTFMCHJK0LDeIXAlcNt0FzE0R7qwDjeUAZg4B5KZD/5UqBKQII
-         GtsQ==
-X-Forwarded-Encrypted: i=1; AL+hErENIHfdDj2b2XaFaupLTnrybwHRkGPGbgJCL6AA0rYjGtVlJ2wJMbLUQFszH1fqoDmmnQ0N0M9PLjRt6GDIWotKLQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuEcSKZDXbpAT5Ph5a8UZGkZBtT57FT+DFovpjGFTmTTjSF0Ip
-	csopjlXbcKiDOl5zyKWPvqsTRxYvq0UOyO7q7bsrvBW2Ctls47KXKJvz
-X-Gm-Gg: AZFdTZcGAwYnEcemMaVHsjdtXho0JGcDFKEd0V2XDFDTShOEp6O+fTZEZVqbFiY4XvU
-	7838UOMO3lBAUBpfeoM2w88iLeUMIbjCmY3bmbkNv3IbrP3X5HrnNQkXTWnt0gy+Sa3AEL7rZJg
-	0ICiqVO37suTSimN2/rhHOIXO0HAcp7kGFKJqVvLg/w5MGdQW/Wc5GsVGGeVd3i7le+EE1pm0KX
-	GF+e3/q1pVONkh4+6rxKhAFmX3+WNR8g3GxgIfflcSmcteWFa8spU9h9K5bsnH1JnWzqz1QaaL8
-	EJ67+/4llqkOtEXNMkpbERMWG2xn8yn2RE4jOzcu3rzmGGmlBFFDXwkjAMMq+YY5/G2FydhVjbE
-	0KQGyENMXV/sn//sm6aJSTsjpCRfX5NR0WFI9J3iHlP88Rx6EDzoeLe9To2hceL1yzrlfSgs3b6
-	tTptKZ3unDfkGs3mC+Qctg9aBTMvSr3t7Km+Z2E7tRNrp3VdvS9Pjg4fLraB47Z4yACaq5TcGDI
-	SApMmxtTbasfPTd9dsnEmzHHN1v8gfYN8qREeoVHMl0reS51aHmIoEyC4NHNnPIJNnPzdfyoQP0
-	j6JMlu29S48+HYJh739lOf48kiZUcLi3Y0RxL/pIVz9Ub2ZbHDyLPfD9f9KZJ9/CZgQn19sbDhn
-	Sp1jN3Cs5HfkrdIhCCwDvmBmYjfq74Ln6vFQrW13LUCfFwnPW6A==
-X-Received: by 2002:a05:600c:5397:b0:4bc:316f:8cba with SMTP id 5b1f17b1804b1-4bd9e0bbc6emr4477395e9.18.1797471111112;
-        Wed, 16 Dec 2026 17:31:51 -0800 (PST)
+        bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+        b=vc03/bWvAERw+g3cJzqp5Z/VKFpTSa05bMRtpc6XsK7yOYIrVCTINdLhmHQ/BfRIr5
+         weyf1MWnEdP2NuQ+PF4iUQeia9wJiGC1BVWrP4XHJ7Bhu7X/AhiEaTkeN6afYa2XrdeE
+         LAVxL8KL1ZuvO134LiFz5jhQqAvbMbSyie9n5/bGyzWdoPAF4UVu3FP5ck9npWCeo/MQ
+         pqF6Xrv//UIWA2HsZSKdGPJ5TS83QuPyASaPQXnVENFigytEqmyuZNSPNd1CFKqqyEuX
+         7Pt1Dg6fPClRLIT6FGysCmp1y45CuOAk8/46fzvt5vt69nF7mibFUj/tsQLo4cArYDHN
+         hGOg==
+X-Forwarded-Encrypted: i=1; AL+hErH5HM1Bvg296MzqaDbBTEE/a5EOq7R+p/T43rg9lOQtzc9KlCa5RqpcB5QwBkrHLcEeKkEsukiSeh/xm8p1j+4aPQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoAZPolgTPptACBmfiVjiFM1vFOh3YZZDC30YAche9K34VTurB
+	UQ/giOzZv0ioqiYSakYhlLlGwBgmuQ8X+yMOxh4o6qxTW+4oE9H4DF3Q
+X-Gm-Gg: AZFdTZdwAOeHKOYc78s3tIjpNgq8nhnndncCYmvWrMsq1x4rvQx5jD0fWK8YN07rau5
+	+ea0AADkaFB7c3nCGZXthU0uwROp9NU9zDwwKt6xEsPgGHt53H76dEh5QXD8ShJdwEjU932dAcs
+	8IPuZNWNEtldF8octpEYtXET2zWauHEOO7ubin5h64cX+IE/pHRN4p+Yj3KDiwX0TNa3RvAJJQ8
+	0gFlcBXvT9T+J2FhcdC7/1f+QOe+b/kB57Gclws/NiOLbRT+saPRjCPz1kOEf4d1o9A4++tFO08
+	kpfUnjLu+EylgSoUMJod+961I9Urp41nmKYJlcGAw7DLjSP7+rTghu2F7me4BefvHUXbtLEO3HI
+	GjHkkCIzWTbt/295IE/h14ixzX10MOVWYcgy9JVR0POKVJzE5tnDGR3zBLL802t01z3hwQl/yFt
+	P0uJCLLAeKkBQ/Jlu8Ss+NjtEYXXxTSAf01ofXQVTzIUlvLYB0Mw/V2BS7isctLQ1TXq+j9u9fN
+	B/O93jEmi09Ncx2UF0VBurSpE4aaWdD2y7cIEwHJh1ZXj/3fhfMe6FUYgQr72unhmqZ8ySoYxD1
+	f5TRC711La4jB7TcoD+9e6QT3zXidZNn2mJK+rZX9rYo+1r3GylymRAluZ7nrEcHEgfuPGyRhrf
+	UbpTxco8QEEEl/J2/7sZMFXiL9wbSaO1eAYPRP8pcVT3ZbdH4diclqJaZU+zEjta+1YgKhtg=
+X-Received: by 2002:a05:600c:46cc:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bd9e139c9amr6810865e9.33.1797475497836;
+        Wed, 16 Dec 2026 18:44:57 -0800 (PST)
 Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm142621685e9.9.2026.12.16.17.31.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9281374esm46556505e9.0.2026.12.16.18.44.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 17:31:50 -0800 (PST)
+        Wed, 16 Dec 2026 18:44:57 -0800 (PST)
+Message-ID: <3ba843337e865b11718f41720c48bf9010569c44.camel@gmail.com>
+Subject: Re: [PATCH v2 2/3] watchdog: s3c2410_wdt: Add Exynos7885 support
 From: David Virag <virag.david003@gmail.com>
-Date: Thu, 17 Dec 2026 02:30:33 +0100
-Subject: [PATCH v4 2/2] phy: exynos5-usbdrd: support Exynos7885 USB PHY
+To: Paul Menzel <pmenzel@molgen.mpg.de>, Wim Van Sebroeck	
+ <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Krzysztof
+ Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim
+ Akhtar	 <alim.akhtar@samsung.com>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Umer
+ Uddin <umer.uddin@mentallysanemainliners.org>,
+ linux-watchdog@vger.kernel.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-samsung-soc@vger.kernel.org
+Date: Thu, 17 Dec 2026 03:44:56 +0100
+In-Reply-To: <20261214211201.1020786-6-pmenzel@molgen.mpg.de>
+References: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
+	 <20261214211201.1020786-6-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -92,139 +107,61 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-linux-phy-next-7885_usb_phy-v4-2-ffd69bd78024@gmail.com>
-References: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
-In-Reply-To: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
- Umer Uddin <umer.uddin@mentallysanemainliners.org>, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, phone-devel@vger.kernel.org, 
- David Virag <virag.david003@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Paul Menzel <pmenzel@molgen.mpg.de>
-X-Mailer: b4 0.15.2
 
-The Exynos7885 SoC has an Exynos USB PHY that theoretically supports
-USB3 SuperSpeed, but all known devices using it only have USB2 and the
-vendor driver has USB3 function stubbed out, so we'll only support USB2.
+On Mon, 2026-12-14 at 22:11 +0100, Paul Menzel wrote:
+> The Exynos7885 has two watchdogs, WDT_CLUSTER0 at 0x10050000 and
+> WDT_CLUSTER1 at 0x10060000. Both are controlled through the same PMU
+> registers as on Exynos7 (DISABLE_WDT 0x408, MASK_WDT_RESET 0x40c,
+> RST_STAT 0x404), with bit 23 for cluster 0 and bit 24 for cluster 1.
+> Select the variant with samsung,cluster-index, as on Exynos850.
+>=20
+> Samsung=E2=80=99s vendor kernel for the Galaxy Tab A 10.1 (2019) uses onl=
+y
+> the
+> cluster 1 watchdog, through its "samsung,exynos8-wdt" variant (mask
+> and
+> reset status bit 24), and that kernel=E2=80=99s log on the SM-T510 shows =
+it:
+>=20
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:=C2=
+=A0 ffffffff,
+> MASK_WDT_RESET reg val: ffffffff
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:=C2=
+=A0 feffffff,
+> MASK_WDT_RESET reg val: feffffff
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: Mask_wdt_reset set fals=
+e done,
+> mask =3D 0
+>=20
+> The cluster 0 watchdog runs from reset (WTCON 0x8021) with its reset
+> masked by bit 23; clearing that bit and letting it expire resets the
+> SoC with RST_STAT 0x00800000.
+>=20
+> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with
+> both watchdogs enabled and `s3c2410_wdt.tmr_atboot=3D1
+> s3c2410_wdt.tmr_margin=3D60`: both probe,
+>=20
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10050000.watchdog: watchdog active, reset =
+enabled,
+> irq disabled
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: watchdog active, reset =
+enabled,
+> irq disabled
+>=20
+> and DISABLE_WDT and MASK_WDT_RESET then read 0xfe7fffff. Closing one
+> of them without the magic character, while the other is still petted,
+> resets the SoC 60 s later; in the next boot, RST_STAT reads
+> 0x00800000
+> for cluster 0 and 0x01000000 for cluster 1, against 0x20000000 after
+> a
+> software reset.
+>=20
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
-Apart from this mysterious USB3 capability, it's the closest to Exynos850
-out of those supported. Unlike other SoCs though, this one doesn't set
-the reference clock by default, so we have to set it manually.
-For this, create a set_ref_clk_rate property in drvdata that can be set
-to a predefined value to set the clockrate to.
+Tested-by: David Virag <virag.david003@gmail.com>
 
-Co-developed-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Signed-off-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Signed-off-by: David Virag <virag.david003@gmail.com>
-Tested-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Tested-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
-Changes in v2:
- - Use unsigned long for set_ref_clk_rate
- - (from Umer Uddin:) Error-check clk_set_rate, and fail if returns an
-   error.
- - Add Umer Uddin's Co-developed-by: tag for his improvement.
+Tested on jackpotlte (Samsung Galaxy A8 (2018)/SM-A530F) with both
+watchdogs enabled in DTS, both with soft_noboot=3D0 and soft_noboot=3D1.
 
-Changes in v3:
- - Add Tested-by and Acked-by tags
-
-Changes in v4:
- - Rebase on, and fix compatibility with current linux-phy next tree,
-   and fix typo in commit message as suggested by Paul Menzel
- - Add Tested-by tag
----
- drivers/phy/samsung/phy-exynos5-usbdrd.c    | 27 +++++++++++++++++++++++++++
- include/linux/soc/samsung/exynos-regs-pmu.h |  3 +++
- 2 files changed, 30 insertions(+)
-
-diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 8718e8f01e46..1b6c3e4cac0e 100644
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -484,6 +484,7 @@ struct exynos5_usbdrd_phy_drvdata {
- 	int n_clks;
- 	const char * const *core_clk_names;
- 	int n_core_clks;
-+	unsigned long set_ref_clk_rate;
- 	const char * const *regulator_names;
- 	int n_regulators;
- 	u32 pmu_offset_usbdrd0_phy;
-@@ -1848,6 +1849,15 @@ static int exynos5_usbdrd_phy_clk_handle(struct exynos5_usbdrd_phy *phy_drd)
- 			return dev_err_probe(phy_drd->dev, -ENODEV,
- 					     "failed to find phy reference clock\n");
- 
-+		/* Some SoCs (e.g. Exynos7885) leave the reference clock unset */
-+		if (phy_drd->drv_data->set_ref_clk_rate) {
-+			ret = clk_set_rate(ref_clk,
-+					   phy_drd->drv_data->set_ref_clk_rate);
-+			if (ret)
-+				return dev_err_probe(phy_drd->dev, ret,
-+						     "failed to set ref clock rate\n");
-+		}
-+
- 		ref_rate = clk_get_rate(ref_clk);
- 		ret = exynos5_rate_to_clk(ref_rate, &phy_drd->extrefclk);
- 		if (ret)
-@@ -2142,6 +2152,20 @@ static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
- 	.n_regulators		= ARRAY_SIZE(exynos5_regulator_names),
- };
- 
-+static const struct exynos5_usbdrd_phy_drvdata exynos7885_usbdrd_phy = {
-+	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
-+	.phy_ops                = &exynos850_usbdrd_phy_ops,
-+	.pmu_offset_usbdrd0_phy = EXYNOS7885_PHY_CTRL_USB20,
-+	.clk_names		= exynos5_clk_names,
-+	.n_clks			= ARRAY_SIZE(exynos5_clk_names),
-+	.core_clk_names		= exynos5_core_clk_names,
-+	.n_core_clks		= ARRAY_SIZE(exynos5_core_clk_names),
-+	.regulator_names	= exynos5_regulator_names,
-+	.n_regulators		= ARRAY_SIZE(exynos5_regulator_names),
-+	.set_ref_clk_rate       = 50 * MHZ,
-+};
-+
- static const struct exynos5_usbdrd_phy_drvdata exynos850_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
- 	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
-@@ -2985,6 +3009,9 @@ static const struct of_device_id exynos5_usbdrd_phy_of_match[] = {
- 	}, {
- 		.compatible = "samsung,exynos7870-usbdrd-phy",
- 		.data = &exynos7870_usbdrd_phy
-+	}, {
-+		.compatible = "samsung,exynos7885-usbdrd-phy",
-+		.data = &exynos7885_usbdrd_phy
- 	}, {
- 		.compatible = "samsung,exynos850-usbdrd-phy",
- 		.data = &exynos850_usbdrd_phy
-diff --git a/include/linux/soc/samsung/exynos-regs-pmu.h b/include/linux/soc/samsung/exynos-regs-pmu.h
-index db8a7ca81080..73d9c509dae6 100644
---- a/include/linux/soc/samsung/exynos-regs-pmu.h
-+++ b/include/linux/soc/samsung/exynos-regs-pmu.h
-@@ -665,6 +665,9 @@
- /* For Exynos990 */
- #define EXYNOS990_PHY_CTRL_USB20				(0x72C)
- 
-+/* For Exynos7885 */
-+#define EXYNOS7885_PHY_CTRL_USB20				(0x674)
-+
- /* For Exynos7870 */
- #define EXYNOS7870_MIPI_PHY_CONTROL0				(0x070c)
- #define EXYNOS7870_MIPI_PHY_CONTROL1				(0x0714)
-
--- 
-2.56.1
-
+Best regards,
+David
