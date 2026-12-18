@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588711;
-	b=De8O2HKitM7Iz0RxPIvIgi1UJkdbebiXDFELrbFOceKnzrfSSMGMo0XXeb0sWk/x8Lee
-	 jpsj9TlziM7XR4iWL7ySaaNi4RqFzAFhr9KISvqoRLD5YD53Yomaadrhor5IeKnyKI/Yt
-	 fbgeZrvnWnG1AbK/Y/C4uKuRF9EdUkAEUis0g19DXs5PV7U0rDfw3Rx//h4zgYD1eBMAz
-	 7AzI8+oiJ0D0yeWoFF3UUfDW19OHBs/NZS0JyG8RfC8WFSBafc4kLBiE5sQXVRuJdL3GQ
-	 +Fq8xExXg70L07BVNWIRny+KPuruSgxOw6LXW/ZH8yuwrK39ZwdSDVpGhFvxUgytgMw==
+	t=1797588712;
+	b=p0DPMgt3myxo4XFLd1tgWu3P2xMuQ1XYxp+SXf3Ow/A7WJ+jngF3Few98Nm69GNWQpEZ
+	 JKzcvVAzgviJQ/R2B5sstlgZCZLrdnRTOIabdDbONgV+ZxHAXNMAbGc8zn6vEqU+BRAzL
+	 pd/0vbCrRCqtCV4YPI6Z8neWBDdUdlnWQWFX+B6pkZrZASpdXO8eDCIGFIq5vRup1X81B
+	 hME6VUjgTcyXkhMMe5al9Z+PV/UzgkuvquH6fdM2Edx4aZz/2fbqZAKsklyClNWuqCpKl
+	 STpf9r6Qspkt0+1wC2EnRMTQo9CAYSMMewtZ2WUoOygE0oBNrBF+iDQuKpI8hgTnp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=YBhEkdzndmvaXh5tM3Dki52gbiES1EDAeUrS/5fdkMY=;
-	b=EgPtTsOIhUQbB2OuguF/UiaW6Z4/kwSehbpKql7d1QNPqcPfL0aSJg9FUupKbNJi1E/Y
-	 Un1z/Ql0BD9lPM6RCa8z0dNtbgtMLmM50vFrDnrvadMKnKB5feT4AxHkceFVhVBLSVFvI
-	 +8zsVe20/RNi0b5txCt11YKCPmGH/L+Wj4E+CsruBr8liKk8U6TyfNgYFslATO2x0+ZPA
-	 q85GcRIG5XzgzM7uBM48BmvBAW7jMk5pfmRxShl8qRuQDG7gbuJAB9kIvWfZQ5xynPDn5
-	 CTAwO660jBuPYtCZq6X6xB2Bx/jni2JnW6/mZFBjyPs7rpmN7Tt4EaW+hP+nqqWuhmA==
+	bh=ZlFJT3TmGoC1L7tolZJ/2qRLdvA2je0fLPNUU0fRhjg=;
+	b=MHA6pcEpeEqJ55rYQF41hfHF/TZwBVjkjBwq+AxxomKFCarQvKq5RBgR89qACHcKcQ5H
+	 uWxUEQQH1MCP4RTdPTDbMwmWYQVTyym+/XONzxg/oilpN4TarkJu2VDLmlQU9ZyRVTBUw
+	 gR22wl31+H3woZmUw5Ij30Hs2c44t0Qqn76+/396RA2FDftEi+FzUoSqj7uLvw8OnQE8W
+	 0aDDAQ6f7IkHTCwREa3+WLezOpcGIMwjpZeCtu+DjPVbgt5U+WnCsB6D8t2ZIEDJN3byK
+	 5ChNo5sIjh0+ko882F2ApudGF6Bn6EYtHAwzeaZUifxDysqY667jvwUyEPK45P66/7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="a/gNDAvf";
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DxqBYTpf;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92813606A332
-	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 10:11:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92813606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C37D5606A333
+	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 10:11:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C37D5606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a/gNDAvf
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso2023779a12.1
-        for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 02:11:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DxqBYTpf
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so2413229a12.3
+        for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 02:11:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797588709; x=1798193509; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797588710; x=1798193510; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YBhEkdzndmvaXh5tM3Dki52gbiES1EDAeUrS/5fdkMY=;
-        b=a/gNDAvfVT1yYWI/fLzwqVYRKSRu9hTr+C44UUVXngy6zFFNw//XAbYGMdeelmTPgh
-         0JBKkjm4NAKt0UCJoXraPt7YcjIzoJT9ussU0XAbT4/PG8xbu8CA5/6KKU7lWrHNo1rp
-         Mh3H3GluTKcHtyM5pmbjzOoCdSUZZ2GIBb/Fx3BJa6P7OSdTOUMVyFz8ohnNTASXyKe9
-         ou3DpsIYXGsoa5UtwGtqOilxZNUH9MlV9Sj74MuvmCmeUfE/sRJbqj/5awr51lvosb1l
-         tIXdyH66tzaC2rmd0wYjfVpJecIJ9STKgD5VM1F9Vx5kArfFV2Aw8uNAtm+bK6ZCLioi
-         /wig==
+        bh=ZlFJT3TmGoC1L7tolZJ/2qRLdvA2je0fLPNUU0fRhjg=;
+        b=DxqBYTpfmWfpIRu9IP+u4U+PgBCs2hDkKOlbwk6GUg+WiD1KRmfC+t3gNxWQWkpTaj
+         oOCvHKIP1YgkVR/fGXfQVA+BsTzDnZvmFM9E1+nKSFm6Llrb1CQBSZ+Kxp2lQlPToNrP
+         BloEjgKU6oH3/6ikyKE7zQGxmTLJSVnQWUsxPc8GPudLcHqnySiQkf0c+kZuuJahfmmr
+         a3mmhFSKtPFrFFnBCf9NF0NN3c2/OyF/tU4bKK+YqWv1JZQ06aCyTyvUljn6SNNnEpLx
+         MmF9vkmOPip+uuU1Mc8o1pyUGE94RdA/146SScP4ckPgHwf3uxCYPZlJUlTR6XD7uC5+
+         0LlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588709; x=1798193509;
+        d=1e100.net; s=20260707; t=1797588710; x=1798193510;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YBhEkdzndmvaXh5tM3Dki52gbiES1EDAeUrS/5fdkMY=;
-        b=p+vBT0EjWKkEozgz3B3Aw4NWH0UgUgehl7fT5p6bQRLyfoliGmLjnUd+BENzbZIlBh
-         SLOW8ZA7u8mviqVpPXr5BEZFNoGRvFn1ZpjWFYD13fKumJar61cSbnivx1IrCSCHsDsb
-         dn/Dp0MxD6oo/gOc1w3PuqWRpk2YkiVn6gOprkD2XPdr2jSY4w0lHcCZ4tquGIy9DLy0
-         BtrqIVBXAJU2xfvVPkv/GOJW/gXZMGABvPt5JDhxBsIZicw3tnKlAqAG5CV5TP13GQk7
-         155pThcQeWFF3uoZQM5ADSJp5+YTqn1oDXtQk6KshK+YFy3hKE9ymnz3YTSs7w0g5+Ka
-         GOGQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHJfJoLOfjSWjOev687i0MU2fuNWxnx0SYoKHusbeC/gnqqLFGbKx+/pvIWDaXbsPBUywya2HOyYgEiJlGjn83Qw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbgaAqrVcyItVqEzTdbckxUTdY25G2nO5bxdgBZTvS59qLCpIE
-	oQak/wBuxhrETzzU4yiVRWp1JqUNRGPm5N6oqlAlPkh75ferJy04ZPKoKgT6AZhpBU0=
-X-Gm-Gg: AZFdTZcHebC0W0FZbG3n1h7VkCNEomfjdpKeIXyuAL8RQ1FPbqwBtRNCJeLcK6v17rs
-	V0c+OJmkucnJm53kmjagf7ptUoKdhATn4R9+sF1yDbi0rKVyoowSJSLaaTbqmFjo7PqyN3c3ol6
-	akAGFWsAROPAG8osM3/XKftB5LOkepAHVHL0XHd0c7DL5N3s317BAR19YuZnDSxDg43h7Z3uiRw
-	vP/newWfKrRjRSfcfrBmd33RL7WFKdPhThihQJMLQU0zp4j1ve2HjekMr7D3Qnvhv8wzXHEBHAo
-	wlJcUDrJn5ADzxnBPQkMz1CEeF+smF3oWNM9rIcoyDo6cO0Q5dcJU21+oAkOYyr93GqmruBT0lf
-	8sA4vKr8RdH7zd/E+inxDNQKcRZGedUb+t7CBUpCbqfEECBSL09EB7mSrtYCkRc0g2kj2xu2wsP
-	QgDxGVI6EwRx2Z4p7ho7W6+N9hfRVSZN4Gj2ThZiyGWZzLc7vEGCd77NWUH/tZPXAURvN9u75ZD
-	f6Vm829CFYmWxdg/yUSZdKOdEvXHg4UoK/dvcevPVjOIM7htflMMLH9frbTvv/Hw2LFb98uaRqV
-	XbYz9FGVR5SGRcjNmnpoIFK0ZwmWTuGTqja6Y0YuMDs46qqu+8W94WJLutgxsCZ1p8M1yjwll1d
-	G6Cl/dnK/SIGkr+l/z9cLYW1TsTGu0eun1QO3mL8=
-X-Received: by 2002:a05:6402:28cd:b0:6ba:85c8:9fd3 with SMTP id 4fb4d7f45d1cf-6cb363428d2mr2866006a12.31.1797588708964;
-        Fri, 18 Dec 2026 02:11:48 -0800 (PST)
+        bh=ZlFJT3TmGoC1L7tolZJ/2qRLdvA2je0fLPNUU0fRhjg=;
+        b=LxhCiQExhW2GnEtvCNWGHNeI9Pn0j7LWfLOUeRTQFNOjvl4R8/PdG193bwXoGbmm1y
+         Jee7NehvcwTGProu2HgiMq48/uU+AF+zdiQZbPHGHcAbUlQt+snGwr0tGRaSNjWmW5WO
+         DLosnYijU+TryxPK42c55M8Qw9IOtoOF46F3L0Yfjy0bSVW835aJ0PBWD8XN41iN4R1K
+         RlWgx9pUITw380CBOUOaEyWkSnv6v4Tr3G6eFjuLdsmvSCZjU5MhYj4mvOA3iG8Pm80/
+         mN0qUloy6WIZ2maCcPt7lugznJH4GP0JJWRoQLVz1jcbABOay7MgB1nXCc38khDx3mJc
+         fEmA==
+X-Forwarded-Encrypted: i=1; AL+hErERQVeCeaM+Y6XZJ2vSL4v+yoNJkKHRCijm3Nj4J0RK/m8TQgKBRP3QZ73RMI9IYWoXToeWVHm7XthKy9M+luPnFg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLyVSHNOJdFZFYVkC4eKPlKWhBdoDqwWcK4QBwl05haAXA9pKe
+	A8PW/0pQFN3uDgWw8r4TdiEl4MeF+UrOtr7kUrEfPKLfaTTszc8ZDma59Qvd7+Deagk=
+X-Gm-Gg: AZFdTZdInlFQlG11f3ENtfn1qQWEtsGhp7AaWxTjquz6Z3suCoSo+dLI6fIG7CfiHKr
+	LuzeBmOu1/6hcpKeN+rFRIFQzZVevCh0AIlv476M6EE6cGQFZI1wlG24KHaCLI3fXXkTWWC3qH4
+	BK8k60CINb6LvthvxA+NWabGM1ygs40xAcPmzhgPpUkFFCACKk5sUy1qocilK/APQg0b+StkMlk
+	iwDblVWLJpaz0bFom/Bk4BI40SUb9fgFk0+LETWUVt8+29pVFLWLzqwlzxZ2mIV5zAfQBtX4nHv
+	w36UbV0i2CJCRBUGzGfMyK8JjUvVhd+rOEyU1KBeCf9M00cw6k4+HE3CI69I1dNGMhDjuhUIw3D
+	7T41XA1/x8BSEUeWb+l3fQ0UmOuW527nj6AVN2GZKXuJinD9QHA/XepXgDO7y3+W2j5DGYTY0S9
+	vjjO2/dY+vgVfhqH9Y7bBvV5/eZOIwFnbnUkwnkVnl8vzNhENHOdfDVo6PP/LcE6IvAoo4R/N2G
+	wY5vnzV3FqzrBW0N5jyVAo1udQLWx9yOX3+Z96cPVDRJj1Ol2H6WvAWLfefsAsh6kEfpLhtKBtv
+	FhQhLDoqnvtTJip63Bb12j9VldcW4cDDoTL2WXyDPxcQb9vH8CmLd5maAMagsn6mowzpLjzswFZ
+	ljpStyajkW7HgTyOmx8DtiTLJdTNCBBQ88Bpb/XU=
+X-Received: by 2002:a05:6402:210e:b0:6c4:4db9:131f with SMTP id 4fb4d7f45d1cf-6cb34daa884mr3022184a12.16.1797588710164;
+        Fri, 18 Dec 2026 02:11:50 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3882837a12.21.2026.12.18.02.11.47
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3882837a12.21.2026.12.18.02.11.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:11:48 -0800 (PST)
+        Fri, 18 Dec 2026 02:11:49 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Fri, 18 Dec 2026 10:11:39 +0000
-Subject: [PATCH RESEND v2 2/3] phy: samsung-ufs: embed cfgs arrays in
- drvdata
+Date: Fri, 18 Dec 2026 10:11:40 +0000
+Subject: [PATCH RESEND v2 3/3] phy: samsung-ufs: use counted config tables
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-gs101-ufs-phy-oob-v2-2-446067929919@linaro.org>
+Message-Id: <20261218-gs101-ufs-phy-oob-v2-3-446067929919@linaro.org>
 References: <20261218-gs101-ufs-phy-oob-v2-0-446067929919@linaro.org>
 In-Reply-To: <20261218-gs101-ufs-phy-oob-v2-0-446067929919@linaro.org>
 To: Peter Griffin <peter.griffin@linaro.org>, 
@@ -116,284 +115,440 @@ Cc: Kees Cook <kees@kernel.org>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-Each SoC keeps the pointers to its calibration tables in a separate
-array, and gs101 keeps the pointers to its hibern8 tables in a second
-one. struct samsung_ufs_phy_drvdata refers to these arrays using a
-plain pointer, which samsung_ufs_phy_probe() copies into struct
-samsung_ufs_phy.
+samsung_ufs_phy_calibrate() and samsung_ufs_phy_notify_state() walk a
+table of register writes until they find an entry whose id is 0, so
+each table has to end with END_UFS_PHY_CFG.
 
-A plain pointer doesn't carry the number of elements, so neither the
-compiler nor CONFIG_UBSAN_BOUNDS can check the index used with it. In
-particular, nothing ensures that the gs101 hibern8 array has an element
-for both CFG_POST_HIBERN8_ENTER and CFG_PRE_HIBERN8_EXIT, as only its
-initialisers determine its size. In addition, the arrays are never
-modified, but are placed in .data, because the pointers they contain
-aren't const.
+Nothing checks that this sentinel exists. Without it, the loop reads
+past the end of the table and writes adjacent memory to the PHY until
+it happens to hit an id of 0. The compiler can't detect this, because
+a table is just a pointer without a length.
 
-Embed both arrays in struct samsung_ufs_phy_drvdata instead, with
-CFG_TAG_MAX and the new CFG_HIBERN8_MAX elements respectively. This
-makes the number of elements part of the type, moves the pointers into
-.rodata together with the rest of the const driver data, and removes
-one level of indirection. Drop the copies from struct samsung_ufs_phy,
-as the driver data is reachable from there.
+To address this, this patch describes each table using a new struct
+samsung_ufs_phy_cfg_table which annotates entries with
+__counted_by_ptr(), and replaces for_each_phy_cfg() and the duplicated
+calibrate/notify loops with an index-based samsung_ufs_phy_write_cfgs()
+helper.
 
-The hibern8 array now exists for all SoCs, so test the selected table
-instead of the array in samsung_ufs_phy_notify_state(). SoCs without
-hibern8 tables still return 0 without waiting for CDR lock. They now
-return -EINVAL for a state other than PHY_UFS_HIBERN8_ENTER and
-PHY_UFS_HIBERN8_EXIT, as gs101 does already, but enum phy_ufs_state
-has no other value.
+Compilers that support __counted_by_ptr() (GCC >= 16, Clang >= 22) can
+now enforce UBSAN_BOUNDS and FORTIFY_SOURCE checks on accesses to the
+entries against their count.
 
-On arm64 (non-debug build), embedding the arrays shrinks
-phy-exynos-ufs.o by 48 bytes overall (.text -32, .data -176,
-.rodata +160).
+While at it:
+- drop the unused sentinel from the non-iterated cfg[] array in
+  exynosautov920_ufs_phy_wait_cdr_lock() and make cfg[] static const to
+  avoid a 48-byte stack copy per call
+- fix the "atfer" comment typo in exynos7 and fsd.
+
+On arm64 (non-debug build), switching to counted tables shrinks
+phy-exynos-ufs.o by 96 bytes overall (.text -128, .rodata +32).
+
+No functional change intended.
+
+Note 1:
+To avoid copy-paste mismatches due to open-coding, add a new macro
+SAMSUNG_UFS_PHY_CFG_TABLE() to combine entries with their count in one
+place.
+While it triggers checkpatch --strict's argument reuse check, that's
+preferable to risking copy-paste mismatches.
+
+Note 2:
+samsung_ufs_phy_calibrate() only waits for calibration and CDR lock if
+the table for the current state exists, even if the table has no entries.
+ExynosAuto v920 and FSD have such an empty table for CFG_POST_PWR_HS and
+therefore wait for CDR lock, whereas ExynosAuto v9 has no table and
+doesn't wait. To keep this behaviour, turn the tables which only contain
+the sentinel into empty arrays.
 
 Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/phy/samsung/phy-exynos7-ufs.c        | 12 +++++-------
- drivers/phy/samsung/phy-exynosautov9-ufs.c   | 10 ++++------
- drivers/phy/samsung/phy-exynosautov920-ufs.c | 12 +++++-------
- drivers/phy/samsung/phy-fsd-ufs.c            | 12 +++++-------
- drivers/phy/samsung/phy-gs101-ufs.c          | 22 +++++++++-------------
- drivers/phy/samsung/phy-samsung-ufs.c        | 15 ++++++---------
- drivers/phy/samsung/phy-samsung-ufs.h        |  7 +++----
- 7 files changed, 37 insertions(+), 53 deletions(-)
+ drivers/phy/samsung/phy-exynos7-ufs.c        | 11 +++-----
+ drivers/phy/samsung/phy-exynosautov9-ufs.c   |  8 ++----
+ drivers/phy/samsung/phy-exynosautov920-ufs.c | 19 ++++++-------
+ drivers/phy/samsung/phy-fsd-ufs.c            | 17 +++++++-----
+ drivers/phy/samsung/phy-gs101-ufs.c          | 15 ++++------
+ drivers/phy/samsung/phy-samsung-ufs.c        | 41 +++++++++++++++-------------
+ drivers/phy/samsung/phy-samsung-ufs.h        | 23 ++++++++++++++--
+ 7 files changed, 72 insertions(+), 62 deletions(-)
 
 diff --git a/drivers/phy/samsung/phy-exynos7-ufs.c b/drivers/phy/samsung/phy-exynos7-ufs.c
-index 15eec1d9e0e0..ea3951ca1331 100644
+index ea3951ca1331..44e8f71240e0 100644
 --- a/drivers/phy/samsung/phy-exynos7-ufs.c
 +++ b/drivers/phy/samsung/phy-exynos7-ufs.c
-@@ -62,18 +62,16 @@ static const struct samsung_ufs_phy_cfg exynos7_post_pwr_hs_cfg[] = {
- 	END_UFS_PHY_CFG
+@@ -29,7 +29,6 @@ static const struct samsung_ufs_phy_cfg exynos7_pre_init_cfg[] = {
+ 	PHY_TRSV_REG_CFG(0x04c, 0x5b, PWR_MODE_ANY),
+ 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_ANY),
+ 	PHY_TRSV_REG_CFG(0x05c, 0x14, PWR_MODE_ANY),
+-	END_UFS_PHY_CFG
  };
  
--static const struct samsung_ufs_phy_cfg *exynos7_ufs_phy_cfgs[CFG_TAG_MAX] = {
--	[CFG_PRE_INIT]		= exynos7_pre_init_cfg,
--	[CFG_PRE_PWR_HS]	= exynos7_pre_pwr_hs_cfg,
--	[CFG_POST_PWR_HS]	= exynos7_post_pwr_hs_cfg,
--};
--
- static const char * const exynos7_ufs_phy_clks[] = {
- 	"tx0_symbol_clk", "rx0_symbol_clk", "rx1_symbol_clk", "ref_clk",
+ /* Calibration for HS mode series A/B */
+@@ -52,14 +51,12 @@ static const struct samsung_ufs_phy_cfg exynos7_pre_pwr_hs_cfg[] = {
+ 	PHY_TRSV_REG_CFG(0x034, 0x36, PWR_MODE_HS_G2_SER_B),
+ 	PHY_TRSV_REG_CFG(0x035, 0x5b, PWR_MODE_HS_G2_SER_A),
+ 	PHY_TRSV_REG_CFG(0x035, 0x5c, PWR_MODE_HS_G2_SER_B),
+-	END_UFS_PHY_CFG
  };
+ 
+-/* Calibration for HS mode series A/B atfer PMC */
++/* Calibration for HS mode series A/B after PMC */
+ static const struct samsung_ufs_phy_cfg exynos7_post_pwr_hs_cfg[] = {
+ 	PHY_COMN_REG_CFG(0x015, 0x00, PWR_MODE_HS_ANY),
+ 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_HS_ANY),
+-	END_UFS_PHY_CFG
+ };
+ 
+ static const char * const exynos7_ufs_phy_clks[] = {
+@@ -68,9 +65,9 @@ static const char * const exynos7_ufs_phy_clks[] = {
  
  const struct samsung_ufs_phy_drvdata exynos7_ufs_phy = {
--	.cfgs = exynos7_ufs_phy_cfgs,
-+	.cfgs = {
-+		[CFG_PRE_INIT]		= exynos7_pre_init_cfg,
-+		[CFG_PRE_PWR_HS]	= exynos7_pre_pwr_hs_cfg,
-+		[CFG_POST_PWR_HS]	= exynos7_post_pwr_hs_cfg,
-+	},
+ 	.cfgs = {
+-		[CFG_PRE_INIT]		= exynos7_pre_init_cfg,
+-		[CFG_PRE_PWR_HS]	= exynos7_pre_pwr_hs_cfg,
+-		[CFG_POST_PWR_HS]	= exynos7_post_pwr_hs_cfg,
++		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_pre_init_cfg),
++		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_pre_pwr_hs_cfg),
++		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_post_pwr_hs_cfg),
+ 	},
  	.isol = {
  		.offset = EXYNOS7_EMBEDDED_COMBO_PHY_CTRL,
- 		.mask = EXYNOS7_EMBEDDED_COMBO_PHY_CTRL_MASK,
 diff --git a/drivers/phy/samsung/phy-exynosautov9-ufs.c b/drivers/phy/samsung/phy-exynosautov9-ufs.c
-index 9c3e030f07ba..00b8eabd3cf2 100644
+index 00b8eabd3cf2..1a3c77a16cdf 100644
 --- a/drivers/phy/samsung/phy-exynosautov9-ufs.c
 +++ b/drivers/phy/samsung/phy-exynosautov9-ufs.c
-@@ -52,17 +52,15 @@ static const struct samsung_ufs_phy_cfg exynosautov9_pre_pwr_hs_cfg[] = {
- 	END_UFS_PHY_CFG,
+@@ -34,8 +34,6 @@ static const struct samsung_ufs_phy_cfg exynosautov9_pre_init_cfg[] = {
+ 
+ 	PHY_TRSV_REG_CFG_AUTOV9(0x042, 0x5d, PWR_MODE_ANY),
+ 	PHY_TRSV_REG_CFG_AUTOV9(0x043, 0x80, PWR_MODE_ANY),
+-
+-	END_UFS_PHY_CFG,
  };
  
--static const struct samsung_ufs_phy_cfg *exynosautov9_ufs_phy_cfgs[CFG_TAG_MAX] = {
--	[CFG_PRE_INIT]		= exynosautov9_pre_init_cfg,
--	[CFG_PRE_PWR_HS]	= exynosautov9_pre_pwr_hs_cfg,
--};
+ /* Calibration for HS mode series A/B */
+@@ -48,8 +46,6 @@ static const struct samsung_ufs_phy_cfg exynosautov9_pre_pwr_hs_cfg[] = {
+ 	PHY_TRSV_REG_CFG_AUTOV9(0x04b, 0x10, PWR_MODE_HS_G1_SER_B |
+ 				PWR_MODE_HS_G3_SER_B),
+ 	PHY_TRSV_REG_CFG_AUTOV9(0x04d, 0x63, PWR_MODE_HS_G3_SER_B),
 -
- static const char * const exynosautov9_ufs_phy_clks[] = {
- 	"ref_clk",
+-	END_UFS_PHY_CFG,
  };
+ 
+ static const char * const exynosautov9_ufs_phy_clks[] = {
+@@ -58,8 +54,8 @@ static const char * const exynosautov9_ufs_phy_clks[] = {
  
  const struct samsung_ufs_phy_drvdata exynosautov9_ufs_phy = {
--	.cfgs = exynosautov9_ufs_phy_cfgs,
-+	.cfgs = {
-+		[CFG_PRE_INIT]		= exynosautov9_pre_init_cfg,
-+		[CFG_PRE_PWR_HS]	= exynosautov9_pre_pwr_hs_cfg,
-+	},
+ 	.cfgs = {
+-		[CFG_PRE_INIT]		= exynosautov9_pre_init_cfg,
+-		[CFG_PRE_PWR_HS]	= exynosautov9_pre_pwr_hs_cfg,
++		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov9_pre_init_cfg),
++		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov9_pre_pwr_hs_cfg),
+ 	},
  	.isol = {
  		.offset = EXYNOSAUTOV9_EMBEDDED_COMBO_PHY_CTRL,
- 		.mask = EXYNOSAUTOV9_EMBEDDED_COMBO_PHY_CTRL_MASK,
 diff --git a/drivers/phy/samsung/phy-exynosautov920-ufs.c b/drivers/phy/samsung/phy-exynosautov920-ufs.c
-index 21ef79c42f95..7cf229b2b261 100644
+index 7cf229b2b261..268d72b4763b 100644
 --- a/drivers/phy/samsung/phy-exynosautov920-ufs.c
 +++ b/drivers/phy/samsung/phy-exynosautov920-ufs.c
-@@ -144,18 +144,16 @@ int exynosautov920_ufs_phy_wait_cdr_lock(struct phy *phy, u8 lane)
- 	return -ETIMEDOUT;
- }
+@@ -89,20 +89,20 @@ static const struct samsung_ufs_phy_cfg exynosautov920_pre_init_cfg[] = {
  
--static const struct samsung_ufs_phy_cfg *exynosautov920_ufs_phy_cfgs[CFG_TAG_MAX] = {
--	[CFG_PRE_INIT]          = exynosautov920_pre_init_cfg,
--	[CFG_PRE_PWR_HS]        = exynosautov920_pre_pwr_hs_cfg,
--	[CFG_POST_PWR_HS]       = exynosautov920_post_pwr_hs_cfg,
--};
+ 	PHY_COMN_REG_CFG(0x43, 0x18, PWR_MODE_ANY),
+ 	PHY_COMN_REG_CFG(0x43, 0x00, PWR_MODE_ANY),
 -
- static const char * const exynosautov920_ufs_phy_clks[] = {
- 	"ref_clk",
+-	END_UFS_PHY_CFG,
  };
+ 
+ /* Calibration for HS mode series A/B */
+ static const struct samsung_ufs_phy_cfg exynosautov920_pre_pwr_hs_cfg[] = {
+ 	PHY_TRSV_REG_CFG_AUTOV920(0x369, 0x11, PWR_MODE_ANY),
+ 	PHY_TRSV_REG_CFG_AUTOV920(0x246, 0x03, PWR_MODE_ANY),
+-
+-	END_UFS_PHY_CFG,
+ };
+ 
++/*
++ * Intentionally empty: samsung_ufs_phy_calibrate() only waits for CDR lock
++ * after the power mode change if the table for CFG_POST_PWR_HS exists, even
++ * if that table has no entries.
++ */
+ static const struct samsung_ufs_phy_cfg exynosautov920_post_pwr_hs_cfg[] = {
+-	END_UFS_PHY_CFG,
+ };
+ 
+ #define DELAY_IN_US	40
+@@ -114,11 +114,10 @@ int exynosautov920_ufs_phy_wait_cdr_lock(struct phy *phy, u8 lane)
+ 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
+ 	u32 reg, i;
+ 
+-	struct samsung_ufs_phy_cfg cfg[4] = {
++	static const struct samsung_ufs_phy_cfg cfg[] = {
+ 		PHY_TRSV_REG_CFG_AUTOV920(0x222, 0x10, PWR_MODE_ANY),
+ 		PHY_TRSV_REG_CFG_AUTOV920(0x222, 0x18, PWR_MODE_ANY),
+ 		PHY_TRSV_REG_CFG_AUTOV920(0x246, 0x01, PWR_MODE_ANY),
+-		END_UFS_PHY_CFG,
+ 	};
+ 
+ 	for (i = 0; i < RETRY_CNT; i++) {
+@@ -150,9 +149,9 @@ static const char * const exynosautov920_ufs_phy_clks[] = {
  
  const struct samsung_ufs_phy_drvdata exynosautov920_ufs_phy = {
--	.cfgs = exynosautov920_ufs_phy_cfgs,
-+	.cfgs = {
-+		[CFG_PRE_INIT]		= exynosautov920_pre_init_cfg,
-+		[CFG_PRE_PWR_HS]	= exynosautov920_pre_pwr_hs_cfg,
-+		[CFG_POST_PWR_HS]	= exynosautov920_post_pwr_hs_cfg,
-+	},
+ 	.cfgs = {
+-		[CFG_PRE_INIT]		= exynosautov920_pre_init_cfg,
+-		[CFG_PRE_PWR_HS]	= exynosautov920_pre_pwr_hs_cfg,
+-		[CFG_POST_PWR_HS]	= exynosautov920_post_pwr_hs_cfg,
++		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_pre_init_cfg),
++		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_pre_pwr_hs_cfg),
++		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_post_pwr_hs_cfg),
+ 	},
  	.isol = {
  		.offset = EXYNOSAUTOV920_EMBEDDED_COMBO_PHY_CTRL,
- 		.mask = EXYNOSAUTOV920_EMBEDDED_COMBO_PHY_CTRL_MASK,
 diff --git a/drivers/phy/samsung/phy-fsd-ufs.c b/drivers/phy/samsung/phy-fsd-ufs.c
-index f2361746db0e..d02742289654 100644
+index d02742289654..316bab2c9ca0 100644
 --- a/drivers/phy/samsung/phy-fsd-ufs.c
 +++ b/drivers/phy/samsung/phy-fsd-ufs.c
-@@ -40,18 +40,16 @@ static const struct samsung_ufs_phy_cfg fsd_post_pwr_hs_cfg[] = {
- 	END_UFS_PHY_CFG
+@@ -27,17 +27,20 @@ static const struct samsung_ufs_phy_cfg fsd_pre_init_cfg[] = {
+ 	PHY_TRSV_REG_CFG(0x04c, 0x5b, PWR_MODE_ANY),
+ 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_ANY),
+ 	PHY_TRSV_REG_CFG(0x05c, 0x14, PWR_MODE_ANY),
+-	END_UFS_PHY_CFG
  };
  
--static const struct samsung_ufs_phy_cfg *fsd_ufs_phy_cfgs[CFG_TAG_MAX] = {
--	[CFG_PRE_INIT]		= fsd_pre_init_cfg,
--	[CFG_PRE_PWR_HS]	= fsd_pre_pwr_hs_cfg,
--	[CFG_POST_PWR_HS]	= fsd_post_pwr_hs_cfg,
--};
--
- static const char * const fsd_ufs_phy_clks[] = {
- 	"ref_clk",
+ /* Calibration for HS mode series A/B */
+ static const struct samsung_ufs_phy_cfg fsd_pre_pwr_hs_cfg[] = {
+-	END_UFS_PHY_CFG
  };
+ 
+-/* Calibration for HS mode series A/B atfer PMC */
++/*
++ * Calibration for HS mode series A/B after PMC
++ *
++ * Intentionally empty: samsung_ufs_phy_calibrate() only waits for CDR lock
++ * after the power mode change if the table for CFG_POST_PWR_HS exists, even
++ * if that table has no entries.
++ */
+ static const struct samsung_ufs_phy_cfg fsd_post_pwr_hs_cfg[] = {
+-	END_UFS_PHY_CFG
+ };
+ 
+ static const char * const fsd_ufs_phy_clks[] = {
+@@ -46,9 +49,9 @@ static const char * const fsd_ufs_phy_clks[] = {
  
  const struct samsung_ufs_phy_drvdata fsd_ufs_phy = {
--	.cfgs = fsd_ufs_phy_cfgs,
-+	.cfgs = {
-+		[CFG_PRE_INIT]		= fsd_pre_init_cfg,
-+		[CFG_PRE_PWR_HS]	= fsd_pre_pwr_hs_cfg,
-+		[CFG_POST_PWR_HS]	= fsd_post_pwr_hs_cfg,
-+	},
+ 	.cfgs = {
+-		[CFG_PRE_INIT]		= fsd_pre_init_cfg,
+-		[CFG_PRE_PWR_HS]	= fsd_pre_pwr_hs_cfg,
+-		[CFG_POST_PWR_HS]	= fsd_post_pwr_hs_cfg,
++		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_pre_init_cfg),
++		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_pre_pwr_hs_cfg),
++		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_post_pwr_hs_cfg),
+ 	},
  	.isol = {
  		.offset = FSD_EMBEDDED_COMBO_PHY_CTRL,
- 		.mask = FSD_EMBEDDED_COMBO_PHY_CTRL_MASK,
 diff --git a/drivers/phy/samsung/phy-gs101-ufs.c b/drivers/phy/samsung/phy-gs101-ufs.c
-index d4af94f3fed4..5b6dca37b5a3 100644
+index 5b6dca37b5a3..7b0c0afd16a4 100644
 --- a/drivers/phy/samsung/phy-gs101-ufs.c
 +++ b/drivers/phy/samsung/phy-gs101-ufs.c
-@@ -131,17 +131,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_h8_exit[] = {
- 	END_UFS_PHY_CFG,
+@@ -92,13 +92,11 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_init_cfg[] = {
+ 	PHY_TRSV_REG_CFG_GS101(0x354, 0x01, PWR_MODE_ANY),
+ 	PHY_COMN_REG_CFG(0x43, 0x18, PWR_MODE_ANY),
+ 	PHY_COMN_REG_CFG(0x43, 0x00, PWR_MODE_ANY),
+-	END_UFS_PHY_CFG,
  };
  
--static const struct samsung_ufs_phy_cfg *tensor_gs101_ufs_phy_cfgs[CFG_TAG_MAX] = {
--	[CFG_PRE_INIT]		= tensor_gs101_pre_init_cfg,
--	[CFG_PRE_PWR_HS]	= tensor_gs101_pre_pwr_hs_config,
--	[CFG_POST_PWR_HS]	= tensor_gs101_post_pwr_hs_config,
--};
--
--static const struct samsung_ufs_phy_cfg *tensor_gs101_hibern8_cfgs[] = {
--	[CFG_POST_HIBERN8_ENTER]	= tensor_gs101_post_h8_enter,
--	[CFG_PRE_HIBERN8_EXIT]		= tensor_gs101_pre_h8_exit,
--};
--
- static const char * const tensor_gs101_ufs_phy_clks[] = {
- 	"ref_clk",
+ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_pwr_hs_config[] = {
+ 	PHY_TRSV_REG_CFG_GS101(0x369, 0x11, PWR_MODE_ANY),
+ 	PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_ANY),
+-	END_UFS_PHY_CFG,
  };
-@@ -197,8 +186,15 @@ static int gs101_phy_wait_for_cdr_lock(struct phy *phy, u8 lane)
- }
+ 
+ /* Calibration for HS mode series A/B */
+@@ -106,7 +104,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_post_pwr_hs_config[] = {
+ 	PHY_COMN_REG_CFG(0x8, 0x60, PWR_MODE_PWM_ANY),
+ 	PHY_TRSV_REG_CFG_GS101(0x222, 0x08, PWR_MODE_PWM_ANY),
+ 	PHY_TRSV_REG_CFG_GS101(0x246, 0x01, PWR_MODE_ANY),
+-	END_UFS_PHY_CFG,
+ };
+ 
+ static const struct samsung_ufs_phy_cfg tensor_gs101_post_h8_enter[] = {
+@@ -117,7 +114,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_post_h8_enter[] = {
+ 	PHY_COMN_REG_CFG(0x8, 0x60,  PWR_MODE_HS_ANY),
+ 	PHY_TRSV_REG_CFG_GS101(0x222, 0x08, PWR_MODE_HS_ANY),
+ 	PHY_TRSV_REG_CFG_GS101(0x246, 0x01, PWR_MODE_HS_ANY),
+-	END_UFS_PHY_CFG,
+ };
+ 
+ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_h8_exit[] = {
+@@ -128,7 +124,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_h8_exit[] = {
+ 	PHY_COMN_REG_CFG(0x8, 0xE0,  PWR_MODE_HS_ANY),
+ 	PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_HS_ANY),
+ 	PHY_TRSV_REG_CFG_GS101(0x222, 0x18, PWR_MODE_HS_ANY),
+-	END_UFS_PHY_CFG,
+ };
+ 
+ static const char * const tensor_gs101_ufs_phy_clks[] = {
+@@ -187,13 +182,13 @@ static int gs101_phy_wait_for_cdr_lock(struct phy *phy, u8 lane)
  
  const struct samsung_ufs_phy_drvdata tensor_gs101_ufs_phy = {
--	.cfgs = tensor_gs101_ufs_phy_cfgs,
--	.cfgs_hibern8 = tensor_gs101_hibern8_cfgs,
-+	.cfgs = {
-+		[CFG_PRE_INIT]		= tensor_gs101_pre_init_cfg,
-+		[CFG_PRE_PWR_HS]	= tensor_gs101_pre_pwr_hs_config,
-+		[CFG_POST_PWR_HS]	= tensor_gs101_post_pwr_hs_config,
-+	},
-+	.cfgs_hibern8 = {
-+		[CFG_POST_HIBERN8_ENTER]	= tensor_gs101_post_h8_enter,
-+		[CFG_PRE_HIBERN8_EXIT]		= tensor_gs101_pre_h8_exit,
-+	},
+ 	.cfgs = {
+-		[CFG_PRE_INIT]		= tensor_gs101_pre_init_cfg,
+-		[CFG_PRE_PWR_HS]	= tensor_gs101_pre_pwr_hs_config,
+-		[CFG_POST_PWR_HS]	= tensor_gs101_post_pwr_hs_config,
++		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_init_cfg),
++		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_pwr_hs_config),
++		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_post_pwr_hs_config),
+ 	},
+ 	.cfgs_hibern8 = {
+-		[CFG_POST_HIBERN8_ENTER]	= tensor_gs101_post_h8_enter,
+-		[CFG_PRE_HIBERN8_EXIT]		= tensor_gs101_pre_h8_exit,
++		[CFG_POST_HIBERN8_ENTER] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_post_h8_enter),
++		[CFG_PRE_HIBERN8_EXIT] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_h8_exit),
+ 	},
  	.isol = {
  		.offset = TENSOR_GS101_PHY_CTRL,
- 		.mask = TENSOR_GS101_PHY_CTRL_MASK,
 diff --git a/drivers/phy/samsung/phy-samsung-ufs.c b/drivers/phy/samsung/phy-samsung-ufs.c
-index 56c2fa53bf77..4f2db2ca83c0 100644
+index 4f2db2ca83c0..49c69855f7ee 100644
 --- a/drivers/phy/samsung/phy-samsung-ufs.c
 +++ b/drivers/phy/samsung/phy-samsung-ufs.c
-@@ -76,7 +76,6 @@ int samsung_ufs_phy_wait_for_lock_acq(struct phy *phy, u8 lane)
+@@ -23,8 +23,6 @@
+ 
+ #define for_each_phy_lane(phy, i) \
+ 	for (i = 0; i < (phy)->lane_cnt; i++)
+-#define for_each_phy_cfg(cfg) \
+-	for (; (cfg)->id; (cfg)++)
+ 
+ #define PHY_DEF_LANE_CNT	1
+ 
+@@ -45,6 +43,19 @@ void samsung_ufs_phy_config(struct samsung_ufs_phy *phy,
+ 	}
+ }
+ 
++static void samsung_ufs_phy_write_cfgs(struct samsung_ufs_phy *phy,
++				       const struct samsung_ufs_phy_cfg_table *tbl)
++{
++	unsigned int n;
++	int i;
++
++	for (n = 0; n < tbl->num_entries; n++) {
++		for_each_phy_lane(phy, i) {
++			samsung_ufs_phy_config(phy, &tbl->entries[n], i);
++		}
++	}
++}
++
+ int samsung_ufs_phy_wait_for_lock_acq(struct phy *phy, u8 lane)
+ {
+ 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
+@@ -76,7 +87,7 @@ int samsung_ufs_phy_wait_for_lock_acq(struct phy *phy, u8 lane)
  static int samsung_ufs_phy_calibrate(struct phy *phy)
  {
  	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
--	const struct samsung_ufs_phy_cfg * const *cfgs = ufs_phy->cfgs;
- 	const struct samsung_ufs_phy_cfg *cfg;
+-	const struct samsung_ufs_phy_cfg *cfg;
++	const struct samsung_ufs_phy_cfg_table *tbl;
  	int err = 0;
  	int i;
-@@ -87,7 +86,7 @@ static int samsung_ufs_phy_calibrate(struct phy *phy)
+ 
+@@ -86,15 +97,11 @@ static int samsung_ufs_phy_calibrate(struct phy *phy)
  		return -EINVAL;
  	}
  
--	cfg = cfgs[ufs_phy->ufs_phy_state];
-+	cfg = ufs_phy->drvdata->cfgs[ufs_phy->ufs_phy_state];
- 	if (!cfg)
+-	cfg = ufs_phy->drvdata->cfgs[ufs_phy->ufs_phy_state];
+-	if (!cfg)
++	tbl = &ufs_phy->drvdata->cfgs[ufs_phy->ufs_phy_state];
++	if (!tbl->entries)
  		goto out;
  
-@@ -223,16 +222,16 @@ static int samsung_ufs_phy_notify_state(struct phy *phy,
- 	const struct samsung_ufs_phy_cfg *cfg;
+-	for_each_phy_cfg(cfg) {
+-		for_each_phy_lane(ufs_phy, i) {
+-			samsung_ufs_phy_config(ufs_phy, cfg, i);
+-		}
+-	}
++	samsung_ufs_phy_write_cfgs(ufs_phy, tbl);
+ 
+ 	for_each_phy_lane(ufs_phy, i) {
+ 		if (ufs_phy->ufs_phy_state == CFG_PRE_INIT &&
+@@ -219,24 +226,20 @@ static int samsung_ufs_phy_notify_state(struct phy *phy,
+ 					union phy_notify state)
+ {
+ 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
+-	const struct samsung_ufs_phy_cfg *cfg;
++	const struct samsung_ufs_phy_cfg_table *tbl;
  	int i, err = -EINVAL;
  
--	if (!ufs_phy->cfgs_hibern8)
--		return 0;
--
  	if (state.ufs_state == PHY_UFS_HIBERN8_ENTER)
--		cfg = ufs_phy->cfgs_hibern8[CFG_POST_HIBERN8_ENTER];
-+		cfg = ufs_phy->drvdata->cfgs_hibern8[CFG_POST_HIBERN8_ENTER];
+-		cfg = ufs_phy->drvdata->cfgs_hibern8[CFG_POST_HIBERN8_ENTER];
++		tbl = &ufs_phy->drvdata->cfgs_hibern8[CFG_POST_HIBERN8_ENTER];
  	else if (state.ufs_state == PHY_UFS_HIBERN8_EXIT)
--		cfg = ufs_phy->cfgs_hibern8[CFG_PRE_HIBERN8_EXIT];
-+		cfg = ufs_phy->drvdata->cfgs_hibern8[CFG_PRE_HIBERN8_EXIT];
+-		cfg = ufs_phy->drvdata->cfgs_hibern8[CFG_PRE_HIBERN8_EXIT];
++		tbl = &ufs_phy->drvdata->cfgs_hibern8[CFG_PRE_HIBERN8_EXIT];
  	else
  		goto err_out;
  
-+	if (!cfg)
-+		return 0;
-+
- 	for_each_phy_cfg(cfg) {
- 		for_each_phy_lane(ufs_phy, i) {
- 			samsung_ufs_phy_config(ufs_phy, cfg, i);
-@@ -324,8 +323,6 @@ static int samsung_ufs_phy_probe(struct platform_device *pdev)
- 	drvdata = match->data;
- 	phy->dev = dev;
- 	phy->drvdata = drvdata;
--	phy->cfgs = drvdata->cfgs;
--	phy->cfgs_hibern8 = drvdata->cfgs_hibern8;
- 	memcpy(&phy->isol, &drvdata->isol, sizeof(phy->isol));
+-	if (!cfg)
++	if (!tbl->entries)
+ 		return 0;
  
- 	if (!of_property_read_u32_index(dev->of_node, "samsung,pmu-syscon", 1,
+-	for_each_phy_cfg(cfg) {
+-		for_each_phy_lane(ufs_phy, i) {
+-			samsung_ufs_phy_config(ufs_phy, cfg, i);
+-		}
+-	}
++	samsung_ufs_phy_write_cfgs(ufs_phy, tbl);
+ 
+ 	if (state.ufs_state == PHY_UFS_HIBERN8_EXIT) {
+ 		for_each_phy_lane(ufs_phy, i) {
 diff --git a/drivers/phy/samsung/phy-samsung-ufs.h b/drivers/phy/samsung/phy-samsung-ufs.h
-index f2c2e744e5ba..f9680915545a 100644
+index f9680915545a..fd2dd9e19bcc 100644
 --- a/drivers/phy/samsung/phy-samsung-ufs.h
 +++ b/drivers/phy/samsung/phy-samsung-ufs.h
-@@ -95,6 +95,7 @@ enum {
- enum {
- 	CFG_POST_HIBERN8_ENTER,
- 	CFG_PRE_HIBERN8_EXIT,
-+	CFG_HIBERN8_MAX,
+@@ -10,12 +10,12 @@
+ #ifndef _PHY_SAMSUNG_UFS_
+ #define _PHY_SAMSUNG_UFS_
+ 
++#include <linux/array_size.h>
+ #include <linux/phy/phy.h>
+ #include <linux/regmap.h>
+ 
+ #define PHY_COMN_BLK	1
+ #define PHY_TRSV_BLK	2
+-#define END_UFS_PHY_CFG { 0 }
+ #define PHY_TRSV_CH_OFFSET	0x30
+ #define PHY_APB_ADDR(off)	((off) << 2)
+ 
+@@ -106,6 +106,23 @@ struct samsung_ufs_phy_cfg {
+ 	u8 id;
  };
  
- struct samsung_ufs_phy_cfg {
-@@ -112,8 +113,8 @@ struct samsung_ufs_phy_pmu_isol {
++/**
++ * struct samsung_ufs_phy_cfg_table - register writes for one calibration point
++ * @entries: the register writes, applied in array order. NULL if the SoC has
++ *	     no table for this calibration point.
++ * @num_entries: number of elements in @entries. Can be 0 for a table that
++ *		 exists, but doesn't write any register.
++ */
++struct samsung_ufs_phy_cfg_table {
++	const struct samsung_ufs_phy_cfg *entries __counted_by_ptr(num_entries);
++	unsigned int num_entries;
++};
++
++#define SAMSUNG_UFS_PHY_CFG_TABLE(arr) {	\
++	.entries = (arr),			\
++	.num_entries = ARRAY_SIZE(arr),		\
++}
++
+ struct samsung_ufs_phy_pmu_isol {
+ 	u32 offset;
+ 	u32 mask;
+@@ -113,8 +130,8 @@ struct samsung_ufs_phy_pmu_isol {
  };
  
  struct samsung_ufs_phy_drvdata {
--	const struct samsung_ufs_phy_cfg **cfgs;
--	const struct samsung_ufs_phy_cfg **cfgs_hibern8;
-+	const struct samsung_ufs_phy_cfg *cfgs[CFG_TAG_MAX];
-+	const struct samsung_ufs_phy_cfg *cfgs_hibern8[CFG_HIBERN8_MAX];
+-	const struct samsung_ufs_phy_cfg *cfgs[CFG_TAG_MAX];
+-	const struct samsung_ufs_phy_cfg *cfgs_hibern8[CFG_HIBERN8_MAX];
++	struct samsung_ufs_phy_cfg_table cfgs[CFG_TAG_MAX];
++	struct samsung_ufs_phy_cfg_table cfgs_hibern8[CFG_HIBERN8_MAX];
  	struct samsung_ufs_phy_pmu_isol isol;
  	const char * const *clk_list;
  	int num_clks;
-@@ -129,8 +130,6 @@ struct samsung_ufs_phy {
- 	struct regmap *reg_pmu;
- 	struct clk_bulk_data *clks;
- 	const struct samsung_ufs_phy_drvdata *drvdata;
--	const struct samsung_ufs_phy_cfg * const *cfgs;
--	const struct samsung_ufs_phy_cfg * const *cfgs_hibern8;
- 	struct samsung_ufs_phy_pmu_isol isol;
- 	u8 lane_cnt;
- 	int ufs_phy_state;
 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
