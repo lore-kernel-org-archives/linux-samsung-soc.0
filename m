@@ -1,78 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797608915;
-	b=12wY4hLQuOJa2rQHUG5sIFSJpG/K570jezX3QOG0D+1Ste1HJ+wtNd3Q1DVi2JGw8mzo
-	 qlc3nsCr0f1nE3BQwSLUPW6JCB7djcO1HBAVPygF4g8PdAYFjsMWZFl5QQ5Uuph2fac5E
-	 3SfYj9KmORvTfRKrhaVAZOkfZx1JypzXntKJ9ChXdZTD2o7Vf0rqKM21dLEvWmXkTAzqh
-	 4WvA9VpQ7UOycefqR3Vaq+LgK0l/rqfAK1jTTCsNtewz1fTumoxQtWPky1kiUCSYA/oXu
-	 J/ioGANtSR6lj27Z3GU1AWJFSoyiUEyrTZjPQpwgFJ6RkPsbsXm672/GcQl27vE0i4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608915;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MjMJBZzLuD2QTQdJOSypCPxoc0H+/JkNeH/UHj2HO3U=;
-	b=1GzaCVCBjHsm6br3ywooZsCPfDIYvj9M6XRQ8m+LsG0MMIR2+7CSwafdRpxtlswho7GU
-	 FvlFtTR16CpPp4lKY3pflwAIBoc/Yi1vEBh2ddBZlkEV9cfpG4Hpe7qWKaWIHykyv1gnp
-	 DktP9vuf+OO/h6h++w6BvmV7vjGfwBIxbKq2tRutK+ZYYA/UAe7T6vDX9t1I1nVdNXhsc
-	 VJ8poL1+J9LuGwPDK5owC4uYkm0wve0SzgLGYB2e62qOQPcn3533Y+TH4GYkT3UsXgP2i
-	 SNG6x6BVPiJnK8sL3fsieswj6Ug9eE0/Fjaqu0MOa+EQgKc+SOd3n/izv4ZVE8ioPJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2x60dVO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0289606A6A9;
-	Fri, 18 Dec 2026 15:48:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2x60dVO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797608914;
-	b=mN7b+50oUaETRAsX6QTqhC72R0AHULp/3M0PtNrJAMuw9039eXAqJnjMQg9Cy6AW/1eN
-	 t4nKf3JJQAhbOARVc7lX11tFds04LSz9AHQL7ByErvP71rLBXG7xsbHpZEZSUimEkejdw
-	 ph1F1y95MOsErrHh4FLm6Mb4Epv2TqB1S/4CNbgoZID5Q//jZJGH/i+MIH+Em8CBex5W3
-	 ajKKDb7EQ8eEGmh0s+YVTsHIhpzeTiMEfY7ZjfaJhpYCXsIzNLipKvDtbTNr8BEAV3LNh
-	 LHUayotoXsx0Y/Ot+JJUYlIjXeaDIaqdwJh6wUns9HigOSkrAfliOxdhma27ZgAUudA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797608914;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MjMJBZzLuD2QTQdJOSypCPxoc0H+/JkNeH/UHj2HO3U=;
-	b=WTH7FU9zDOEtMdRpUNa/jkLEgxrwuSfdFmMc7KykDYwsQ+U2yF4mZCOBL2Rt3Am9CLfM
-	 naZoRXHi/zRyXmspXBIjzWnCkmDLeBjFk0jtJp3nfo3yn5tYmih0yXNloEY5fbVSIYsZQ
-	 ceO/wbW6v6ezxsIA20OnRNvqS7Zc6G/iuupp20ku8q0Fkga9BhEp2cLqXbYRaYV+t6hDR
-	 SvGBsSHwpH8sLr8/87rsfwMAomPsKvmcI5zq7zx+Ws29QyUTXj8Fp7n2FYkT/w0FYe2ow
-	 EElb8gAyob0jGWGGALoKwXYvP7OfRRx4MTlG7sjVu4WeiT9r1uWIBjndqoVpvIruqVw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797611796;
+	b=ZiMkeSQre7nqknG72gOhE574Aym7Znj5geEb1LLEV9ZRLgvrWucksHx8g5LK26eLGkmr
+	 SqVeyy/6XDNSRQfTzKjyhxpSDJSnw+Vnz7hRTQf+BzRgMuVzOIqpuPEJGxfdAYensmzmo
+	 /gFeGAEuZDjE5EAG4UT63EKk9vNTRELrUU+9YnllxhrVZDOYcVfvrmMDTKIQl2l0Mu7If
+	 25/54/W3JBeWpMZ57ObeumcfetVtaQYd3eWgSCrV51fHxJW4hxCl7gmAwNiv4n9PZ2Ui8
+	 z8u745938pYKgvtSDGcf2uhdTtIMEDiiCUQlGS1yckuIDfSyFt7uVUvztbkyup9UW3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mNCDA2L7hb45ce5pydiGAsLaz0LTMKMJNAljZfBGIQk=;
+	b=Nl11hmXnqez7ZC+Y8rnd+ZPMSF1xlCjkJwgDfJnY2/0wHiroWtwHoO2S5aqdujHX1QDG
+	 j8B6clPSTfu48Z85uIkk1UXysKHJ2i/SdcDi4PhdiBnP7KA6xCDR0WThW77a0GXptYcHa
+	 5ijY0C23nl0R9HwT/29skbLygAgszqHXnAOmaUlRPEbu/7rRfiaRmOghnSZA8RwHayhlz
+	 qHjWqRBEUJhnLioPNnaLJbnN2oJqDZFtAMedF2M0fSnTYGWgMCk4S3H8MgYemwrD4VMOS
+	 0MKl2s3w+hs+buTgQTECgF8cWI7SVBzF43+TTdAcHB7twYk3YSXlI45TniF8vmwevwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=b7W2lh5D;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 19AF31F00AF1;
-	Fri, 18 Dec 2026 15:48:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797608914;
-	bh=MjMJBZzLuD2QTQdJOSypCPxoc0H+/JkNeH/UHj2HO3U=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=K2x60dVOmKUg1ZVG5qN6SivarXiTXIia9ZrLN3PZ1orYF9EamImqW5oxk2dTIux3Z
-	 4yyvL3fXhwUyifwnELksk+0TMeZA0dQu+hR6INH5WEuovZGvtlckHhW5tBbdNwcPYg
-	 xbQh49COzXfguZlSgT2HqoLbVAORUl6zjMoCzBZ6V2RL76mVlXKOsAOqEC6mxg4q/n
-	 zNKsra0cbQ415p3lNbZ4//jAgSRxJtP9sj0SmJgLejD3+4yR6J60UsfjnVPvly7Pyn
-	 r/aeHdFYWwJO+KO1aJxl55clkOs+j6fzlAGrhIDK7pD4wPDbti/rFG2fJmm+T1Poa/
-	 OdLDCiv1zvAuA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A2EA55392;
-	Fri, 18 Dec 2026 15:48:29 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 15:48:29 +0000
-Subject: [PATCH v2] clk: samsung: clkout: add Exynos7 PMU support
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E51606A685
+	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 16:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E51606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=b7W2lh5D
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5235be7be9so307491066b.2
+        for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 08:36:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797611794; x=1798216594; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mNCDA2L7hb45ce5pydiGAsLaz0LTMKMJNAljZfBGIQk=;
+        b=b7W2lh5D2euiF3QZiq/gGkjLLrgFgE+bd64VzYiInjkMC3ZszUVSi76xjVRvu9PEFB
+         HDjTEuqaBQHWCYja/eGAO+QHqzwab7cRCwJli48i4NmsE2P4aCNyk9qTU6UJ7y9LMJ8x
+         srZm+ouQAiZPuQACerXwprGiAPjOlSNbrBMEE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797611794; x=1798216594;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mNCDA2L7hb45ce5pydiGAsLaz0LTMKMJNAljZfBGIQk=;
+        b=eD6xUBHCqFVXsx3C0YWHW1A49Wy9vfK5CMuAjOmwPfblphOPAvheBcWMwg8WQXvgXz
+         Ulcw38e7rgQxocl31dgCftJ1F68Mk2cK+J5rSRtc/HlSKBOkHGd1kGhtd1pAmDVP9cLp
+         4uyQH5D2MzIjK+bc27xeyBG+zNsV9PTslWq0amtXUYNJvbOD2SyHJsfrcZoIVMH9c8Zv
+         rP40H3VMGLtzHyRr6RtcvPFksHndYY04d6diliOZD5c1tqkuYL6xIHVxsv8V0R3tAbDQ
+         8a2/vRlba7zYWW5/xtA7HoFnZLDcUjSBueHGgQmzbqldow3117Ijim7tcL4oeNhvFN+9
+         RuJg==
+X-Forwarded-Encrypted: i=1; AL+hErEnXu5cSzPHUsW2MqKcYPAcEnN+dYfXawOqfPXNf7SQgYTEqX+xdwxM31ftPifpi/glxp8L689RgRg8KBbDmrsm0w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4xRnZlxYY9aZEhuSeUlbo4x3iizUHCwOiXuoCEGIXfIjxAS87
+	fOmYYfHPJ+UfUVcNbznVd0PrMu4ea5nDAsIJo46J5Oo8hE/2cTxw6YgpV/a1fM4iNY2Ib5nyJMB
+	tIpWF3E4K
+X-Gm-Gg: AZFdTZe8YUNlRGZvtZtcu1+rFvnx0rK+93qgIfOgqQ+Je45tYJNEPtCd3T4+eEiynv2
+	kZWP/IfeN3HRur5Z1CUAyr6xbm2MMn8/m4UM2dw/kk80EjlvZN2TQYHkmc9Wpq7JDF3VeAmUoY8
+	vGSzu5h8Ep31ccpL5zb9ijV+261en2cAAsawoZhp2gp66kZ1sRL3jk+zKc64S+c11sNHq9u32sx
+	qxZcLOrmnKLfwtFioovhGZAOh6Mqpia6Jlb7XCJaFMXMCIWTFQZTYXLtkY7prv/j5sjEIjFfsOQ
+	VjEf0wZrfxD7ILHhPeWNb13u9ZmHYFF+UguX6ikyI8XwRa1l/YJo0e/luUDalfF1y7D5Un1d/i4
+	wGEplCUXUQShaWKMDwjRaoOnrNd2YzqEsql62NWrKuyBnotz754yfAVo9+CfbCHBDPmOSCGipXC
+	U20SBzV9+nsZpgvoHvWJ/zsuwA6An+f3+LAJYCIorMw8u3uY4AcDKcRtZ1mpoehOHB/Stxg5U11
+	MJ0HV2U3ZKMHfq5baKSeuKUe11Jpviwnn5pbaoDufFyOG7xXd4r/G0+ycwYPB9rNaAbe8g+XUeo
+	zuDW2XbOGT0n03LN6MBBGceFelAtflhVLQPnO67ozBDvxg9bwbuhTtHmPVZNXTlJvGxPWLk6H9a
+	w+p154hnqxbr7WQ==
+X-Received: by 2002:a17:907:6611:b0:c55:8f4d:238a with SMTP id a640c23a62f3a-c56bfb6d884mr243078866b.20.1797611794020;
+        Fri, 18 Dec 2026 08:36:34 -0800 (PST)
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com. [209.85.128.51])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e8fe36sm275298566b.25.2026.12.18.08.36.31
+        for <linux-samsung-soc@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 08:36:32 -0800 (PST)
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so18324465e9.2
+        for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 08:36:31 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG+kQSxzjj4mf1swa/h6Dfnkqsda8/YX/GnJWbclIgnFUoCfeA4dcG9ki8n96izJ3RpYs1L0xFsHGMs4tVT1thuBw==@vger.kernel.org
+X-Received: by 2002:a05:600c:e554:b0:4bd:8835:d13e with SMTP id
+ 5b1f17b1804b1-4bda5f4d3acmr41274435e9.15.1797611790688; Fri, 18 Dec 2026
+ 08:36:30 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -82,109 +95,38 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-clk-exynos-clkout-exynos7-v2-1-b6ca4ce788d8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ML3eScbN3Uisq8/GIQM7+0BMoz1000SUpLTjVJtTROtVQC6i8oSk3
- LrACbHR0L4ReXJmWlJpeADFSqrQUAiNfk8H0AAAA=
-X-Change-ID: 20261218-clk-exynos-clkout-exynos7-a4bfce4e93e9
-To: jbrunet+clk@baylibre.com, bmasney+clk@redhat.com, krzk@kernel.org, 
- cw00.choi@samsung.com, sboyd@kernel.org, s.nawrocki@samsung.com, 
- peter.griffin@linaro.org
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, alim.akhtar@samsung.com
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797608908; l=2847;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=g0C4ukTN48mKh5k1dcFmErIpo+FnhCP2au/S9hIJwfk=;
- b=EldsIfFjpsP6N0X+5U2HPwtRkA2pyfmbjZ92saMF/sIV5eUeFstGx7qTC31GgJhsolQ26Frl7
- yIrtz7aOi2NCRlOxsbxMKpnPzUpaEEMwNOW9gOyt0A+wra5xXM3fzue
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
+In-Reply-To: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
+From: Doug Anderson <dianders@chromium.org>
+Date: Fri, 18 Dec 2026 08:36:18 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=WOOWRmgxSyGGJ_BdOm85j2Bxw_+n6Ysg3GqUeiMzv3fA@mail.gmail.com>
+X-Gm-Features: Aa3M54rDidljyQ5allNVfW8OEJ2_otKfaEAGtFIq2xc0b9ujq8jrUS8Yc94nQjw
+Message-ID: <CAD=FV=WOOWRmgxSyGGJ_BdOm85j2Bxw_+n6Ysg3GqUeiMzv3fA@mail.gmail.com>
+Subject: Re: [PATCH] MAINTAINERS: add google-soc mailing list
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Brian Norris <briannorris@chromium.org>, 
+	Juan Yescas <jyescas@google.com>, kernel-team@android.com, google-soc@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Hi,
 
-The Exynos7 PMU (samsung,exynos7-pmu) uses the same PMU_DEBUG register
-offset (0x0a00), disable bit (bit 0), and 5-bit CLKOUT mux field
-(bits 12:8) as Exynos5 SoCs. The Exynos PMU driver already instantiates
-the "exynos-clkout" MFD child device for samsung,exynos7-pmu, and the
-exynos-pmu binding already allows clkout0..31 inputs.
+On Fri, Dec 18, 2026 at 7:46=E2=80=AFAM Andr=C3=A9 Draszik <andre.draszik@l=
+inaro.org> wrote:
+>
+> A dedicated mailing list for Google Tensor SoC development is now
+> available at google-soc@lists.linux.dev, archived at
+> https://lore.kernel.org/google-soc.
+>
+> Add google-soc@lists.linux.dev to the GOOGLE TENSOR SoC SUPPORT entry
+> alongside the existing lists.
+>
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+>  MAINTAINERS | 1 +
+>  1 file changed, 1 insertion(+)
 
-Because several newer Exynos SoCs (such as Exynos990, ExynosAutoV9, and
-Exynos2200) list "samsung,exynos7-pmu" as a fallback compatible while
-using a different PMU register layout, only bind the Exynos7 clkout
-entry when "samsung,exynos7-pmu" is the primary compatible string on
-the parent PMU node.
-
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
-Changes in v2:
-- Restrict the samsung,exynos7-pmu match to nodes where it is the primary
-  compatible string (index 0) and return -ENODEV otherwise, so newer SoCs
-  that list samsung,exynos7-pmu only as a fallback compatible (e.g.
-  Exynos990, ExynosAutoV9, Exynos2200) do not bind to offset 0x0a00.
-- Link to v1: https://lore.kernel.org/r/20261218-clk-exynos-clkout-exynos7-v1-1-eb5dbdfc632a@gmail.com
----
- drivers/clk/samsung/clk-exynos-clkout.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/drivers/clk/samsung/clk-exynos-clkout.c b/drivers/clk/samsung/clk-exynos-clkout.c
-index 2d65f86..a535bfc 100644
---- a/drivers/clk/samsung/clk-exynos-clkout.c
-+++ b/drivers/clk/samsung/clk-exynos-clkout.c
-@@ -40,6 +40,7 @@ struct exynos_clkout {
- 
- struct exynos_clkout_variant {
- 	u32 mux_mask;
-+	bool primary_compat_only;
- };
- 
- static const struct exynos_clkout_variant exynos_clkout_exynos4 = {
-@@ -50,6 +51,11 @@ static const struct exynos_clkout_variant exynos_clkout_exynos5 = {
- 	.mux_mask	= EXYNOS5_CLKOUT_MUX_MASK,
- };
- 
-+static const struct exynos_clkout_variant exynos_clkout_exynos7 = {
-+	.mux_mask		= EXYNOS5_CLKOUT_MUX_MASK,
-+	.primary_compat_only	= true,
-+};
-+
- static const struct of_device_id exynos_clkout_ids[] = {
- 	{
- 		.compatible = "samsung,exynos3250-pmu",
-@@ -75,6 +81,9 @@ static const struct of_device_id exynos_clkout_ids[] = {
- 	}, {
- 		.compatible = "samsung,exynos5433-pmu",
- 		.data = &exynos_clkout_exynos5,
-+	}, {
-+		.compatible = "samsung,exynos7-pmu",
-+		.data = &exynos_clkout_exynos7,
- 	}, { }
- };
- 
-@@ -103,6 +112,10 @@ static int exynos_clkout_match_parent_dev(struct device *dev, u32 *mux_mask)
- 		return -EINVAL;
- 	}
- 	variant = match->data;
-+	if (variant->primary_compat_only &&
-+	    of_property_match_string(dev->parent->of_node, "compatible",
-+				     match->compatible) != 0)
-+		return -ENODEV;
- 
- 	*mux_mask = variant->mux_mask;
- 
-
----
-base-commit: 60ccc01a9f4ee49ac547ad6aac85d22dc7d49486
-change-id: 20261218-clk-exynos-clkout-exynos7-a4bfce4e93e9
-
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
-
-
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
