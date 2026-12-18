@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580046;
-	b=kZqRz8KDq0lZFMi8zFBDBmMptly6ETlpfTDRlMAg507cv+2Atlwkb5cQpfBcgTZoLMTA
-	 tPsKDGcWv1jFZ4xG04yFAHtW0Q59LHBCB5rlKu/j6e9uwBM9EHd6lTZ6fImUz6L9V42XF
-	 Mf+UnwZwvg9s2b680L2UrA8u/w13Q8aEDlP5ghPjzKPxKZtEh8BXm717FqfFsw7tgpShn
-	 23Mz30mtBSH6SBec9QvanrdaloCrgpZ6dLh8v9kZFQKD3y19vS7fDV7oMyGSbhoq3WDRp
-	 qUD7UvsOWLIQUTyuaHtx9YM0LS5nqqqY2dM4kClodNenTauaM/Or5MVROgVhGM2VaQw==
+	t=1797586734;
+	b=yyJTZ97eXR8xx7JMGHWVq3PHES4mzW9EsYrdyKtIaD94XPBDvst/r5wbA+hT9yp+yFHT
+	 maU7ZkNo3aO4KqYZatZ5S2i3YrvRlGrq9OCb4csP4Mz8bK5mj/U0OX08qm8gGNKZlADFr
+	 afRqsJZWKBx2HG7xxED22427CA7OG3zfAcBRWOlrntkzFpAPOQDG/k8IhLKgS3s1dSCY5
+	 CX8fr9RAu/+uqChn+JbkJZUKyDXdaO/GWFt971p1SPsvRvmFfXJvJV6P4dfHksXXz/q1h
+	 zdxmRY+vk/MRn/bQmiRGjU7ldtku0+O7pp0HsgkaavLW7V6e3NmV2V3Xp4cirZPMqEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-	b=hy5QrlDiPhvkf/8IJrqrnKnhorht1wB5Z6fVGJQDCjz6B66ApKmpBjn97T2ZZ/8XKrML
-	 rT0zF1YW+J2ivtCy6N+SCay7ZVMjje+Sbtos0lCsjGvz25aj9j8NAk4X9nLbKX3ayVYsa
-	 kojCtrSOMYHJ7/DJP5C9+E1B9PvODo+3hs08iTdd3NpVTNbH2RdkWWBsDiaH8R1a7SOF2
-	 78eEkIxqge6oM/4IoNF/nog421t9b/kE5Q6AVq/+weeTVhoVzvLn+1RWAdKD4rLu51Y1A
-	 En6l09BK4QEPij1NdzJoCZk8nH0yh04O23IbvemwvW4QW3oDpq9r478m53okstRl0Vw==
+	bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
+	b=PpKvpd+yg64OV7gxbCFDBLZ1VfNyKCfQNH70DtT33xVFmV/xhFSL3GMruak3eJvbbnEg
+	 kSzemJyTWnbt20kO+CqT4hpVWK0cE/Y0P1dFBPC1sQgmGbOzkcNnQ6gpYejG72dqNLytz
+	 ybFQQ8deIhSWc/iMDFKx9e08e1WrsXWX15pXNfV3dGOr1/GnrWjTMXmI0pxPXx/MNnz/4
+	 SPTZ2DNsmB8giVCyS2/Qh51u9ah8i0NSNexDKIjvWk48b1k4OeVmWi2VexjCGENfZ0YE3
+	 liuRZ5a+A69qC0nXZ2vfiypiAws+U5rVRHpjeQRzbkiYevFIxDfckgd8jpzGv+kgIJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qqdd00rV;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B9E606A331
-	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 07:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B9E606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66408606A32F
+	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 09:38:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66408606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1033410f8f.2
-        for <linux-samsung-soc@vger.kernel.org>; Thu, 17 Dec 2026 23:47:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qqdd00rV
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so13563285e9.0
+        for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 01:38:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797580044; x=1798184844; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797586733; x=1798191533; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-        b=I7kOeggYonS2vaIJJol4jAuMbu/a1XXKdKpnRKpfkjerCg6gwEHKREW1QTbbRa+IzP
-         rQt2rgPN4nGnqYuoNWtXnuXCfVmLztgC1k5Mdzmxg/rQFhtWErDkiV/vAr9hKIaqx6YV
-         I5TJY+wfm5MqOQs146XPyEB4lCwxlzt3q1fv8g/bsO1l87voHqleWOuj9rdW4w4v8Rtd
-         /5eAeM/gxLvn4uvMpGwAB5kJ7FaQj4aB7bafaPkK7ECwmMbZy4cm76GwkqqhvFw6yQF9
-         OJV3UeDZmXkf+8VyMkwTyta6Zv38RLv2jgtgjno7ygmq4xWwbQQsQYL5Xc6V8iLl0rOz
-         6+pg==
+        bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
+        b=Qqdd00rVsaXnvySwEiWuk33jiEWXfYU2dJAng8TSUJbcc1pL4WPs1rPxVSZR13tQ+m
+         IQ03Gjg82iLOZQdypzn2vz8/infPGMvOUCfT46g1q2pW38t9lQtunYIyUaLgJNQ1oG/f
+         vp6Hgn8b1Foju9F9B2pFhicOCZkcaKycWSVOt7hkknasisWRDdCExSDyLcU0bbk1KaKD
+         gjYlJE8nYKYGUM0qhHpao3HFhol6toVkBB7LIH04UFmU+i5auYr9HAnoXcHYEsm93CIw
+         /Vjrr2tcDxoTthV43zHDo2ayZtQcujasx8yp5jkiTB78XXSWV407HEePh8B5CREW6C/x
+         Mb8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797580044; x=1798184844;
+        d=1e100.net; s=20260707; t=1797586733; x=1798191533;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-        b=TPep9iuYCt1dHxmkB1RgmOzuAKwOpXgSBDsP03MAQ/pJe7fgwCWKuIVFoH+z22wQFn
-         sDXoRSpT+UHHCyd04cqWq2YQR8mqy/8DTSf1Ipj7B78Yn2s3V2829mKQVJiWFnBmqwXV
-         trN7SyynxDqTh0um1a7eD+FYhAUIGDDaJTDXaSFftFe3Fo5jGhELMjEBISEtyog85ord
-         dgsiscQ7lBiWyMEqkApIZ2Wdcq2m+Efs9RaRYiG0jnXQ7KRVyR+yrnzu0CPM8sGy0wyR
-         zoFAxUYKjxR1VFjPN1/OTFSMZQzVZRFA7vjIb4XeWFo0p9HaEfZv02CSiUowNQfF5b8l
-         J3Yw==
-X-Forwarded-Encrypted: i=1; AL+hErHjsc8k1GIkP0K1oBeDXaKeucxAEjHXJbY/q2mz7GrbBDaZqClc9IfO4hH8TyL1sMPp14ULXQhnKVmw/IZloQHLRw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFt2q/bZLnCITUr2KfhFupJYCi8NTwlKchrZuG425hbLDXHkrPa
-	RVEKVkUQjImlAflWoEMh+dYD6KdEsQrvD7i8e5a+J4HcGRLQNPt/FcOxxmiwltaBij8=
-X-Gm-Gg: AZFdTZctiQ6L5hEkgjaZ6jDrbWXzf9NxIFi6ZflhPoM3vJ1TQ0dtUlzHOrIf4IWldyi
-	MMcVx/lDDOpv3ZzNci4cm2YWwHnnJQbLT5wXQePm6npMPRRChokggMjW5RvJ0gt34xYYBYB3uA4
-	f/0RIIWE00zHcOioIiW9IPoTWNvoQbiJD7+LDSKkXQpS4DFV3qRta1GsHZjlnZIQTn4tEkveCy7
-	/Hd3aVslyJodoMdiCBUBFUjN671zwJyW2OIstemGMjbK977z52bD/9WE2+1VgbdnNsQP+fqwqO9
-	vbBfj04xw0b/O6ugAdvFKBlk/Tz+W91IR0v2Dqt3Jo6SwUTLC86IR9a7KPTp9m/qB/Sc1Giaq5d
-	BZtgsfDm9lvb5RTTAcbmREPF1YS4vbzBCcZU8NiWWlvxcvlhiNqeotxBKyjyHyU85HMFHjtuGac
-	CI+lhPYH/fB3a5mHm+EMfVtqbXwuxfMHkJDOteKr+twQWOV8YYuemL+ZB/wKZqX4pMQU6NQlngq
-	1yClkruNL/Ktllt80d10TFmh/u4ADCKUfAwULxFg7o+4E0VHms7k7ruBkrPpdIZ5AVq6kliyUMa
-	uv6Fj9tFR4fIY6UasyY4iXzYzLMOWwclpZvD/lEkMV0FaKlS6zijVAVSHzTL
-X-Received: by 2002:a05:6000:4210:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4ed71b4aafamr1449042f8f.45.1797580044441;
-        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
+        bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
+        b=xInhw6IJjIMqONa0TzoAeHEmf7wRi3kJUBKlJewFN2gdIh0lQBT4jeqGWg3/bx/Y26
+         /eWdqeK1Zl1uTnhHL4WFqaBkXRiKLzLd+RJX0GoaJmXaoUAcveJiBzaZMVr1mY+2EpjX
+         rGET97ht2J+5+ydr58N5vRw5wd+ZPugALtbZ4RAtMrvi6PfuNj672TQi1dX9+RsNacLU
+         aGV4kKQ25mnrCHYLmBE9TZPGTUCbmBwK57x86NQ/3Zw7Lc/jYP5Ek01eO2C1lfJNW+cP
+         sHVUbpRQwWCwF0VKDyBXFFtGTEp7F3Wj5bXnH06XEPl1e4+0WXnh4UMTQYfoPqPtPvFq
+         BRxA==
+X-Forwarded-Encrypted: i=1; AL+hErGjLr3tIphuqt5irlG8A1kSUxG1kZNErEI0JQxfMiqE4YXxWPIPNnDStA8ggdy+sR1EK+PfCb2Ya9HDwNqZCwib1w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBFo2pVhdQiBgxM5NF5zzeFv0lC1cywjoQc0eYe+vxSPsninqt
+	05G+QjQiN7Ol782DslJ8LD1Tt4/IWeLa03797uPovgyOmt/FT144dR9WhdFKA+0Buio=
+X-Gm-Gg: AZFdTZffQRr3v4l2F3SEsGRq+Tdt/F6FDCETIP+utYLOaqiyebayAdw6RcG2lmqgFy3
+	Ac699+k4Lb0WD9b8fQPHELCK33vW6MBZJ3Tkkfh0mMXRcWmfPNUNBAqZ0xtwuFOzoaarDeXcK0H
+	AlkPy2xPpSsezJH+PlSMuINrymPTcfDGx7nQmiCfAfQwxcsIKDQNhuc0Lad+CgBmNrd3e4PtzZa
+	DvPtUB6toj3c2m3ooJynL4UEroKuSikfv9geUsaW8BkfpHQvn2fR0a8eHj1CwyfZbYeqTQPM2NF
+	VcUAjmAQ9wDzaDCvX0q9kpJtaYRQCmskPaq5vk61HIVxEu6v4OXX+a8kheVrBYcLanpuYD8sZ2p
+	qTkzzGAImKYckGpqDTCUpsslZOrJinafUBrmpuDBy8iVJV2emqMsEt4Chu2OEsmsmbTyCsFHuXb
+	aoNJMgjMjq9plskAemo42POGkBDm9qYEbF9P9nByapGahMSQVJb5bskCaLpy3843uHsSDvnpyG6
+	nAuZaeJ7VR3peuGsi1R0rKZYXbflCps4sZGUi87pja2fVJvkPpnPpwlWKDq9zNP6RYoNqVMsCGm
+	zt7LkqN7iqEzPGT/zZXasbJcn98ut6O5N0aEZVMdjCn7NyLnee/Y2zQzpBFK
+X-Received: by 2002:a05:600c:83c8:b0:4bd:83a7:2ff4 with SMTP id 5b1f17b1804b1-4bd9e0efe8emr75484255e9.11.1797586732792;
+        Fri, 18 Dec 2026 01:38:52 -0800 (PST)
 Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6a1sm17971534f8f.23.2026.12.17.23.47.22
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8c775a68sm282535875e9.9.2026.12.18.01.38.51
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
-Message-ID: <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
-Date: Fri, 18 Dec 2026 09:47:22 +0200
+        Fri, 18 Dec 2026 01:38:52 -0800 (PST)
+Message-ID: <ac7bddf8-e57c-4e2a-a4e5-0d7db5906520@linaro.org>
+Date: Fri, 18 Dec 2026 11:38:50 +0200
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -93,7 +93,8 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+Subject: Re: [PATCH v4 7/7] thermal/drivers/samsung: acpm-tmu: honour low if
+ unpolled
 To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
  Krzysztof Kozlowski <krzk@kernel.org>,
  Peter Griffin <peter.griffin@linaro.org>,
@@ -110,46 +111,36 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
  linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
 References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
+ <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
 Content-Language: en-US
 From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
+In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-> probes colder than ~10 °C is untested). Give slot 7 the hot trip's
-> hysteresis, and unused slots 0 K so their falling comparators do not
-> wrap to the highest code. The thermal core has no callback for a
-> changed hysteresis, so a new hysteresis of the hot trip takes effect
-> the next time the thresholds are programmed.
+> Arm FALL[0] only if low >= 0 and the zone is not polled
+> (next.unpolled = !thermal_zone_is_polled(tz)). Store fall_low inside
+> struct acpm_tmu_hw_state (-INT_MAX while parked) so the rollback path in
+> acpm_tmu_update_thresholds() keeps it synchronized with the programmed
+> hysteresis. Keep FALL[0] parked otherwise, which leaves behaviour under
+> load unchanged.
 
-The hysteresis of DT trips is read-only in sysfs (thermal_of only sets
-THERMAL_TRIP_FLAG_RW_TEMP), so the last sentence doesn't apply here and
-could go. Nit: FALL7 ends up at hot - hyst, the only falling comparator
-inside the operating range. That's harmless today (INTEN bit 7 is clear,
-and pending doesn't latch for disabled sources), but parking it like
-slot 0 (hysteresis[7] = threshold[7]) would make every slot follow the
-same rule, and would matter if bit 7 is ever set for THERM_TRIP.
+With the rollback gone (see my reply to the previous patch), I'd
+update sensor->hw from next even when an IPC fails. The core has
+already recorded the new window by then, and the IRQ filter should
+compare against it: otherwise a failed set_interrupt_enable() after
+FALL[0] was armed leaves fall_low at -INT_MAX in the cache, and the
+cooling that FALL[0] then reports gets dropped.
 
-cut
-
-> RISE[0] enabled. If any threshold, hysteresis or interrupt-enable IPC
-> fails, roll back via acpm_tmu_restore_hw_state() (clearing INTEN first
-
-I wouldn't do the rollback:
-1/ thermal_zone_set_trips returns void, the core does it at best effort.
-There's no other driver doing a rollback.
-2/ the core has already recorded the new window when .set_trips() fails,
-so rolling back to the old one doesn't match the core either. If a
-recovery is needed then it is better suited in the thermal core.
-3/ firmware IPC failures are exceptional, I doubt retrying would fix
-anything.
-4/ it is unrelated to the storm, the threshold/inten path was already
-partial on IPC failure before this series
-
-I'd drop the rollback, has_hw_state, the INTEN-first ordering and the
-threshold/hysteresis copies, and keep the v3 error handling
+> - Earlier next-20261202 draft with counters added: 5 of 5 cool-downs
+>   restored the window 1 K below FALL[0], and user-space thresholds gave
+>   12-16 TMU interrupts/s while the zone stayed at 44-46 °C (1079 of
+>   1090 were dropped FALL[0]), each costing one READ_TEMP.
+Correctness beats silence :). It's probably acceptable. An alternative
+is to have a driver "soft poll". While unpolled with low >= 0, a delayed
+worker calls thermal_zone_device_update() every P ms instead of arming
+FALL[0]. Do you think it is worth it?
 
 Cheers,
 ta
