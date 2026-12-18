@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797630682;
-	b=jcV5Uwzr7YuSB7fpVG8+qT70/nDdK1f/6pCIZoGmkkB0slkpGgytyjJB2PWMjl82UR/1
-	 wAolgBBF26TrzE50cozR9NP4hPuO48RyOIV/zAvMTDPg8eutFCN56OGAX6vfGYQRabF0C
-	 HG7dsOPOMA1JIKNCLTsKM5KtAMgbx8y46PiI6x8WdrHF8rLXfyvlRoxyxWVXfYfWrfSD5
-	 Lmis6nh8ymc9ilJeUA6bBBbPe8fHGLkX7vOnJEeDCuEJXGlJ98OhpQra3ONPZIVxk9oO/
-	 cxyJBPsEfb0s+W2XHO7t+4S2LEZCddCsqEstCeOcD+SpCsh9qCN/nQA299CifYlsNaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630682;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-	b=Q4q6lWPdByaUlrTqZ+9k9Mr2LYFrCcUpSeOwMxQ4PUSJMwQcg+MMmohso+vwlN6XyZUB
-	 tr8b1HiresXKZZkHXjXvgvGdNGG2OxZvK2uB9ZG9HrtujG0zm6Pf1amLBmpvHmxB5hN6u
-	 JDsxWeByyUve6K4jxL3WzcI/hpYkmRMLk695afs/kkPUCimPhC/YmKZ0lpiyZr8596RT3
-	 U2pvjTVMNWWbsRJ/3kFH7SwHSTlQAj+wcOwZpHi9Q4PszkcbzhsHVP3mY7N8OiBT7Mutz
-	 o0BKTOEJGXId8EthAbqtIU2GmUiJJWe8v/5nEV/ojP0f3LK06I8NUSCpJpyiH4Vq5GA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797632963;
+	b=DdvT36QUvJ/4UoaguD6/HO19GQU0MPgflsnbfMye9mm6KE1BLDhObwY5N54KAkxl/7V1
+	 AcVTyG1V1InJ7id/V82++qLWac+KtfdghOhRp+eaHjJNR4WcB1EpZLmbxW8q7w+s9/4Zk
+	 hrqL8UWJxo/a9Bor+rD9dcduKVfKwSw1EvIZGGyit8P/xUSg4hVVhOkkbmmghOpEAr99G
+	 WvcSg22GVfzQUCAjthQRc10utihNsEX6PoM/9xW1IyFueRKfZcBUyQYnQ7fxi8jt01DJv
+	 rLL8ogZ1khjbiXXccUAPDJUf0ppeoPqOpDCuNvXIDBDtpqAS7j63KN9+/nx28GovNQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797632963;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=78wkNDHy9utVe9shHSaPnUGCs2cB0y6OOhVEMuEnXhk=;
+	b=c1bmbaPhOoi/UMRvsW4yIQlmrJDDMioNuj5+WKlF2zzf78Hev89TYTw5WKxwbuFBtJRn
+	 6ArXwxMtd/RpYnBU18AT4cZmHzkJmeien0HF4YdvtMtW3zHijywOyn/7pdpFcujWNg4L1
+	 UUfw8vl39ARZntFzv2Ya1SLVLMkfn40iQllekWmERqjVWA0xBa1D5aywXsM00kMYH9uap
+	 y9e1dztccH5qZXDhVDaBRM0hIIe+QhgV9B3hLeJAnAsc/IUzGqU6eL2T4Y3nd9M9R97Cv
+	 oP4QnKvpXxvssgQIeeRKwbpG8uRhgFDIMeCRNUHAtVXRQgm2JvJ6tVtXounbdi0VzyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbDuqe5p;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED97B606A680
-	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 21:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED97B606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F62606A32E;
+	Fri, 18 Dec 2026 22:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F62606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so3088022a12.0
-        for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 13:51:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797630680; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pt/A4xlnXUPp5r/CeNrKWZdUqY0lrpvhdLSl3pV70RWwtzJWnCVY2JYB2LVNfvSsta
-         a9mC27kr6MjlpYyrh9vJQ2Cwvl4f09hJBp/FrOm2lm56nmMj64PTA4TJAUQPbNljpBUI
-         IZv8CB1vjXcx7TN40GVnqfvM/F3v53Bgyfnj3kYTqK3xGiU+HWw9LhE2cyy9LE8gC+wm
-         cjnYw/oTdmrc3Y3phutkmZwIp/If+9yoBLFPfmSO/aKX9ffxifmmjln7UNVkbs4jcm74
-         AydS5GCWo6b4ET0BXpAg/ftFYZnUa9WdRhxGwogOIV64SJNMPZlyjcPXdAOz/2q4lWtF
-         jCkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        fh=aaacTcVMnelt0V0b/HiUs9E9eA5P/sGLv2DXN8uqJ5k=;
-        b=Fl8QguZYNvk2KM7zm86ukyyt8TJME2WdIuVYR6epT87ZGGlHaGt3xdZFxA4/KF4aG/
-         vepg+62LX6UhBvhR2ZxhjCwxYi2P89HGhUs5svkpKzEZrySRN2Zkc14LD428LHAtQ6vm
-         cChKf7uPmY4tN0JI98muw0lUEYkOf8oZiLA86qYhdkzMFalEUG0cZEW+1Fq4zVgCzPQQ
-         EqaQRcDG61oOfbXyv/DyyCMI9/AjwDr7+jc6eYRzTepxi2ohIvv1Umz9q3+fXl+0uQGd
-         ejMkBYT0jh19C4jfrK7DUVxUpcEXF+QM0A+ge4mkV3speujgQiB9FtuLHs1hgijVguUS
-         7GKA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbDuqe5p
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797630680; x=1798235480; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        b=P5Maw209lG7IYFWUoK06chLCe13TacoM1moM88Qn4Ge2zObU5YsUGbiPd4qHONwgwn
-         beSrzJSp05APHsDi1m805SKM7xesNeUJv6Jj5Su4SwjvObpmec4o13gu3ULg37qXxmxr
-         ur9mITtyrKQMfZTJsIE273vRq9f/7Phw/YZMs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797630680; x=1798235480;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        b=YJ+q9b4m249CsiAXlKaklKFw68Zy3UMUFePoEoo2m2uqw4nqjd/cJudkpqK5UcZFY1
-         8T2s9hxWaJhymXLek5mReXsTxA4mOpBc/oQELK/y93pkM6V4f5A6l6tw9KHYje0WodOx
-         6VinM6/5Z1rqpWj4HMNjYotFqgKdezgiYqx9H17Y0SGQ51W7obIey6frLipdTSy1vTSJ
-         agBM6E62/onLuMxwXsjcpdF+oQrQc0j3CRdmv15Xrin5VypbYY8Vu6Knq/vpeBPZHceh
-         W5kbSmD3eXcuv6UDooOrGX73VWUgkQuWtRcQcCjZvOjI/8fKZ3+rdXiTdpBRsKidhDg8
-         xUaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEjoKLOWwEMhaNIPB+M8sZwNttwI9gjqgkLZtumiHmWQ7Q8F8UPyUTTojbgB1tvnScChMBz/iBiDYZ4E6KzJNR7eg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFufM8e4KaRMrCj0Y0Qyaq8P7Fx98YEFl+SRhcTQAUUljFnXsfi
-	pTa5/EwnGqVCX5pNSXlJ+lDl25dfh4zNvryYd1FCXh0PkAyvJZPGjXK4IExwn7l4EAg4T4WShc5
-	cJ0L5bc9kRzoPI/lSsdZzameJitvhslVgo7HNSoa/
-X-Gm-Gg: AZFdTZf1GWDaUY7M7L9aVhwEGnl+wqUKwZKkY6CI3mHjNNHsZILUNC04kG96UkwcPs6
-	BQPW+8rBj8H6794btdTdiBNdyTmoyA8KOU3mHnj8ZiLER/AdpDiHBAFY0aJcyKFIj0Ht407sVOE
-	kQgFxgryPp9UDX3a8R2JjgN2/VKFTlOiAunkm/+GTGTtzC7WhzbHhVNVODzUKgYpRaONDpWQje4
-	FXhDopbsLYamRT3+tOM/glKbTyX3NIxPzvBcPjCywQOEj1Tqe/AWkvC3VSo1mhWu4yhbvJ6R+Hy
-	v+dk+2DcTA5hPzxGr0uzeybeAYXxKmIE9dDTzpQV5nX+gI41fgcOosX31jqFLp5uj2veuy/5u3r
-	dHCZIb/qJLQzHKe2oC/Bz/1zE5miRZY4AZVxTtACtpBK+B0Mh7ka9v9hfjwlWwolgSC9Qbz6R7l
-	AvmqByOUArx2h/7/2i
-X-Received: by 2002:a05:6402:c11b:b0:6c6:b09a:ac8c with SMTP id
- 4fb4d7f45d1cf-6cb36444920mr3313398a12.39.1797630680488; Fri, 18 Dec 2026
- 13:51:20 -0800 (PST)
-Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 16:51:18 -0500
-Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 15:01:27 -0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797632963; x=1829168963;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=78wkNDHy9utVe9shHSaPnUGCs2cB0y6OOhVEMuEnXhk=;
+  b=RbDuqe5pNGhhNhyU7IvvZuElniOEWOCjzBztcsnf2VI6APOK0+CrXRYA
+   dl4qOUJGpy9CQQMJUiv/udr1frR2wpbm2QAN9zEZvsqdlsctP6UL4oBSh
+   OJij2VjhElrTucsNJ5RuIJPmGYxfYCfHz77kkWexFpkB/2nQFJa1vpFpL
+   EWeCz0Yao2aVvDnHvaSSiIrUHBZEFJG728EbvCxFc6zm8NuuB3Ed6HVXd
+   YIOxDS1k9cjf0uD5LPADKKND6YZZv/MRJxmRKz8IHyvj+Pl288JsO6J5w
+   Ze40PHjQke8C5LiACbynOIFL+AVAL4Hi6UiXcgQytdNEOIgPL3b4VfVEC
+   g==;
+X-CSE-ConnectionGUID: lmBiSYGWRrCqqGn6KRUeyQ==
+X-CSE-MsgGUID: AxSb+b1NQPmc39Bw9cfY0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6818989"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6818989"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:29:16 -0800
+X-CSE-ConnectionGUID: jvsP97W+Qv6BksXfwEbpbA==
+X-CSE-MsgGUID: hLvKXZ9BQLeD2GoAkFUFEA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18142815"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:29:11 -0800
+Date: Sat, 19 Dec 2026 00:29:04 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 06/18] iio: adc: add Samsung S2MPG10 power meter driver
+Message-ID: <ayWzsNSw3ZC36dxa@ashevche-desk.local>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+ <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -105,62 +93,339 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261113210918.356261-1-dianders@chromium.org>
-References: <20261113210918.356261-1-dianders@chromium.org>
-From: Simon Glass <sjg@chromium.org>
-Date: Fri, 18 Dec 2026 16:51:18 -0500
-X-Gm-Features: Aa3M54pW3FO-g-bCz6J0XlLRi3pq81TLmfKe8aK6PK2bLkpjm7Y3c-2r5ROsBZs
-Message-ID: <CAFLszTi_C+dJY6j4CF2ermA033PFBW6jMNGoYe2vstziiXLOjg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/5] arm64: Add FIT configurations for
- sc7180-trogdor and google,lga
-To: dianders@chromium.org
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Julius Werner <jwerner@chromium.org>, Michal Simek <michal.simek@amd.com>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
-	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Bjorn Andersson <andersson@kernel.org>, David Sterba <dsterba@suse.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Manuel Ebner <manuelebnerli@mailbox.org>, 
-	Marco Elver <elver@google.com>, Mark Rutland <mark.rutland@arm.com>, 
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, Nick Terrell <terrelln@fb.com>, 
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, cros-qcom-dts-watchers@chromium.org, 
-	linux-doc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	workflows@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Doug,
+On Thu, Dec 17, 2026 at 10:34:07PM +0000, André Draszik wrote:
+> Add an initial IIO driver for the Samsung S2MPG10 PMIC power meter.
+> 
+> This initial version supports single-shot power and current readings
+> for all S2MPG10 buck converter and LDO outputs, as well as the battery
+> voltage (VBAT), using slot 0 and stopping the meter while idle.
+> Optional devicetree channel nodes can override rail labels, and
+> fwnode_xlate exposes the channels to in-kernel consumers such as
+> iio-hwmon.
 
-On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
+...
 
-> 1. It uses a checked-in `.fitconfig` configuration file alongside the
->    `.dts` files to select which DTBs belong in the FIT image and to
->    associate metadata with each board's configuration in
->    `scripts/make_fit.py` [1].
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/build_bug.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/device.h>
 
-Thanks for reworking this - it is a lot smaller and simpler than v1.
+> +#include <linux/device-id/of.h>
 
-On v1 you said the list would need to be updated in parallel with the
-Makefile but you didn't see a significantly better way to do it, and
-that you wanted the list to limit which DTBs get compiled. Both are
-fair, but the trogdor file shows the cost: it holds nothing but the 47
-section headers already listed in qcom/Makefile, so a new trogdor
-board added to the Makefile is silently left out of the FIT unless
-someone also updates the .fitconfig file. Since you are reworking the
-format for v3 anyway (the dtb-dir section), perhaps a section name
-could be a glob such as 'sc7180-trogdor-*.dtb' ? That still limits
-what is compiled, since the filter in Makefile.dtbs can take the same
-pattern with % in place of * and match it against all-dtb. A family
-with no per-board metadata then needs only one line, and lga can still
-use one section per board. What do you think?
+No, this should come with bus header (platform_device.h in this case).
 
-Regards,
-Simon
+> +#include <linux/errno.h>
+> +#include <linux/lockdep.h>
+> +#include <linux/math64.h>
+
+> +#include <linux/mfd/samsung/s2mpg10.h>
+
+It's not generic either (since you grouped the rest, makes sense to place it
+after iio but before DT).
+
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/property.h>
+> +#include <linux/regmap.h>
+> +#include <linux/string.h>
+> +#include <linux/sysfs.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/units.h>
+
+> +#include <asm/byteorder.h>
+> +
+> +#include <linux/iio/iio.h>
+> +
+> +#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
+
+...
+
+> +#define S2MPG10_METER_VBUS_FS_UV		5400000
+
+_uV
+
+...
+
+> +struct s2mpg10_meter {
+> +	struct device *dev;
+> +	struct regmap *regmap;
+
+So, are the duplicates? Otherwise add a comment explaining why 'dev' is here.
+
+> +	struct s2mpg10_meter_rail *rails;
+> +	unsigned int num_rails;
+> +	struct s2mpg10_meter_volt volts[S2MPG10_METER_MAX_VOLTS];
+> +	unsigned int num_volts;
+> +	/* Protects hardware register sequences and @shutdown */
+> +	struct mutex lock;
+> +	bool shutdown;
+> +};
+
+...
+
+> +static int s2mpg10_meter_start(struct s2mpg10_meter *st,
+> +			       const struct s2mpg10_meter_slot *slots,
+> +			       unsigned int num_slots)
+> +{
+> +	u8 mux[S2MPG10_METER_NUM_SLOTS] = { };
+> +	unsigned int ctrl1;
+> +	__le16 bucken_le;
+> +	u8 lpf_mode = 0;
+> +	u16 bucken = 0;
+> +	int ret;
+> +
+> +	lockdep_assert_held(&st->lock);
+
+Also use __must_hold(). Entire IIO has it enabled.
+Ditto for other locked functions.
+
+> +	for (unsigned int s = 0; s < num_slots; s++) {
+> +		u8 muxsel = slots[s].muxsel;
+> +
+> +		mux[s] = muxsel;
+> +		if (slots[s].lpf_current)
+> +			lpf_mode |= BIT(s);
+> +
+> +		if (muxsel >= S2MPG10_METER_MUXSEL_BUCK_FIRST &&
+> +		    muxsel <= S2MPG10_METER_MUXSEL_BUCK_LAST)
+> +			bucken |= BIT(muxsel - S2MPG10_METER_MUXSEL_BUCK_FIRST);
+> +	}
+> +
+> +	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0, mux,
+> +				sizeof(mux));
+
+Wrap on logical borders
+
+	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0,
+				mux, sizeof(mux));
+
+> +	if (ret)
+> +		goto err_stop;
+> +
+> +	ret = regmap_write(st->regmap, S2MPG10_METER_CTRL4, lpf_mode);
+> +	if (ret)
+> +		goto err_stop;
+> +
+> +	bucken_le = cpu_to_le16(bucken);
+> +	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1,
+> +				&bucken_le, sizeof(bucken_le));
+> +	if (ret)
+> +		goto err_stop;
+> +
+> +	/* Never write CTRL1 whole: preserve NTC_SAMP_RATE bits */
+> +	ctrl1 = FIELD_PREP(S2MPG10_METER_CTRL1_INT_SAMP_RATE,
+> +			   S2MPG10_METER_INT_RATE_DEFAULT) |
+> +		S2MPG10_METER_CTRL1_METER_EN;
+> +	ret = regmap_update_bits(st->regmap, S2MPG10_METER_CTRL1,
+> +				 S2MPG10_METER_CTRL1_INT_SAMP_RATE |
+> +				 S2MPG10_METER_CTRL1_METER_EN, ctrl1);
+> +	if (ret)
+> +		goto err_stop;
+> +
+> +	fsleep(S2MPG10_METER_INT_SETTLE_DEFAULT_US);
+> +	return 0;
+> +
+> +err_stop:
+> +	s2mpg10_meter_stop(st);
+> +	return ret;
+> +}
+
+...
+
+> +static int s2mpg10_meter_read_single(struct s2mpg10_meter *st,
+> +				     struct iio_chan_spec const *chan, int *val)
+> +{
+> +	struct s2mpg10_meter_slot slot = {
+> +		.muxsel = chan->type == IIO_VOLTAGE ?
+> +			  st->volts[chan->address].muxsel :
+> +			  st->rails[chan->address].muxsel,
+> +		.lpf_current = chan->type != IIO_POWER,
+
+Not sure if this is anyhow better than plain assignments done separately
+(before calling guard()() below).
+
+> +	};
+> +	u8 buf[S2MPG10_METER_LPF_BYTES];
+> +	int ret, stop_ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	if (st->shutdown)
+> +		return -ESHUTDOWN;
+> +
+> +	ret = s2mpg10_meter_start(st, &slot, 1);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
+> +			       buf, sizeof(buf));
+> +	if (!ret)
+> +		*val = get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
+> +
+> +	stop_ret = s2mpg10_meter_stop(st);
+> +
+> +	return ret ?: stop_ret;
+
+I would refactor this as
+
+	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
+			       buf, sizeof(buf));
+	if (ret) {
+		s2mpg10_meter_stop(st);
+		return ret;
+	}
+
+	*val = get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
+	return s2mpg10_meter_stop(st);
+
+> +}
+
+...
+
+> +static int s2mpg10_meter_read_raw(struct iio_dev *indio_dev,
+> +				  struct iio_chan_spec const *chan,
+> +				  int *val, int *val2, long mask)
+> +{
+> +	struct s2mpg10_meter *st = iio_priv(indio_dev);
+> +	const struct s2mpg10_meter_rail *r;
+> +	u32 rem;
+> +	int ret;
+> +
+> +	switch (mask) {
+> +	case IIO_CHAN_INFO_RAW:
+> +		ret = s2mpg10_meter_read_single(st, chan, val);
+> +		return ret ?: IIO_VAL_INT;
+
+Spell if normally.
+
+> +	case IIO_CHAN_INFO_SCALE:
+> +		switch (chan->type) {
+> +		case IIO_VOLTAGE:
+> +			*val = S2MPG10_METER_VOLTAGE_FS_MV;
+> +			*val2 = S2MPG10_METER_ADC_MAX;
+> +			return IIO_VAL_FRACTIONAL;
+> +		case IIO_POWER:
+> +			r = &st->rails[chan->address];
+> +			*val = div_u64_rem(r->power_lsb_pw, NANO, &rem);
+> +			*val2 = rem;
+> +			return IIO_VAL_INT_PLUS_NANO;
+> +		case IIO_CURRENT:
+> +			r = &st->rails[chan->address];
+> +			*val = div_u64_rem(r->current_lsb_pa, NANO, &rem);
+> +			*val2 = rem;
+> +			return IIO_VAL_INT_PLUS_NANO;
+> +		default:
+> +			return -EINVAL;
+> +		}
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+
+...
+
+> +	for (unsigned int i = 0; i < indio_dev->num_channels; i++) {
+> +		const struct iio_chan_spec *chan = &indio_dev->channels[i];
+> +
+> +		if (chan->type == type && chan->channel >= 0 &&
+> +		    (u64)chan->channel == iiospec->args[1])
+
+Why casting?
+
+> +			return i;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
+
+...
+
+> +	st->rails = devm_kzalloc_objs(dev, *st->rails,
+> +				      ARRAY_SIZE(s2mpg10_meter_inputs));
+> +	if (!st->rails)
+> +		return -ENOMEM;
+> +
+> +	for (unsigned int i = 0; i < ARRAY_SIZE(s2mpg10_meter_inputs); i++) {
+> +		st->rails[i] = (struct s2mpg10_meter_rail) {
+> +			.label = s2mpg10_meter_inputs[i].name,
+> +			.current_lsb_pa = s2mpg10_meter_inputs[i].current_lsb_pa,
+> +			.power_lsb_pw = s2mpg10_meter_inputs[i].power_lsb_pw,
+> +			.id = s2mpg10_meter_inputs[i].id,
+> +			.muxsel = s2mpg10_meter_inputs[i].muxsel,
+> +		};
+> +	}
+> +	st->num_rails = ARRAY_SIZE(s2mpg10_meter_inputs);
+
+Can you assign this first and
+
+	st->rails = devm_kzalloc_objs(dev, *st->rails, st->num_rails);
+
+?
+
+...
+
+> +	device_for_each_child_node_scoped(dev, child) {
+> +		struct s2mpg10_meter_rail *r;
+> +		int idx, ret;
+> +		u32 reg;
+> +
+> +		ret = fwnode_property_read_u32(child, "reg", &reg);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to read channel reg\n");
+> +
+> +		idx = s2mpg10_meter_find_input_idx(reg);
+> +		if (idx < 0)
+> +			return dev_err_probe(dev, -EINVAL,
+
+I tend to use ECHRNG here.
+
+> +					     "invalid input %#x\n", reg);
+
+> +		if (seen_int & BIT_ULL(idx))
+
+You wanted test_and_set_bit() from bitops.h.
+
+> +			return dev_err_probe(dev, -EINVAL,
+
+EEXIST
+
+> +					     "duplicate channel %#x\n", reg);
+> +		seen_int |= BIT_ULL(idx);
+> +
+> +		r = &st->rails[idx];
+> +		if (fwnode_property_present(child, "label")) {
+> +			ret = fwnode_property_read_string(child, "label",
+> +							  &r->label);
+> +			if (ret)
+> +				return dev_err_probe(dev, ret,
+> +						     "invalid label for channel %#x\n",
+> +						     reg);
+> +		}
+> +	}
+
+...
+
+> +	st->dev = dev;
+
+So, 'dev' is a dup. You can derive it from regmap.
+
+> +	st->regmap = regmap;
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
