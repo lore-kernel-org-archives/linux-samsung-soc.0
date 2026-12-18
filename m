@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608815;
-	b=vCJIv/fps3Mq4amA0boURC4wr+Ev9NoYntl3qTuLTmf1XOdDxCSRbN5giU89bbUAOu8x
-	 nAchsVRnCRPBDMWkkbnboQblypRS8HB/VnFIHDjlxQB2mDkYMZES4D7rSwIXqu73PPgEJ
-	 odK0nMR4xpiXSQw9JobvIoXBnfXmAbqN3WGhOMuFNzL3wEioLUkU7jPaDoiMEKDABzl4W
-	 Zli3gqDJJn4rk/4iq6c+gPoEjBhLh+EeEJ5b0OPx4l0BY1t5KRQDMXiKfW6jHNQ/+c0PW
-	 sLAfOJ6oxfJKivSwMA4bTQ5zcC+Dn+qOy4q2siRm6X3ukHKA03/hZTuniFMx2AqGpcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608815;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=bdm8RvKmxKqq1er3xcm4JkN+ycthnW7xGvcq7rNQA2Y=;
-	b=jBuTvzUFnMXapVtwbrc5QsYYo3eNBklaRj1q8vHhJaIL1IGPqvj1tF2HZaqZ+0fHTu5D
-	 hODV+RGrMWhvX0gduQZ8h8sIpsBsKdA7CAY5GqutLyIBAW/1OlbW0o0ByTLmM2kEak5Ir
-	 AWo+tBlFI3EKc77B7jWzfhacvOOKx6voHhFLyLdZfPRwfHznFQkW99TrsSfxBKjO2lpYk
-	 e/JfTr4Fr/fX0RYvlXDiAuL08nTSpYJ1HMwJaspc7JFs1wXQIzcVujva/H5osDEYbP4OQ
-	 +fcf3hp5bKrtdr8LLzxOhJ7Mc1fVv3ITzJ6JlokNSu5N6feMRuovoxXh0cMbMhFXhKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aPL9wQYX;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797608909;
+	b=WxW+swPHPGuXF978Yp6Tim+pa+awG37y13hXhZLWcQCSIEXlraageZ2YvTDZG82Q0Y6e
+	 gfwbyIuIuNAsqL3puYC4OwqIZ+v9p2gOx0yQNjWGebuoX3YPK3I+HPltUYPiHh+JOvIpo
+	 72gB9gpAZreYKdYoc8R7fZmLi7mAtINgyI576kWkYdR+hY7Wx1j4Lg+tkABVEC8jQftbB
+	 qqG3BugbA454+ZhrZb3CYnIhS+CELjWC8mJXHFAHOskP/7FGfmIO5to2oeaxBRKr/LmkF
+	 DmBYxWNb+6l+ZVJztB7RnBt1j0CMcdA+hKtEg3k+bef6qeOVY64XDpRE8+Z4399A8hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=scd6YdMnbmjTs1OCtNpF99YmZ/iHBJPvwvDzOKaghrc=;
+	b=1c+SB0k5uVbu8xINd40tXqz4SdP9ikUbzdKcnCsJyA1klSsmdWq0tandBGnAdMJC2qXR
+	 AJRP+3zGtJY0NeO29WTIRJcY5xWrBquvWqRnnp+EecIojNxERsVYVVhiwWAbiJOzJktbt
+	 wkQIfWr0DhPEN31lZmdSKAOH6HCOoipuXTYK5EiO1d3Y1Hx67HdI8dhyf+OOxXaGJnZuT
+	 J67zD8XmEFtBjAaECU4C/THSDS1e3b9Z9cprq8RZ1LYrysfTo86FExueyxmeXYA4ZfgzE
+	 T+fqOa8ieWptFVe9lar4yaJa/sf2FREfp+jtqS0RjHjkSROXfFJnZlH9UTopX1yxsEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfS7eGuX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2798606A33E;
+	Fri, 18 Dec 2026 15:48:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfS7eGuX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797608908;
+	b=OTVG7K5y6WnQhEmJ4B8cJAy3fpdNQe66H62+YzSuwlc5pUhiPslrRIwJFHsFUevpylr/
+	 GcTgnHRPm6ugSIOAs72M0AISE2hU+i/yjv2wAbyB/qeFyeMJzZj/dJq2AfO5i/jiImA6/
+	 1TK01vFFM66wl9yRmes2Taw+pl2k2xtXq4X6Z83WOShNbgzew1WRWONzYluMex6d046Hb
+	 LNjutk9rT6J8LYQBjBTx3wSmw5wOJybms+jOOLyBvDamrR8vf4+ycdBeyNu92dhTdsWis
+	 y4W8+9v2esCjyB8IabZKVXafRndKIQy/ITUeDpvyjK86FYWveZG/xH2AT6qtccIdjcQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797608908;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=scd6YdMnbmjTs1OCtNpF99YmZ/iHBJPvwvDzOKaghrc=;
+	b=mBNvSeIb+2Lxcq0R7V+NzBIilRs+4yTl97cAZ14W32Vnsf2tED5zANSaiIvbofILs9q0
+	 /dW3MFckbkq876+J723VG15hH9dlTyD7tY/kORSJ/YZVci/M1VAFqylYxCRlDPK0egIN9
+	 OWQo9mpLUFJNfmkaorzBoNkXXeEAn4EIxHmQtifpJPYWGlyCCbxjNpBtPrnjMR5x3PQis
+	 uiMzf8e7BEwA14aIzfEzJb/2/JyRGDpw3yUKVBv9rSdlhgw656SQw2Fn/mfl2ZTmay6d0
+	 r9yX73RhuL3+Ec/LNBXykYDxehKbBdglFRR9wfdZ2vErHnt4u8xWCBKiaaXBUwz58Uw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A9A4606A32F
-	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 15:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A9A4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aPL9wQYX
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso2930771a12.1
-        for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 07:46:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797608813; x=1798213613; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bdm8RvKmxKqq1er3xcm4JkN+ycthnW7xGvcq7rNQA2Y=;
-        b=aPL9wQYXzHiXyS47SEug3DYL5bcRxggpTdDq6TqT1syGy4MhfPAII1haVxL0+4IXet
-         i8i5/y8vlg7G+j3H3Vx7aQGJjXGq0ofmA7REW+D3N0QNjjN/bQC0uqBabBGEDZyYnwsI
-         P1jm4LBb6Fa8SvVE0dg5P9Z4wZqzs0Q/xTkOdy9zSwag590h7JW/Iz6RHSGsaV/+awAC
-         NKnj5jMUDXEFu2HYqYtXH4kPdcboHHQsHJqDs+eiwJFPqTgVjfhN4W8xrVwI3ZlIYpQk
-         zDO/QhvXV32DYRbe5iyhPA+eEiu5mejIhe2rutkjaQ71kJiPvEoXvPkulYESqniC0yvr
-         7gaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608813; x=1798213613;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=bdm8RvKmxKqq1er3xcm4JkN+ycthnW7xGvcq7rNQA2Y=;
-        b=ULL7+PrffCoeAzsBvFubadf+oeVIfFxlQsm6dkCnn3m2HbBaBEv3wMZbtAS6b97odw
-         McfctoxPnkWiManHCILajSIyqzLdX4fkk4S8II/QgdS93YHvvhcnCUKIz5+Yt6DCEZHC
-         e3+v7mPTTS6omijE5lwklmrXjQT5OYQwAT4E82RoeO+1XtEuV5USsRx55fsLgxsnDmaz
-         DPQwRWUWNQbZkeFLbzJRDQWkAeHAP7Q20eaICMABKnsMqnBixC4Qe/Zzw8I3rkFNWnH1
-         jy0PQzF2eOgyJODNX7C6XINDXM60R7YjL5CkUpjIOXuWFIQOofhEtNNccBnLeJIf9yB2
-         BT2Q==
-X-Forwarded-Encrypted: i=1; AL+hErHnKN/j9DOF7fzrsHRBnKO3RCTgmpRx9spitrRVTBxhW/woQzY+BNwmrpLlV2tImUO7A34Bka6nAvGxw/2P9rhHNQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG39/WNCdrV/O6KrPGKHnYwK0kfiG41y5BMA02ihD1BlT0NY4t5
-	lI/tcDUS0YSmlBZcZYrW9iB54fcYFYxNOYXow7cwSI2VfXZ/X6MPbJNTciiecyG78nY=
-X-Gm-Gg: AZFdTZcREQPngZZqWGujYxQyPKq3ITpBl3F3a2cUMwQeEfRj5OQkyUdAcZY87aUQfcj
-	jrzVew4g0v0xTVoKvpkpGZCOxt82fC7FpFKs86pUskyr6yRvqN0Nvr3UVGdd3A1KbUWPmy4c9Wq
-	YWL/ivlxzDDy9zWhVRGGDhXtGo44ZA1/rbiiDvSIRC8jqabb2qdjzvlBjNQTzytfJhh9VCx/4Fz
-	O8QR8PXBUM49xqFysYap1e+3G6shUh0fQL5c/9MNEEMhm8v5oX/QzRv+FZkGluIcfx1tqJIurkW
-	ouZaP2PmV6eTkmxgNu07m6Z+WPc3ZzZ5K1Dbv/jPj9TmHE91H0NjUfXWkG47CYsXeW25dUyE58x
-	YGQpmDKJcGJnV7jOiRIArk3SGUByvgE/cR7NkjI//WBB3KRie3xcdGgO37U8BbT3B2ttUP9kZL3
-	l+03/RNwspPkj9PrWX98Esry90Kpo2UutHYYkO6v26XJjoz4yBq2UgnjmX+rH1ozDUgynI/Z37C
-	/bKjGFSb0WYq0l6bNLlXt5qUkGlOC9l/SfKQox9+vyQoIZQXwX7DekWpWBNxGHhA2UZBDCnFyfZ
-	9pfZt8wpaZ9Q3XeMVeljyaargJWk/sioPonnWmELpT3e3ft0BrgK6U/aIgy9RlGEtgmQeAj+cSb
-	o9P7uvrSPcdQ2ofpDGpivlpAko0LHn1ED96oWNM0=
-X-Received: by 2002:a05:6402:c50a:20b0:6c2:a9a0:a69d with SMTP id 4fb4d7f45d1cf-6ccaf58f7e4mr1342657a12.19.1797608812822;
-        Fri, 18 Dec 2026 07:46:52 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cb4a3a7e36sm1812766a12.8.2026.12.18.07.46.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:46:51 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Fri, 18 Dec 2026 15:46:45 +0000
-Subject: [PATCH] MAINTAINERS: add google-soc mailing list
+	by smtp.kernel.org (Postfix) with ESMTPS id 879971F00AE7;
+	Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797608908;
+	bh=scd6YdMnbmjTs1OCtNpF99YmZ/iHBJPvwvDzOKaghrc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=JfS7eGuX3RveMQEreqG9iaZ5vi/zVPQifWPsbytFbJGyi6DMyoag1kfZneWuq+UWw
+	 /ZzCcL/7gjvfl6IxyFdVggEqgNCynQBofpYOtC0KO6XUmJzv17GYFFn0147jYa3Qlg
+	 uXz+ZWU3XGMw3hxBlvbkQvSrjrkQk9/guIJXPkQ8nREfc81dEQD/ejzlP6cA3g9m9Z
+	 YGZ7z+Xwr7TYJuNQlLaq5th7zkktt2J4uqfJr+yuy8z02V4kU+03rsWpBSGEWZcZ0d
+	 Fd3NVVPPIzAKJFAymt2BO0JB5vY/P68hMuI/pms3kveLkl7zpDTpX+Glk0o0gKS1H0
+	 RuR5W1qdPO5lQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 12E6E55392;
+	Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 15:48:26 +0000
+Subject: [PATCH v2] drm/exynos: Remove conflicting framebuffers before
+ registering
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -92,53 +84,98 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAGRVJWsC/yXMQQqDMBBA0avIrDtgQivGq0gXaTLGETGSiSKId
- 29sl2/x/wlCiUmgq05ItLNwXArUowI32iUQsi8GXetGadViiDHMhBIdziwZvTcva7Sxz3qAUq2
- JBj5+x/79t2yfiVy+N3BdX0+gZd5zAAAA
-X-Change-ID: 20261218-google-soc-list-dd95a929a40f
-To: Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>
-Cc: Brian Norris <briannorris@chromium.org>, 
- Douglas Anderson <dianders@chromium.org>, Juan Yescas <jyescas@google.com>, 
- kernel-team@android.com, google-soc@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.15.2
+Message-Id: <20261218-drm-exynos-aperture-remove-v2-1-8d86649ed765@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CMBAG0KuQWTsJlJ80XsW4aOFTakJLZoBgC
+ He36vJt3kEKCVC6FgcJtqAhxQxzKagfXXyCw5BNpjRdZSrLg0yM/R2TspshyypgwZQ2sLNNU/v
+ Wdi085WAWPML+y2/3v3X1L/TLd6Tz/ACcdgcofgAAAA==
+X-Change-ID: 20261218-drm-exynos-aperture-remove-a8443b5865eb
+To: simona@ffwll.ch, sw0312.kim@samsung.com, airlied@gmail.com, 
+ krzk@kernel.org, inki.dae@samsung.com, kyungmin.park@samsung.com
+Cc: peter.griffin@linaro.org, linux-samsung-soc@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ alim.akhtar@samsung.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797608906; l=2589;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=pqtFO1aDA2Z89IsYMYCXSZiGKbt/bOQso5mkB+wWQMc=;
+ b=eteKdQPkZWzIkXb6TePRZ0dRZszztRDNPu8zXT8fp632DZJevXR0ifEbttguD9W1nq0fT98QE
+ NW2fBPSuJjUBtwa3b+9jsq3/ZuO+Dhu7va2qmnibkbXlHAydPFXmvA/
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-A dedicated mailing list for Google Tensor SoC development is now
-available at google-soc@lists.linux.dev, archived at
-https://lore.kernel.org/google-soc.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Add google-soc@lists.linux.dev to the GOOGLE TENSOR SoC SUPPORT entry
-alongside the existing lists.
+When booting an Exynos platform with a bootloader-provided framebuffer
+(e.g. simpledrm via simple-framebuffer), exynos_drm_bind() currently
+registers its DRM device without removing conflicting firmware
+framebuffers, leaving two DRM devices claiming the display.
 
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Call aperture_remove_all_conflicting_devices() after all components have
+bound and before drm_dev_register(), but only when at least one physical
+Exynos display CRTC (EXYNOS_DISPLAY_TYPE_LCD or EXYNOS_DISPLAY_TYPE_HDMI)
+has been registered. This avoids tearing down an active firmware
+framebuffer when exynos_drm_bind() only binds virtual VIDI or
+non-display accelerator components (such as G2D or GSC).
+
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Only call aperture_remove_all_conflicting_devices() when at least one
+  physical display CRTC (EXYNOS_DISPLAY_TYPE_LCD or
+  EXYNOS_DISPLAY_TYPE_HDMI) is bound, avoiding tearing down the active
+  firmware framebuffer when only virtual VIDI or non-display accelerators
+  (such as G2D or GSC) bind.
+- Link to v1: https://lore.kernel.org/r/20261218-drm-exynos-aperture-remove-v1-1-f8a2977016e8@gmail.com
+---
+ drivers/gpu/drm/exynos/exynos_drm_drv.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 08f70fe7acaa..409e4e1b0fe7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11595,6 +11595,7 @@ GOOGLE TENSOR SoC SUPPORT
- M:	Peter Griffin <peter.griffin@linaro.org>
- R:	André Draszik <andre.draszik@linaro.org>
- R:	Tudor Ambarus <tudor.ambarus@linaro.org>
-+L:	google-soc@lists.linux.dev
- L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
- L:	linux-samsung-soc@vger.kernel.org
- S:	Maintained
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_drv.c b/drivers/gpu/drm/exynos/exynos_drm_drv.c
+index 9ee3008..ad8cc6a 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_drv.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_drv.c
+@@ -7,6 +7,7 @@
+  *	Seung-Woo Kim <sw0312.kim@samsung.com>
+  */
+ 
++#include <linux/aperture.h>
+ #include <linux/component.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/platform_device.h>
+@@ -24,6 +25,7 @@
+ #include <drm/drm_vblank.h>
+ #include <drm/exynos_drm.h>
+ 
++#include "exynos_drm_crtc.h"
+ #include "exynos_drm_drv.h"
+ #include "exynos_drm_fb.h"
+ #include "exynos_drm_fbdev.h"
+@@ -282,6 +284,13 @@ static int exynos_drm_bind(struct device *dev)
+ 	/* init kms poll for handling hpd */
+ 	drm_kms_helper_poll_init(drm);
+ 
++	if (!IS_ERR(exynos_drm_crtc_get_by_type(drm, EXYNOS_DISPLAY_TYPE_LCD)) ||
++	    !IS_ERR(exynos_drm_crtc_get_by_type(drm, EXYNOS_DISPLAY_TYPE_HDMI))) {
++		ret = aperture_remove_all_conflicting_devices(exynos_drm_driver.name);
++		if (ret)
++			goto err_cleanup_poll;
++	}
++
+ 	/* register the DRM device */
+ 	ret = drm_dev_register(drm, 0);
+ 	if (ret < 0)
 
 ---
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-google-soc-list-dd95a929a40f
+base-commit: c4edc0fc0f5d6878548448c593fe115ab25d00fa
+change-id: 20261218-drm-exynos-aperture-remove-a8443b5865eb
 
 Best regards,
 --  
-André Draszik <andre.draszik@linaro.org>
+Jiang Tianyou <jiangtianyou189@gmail.com>
+
 
