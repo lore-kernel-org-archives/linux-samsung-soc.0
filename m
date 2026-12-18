@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591977;
-	b=ofWAB8LZB6+5QNKnhMIgcDPddK6FSr8kRhnVPyNJPXj/3m47uLJ1kMgSxM/NQRULJfZ+
-	 fVjFXIdsSsSPo958Lu6P/IAqOoW5Qyp3zeXyng14rRzrXLDGODaDUrBH4XtLwqP7QqCld
-	 672kWQMOrZRLi7Wn2chUB34gEgMTctmZZQam2prAUj98P0U5LxiaHZ57d17Xk9KFO0Y+8
-	 Ej09CwpB+fX6bCduCVxO9txDim5FSje9ZM1q7ee/dp2h45iuaPJX6Pe7pUSTsk10LLvtu
-	 /UhlNd7aCvFRiLSNr7zBitz4nSe//IEqocMYatD0+oJ9Mi+Q+fuSvQ1Q5IYfnhejqVw==
+	t=1797598424;
+	b=0Wq4lSYrMGFXvV70jFwqNoJ3fjSsjyat/RcW9u9h4soVTNTDFeCE95iq4VSP047TPi6C
+	 PWx5h8D5B0etyysH7aHprE25U+56okt/rTKbk+WfGSDxgU9ko3LSMSmgG/5bmA64BTioQ
+	 2atbLyl8MoXjty5spfbUsZOPck3F2szOt8UQVofefqJJnU3bJ46qik2NFSh7P/bXwmhg/
+	 GSvm10YY3az6cjZzHk5qbjn1Xof1MjQM62dHQtRuAR4E4o1tpfRRtJN5VbRU0P/zlOTyC
+	 hBoV1GbPUQhu5UnghozPVUilegnfngyKNQnDlxX9RT7ct6ffN0bfEWzhssLjDptXYUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591977;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lHuXjtnGIwA8Zzr3bT7RPQh03xIe4TvMRJ0gk9Qtcas=;
-	b=qtgjiJwwF4ooV1gWVeUjKGpV8ykmJkkpQYVfVTBJYnSZtTGobbF2Jdcs9rcVwDMl8N1c
-	 xwjtdjt4gB+BkqdYHZPDQx0Hsw58vXCz6uQZ6wQ40AstF/cnon5ImuxnbQX2qnvEa5DA7
-	 Cre4ZkharVeup6eLjNH62izoiEYSP0AOCduVx020vuchpzxqm1pSeHSquPF/s4iVo00mx
-	 /vt/enNN3ZIM2rcKfhgo9oK+vDnKEOG6R3Xk60+wQUm3exxf8pbMyQRg3Qon8bdlvOiFN
-	 YOwjntaFpGgahzSOJiVI3QJ/nrGQ0bgouYzE4xGqAMGa0Mn3+Vhe0oiankqZHunYBQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598424;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7MDO/E3GwJRc2bOa9KstfdCbFzxluSV4Mb3oMV0E554=;
+	b=y2SA865lFZ6hyKqtyKt1c1QRcfiF6FC6dbiUCL5MegIt23MeN6XopPaqYd/fUb6H9iOC
+	 6TnvHkIaWGyD+0YQa1YFQ6+WgiLgEqkncz1p54LuecjPsX/62ywdgWXYUeOs5MZDYwf7u
+	 5aYO7xM79bfhb39Wf3uihzvVb1k31HEu4RGNHCklq5B5zSmi39HbD5bcnevWtQWBdkrsC
+	 j/ilfXRxmn1ZZuhwzD88LPbLHL0IWZdIml3BdGUf1Fr+IGED0cjZPNwJ6FPOFdKwDk3WT
+	 9Rf/qO7nXfGVCFW3FhkTDRbchY4PzSKlWk6a/khcH4o+l7EC74f8imTAiYCsBXSY9kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=8bytes.org;
-	spf=pass smtp.mailfrom=8bytes.org;
-	arc=none smtp.remote-ip=85.214.250.239
-Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8E27606A32D
-	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 11:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E27606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
-Received: from 8bytes.org (p200300f6af176eeca85422142dbe77b7.dip0.t-ipconnect.de [IPv6:2003:f6:af17:6eec:a854:2214:2dbe:77b7])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGJaq0fW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 7AD6E1C7F6C;
-	Fri, 18 Dec 2026 12:06:10 +0100 (CET)
-Date: Fri, 18 Dec 2026 12:06:09 +0100
-From: "Joerg Roedel (AMD)" <joro@8bytes.org>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: iommu@lists.linux.dev, linux-samsung-soc@vger.kernel.org, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>
-Subject: Re: [PATCH] iommu/exynos: Limit domain aperture to the 32-bit IOVA
- space
-Message-ID: <ayUTl2uWmPRQApl6@8bytes.org>
-References: <CGME20261217140815eucas1p27a72b1bf03ede0347600b4f5fa35bc7a@eucas1p2.samsung.com>
- <20261217140809.2272447-1-m.szyprowski@samsung.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE4C606A33F;
+	Fri, 18 Dec 2026 12:53:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGJaq0fW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B599B1F000DA;
+	Fri, 18 Dec 2026 12:53:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797598424;
+	bh=7MDO/E3GwJRc2bOa9KstfdCbFzxluSV4Mb3oMV0E554=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gGJaq0fWV9pdhVbwFqxfFOumi18NZtVtNTvzCjXqUEJ01OSCSi+lZvs0un/1MoNiX
+	 52HiPhhICLOdbXQ3dx7CTFW4XEJ8CR6uVJsrEWuvTCQL1rwmswyhKVM2wmTVYzQCZP
+	 UZmPA9tQWLN4ztxxNwepXkxD+YMCwXlciOBMNfTkcEqlf3/QXmmRcZxwjO2HLnluie
+	 C3tHhcMYywD7FxsZ7FBxwmo100X/xd/QcEDjEV6cE/i+P2sRgs+yKP+WBwu3j3ZSMa
+	 mhzNiFDNrOR3WEcu4uRb2rcKeR3YTVm5t304fjR9UxYQmLhp4bdLSQQjZa4ipdoOMa
+	 3kYZ0spLJ7BBg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Mark Brown <broonie@kernel.org>,
+	linux-samsung-soc@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: Re: [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
+Date: Fri, 18 Dec 2026 07:52:59 -0500
+Message-ID: <2026-12-17-1-daily-reply-0041@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -53,8 +62,14 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217140809.2272447-1-m.szyprowski@samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Applied, thanks.
+> [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
+
+Queued the 6.18, 6.12, 6.6 and 6.1 versions with André's Reviewed-by,
+thanks.
+
+-- 
+Thanks,
+Sasha
