@@ -1,90 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797633587;
-	b=axFLBlTh8FYu+mVYwFAxpJ4exZmUGlcs5yN6DXun7j8yde8fXyfcyn4UWwBW1XsNHSeY
-	 T8MCJi4q/UUfSj1TKZnxx0TLsJ7DzM263DNUfBw6J53dLe8hboUQA+uVym2xREQBYfdnP
-	 MC21r3me8Cta8/e7mSH8bNzWVQBSxC15tith4I43CXFhRI35VA/T9dpMBmhAyRctQ/gyh
-	 KZPy/jj5WpytHTHKIShZaGCaGbdePPoM19B7f2HgCiGPOnO36ye+ED2M9hhcPU+2pb+Pc
-	 Es8oslTJJM1mbIT7MlgvUYxK1pLdPQCs9rSWAhxWG0R+L+V6H2E1SI+zxiY3snSUVag==
+	t=1797654961;
+	b=rwcz6LnPE+zbLeND1N9a3ocj4O0u2XRPkZ0hiHD8sTGRnucxdZaYo2fWaK8etFGbgmxr
+	 Gnf4XeqscdT72Q3czInVZ7hpnvf21Sei+EjSZJCVW4rEbzWoskWn99b4bHV+UmYzaNSZa
+	 u+ilsmWkJiNrP3l2Bu4OH0dUdkyF/rWw+w+yIv/57w7hCtWq7OSStqPKD3HHNT6C2vTdc
+	 OMn6JwOI0DSk/BZi0Ye6Y9jHx2vTXnzCynu+fNuA4YMjI3CYhzEb8UoMM2m5sIQTbIc2s
+	 7OG0SXfcT/fGJFNhQg0ADwbyuz+6xjslhLrZ8Dt1WoLLvDtkJXplOAB4kWZxswcjHPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633587;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
-	b=qP56CmEPL/hA4V/T1i/nT/S8LtwLuuYiHSuMpGRDQoOVcdHHYMfPXNjFG2r6D/Q2ut2r
-	 po8RRGSAaIYrLsEEjwy5rtiIshmbNWpYkSoidYCxpiUtXBuIMkkdhXODdJkpgfFQZremK
-	 nxBd5IKlS5ytrQSuS/FIFjokEqcDwzBQll3OMcPqSTAwmPIYDHGYysfNnq0p87UGXIKYj
-	 n7K+LTov5ogjfLkg3ckBfi5NNEQVaR36C7kQqFx12/qxq+mMMajWTNU3tZLuPJcF6OoS5
-	 557h65a6PPGmjh9IynwyRgfPUBqNiBn84kiPR3rC/UKae0DO35I03i899NTpIHuPRgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654961;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=eoLTj06RTvhNYwXeIG6ZV5wKo34WeIKJJLFMlM1fxpI=;
+	b=O+qUJEiURKWyjj5EQHMkEFjUDLCXYd0GNA9S3hWYGel1SHKZ+Sj1bIdMjD/1QOTrAnAu
+	 97qK5OU2K6KVm83wIWiCJkSSW1Ez6Nbh2ECWBuy3kFBHb1spCPblhw3PqmGFZ5oPY/5kZ
+	 YXScNfkcM5SJtas/XKTNiBZaIK+iEecRCCMA0d76QuXmQ5zyZZrZeIzy7S08ZjrX8NfxE
+	 UbK3lurJa+Ax62RooOcuNtq+knaA1eFaZAZdnFh6uXjRoX8frL+KHmT3uQoUooMkPRbI8
+	 on2lmsrfPDdIsuLDz4DN8mZE1OESvVscJuNC7fYWZ7lBKH9uHyMKDzfVjz0JRahjNDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNMHOywu;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lvkasz.us;
+	spf=pass smtp.mailfrom=lvkasz.us;
+	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=L50RYvEn;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SR3KjQ4T;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D23606A683;
-	Fri, 18 Dec 2026 22:39:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D23606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6306C606A32D
+	for <linux-samsung-soc@vger.kernel.org>; Sat, 19 Dec 2026 04:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6306C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNMHOywu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797633587; x=1829169587;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
-  b=kNMHOywuufhRG81uHgNMyus+ejz44pJO5hvXSwlvLqmGe7yqpjxQ2OG6
-   +wt1MR54r5tIVZ87SB/jz4Q3RjfL344rVxWLqQe3Mx/MJSdp5BSvSwDfF
-   n7WqTlZl7FNQmZGcsGzh2Y8Ujmlw60+HDmmcPkO/RGxITjKiMzqpmINxq
-   42Y6dYn7vgId+DiXNp96jlkHBDULA8fLnoaFm18AkHk5xOW4eLXvYTvQV
-   Wj5/1OGsmd9hsBibHYwijaN7/t642cWYefiF0R6Yfz2nNTB/JNjAEQZrA
-   ZKs1VVghHe6Dig3KS5Gwo4XETTwNMqEsoewCxKfMVod6E3LW2YLYAHo2M
-   w==;
-X-CSE-ConnectionGUID: /C3guRekRmWXYX1d0pxOkQ==
-X-CSE-MsgGUID: KALI+t34SmquEFsKKDBVxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6821690"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6821690"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:46 -0800
-X-CSE-ConnectionGUID: yANeGqmERW2R4TB1GH19KA==
-X-CSE-MsgGUID: YQZbLXBKQFODnPv51GloVQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18386959"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:41 -0800
-Date: Sat, 19 Dec 2026 00:39:39 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
-	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 07/18] iio: adc: s2mpg10-meter: add external shunt
- channels
-Message-ID: <ayW2K0EplbgpHMwB@ashevche-desk.local>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
+	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=L50RYvEn;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SR3KjQ4T
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.stl.internal (Postfix) with ESMTP id 8F705130023D
+	for <linux-samsung-soc@vger.kernel.org>; Fri, 18 Dec 2026 23:35:59 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 23:35:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797654959; x=1797658559; bh=eo
+	LTj06RTvhNYwXeIG6ZV5wKo34WeIKJJLFMlM1fxpI=; b=L50RYvEnqEVq2yBGx9
+	5dUhFFJHC/7M5VcHekqMMMyyDuN3xykVIX7xN202jfFVHRcWfJN2TCia1tkSZtsc
+	reQ7Xm2HmjxVFvjEGVIDObI36zy07rF5Ac8Z0IaJTwT0rk+cuqVeJAqcuVK5QDUF
+	5A7IzKpiTDQXLu/zHtkPv/yVVmdE+JtqGQPCV9tRAmlGStgTL6G4VYOwhiDmZjRl
+	B+fFubbzEXX0g4ri10FEec2CknQQuSKECULb9JOMkbdBCKwe6OgXHTnbvSbd+423
+	g51Evh93JCkd7s7nfmRFW4BwTgZNtm7BqjbtV/RAntbw0FVBlxTCW2b/K6Sh9WOF
+	o78A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797654959; x=1797658559; bh=eoLTj06RTvhNYwXeIG6ZV5wKo34W
+	eIKJJLFMlM1fxpI=; b=SR3KjQ4Thp79/+bkpB4f2rhwPXApex7/KX7fSXCvLzqe
+	9YGTiNI8v1kZ3pCsvX6jhKKiQRoW2NIMjQ4DPfzdDPoooKfzqhEGvYgDRUMrDGbb
+	s/DPyFezO0QPxz/JZ83Dyu53qqSZqY/A14OJTTWj3MIuhxMDRJJew1twlmQjQHVi
+	2ugfFG96y1bhMldeLEGDKbPkkPGE04MLWZH1QQ+awSCe3b7WoYLMBhq5SwJNg6tD
+	BYFS1Qdk049grOQQYkpgDcAK4LKVssoXshI/yr7gbG0ExN6d0qz2y1a30A+3xlT3
+	JmOEifvLbQH85wxxOaGK5gN41n1qVBnN4PZ2vOs+OQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=lvkasz.us a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797654959; d=lvkasz.us;
+	mf=PGtlcm5lbEBsdmthc3oudXM+;
+	rt=PGxpbnV4LXNhbXN1bmctc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:LoWNvvfA74wSiwELnR2a8c3lNWFO0ny8UkIlVum+OPvP0rJ
+	EOMvT1GdohxsaYNwHLo7M+B8TFuivMf3ccbi9VfndHX9AxF1OpQvf7tBZ/LYkqvK
+	LToOssuWn0Ep2fZ3FsxXDJV7CCpw3Tv8JwN+m++QxISxxT6IZZ3YHB+YM4CUnGBx
+	7tlK5g0gxNkwah0cLwf4eLObAG4ek6obQFT91yw6HqmMjwm94OpgT+JLnTt8iVhl
+	WxSb82ce1Ong2orwVIHJQ9pwzLgsUw6X2zcIttXZB/YEUGqzRJdWOa9XEsofMC/r
+	dePJ/vNQAsX+n7E8rT+RHw7vJCKzIu5SHQCfSAw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:ogVC1BPJXrvtP6bQXuWs2rdCQ18L4vMQWNmBtgNQvJY=:zaMb8GLBe3dPJnuBI/9yFDC+Gc5wx+A4wL/P6Vx7P9Q=;
+X-ME-Sender: <xms:rgkma7dDXJYf0elcMRt2yW3GjJpMU-7Dxpz_Lqt0OqdJXxaL1osE8g>
+    <xme:rgkma9m-s0lmSG3_8aEecijGXKBz_HBurnOmFWdV_iu8Zuc84E7BVn3ImSJQ_G28m
+    AdRge230MAPPMjLdgjVceaa_LsLbHSlpviGZhDwFLuQueWiwVJuDQj8>
+X-ME-Received: <xmr:rgkma4_Jxj_ajmL9d_0kraKRu_95gNC3rm9GC7--R6lDuTZrL--qi0ie98JounwTSwnVdJgKCG2cdwpoU9t4UP2L0oVaIzjG>
+X-ME-Proxy-Cause: dmFkZTFbhWcaeQHOLg2LwM0hRwwnt64OyQVeV2/PQ3c4vaRp6mg2ekXgb5ug8pju3+g/TH
+    MqcEg7EtO4t55OAb42Y3/aAXeDeGWSS9lKe+3hdShRy11MbnBjj1SOyQf5KsKW8RpGfkiz
+    RhsZR2+3QPzPZDnAkLGNpGCaktsUblX8SBjze1YCa4QIbeaECqnervVjDY00WNeDMYxYue
+    2S0XKmg0r0wsHyon3uWoBWgBIwciFpSiULK4KyOEY9+T3nLirUeSHEDhpjn58VyAT2I7+n
+    R3FmTxG/iZWHj+Pqw2uROaae6gEa+yBv+A2Vyqy3DFCdFU4Dgf2Qw5LSBZQyxs4eolh2c4
+    LO/nMQ6NHaUnH3kWN0pUnvsu0r0lLLMkM7kOkjUqPLucyOnpmyOTqnPqRPPcip9zP3yBlF
+    LfO5jURLW9IVAW7RvokQ5FQ01kFd9f8DoIQhVzmldXhtwioQURG55iwnEEAVYtb0IYCQ4u
+    wFIMd+2ltMzrkB3TPw3X/dAFo7S+6SHx/MvmjGz/il5uywTil1220eXp8BQxUQgeXKlj8G
+    LKEa/cYzhTEsEbNgYprqHr1isDQmxD+ONiDWujIIdLLmfMswOSSZRhpK7Si9IRZqd8UViI
+    RF+/4PF1uZXqfNNW2A2McfXvJ1cmi+Go3kJyUiWlz+4/wpD7+/xKet5q68Yw
+X-ME-Proxy: <xmx:rgkma7Fgwxkt_zYBI5IRsTXjz62wEADzMRkqhCxgA0070x5OTLfhRw>
+    <xmx:rgkma0LRAc8tzKsmrHzLjG66R3Tv5OA9mGY4K-P9xR2CTx_gJS_CaQ>
+    <xmx:rgkmazmJBgZG70zO7tDCOQG0Z1s3vG5PjWS0r7a_7QV9z9oIOA-mkw>
+    <xmx:rgkma1yoyPKTitvil4KCVrGv9xWpfqomgxB8E9EhdbHxdNsKZQ7bow>
+    <xmx:rwkmayhEg1OyY9X2NLtJaQQK_1azv9CtSkJE6ddL-wx95uWed3I87r8R>
+Feedback-ID: id3904a92:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 23:35:56 -0500 (EST)
+From: =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+Subject: [PATCH v2 0/2] arm64: dts: exynos: add initial support for Samsung
+ Galaxy A6
+Date: Sat, 19 Dec 2026 05:35:31 +0100
+Message-Id: <20261219-a6lte-dts-v2-0-04e02f8673b3@lvkasz.us>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -94,156 +120,89 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02NQQ6CMBAAv0L2bE131aKc/IfhgHSVKgHTLY1K+
+ LsFY+JxksnMCMLesUCRjeA5OnF9l4BWGdRN1V1ZOZsYSJNBQlSVaQMrG0Qxb4i01bst55D8h+e
+ Ley6tU/llGc43rsMcmI3GSej9a5lFnL1fl/66EZVWxlimPdaUH/DYxnsl7/UgUE7T9AFM+v0Kt
+ AAAAA==
+X-Change-ID: 20261211-a6lte-dts-ee3220d054e7
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797654956; l=2478;
+ i=kernel@lvkasz.us; s=20260902; h=from:subject:message-id;
+ bh=zaMb8GLBe3dPJnuBI/9yFDC+Gc5wx+A4wL/P6Vx7P9Q=;
+ b=tcjtJTS9HWmpUdG3mzzyFbA2qqMtQgTPwbxdgr0JslTNfM7RnfS/bsPCyoJgFGqJeZf/c7uWP
+ V0yaXbFLd2CBUY5rkwidVLlec3HmUuEFi9QgwHw/lJB4LLTOYXwfE7p
+X-Developer-Key: i=kernel@lvkasz.us; a=ed25519;
+ pk=QC8jK7n/1I5DKDJZLvjBgYuzA6b9N27+TADQB8+iFFA=
 
-On Thu, Dec 17, 2026 at 10:34:08PM +0000, Andr� Draszik wrote:
-> Add support for the three external shunt-sensed rails described in
-> devicetree via channel@[1-3] and shunt-resistor-micro-ohms, exposing
-> their power, current and VSEN_P bus voltage channels.
-> 
-> The datasheet gives a 5.4 V / 4095 bus-voltage LSB and a maximum shunt
-> voltage of at least 30 mV, without printing the shunt or power LSB. Use
-> a 32.5 mV / 4095 shunt LSB (matching the downstream driver and fuel
-> gauge load-step measurements on Pixel 6/6 Pro) and the measured 3-bit
-> right shift between I*V and the 21-bit power register.
-> 
-> Whenever an external rail is measured, enable all three EXT_CH_EN bits:
-> with only a single bit set, external load steps read 12-13 % lower and
-> idle readings shift upward on Pixel 6/6 Pro.
+Add initial devicetree support for the Samsung Galaxy A6, codename
+a6lte, based on the Exynos7870 SoC, along with the corresponding
+dt-bindings entry.
 
-...
+The description covers the eMMC and SDIO (Wi-Fi) controllers with
+their power sequence, the Zinitix touchscreen, GPIO keys, the
+regulator based vibrator, Bluetooth, USB peripheral mode and a
+ramoops region. The display is handled via a simple-framebuffer set
+up by the bootloader, so its panel supplies (ldo29 and ldo30) are
+kept always on. Values were cross-checked against the vendor kernel
+for the device.
 
->  #define S2MPG10_METER_ADC_MAX			4095
-> +#define S2MPG10_METER_VSHUNT_FS_UV		32500
+The S2MU005 (charger, fuel gauge and MUIC) is intentionally left out
+and will be sent separately once the extcon driver is merged.
 
-_uV
+Tested on a Samsung Galaxy A6 (SM-A600FN) running v7.4-rc6. eMMC,
+display, touchscreen, GPIO keys, vibrator, Bluetooth, Wi-Fi, pstore
+and USB gadget were verified on real hardware. dtbs_check is clean.
+The SD card slot could not be tested, as no card was available.
 
->  #define S2MPG10_METER_VBUS_FS_UV		5400000
+Signed-off-by: Łukasz Lebiedziński <kernel@lvkasz.us>
+---
+Changes in v2:
+- Remove unused pinctrl nodes accel_irq, hall_irq, wlan_hostwake and
+  wlan_enable (Sashiko AI)
+- Use interrupts and interrupt-names "host-wakeup" instead of the
+  deprecated host-wakeup-gpios for Bluetooth (Sashiko AI)
+- Link to v1: https://patch.msgid.link/20261212-a6lte-dts-v1-0-66de281c2791@lvkasz.us
 
-_uV
+To: Krzysztof Kozlowski <krzk@kernel.org>
+To: Peter Griffin <peter.griffin@linaro.org>
+To: Alim Akhtar <alim.akhtar@samsung.com>
+To: Rob Herring <robh@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Kees Cook <kees@kernel.org>
+To: Tony Luck <tony.luck@intel.com>
+To: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-samsung-soc@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
-> +#define S2MPG10_METER_EXT_POWER_SHIFT		3
+---
+Łukasz Lebiedziński (2):
+      dt-bindings: arm: samsung: Add compatible for Samsung Galaxy A6
+      arm64: dts: exynos: add initial support for Samsung Galaxy A6
 
-...
+ .../bindings/arm/samsung/samsung-boards.yaml       |   1 +
+ arch/arm64/boot/dts/exynos/Makefile                |   1 +
+ arch/arm64/boot/dts/exynos/exynos7870-a6lte.dts    | 531 +++++++++++++++++++++
+ 3 files changed, 533 insertions(+)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261211-a6lte-dts-ee3220d054e7
 
->  	ret = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL1,
-> -				S2MPG10_METER_CTRL1_METER_EN);
-> +				S2MPG10_METER_CTRL1_METER_EN |
-> +				S2MPG10_METER_CTRL1_EXT_METER_EN);
-> +
-> +	r = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL2,
-> +			      S2MPG10_METER_CTRL2_EXT_CH_EN);
-> +	if (!ret)
-> +		ret = r;
-> +
->  	r = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1, zero,
->  			      sizeof(zero));
-> +	if (!ret)
-> +		ret = r;
->  
-> -	return ret ?: r;
-> +	return ret;
-
-Unneeded churn. Prepare the used pattern in the previous patch. Or am I
-mistaken and this code is in tree already like this?
-
-...
-
-> +{
-> +	unsigned int idx = reg - S2MPG10_METER_EXT1;
-> +	u64 num_i, num_p, den;
-> +	u32 shunt;
-> +	int ret;
-> +
-> +	ret = fwnode_property_read_u32(child, "shunt-resistor-micro-ohms",
-> +				       &shunt);
-> +	if (ret || !shunt)
-> +		return dev_err_probe(st->dev, ret ?: -EINVAL,
-> +				     "invalid shunt for channel %#x\n", reg);
-
-> +	num_i = (u64)S2MPG10_METER_VSHUNT_FS_UV * PICO;
-
-You can avoid casting and make these nicer.
-
-	u64 vshunt_uV = S2MPG10_METER_VSHUNT_FS_UV;
-	u64 div = S2MPG10_METER_ADC_MAX; // find a better name
-
-> +	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i,
-> +						    (u64)S2MPG10_METER_ADC_MAX *
-> +						    shunt);
-> +
-> +	num_p = ((u64)S2MPG10_METER_VSHUNT_FS_UV * S2MPG10_METER_VBUS_FS_UV *
-> +		 MICRO) << S2MPG10_METER_EXT_POWER_SHIFT;
-> +	den = (u64)S2MPG10_METER_ADC_MAX * S2MPG10_METER_ADC_MAX * shunt;
-
-	num_i = vshunt_uV * PICO;
-	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i, div * shunt);
-
-	num_p = (vshunt_uV * S2MPG10_METER_VBUS_FS_UV * MICRO) <<
-		S2MPG10_METER_EXT_POWER_SHIFT;
-	den = div * div * shunt;
-
-> +	r->power_lsb_pw = DIV64_U64_ROUND_CLOSEST(num_p, den);
-> +
-> +	r->id = reg;
-> +	r->muxsel = S2MPG10_METER_MUXSEL_EXT_FIRST + idx;
-> +	r->label = s2mpg10_meter_ext_names[idx];
-> +
-> +	return 0;
-> +}
-
-...
-
-> -		idx = s2mpg10_meter_find_input_idx(reg);
-> -		if (idx < 0)
-> -			return dev_err_probe(dev, -EINVAL,
-> -					     "invalid input %#x\n", reg);
-> +		if (reg >= S2MPG10_METER_EXT1 &&
-> +		    reg <= S2MPG10_METER_EXT3) {
-> +			unsigned int idx = reg - S2MPG10_METER_EXT1;
-> +
-> +			r = &ext[idx];
-> +			if (r->muxsel)
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "duplicate channel %#x\n",
-> +						     reg);
-> +
-> +			ret = s2mpg10_meter_init_ext_rail(st, child, r, reg);
-> +			if (ret)
-> +				return ret;
-> +		} else {
-> +			int idx = s2mpg10_meter_find_input_idx(reg);
-> +
-> +			if (idx < 0)
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "invalid input %#x\n",
-> +						     reg);
-> +
-> +			if (seen_int & BIT_ULL(idx))
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "duplicate channel %#x\n",
-> +						     reg);
-> +			seen_int |= BIT_ULL(idx);
->  
-> -		if (seen_int & BIT_ULL(idx))
-> -			return dev_err_probe(dev, -EINVAL,
-> -					     "duplicate channel %#x\n", reg);
-> -		seen_int |= BIT_ULL(idx);
-> +			r = &st->rails[idx];
-> +		}
->  
-> -		r = &st->rails[idx];
-
-So the above means that from the start you need to move the body of one of this
-branches to a helper.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+--  
+Łukasz Lebiedziński <kernel@lvkasz.us>
 
