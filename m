@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855345;
-	b=3nDlc82wZPiXTNCFtOegQEV0wYNJsUQdAseCbW9SZkAlgD4EmoXg9rbf1zZXcLNDqSi4
-	 ZE0HvMxshsGsi+72gBYqbfx11j49aEpfGdbRaRhqUvizTNctnLG9Vfyp7Cz3MwVfJETae
-	 yUnCge2EL6D6pT039znurAftvniCGeE29+KorO0JHpuYs5MVL6iiOtcFdXAl+15ysKA6a
-	 Pn8AG0gnNq75I5+3ML3SoEfdGq2opKR5feh0MpxRJ1LrXk17eh+U7pqdfurXTloWcmFmr
-	 BuKlfJfZEvlnFP1OUsym8RgOPNQzurYDhyCulS38qjv3OE4GHE0IX7oS+wtp5xPjxnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855345;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=0HDvu2aDbN3nQIO6o4Qhd30QUTG1ZF+NJdnNwfsnSqg=;
-	b=W/wRBs1L25RQPxKumR2KjDBJkUa1s5Yqjkvvg10sYHkM1Y67DK33qBuNXt5FcYTLIUsG
-	 iYdtV+YM2T3ofzJkXaqjsTDOdqRG2ZGI6/WfiAv+i4qp6npVeFp0Xlb95nvZ+VJZunSov
-	 leluBE6paUDqjy/EaAAlBi480rGmqa+pKyZPovorY/pPad/exQfqJrS1hlyxKxPMLerH6
-	 GI5x6dXubYZotA1QgIwsfSq92e9XO0WuwWSkzX18ZqIQBUFb3DOLA7wDqN85jjNAiyUZO
-	 rwN9t879Y/4qRbIzZ73swcMvYO80BpBHJ5LIay5WOxahxp/dC2XNTnS4nFD3M7IQMdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p7zwx7gH;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797859643;
+	b=t6BsBeSY5xKwZ8yLH3eTGYMM9WDZU6pQLdnRtONhwYABtOQAUm/Rro15gVc0VJhC+eW+
+	 66uzmMvcH1UzX6g/qXw2jdtPtg0R1jqD8aaAoA9SOEPyMmeXD6xz74gc2XAZRMyTvHe8A
+	 NFb2Nlixzx0JQ67ONCGRICJSdVBe+kR5WGAX4BuoJdVk/vliCylfbYr+SA3u53IkLzpNw
+	 dTQ8lYPecbw75Nmq6mkOT6Nbei3o0QlsXSLOQ1Bm+X5TJ34WRfqZQ3BCVQ6j9iHYlc1VQ
+	 NOiz1t3GV9J4YAJXFOheld1bqlPgkSFbTde8XKfSs16WSG2hO4hTwx/gGs9/Gg+q03g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859643;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=51XmdW0Mnf+Eo/core69tR+oJ8fqbM0s863H/FovC2s=;
+	b=p9EiYtBscauMQwyWib29/utP1DJWbmxZ3/jDJB/+IjN9KDLLWX/b6oPcx3m3Ld+VsKC2
+	 v/QA6Cl8BqrV4g00rkUAE5ZNl/6Q507tdq6mf1VNBo7WwqQD3CZohaLAlOscTg5aecFeu
+	 PAlpEuNm92Y3gTDVGemh87qvEyNJ3fxQ4GrdDV64+OC5XELA8R+leV7cD0udFYjhV7Q/b
+	 YnymL9g5IZeeHxjkLERJ/9c+8gXdp1fC/vFYc5qPaXZm42Pw1tOp9+JliaHrovHi4wNrX
+	 5KA230ef7VbCFPuwjCilTDMTHc5tKLLpN/NGDGxFecYeI9he56Ppg/RcBLg4uDzeGDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg9OI9iI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C09F606A338;
+	Mon, 21 Dec 2026 13:27:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg9OI9iI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797859643;
+	b=GgFw9bIdagKVQ2LpGq3t4y62HWKfS0hWVLu9fxTjp838le00IVlWcJr7B4tmPghCAnfL
+	 OPrfQUBomwEHsCt7aSucjavXlyn29XEqku9BNvmJuFc+LyvgOib4eCIcLFMTKuCvdfgBs
+	 T+qGY0dfvTB5Gw5RUUKekR/5ovMsMBOHYPtlY0jBuurUx0gWjFY5iS1wfhgflVXGFWPmz
+	 6R29MqmAkJJLrkUfepD8rTYrryG3jeyE4WReVhvHbpjzkQF9/I8KesPDzI2xHQtXBKJC7
+	 UXKNtmTrcxdST2qtmbI0eZ7qBSnVlbx4ftr3tq0yFwm6Pdf4ad6p7z324x6R7SNX45A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797859643;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=51XmdW0Mnf+Eo/core69tR+oJ8fqbM0s863H/FovC2s=;
+	b=SQK6S/Bickvqy1UOC7m1BYgYZubtWnkB2Xus8RCRgOsB/QqvGuJ3JUrkgt8w+TLzRDzV
+	 bUH10LFqBmyuRnZkuls/hGRc02nLlUneUYpdIf7zIrwxsy1OrkIFRv/25Vy4YU6wrhAGg
+	 d8MXLuOYQea0SYpPqxpDeEJETRPU1m1XH+DMnhOtUfssAUiCDkrRDn5jHv+0C5MDbSHIP
+	 QTzbuhJotkDHylvr9PO2EgulhBrh8OR4VSg2K9RrQLXhZd6r4Z99kUs73nmVv5NTYizPy
+	 lzEr/NXtLvozLWsyIl6uWoaUpbgVQ3zRGR/+ouXEkOQfqeCOvdaOz8Nz2qVBfNY194w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4CE606A333
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 21 Dec 2026 12:15:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4CE606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p7zwx7gH
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso8222415e9.1
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 21 Dec 2026 04:15:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797855343; x=1798460143; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=0HDvu2aDbN3nQIO6o4Qhd30QUTG1ZF+NJdnNwfsnSqg=;
-        b=p7zwx7gHc0UJAiD2mICrLgCwuBq4wVizyT1DQ17XDIEiBKzdGC9V49+mJURZcDA69Y
-         tGa/cX6hjevTTsu21IABQEW/FhdxaozpNsj4c2OT8eKNCboqjhfeGX5E+N2AB2hXbBg3
-         26upPNVEX4UdyAx/Rp8sKOwVw15zdq4si0SmlQJtDbQOE53kqrtTj8jPj7KN9g7m+hw3
-         htVW7FQBxYtoSr9dTEXX72bUW/uldUjJj6WBlKIAc7WdaSTmI5LHbmDEy1CGUZF/u3iK
-         90m1Qwd+VegtCoc/xtrgBVHqS6sayFB2KGb5Rbl6NlwrddxVqvnx7lhAB82foj69ntip
-         awGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797855343; x=1798460143;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0HDvu2aDbN3nQIO6o4Qhd30QUTG1ZF+NJdnNwfsnSqg=;
-        b=ysh86Z+xU4JPC8auqUFOdUgdQTi/O5E5IZFwn6QuDjUPgPwCmc8Sj6lKNTDTaRs/Pq
-         kdL4akQFmwj6jeoGH47Aa5r74f4Zh2HAJgdvlCKqD46uKT/tZ5Az/GmZtXXqu81CRSMz
-         0p7tYVvU26aJaCeByzHxF7Q89neSqpL9cJG6CgvyHYvL8+0yuW4GK/4b/jXi0Ufgjia0
-         gbCj09T/RtaGBsnfQlSez50pdaldE7TK3LwcR27Qytr9zReke643ZcN0kkJ/5FRGppNI
-         KKPmwmOjaoHr8q75c7MhNunWzwUnmkdplImGUNERAbmooiUjyhg3+65+MvFD42z+ekrs
-         EAZw==
-X-Forwarded-Encrypted: i=1; AL+hErHVN5br7ZRnA3cTHxZkQkQfyKqCty/GaNc1+Pqawv/0mogMzc7XlziceDgLuDQjqa6lj/5UFVTLOgmhbEPjYDlgcA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHriG5ew9JtpTTV04N7G0FVJOWZwIE7QT4FjNpPplJFsSzn0DQw
-	U7afGzKj6pWXnFsXOc4iqISoM5j7aovhhA8cXCvMMP078Mt/xj1k+Y8qGAxe95oj/mM=
-X-Gm-Gg: AZFdTZf5LxiYmh0ORTE68DjMMsQrPkCMvGJ78RShL0Q2vksXOoReqXkwQOjgnEBHIxX
-	8fNPDdMtztzxJ11ndtSpg52xcwQ5BWtHp2Q5I4ZENUCaWPnRIx76MvZeAqpBBsruWMk1PstgzzV
-	bVv87hjt+k3LeBDOl+GVP/01CHQqM+c7i95E3R4d0zyjkH1h3DD8DzJD+LdTm+FIx+wnZAS4Xde
-	79orRhDJPC3k8maa6j9Tg4tAJLLMDLQaYFD53F51Xzc3ph42TCfBMsDk0VwMb/2RE6QaGbJUHe9
-	o52FWrx78q+djaxgTkJYavARYuFnf+pXlVcMfuHd0NCEwuqRdsOz6+qseYkTrkxOcsGTXn1IiYr
-	kvyqk8/zLR3StbsrmaU2KXl55XWNCWotitXm7AlCa/NBKs5gWZ+n70OB5qmxRVRMj4+J2eDjI95
-	KCbM0tDfyAtrteVzkEUQSqsNcauiE06hq/QPN6eqyouz3yqnF8fZyfP3Jl+zxzX1fXaOwpJgWNn
-	ZQ/2FdQ80XiS/2wc2PXAYx3OIb8bXeuS2H3K2sRJ1bKfFZkcdqs82QloLORbAUktSDfmPyn6UoU
-	b7pT4p7ejaneaT5K3j3q2pWZavTo0rmytRKkimuqpbqEQsiWJBxQm1Yf9Wuuf9Ww7IEBAQ3patI
-	6
-X-Received: by 2002:a05:600c:8287:b0:4bd:c7e5:e458 with SMTP id 5b1f17b1804b1-4bdc7e5e57dmr20519605e9.35.1797855343064;
-        Mon, 21 Dec 2026 04:15:43 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm130454635e9.0.2026.12.21.04.15.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:15:41 -0800 (PST)
-Message-ID: <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
-Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: jiangtianyou189@gmail.com, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	lee@kernel.org, broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Date: Mon, 21 Dec 2026 12:16:27 +0000
-In-Reply-To: <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
-References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-	 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+	by smtp.kernel.org (Postfix) with ESMTPS id BF7CE1F000DC;
+	Mon, 21 Dec 2026 13:27:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797859643;
+	bh=51XmdW0Mnf+Eo/core69tR+oJ8fqbM0s863H/FovC2s=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lg9OI9iIfry+Kt0bBRlz8FdXrJGBMa8UaKKW3GpmJZBPivUd/7wclymRVEGQPF6PX
+	 Yqdlo1byFivOdVaYwYjcGz5M2qtyYtyB6rKbwcReWWpBduW03B5b+hPR2X8CtaEuGz
+	 EZRJ5LEv9tQpmk7qoQpzZ//rRYcXf3K55XOQGLjTEAu4FXCdk4afKfuWmLtjPfu62V
+	 ySq1FaHQdOydBi1EEoTm9C1uUpC0H4qDuEa/KjS7fu0HxyYK3FT1NLIpygoeZ+vteE
+	 fIwSAkBrLyaMHs86OqKbXNrh3vsOVpusfSagIMGH6YnjGMgcTUGHjPr8i87rMsnB91
+	 PO9zG6JOHKaUQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4D2045626E;
+	Mon, 21 Dec 2026 13:27:22 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 13:27:20 +0000
+Subject: [PATCH v4 1/4] clk: samsung: exynos7: Keep the PERIC bus clocks
+ enabled
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -104,23 +83,83 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-clk-exynos7-peric-mct-aud-v4-1-9de60e4c7917@gmail.com>
+References: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
+In-Reply-To: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
+To: bmasney+clk@redhat.com, s.nawrocki@samsung.com, 
+ jbrunet+clk@baylibre.com, krzk@kernel.org, conor+dt@kernel.org, 
+ sboyd@kernel.org, cw00.choi@samsung.com, robh@kernel.org, 
+ peter.griffin@linaro.org
+Cc: linux-samsung-soc@vger.kernel.org, alim.akhtar@samsung.com, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859639; l=2134;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=Pvo99Ybq88o41ea5ovDNqRQUVdhowYeFy8d1FmO4Ux4=;
+ b=/3PvsPl12pi+iJaWGMThIv/DJfqipXMYO3rIx286xiSiZa78KjwKjEmcFIQbBLIl9sgS2WmA5
+ oHMnVVbpIJ3AxuV/MSDQwfOqf6q/mueFZQkkSO/G0cdIOYnHeXxHMCh
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-On Mon, 2026-12-21 at 00:35 +0000, Jiang Tianyou via B4 Relay wrote:
-> diff --git a/drivers/mfd/sec-irq.c b/drivers/mfd/sec-irq.c
-> index 4286280..6f5d2ac 100644
-> --- a/drivers/mfd/sec-irq.c
-> +++ b/drivers/mfd/sec-irq.c
-> @@ -487,6 +487,7 @@ struct regmap_irq_chip_data *sec_irq_init(struct sec_=
-pmic_dev *sec_pmic)
-> =C2=A0=09=09sec_irq_chip =3D &s5m8767_irq_chip;
-> =C2=A0=09=09break;
-> =C2=A0=09case S2DOS05:
-> +=09case S2MPB02:
-> =C2=A0=09=09return NULL;
+When a PERIC user mux selects its bus clock, releasing the last
+peripheral clock (for example, when suspending a UART or I2C controller)
+can propagate a disable to aclk_peric0_66 or aclk_peric1_66. The next
+register access to that CMU can then hang. Skipping unused clock cleanup
+alone does not prevent this last-user transition.
 
-are you sure you don't want interrupts?
+Keep both TOP0 gates critical, retaining rate propagation as for the
+other bus clocks. Include their enable register in the TOP0 sleep state
+so a restore also covers the two gates.
 
-Cheers,
-A.
+Fixes: 3f54fb1e09da ("clk: samsung: exynos7: Correct CMU_PERIC0 clocks names")
+Fixes: 33b8b739ef5e ("clk: samsung: exynos7: Correct CMU_PERIC1 clocks names")
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ drivers/clk/samsung/clk-exynos7.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
+index 99e3095..cea010e 100644
+--- a/drivers/clk/samsung/clk-exynos7.c
++++ b/drivers/clk/samsung/clk-exynos7.c
+@@ -277,6 +277,7 @@ static const unsigned long top0_clk_regs[] __initconst = {
+ 	DIV_TOP0_PERIC1,
+ 	DIV_TOP0_PERIC2,
+ 	DIV_TOP0_PERIC3,
++	ENABLE_ACLK_TOP03,
+ 	ENABLE_SCLK_TOP0_PERIC0,
+ 	ENABLE_SCLK_TOP0_PERIC1,
+ 	ENABLE_SCLK_TOP0_PERIC2,
+@@ -347,10 +348,16 @@ static const struct samsung_div_clock top0_div_clks[] __initconst = {
+ };
+ 
+ static const struct samsung_gate_clock top0_gate_clks[] __initconst = {
++	/*
++	 * These clocks are required for CMU_PERIC0/1 register access.
++	 * Keep them enabled until runtime PM can manage these CMUs.
++	 */
+ 	GATE(CLK_ACLK_PERIC0_66, "aclk_peric0_66", "dout_aclk_peric0_66",
+-		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT, 0),
++		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT |
++		CLK_IS_CRITICAL, 0),
+ 	GATE(CLK_ACLK_PERIC1_66, "aclk_peric1_66", "dout_aclk_peric1_66",
+-		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT, 0),
++		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT |
++		CLK_IS_CRITICAL, 0),
+ 
+ 	GATE(CLK_SCLK_SPDIF, "sclk_spdif", "dout_sclk_spdif",
+ 		ENABLE_SCLK_TOP0_PERIC0, 4, CLK_SET_RATE_PARENT, 0),
+
+-- 
+2.56.1
+
+
