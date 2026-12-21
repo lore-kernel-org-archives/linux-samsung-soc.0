@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862586;
-	b=p2TwjfwewMmVd9PCnxEVMaGi2xexAJP0u9is0iyg+LU0bJJ0NauxxBvHbbMab88JTat8
-	 oRz9OGLtqIGcYCMeRz1W0ihI4yHGD8GBrJmGw9IfJ9UmLlW9ZmHyzQgXhH/zahpaTclra
-	 zjE4cAsCP8834R83GPiwirhhVzuOcVDJysHxDbHcF/V7wAnRaIOdSkyNiSR7tCCuYdMUk
-	 1FSeKeCnuL6Hzqsr9XgsRRGSc5AzNqgIj2BrZYMqF4giFAgK8lWwNkwNpUdYWW35OHOeT
-	 BJTs3uY9mUmMFWhY/HEMooptDLOy3FlXR3VECVpLIjUwcUf/y7vS2E9utWDx5qsmdtg==
+	t=1797862639;
+	b=cxkZtwNblK/D8rqMqPCF3DCcoSi1YBGeUpX7S3ksFzGUVK4UQLUNwh9BdFtM4hFBi+PE
+	 oCJ9N2kaCtSa9KCxiC4rbwrn4jsC3VDx3L378TmtvcWg8W8WNv45VtWYM9oNl/CKdEJT3
+	 Bj+3nBezBCBUQID53sHZId+SolmYQZTr4/cTt4rGr6d26n0PiRZO5r0H/zuhx8uBkijyW
+	 OOz8SigTT3Uz8r0baPx8TH3V9za3YpuSjC1z4FPpUmyV/4LqA/a6QZBmrGm1+KZaFP4x3
+	 N3XqpPzUnwSHHN4yHgedDkp/0YDA8lswlhS+yf8U9ZO19q0IbehYRyen1p7j/fPDVhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862639;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=bqEt+UQlKexcanGjLBC94uyX5jsK8Iv49rmLAPfJDT4=;
-	b=rMQiqOfqVAAJs6myyaxzao3tpWmpgUbs0N4f+PUwp4kVLq5Ez1wJ45dmynWc2PHqexLG
-	 V07OW2/am/9xayN2xb4cVYePBbt5JVG/Bn/xDxNSTU3PmikfQbRmle1UjuR48eHlZRoJi
-	 FdijKyxWTDvyWWdM9mYW+VglZbKsb28RELRweUfGxFtFjw1v3LsVNWIl5L3oRvchSjgFn
-	 jtw2YzRWpQOCE8FGGYBmVGblumfOtVBIicVHZu9HYMypNJSGhWS56Yo5MJVrtWJF0uJbs
-	 0E6aVf/fgmm2sZN6hIBj8/3fLCvlTlt8PVvjwqjd9rLCjb37+/6OH/cYSMc7bCua/zA==
+	bh=qzEaAeNP90gDiBw3eqKOY3VS6/N5ti0a+aEihHwso5E=;
+	b=P6SoGzFX67g0dE/XmO1LvXt+Z5MlCXl5eU2gBPDNQtPa4ZbdQL5LoLHOo/3riXkGunac
+	 TGmbi8cRURibl56K2Qhr5+rD8FaAzvZ4/GII0M3Ynn/tpjcEav3m5UiVBJBsQ2FJJYIj5
+	 nonGMaZgZE8410ZFVRgNvH7+1EwuFXzjUY3GCfFfaF8+rDMqz4y6p+PP2NJdGNKYTG1Rl
+	 6M3dvt21MgEXk+V028duUgJ99Qgew7rbxUfmSpUMb2xxBATbQEp2X4U73FzVDKvMJjhkD
+	 RxER2HTilDGV2+pHQM8ztiS5mc/kBgDmLwiOeP0ymKjZxRJDpbOWaXtr3uUuxU8TQlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Plg7DMA4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DofCheab;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66547606A31A;
-	Mon, 21 Dec 2026 14:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADEB606A31A;
+	Mon, 21 Dec 2026 14:17:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Plg7DMA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88FDF1F000DA;
-	Mon, 21 Dec 2026 14:16:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DofCheab
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9721F000D9;
+	Mon, 21 Dec 2026 14:17:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797862586;
-	bh=bqEt+UQlKexcanGjLBC94uyX5jsK8Iv49rmLAPfJDT4=;
+	s=k20260515; t=1797862639;
+	bh=qzEaAeNP90gDiBw3eqKOY3VS6/N5ti0a+aEihHwso5E=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Plg7DMA4/arJqslbMSn5kMBsN55CUC9S7VMSE4PfcuoWaJJfj6cCKvxuioaD1jGkv
-	 R/XAGnDHyHo7UApiCRLau++PM1KTgn0+qI7KntG2gv0GK2LTX+5ngeV1nWNnvRiYq+
-	 57HJKlv1d9njJ3GEJSEnR7cwI9BdAFAL/xkhWvMwhwW2b83j1mNuumcPWuk3fhq+Ze
-	 uSFhg8vPIW+5m5La8UlKIPAK4cnIR086HilNe7xm/8yYQ4FVVGyb9ZD4bXiqWrAm3k
-	 e5vGCy5mHqkTCBpE7v5NlEjGRpKyQmlDv4GtGN9t5Z8exFBV8l3vEb8YUrcnRAq0cz
-	 mr4rF4/aElExQ==
-Message-ID: <19c7e554-4c7f-4d12-8a3e-068e0331254d@kernel.org>
-Date: Mon, 21 Dec 2026 15:16:20 +0100
+	b=DofCheabCJMcs1sYGALOAgJBBYQ1/4aELtoV2vGkZlFjpHEtjTU7ClfvwihbTTcH6
+	 HdVHpyuuM7hbY3/2DfqJQFVFnW42DG6JY4qt93In+h9RjBfdlWEORoCCzjEGWBsN/u
+	 PUlRJ6+Qf54sSukGJOd+9V77iow7wpgvXQTvstsnCefAR8W8eDqjTjRRf1wRYoelWr
+	 DB4fdKC6CKoyHLENtEtAW0TuM5w2Zsq39ODGokOIAMueed+coPR57OtLuZtl3DKV1q
+	 UxJtyx8mtGo1fiPJtosJCv0zmXeDSUarVcdLyPO1xb+Rb7pHhifQMpn1S2xxsHlOAn
+	 wS570/UVUuQIA==
+Message-ID: <6a90eec3-356e-4486-ae51-807f0a2dcdc3@kernel.org>
+Date: Mon, 21 Dec 2026 15:17:13 +0100
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -52,15 +52,18 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] dt-bindings: mfd: Describe Samsung S2MPB02
-To: jiangtianyou189@gmail.com, lee@kernel.org, broonie@kernel.org,
- krzk+dt@kernel.org, robh@kernel.org, andre.draszik@linaro.org,
- conor+dt@kernel.org, lgirdwood@gmail.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- dsankouski@gmail.com
-References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
- <20261221-regulator-s2mpb02-v4-2-23b95da1b2c9@gmail.com>
+Subject: Re: [PATCH v4 1/5] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
+To: jiangtianyou189@gmail.com, robh@kernel.org, s.nawrocki@samsung.com,
+ krzk+dt@kernel.org, vkoul@kernel.org, conor+dt@kernel.org,
+ peter.griffin@linaro.org
+Cc: linux-kernel@vger.kernel.org, alim.akhtar@samsung.com,
+ m.szyprowski@samsung.com, mani@kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ neil.armstrong@linaro.org
+References: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-0-322e6107aad7@gmail.com>
+ <20261221-phy-samsung-usb2-exynos7420-hsic-v4-1-322e6107aad7@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,24 +109,33 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261221-regulator-s2mpb02-v4-2-23b95da1b2c9@gmail.com>
+In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-1-322e6107aad7@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 21/12/2026 14:27, Jiang Tianyou via B4 Relay wrote:
 > From: Jiang Tianyou <jiangtianyou189@gmail.com>
 > 
-> Describe the PMIC at its shared I2C address, including its interrupt,
-> two buck regulators, the BB1 buck-boost regulator, eighteen LDOs and
-> flash LED outputs.
+> Exynos7420 exposes a single host HSIC PHY at index zero. Describe the
+> reference and bus clocks, three bridge clocks and four functional
+> clocks. Isolation uses a PMU bit and there is no mode switch. Keep the
+> two-clock interface on older SoCs. The internal HSIC link has no VBUS.
+> 
+> Samsung's exynos7420.dtsi lists the AHB, AHB-to-AXI and AXI upsizer
+> gates on both the host and the PHY. The PHY sequence also accesses
+> the EHCI interface before the host can use the link. Keep the bus
+> path available throughout PHY power-up and power-down.
 > 
 > Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 > ---
->  .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 128 +++++++++++++++++++++
->  1 file changed, 128 insertions(+)
+>  .../devicetree/bindings/phy/samsung,usb2-phy.yaml  | 53 +++++++++++++++++++++-
+>  1 file changed, 51 insertions(+), 2 deletions(-)
+> 
 
 Four versions within two or three days. It seems we need to stop
 reviewing and give you time.
+
+I also think my comments were not really addressed nor responded to.
 
 Best regards,
 Krzysztof
