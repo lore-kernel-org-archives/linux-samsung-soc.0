@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846073;
-	b=LSVnEAgBkO39AfItQijW67/MQC917qpXo68uYhFhAxw3gWFzAIohXCwPoWOYHCX7VHf1
-	 UiLXynA+BYs3VHNs9NWRKUAJEO24l7WCqCxNkD10mA1daw0GbRA7o8rPmghjUN26g+Uyz
-	 CDddc8MrbTzHBuQ2gE56VFQZFCghudgp8Js6HbJ837GepulDCBKBayRrxMKBZC4xJx7qE
-	 BC+brUiS42QdBHLThNyByGmz9CYO47oKLgOMaanIDJsAhcYVv/1CyHJUxWP+RzlZGP5K8
-	 QhPjKhSdsc4Ccuk5rVMfDIPJfU7b+xSfarpAWwlLStR9K9hwcnf/H3eyn3ikuaqPJTg==
+	t=1797850206;
+	b=b+lFpnB05NWLPaRyMjH4OWp7fFkYyJ5vN0F82MVxg+wh7mLl9DPsPyUGYeC3GnoNIRnj
+	 /6YAgEVIF6tlvlj8OsLVzI9/t+B7MZovePis6mHpmBb5I3fS8Zwu+43Jt2nHvSdR25Nhu
+	 Xb97GZqvcOtgmeLh0plWeBUeVS9Aa6sRkfVWgqdeAzKYF7FgMsGGOncdwcy7rngJ8kPKZ
+	 mPqC5V3+pzefTYuqOZ1yN71wMxSf67NWUIfYDBYffJla0likmyfu4CgzruhtqfeAs7EW6
+	 ksHKTP2j/AP13bN8sYDRjQdlY92ufyMEwqBxMXGrtLNunc9+3EmCHSvSXr/WxZSosdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846073;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lmaXj0fbCTFFI5fAQEO4wQPMOEBfQgPP9zord3WJCjk=;
-	b=Kj8EIgpssq1+8CanyH4kwY0L/KoGA4LbT0/TqOdupYsUP1c2bTsxnEzWzOKCaL1CcqfN
-	 tc8UVdxiveO3GBvHrPHLlje1SaS2ERzruPgNgACBoHEsP7rVkx8qEq+YQm4UqsayA3Uu+
-	 NtZZysaPr5JYgiciFrFbnAvuQb4/kdts/QYmoL8rIe1W0Rk7M3IYuACYyYd5NSbjrmr3b
-	 5JSwPNK46W5WSmEQjjdQ4Oqq3bpBff8JN7Ww6e3NEQmBxqJlPFpAwy3/8h7/mBSG+0+OB
-	 GTEc6zqHH4jH6MoDce1qzRZfQ+IQ+ICBC7QYn9aULcWmD9NFUm2XRK15FramhRXhn0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850206;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:In-Reply-To:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:X-Mailer:Thread-Index:
+	 Content-Language:X-CMS-MailID:X-Msg-Generator:Content-Type:CMS-TYPE:
+	 X-CPGSPASS:X-Hop-Count:X-CMS-RootMailID:References;
+	bh=CCbGheXDlR7KgxVKhrmVYlnXS+zCTTYwEiK/lzJ5diM=;
+	b=2l4G2W0uFUz8HFRnKrjwNmYPbma3i3EpppYM2LFwXSZZSuvIZeVNgGb8xWns5+Iv32Gb
+	 Z1NReMcxFCGwAIrkIgaR/pl9CEZXGLjXSdzuGo7lvQyg/6N8dEmAFd8YRR6fhPrnhbi2G
+	 2BZXrBDZltjc2pkew4A5FhyM0AIzLpSQR6gyAeQ0Xueud+ifkb7Sb9NKyuzr5uea7gnmX
+	 196OzvvyLiJvZIyZVraGkEpy++1BE5zJyfARTllXb2BuKy7a7jKco9tQi3ihIZB1//vVJ
+	 kNdPO1IcD4Zmc25VM9dANfrVsoMFq7hpx+pgnvgIfSlysMS/Z/hWHcKgWiyxrxxdESw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjaKw38z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=UZP1yIhw;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED6D606A31A;
-	Mon, 21 Dec 2026 09:41:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46889606A339
+	for <linux-samsung-soc@vger.kernel.org>; Mon, 21 Dec 2026 10:50:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46889606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjaKw38z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE8B1F000D9;
-	Mon, 21 Dec 2026 09:41:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797846072;
-	bh=lmaXj0fbCTFFI5fAQEO4wQPMOEBfQgPP9zord3WJCjk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JjaKw38zO7CPmL2n8+ohbCJxebdD21FL5UtowXFoj3XVaZXKBt4xKsFjMf8LiYiqY
-	 JLMFA+l+dPVoEVossmbksIPll9rqkyuHpcKIn13tOptxB0HwYTn1aeUGSwZDIxBNaY
-	 to+eAJh5h+z4qvQxPubQeh09eINZNYM0BDBWyUPw83qEaMgDN81kwwyX8TO1IijPeW
-	 Bl4TYpq7eMl9ezful854gNPxWTpx9i5m23scPgfsVQBZQL/400acHeM835S6VZscXN
-	 kbKMDdekH1ZKC95vpeLTTEWXBEcwBFiJrzlOk6J44vo7De45UmOjELrnLL/6GHlhQc
-	 qnsz6qhCmPaCQ==
-Message-ID: <1202461f-3e8a-456d-8103-5b5528aac203@kernel.org>
-Date: Mon, 21 Dec 2026 10:41:08 +0100
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=UZP1yIhw
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261221105003epoutp011adf445197d607c332e586762d1cb8d9~zPzv7VmbV1585615856epoutp01C
+	for <linux-samsung-soc@vger.kernel.org>; Mon, 21 Dec 2026 10:50:03 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261221105003epoutp011adf445197d607c332e586762d1cb8d9~zPzv7VmbV1585615856epoutp01C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797850203;
+	bh=CCbGheXDlR7KgxVKhrmVYlnXS+zCTTYwEiK/lzJ5diM=;
+	h=From:To:Cc:In-Reply-To:Subject:Date:References:From;
+	b=UZP1yIhwj2Miw7VKK3EGcwgaRICTrfhvZXxBOyTVqIQuHpmS7Ci0vRqbXLoPUESO0
+	 wEaIp++cgQzKsJsB+9JKZlTnnqz5yFV7yd6wXUJpVsKOHi69KyddxK8pxC5IWVXg+D
+	 0YugxWw+uIfaL69wN1syjIWWt0LrAaPUNX31nzxY=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261221105002epcas5p199e78adfe5a801f27fadf757968ec0cf~zPzvjGKOJ0833608336epcas5p1J;
+	Mon, 21 Dec 2026 10:50:02 +0000 (GMT)
+Received: from epcpadp1new (unknown [182.195.40.141]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jtFQL4hxhz6B9mB; Mon, 21 Dec
+	2026 10:50:02 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261221090848epcas5p33646ed002518e0ffb6327d481de6ffef~zObWajoHO1674516745epcas5p3l;
+	Mon, 21 Dec 2026 09:08:48 +0000 (GMT)
+Received: from INBRO002756 (unknown [107.122.3.168]) by epsmtip1.samsung.com
+	(KnoxPortal) with ESMTPA id
+	20261221090846epsmtip14e9662b16b9cfcd52f3e982053b5ede7~zObUVoGOv0890008900epsmtip1e;
+	Mon, 21 Dec 2026 09:08:46 +0000 (GMT)
+From: "Alim Akhtar" <alim.akhtar@samsung.com>
+To: "'Krzysztof Kozlowski'" <krzysztof.kozlowski@oss.qualcomm.com>,
+	"'Krzysztof Kozlowski'" <krzk@kernel.org>, "'Sylwester Nawrocki'"
+	<s.nawrocki@samsung.com>, "'Chanwoo Choi'" <cw00.choi@samsung.com>, "'Peter
+ Griffin'" <peter.griffin@linaro.org>, "'Stephen Boyd'" <sboyd@kernel.org>,
+	"'Brian Masney'" <bmasney+clk@redhat.com>, "'Jerome Brunet'"
+	<jbrunet+clk@baylibre.com>, "'Rob Herring'" <robh@kernel.org>, "'Conor
+ Dooley'" <conor+dt@kernel.org>, "'Sam Protsenko'" <joe.skb7@gmail.com>
+Cc: <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>
+In-Reply-To: <20261221-clk-samsung-nr-clks-v1-2-daab0fa130a0@oss.qualcomm.com>
+Subject: RE: [PATCH 2/4] clk: samsung: exynos7870: Do not define number of
+ clocks in bindings
+Date: Mon, 21 Dec 2026 14:38:44 +0530
+Message-ID: <1653986196.21797850202646.JavaMail.EPCPADP1NEW$@epcpadp1new>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -51,80 +84,50 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: maxim,max77843: Describe the
- charger child
-To: jiangtianyou189@gmail.com, cw00.choi@samsung.com, sre@kernel.org,
- lee@kernel.org, robh@kernel.org, conor+dt@kernel.org
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, mfd@lists.linux.dev,
- linux-samsung-soc@vger.kernel.org
-References: <20261220-power-supply-max77843-charger-v2-0-d84ae3806cad@gmail.com>
- <20261220-power-supply-max77843-charger-v2-1-d84ae3806cad@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261220-power-supply-max77843-charger-v2-1-d84ae3806cad@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQJYFwzEFvSEndjA32sya5v1NUQbbAEf7uTsAU4uq+i2XrZnoA==
+Content-Language: en-us
+X-CMS-MailID: 20261221090848epcas5p33646ed002518e0ffb6327d481de6ffef
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+X-Hop-Count: 3
+X-CMS-RootMailID: 20261221083603epcas5p45923b762f807b736e757c70dd905d7c1
+References: <20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com>
+	<CGME20261221083603epcas5p45923b762f807b736e757c70dd905d7c1@epcas5p4.samsung.com>
+	<20261221-clk-samsung-nr-clks-v1-2-daab0fa130a0@oss.qualcomm.com>
 
-On 20/12/2026 15:54, Jiang Tianyou via B4 Relay wrote:
-> +
->    extcon:
->      $ref: /schemas/extcon/maxim,max77843.yaml
->  
-> @@ -72,6 +86,10 @@ examples:
->              interrupts = <5 IRQ_TYPE_EDGE_FALLING>;
->              reg = <0x66>;
->  
-> +            charger {
-> +                compatible = "maxim,max77843-charger";
 
-There are no resources here, so can't it be folded into the parent node?
 
-For the record, the original work from 2015 was apparently never merged.
+> -----Original Message-----
+> From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Sent: Monday, December 21, 2026 2:06 PM
+> To: Krzysztof Kozlowski <krzk@kernel.org>; Sylwester Nawrocki
+> <s.nawrocki@samsung.com>; Chanwoo Choi <cw00.choi@samsung.com>;
+> Peter Griffin <peter.griffin@linaro.org>; Alim Akhtar
+> <alim.akhtar@samsung.com>; Stephen Boyd <sboyd@kernel.org>; Brian
+> Masney <bmasney+clk@redhat.com>; Jerome Brunet
+> <jbrunet+clk@baylibre.com>; Rob Herring <robh@kernel.org>; Conor
+> Dooley <conor+dt@kernel.org>; Sam Protsenko <joe.skb7@gmail.com>
+> Cc: linux-samsung-soc@vger.kernel.org; linux-clk@vger.kernel.org; linux-
+> arm-kernel@lists.infradead.org; devicetree@vger.kernel.org; Krzysztof
+> Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Subject: [PATCH 2/4] clk: samsung: exynos7870: Do not define number of
+> clocks in bindings
+>=20
+> Number of clocks supported by Linux drivers might vary - sometimes we add
+> new clocks, not exposed previously.  Therefore these numbers of clocks
+> should not be in the bindings, as that prevents changing them.
+>=20
+> Define number of clocks per each clock controller inside the driver direc=
+tly.
+>=20
+> Signed-off-by: Krzysztof Kozlowski
+> <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
 
-Best regards,
-Krzysztof
+
+
