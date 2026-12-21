@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797813313;
-	b=bxM8rRuB9cFIbXCB1QeK9i9K6AUliELcdLeYZt7owO/dAE62xBXJ456gb3cIN48TdXMx
-	 WM3dKqyZDC715Reou9JkwtPrq//06snPADSTfi8yBYMkpOpEBGwk77A5NjFI8WDeLno58
-	 VDGxVPV0Xy5ll62lhzqfdAQM8FlI2K7PmEdm9lphFRbuRdvmEuUhPzIRgnCHUPSgYvoMb
-	 khU5jewjd4IWqa7z7FcS3M7vnLwdyQmNYCd8D/+HKEOiOzaFpBkV0fQmHptMkojkz5mQ+
-	 ZLJX7bgQqjfmqrGQeFK+SZReh/6Gr347Gsl3Qpa8x2CnApVz9NsSGvEIpKuR66WM+JQ==
+	b=dw4RykEmthOKNXBI+rVT42Bu4doUkd+ngZ9w74fIjuON2gUk9xuInE5lTvoTcddsbSX/
+	 La6Ui8fEa3mau+C0sYCx4aNuwzlbfhsob3L4J44MgILdmp45saErfQNVps9yaWD45sduD
+	 AtrWcrMX2SxeAB46iJKAgZtIlP1Fz44VxBUHg+5kEMEmYln+VGIQbTKKPLPEtQ6uf6Ap5
+	 Ui/RKypHSx1eUf0aKpgzMfUVdXBlatuQpyaOJKK4UH8b2kBC+m9MnIl9bAd44sAGrO4i+
+	 cuvBeloXrjo9xoLg4EigcbY9nt+IvqwrsyyS8oLH+Y/TYQHtJCpAupGZgBYdm9wZRgA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797813313;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=aMCZZyWvaEjmdkdBh6tmVcWAVFXxhPF362aHP/7JqXE=;
-	b=4zCSooX0F5+tBgStslsCRWwx74ikfbPsc6vpIyfIaGENhzTWeIwDk+WMdUHG3wJ9pvo6
-	 /NLvX6OGI0Pwv3v8OJRxLj8RKKYhIIvB0PACurjq5BeXFKFWIGvBvA4wCEaJ1PbfZTmdE
-	 0i0lOcsmxD3J6stBY+sFSpXwXvYrnPxcuCzt/EJROE8cwq4UpNxNWLofOrpH2tG2tEqBj
-	 A8Kniuxzn6Ja05EmVtHMP+SgAsVPtFBKOmsDxMB3LvrR3nfNCL9jP3/8dSH4BzazY3Yf8
-	 Wuu2SU4ng6GAy4MN5v7Ej94zNPc8/2M4IzsiROWcil27e1TYCkJZZ6dzmNo4L/URCmg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q5kAKg1dGdIN/9ZbrazemQfZvim+teURvW6noxJcxPM=;
+	b=qG0OvZjuUbAAlUCPLl5EAKjdPjmY8+Wqx9TIJZOPjtK9fJP9BPA5bsvgKyBHrND8PUdh
+	 M9HFVZfjBfhK29LSbe9tVeuy1deONnOjhWjTUmjcY0fNEXngRhnTYzo/QSyHntQCmZrD2
+	 atFXmdR/KV8XpqsHxPkgSIHVSFvM73qPOTR3YZ3rTIpEHOIMjXZ4bW2jNrhrsWkXcbs4N
+	 lIY8u4EQu7oeqv6KNhcwIyY45RpfFbJnp3XDgRvwPBCg3NQ1t/TtCCMRDeBc4S6d1W+qj
+	 n77eX7REkJVtlb3lh7BAWQ7r1RfbDHeeTzRyB1o1ony5ng7qPKUXuRA6CigkKkrRoEA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbHrB6MH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN+BiH5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 996B360A2625;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1D360A2626;
 	Mon, 21 Dec 2026 00:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbHrB6MH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN+BiH5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797813313;
-	b=RRR8XylbZUgDmc+tPMl73BNbu1Il0ZiPu5ZwQJE8UP8gXX/EBfB0FTDzgGHTbubf6ylV
-	 4oTS4+Avnk8zMdPxT95+H1g7wjLn/LWz0u1TRC9JOyfFO2k/Ze7gO7gRpHgTdVlmdhGWQ
-	 jR4heJudMZIogDCe8pkkwj9oKCMoGvoPdgYmPLXfHsE9EPqvH/W8ZqXS67UACmOU6CnXQ
-	 jIkxZ8Pb8HTybyWvTV9eeviv0zJ2Z1TsPFsLleiQVKZuwr/0mNYaJZYWnRERQasmhmtlF
-	 +0q8rdlSPOr/PQ4x5GBxSvLJh4dxnssZC0got4gI+iB5e3EAbRRhI0k/sE+ZVgRmeSw==
+	b=rViSBVihmvSbXA2hIxYqIXk8fUwKER1az8ADYpDE4fzWJby89GXvNAskyHRiF7KZ/Mj0
+	 CGeihUTSjCqVBcDuGbHpR0KqEVWLnY9vxL3sx7EZjKHkclfExrUHAU+EzBENT+iqFx92J
+	 cnM5K4rTInJ1JFMeNHodAO0yds4QYo77AMkNZ9e4SVM/YFry1bLAsXy60Kk1tHRHSxZKc
+	 sbO3AO8cgLkYz5kwTX/FsFJDczY8e9moWID0uGE+XOLObFyP34LXD4YNDqcIgXeqiqbAe
+	 cGpShwPq1TEOVgHki/XzL48WMusF8ao3BTv6J3EISP4V3IVTQNDy7G0BTYYH7GsswkQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797813313;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=aMCZZyWvaEjmdkdBh6tmVcWAVFXxhPF362aHP/7JqXE=;
-	b=hc4T6U1lUoArWfR2iNXkDspSMjvxX8eR0hFcWMZ1D00TsO/6RvRLQ8FdtZyLt4TDbYdv
-	 5J4u3uMT/AQwY/XisF0iNJ4gE6INW63A8OiF3e48yjsUCmXhUm8RmGn2eZBeZ5D9R6vjO
-	 OCu/gjDYH6JuCDYMkPITAnH3tLzZLE+mAZU+eMQXhqw3MpsXCbfYvSuGNWpJ0qJ2jC+hH
-	 A0Vbn3VA4tzQnbpsMMbN8E0xj49F109rctx1p1nqMXtgFQK6YGOkTWWqrPYIU83cCXl0n
-	 GdGzNg448DY8BdWrR5fa0ogltPHMbLiXXDChvZ+SxjQ8T06GCUG81FxPLOzCo5w69yg==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q5kAKg1dGdIN/9ZbrazemQfZvim+teURvW6noxJcxPM=;
+	b=o0o3AqJHpUvPYpQv8eN+Rsvy07vlHfKFhOxlkzCHnhmNzkfcTotKXotbyBXQlNbZmGwM
+	 VqeJFCaH2XLNPZ4SZe8fqZDvbsMDGm9srnOYv/dwNETi2OtfyvOh1nIDGkEpsSy8I0I+U
+	 txmFgo3DvPvq8DsRg4mCLdpceoKL1hWUBXxfpOSJJCEfCcz1ebUxQ6mxgoQXPa4pt+1E7
+	 uxlwgQvk7uWw1c069h0pklFHxLfoUU4vU2hI1JEejOdGUiSuxmLDuENn3/iBnWCi51YHM
+	 wzsSon/cInDsnLcjjNHW7jRHjCFaer3oHXRN+2mXYe+qs6y9cdoQYnxxkvgcPxxT7KQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AAB621F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id E36F81F00AE8;
 	Mon, 21 Dec 2026 00:35:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797813313;
-	bh=aMCZZyWvaEjmdkdBh6tmVcWAVFXxhPF362aHP/7JqXE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=nbHrB6MHd0qcDPIB5IOsBNvVI3O1VsvkveRZtQD0uu4A0BLIiqOr/SLLgLwQXCQRP
-	 iYb+XNGL1KmVg4F7+LetBdj7jJMJu+5kav4FZm996ZY94XGAxvQEB5Lb9OR7zTuoEZ
-	 suzu/B0VHlq87RQ3Lkkw1gw4JLcSftJ0ZkGmWKODJ82178CfL9M3vtol3Nim/EfmOy
-	 YMeYsomhhzuW0uya1+7lV2aXCP/ISy/PU7rr1bOzP5Ibybg+NxDK7as2E/ugcB1J8M
-	 2EEj2jCFGxKhoSWz2uv34pDCeT90dKkiBspkLUPhWP2usEXRx9td6yrdwKJmUx5gf2
-	 rkBJue2uvc6rQ==
+	bh=Q5kAKg1dGdIN/9ZbrazemQfZvim+teURvW6noxJcxPM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HpN+BiH5zsWC2T4WO5jtGr9tFnqTA1j/0bEApn74j5XFEDt5td4ZubSzN+AM2wm7q
+	 G6gezZ6f1bxq5k4h+FcrU88fQ8gw9HOs7h8deXhdgAeqP5UkVo1+1a1wZc4XvCZJyj
+	 X9PSzi3thTCRyc7eYo1lS8pciU21qOCY/mZ1rEFCleIEjF+R/GwmjPpks0gbGO8HGB
+	 RQjSiiKqWYkbO95NvSMn1T3ByapvO1qeGush25FNt6LAmTpKBFh/MvIusZu5Lk18mS
+	 rCMO8pk734P8iFIAsTfzCSk82fRdT7HPb/f7EdBRJ6bwzcP+CxkjJdqnN1f0zfrx+n
+	 PdWsU4PWVG0Fg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B0F055E61;
+	by lkml.kernel.org (Postfix) with ESMTP id 7374F55E80;
 	Mon, 21 Dec 2026 00:35:12 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Subject: [PATCH v3 0/2] phy: samsung-usb2: Add Exynos7420 HSIC support
-Date: Mon, 21 Dec 2026 00:35:10 +0000
-Message-Id: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
+Date: Mon, 21 Dec 2026 00:35:11 +0000
+Subject: [PATCH v3 1/2] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -84,13 +84,9 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WQy26EMAxFfwVl3VSJCWQ6q/5H1UUeDqQqMI0BD
- Rrx7/UwXXTZLo9snXvtmyAsGUmcq5souGbK08hQP1Ui9G7sUObILEBBqwGUvPSbJDfQMnZyIQ8
- Sr9s4kTU86ykH6aENqq4TNuAEay4FU74eEW/vD6bFf2CY796fjYJfC2fPjzXhHaEM0zDk+VypA
- D5YtDadnOESTWyjq61T5sSU0MZoPIIRd3ufaZ7Kdtyz6kP29+qrlkoawKbRFpNS+rUbXP585ia
- HfIX/CoGFjXmxLX/EGh1/C/d9/wbee57GfwEAAA==
-X-Change-ID: 20261220-phy-samsung-usb2-exynos7420-hsic-b26c033fe52a
+Message-Id: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com>
+References: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
+In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
 To: robh@kernel.org, s.nawrocki@samsung.com, peter.griffin@linaro.org, 
  conor+dt@kernel.org, krzk+dt@kernel.org, vkoul@kernel.org
 Cc: devicetree@vger.kernel.org, neil.armstrong@linaro.org, 
@@ -98,65 +94,128 @@ Cc: devicetree@vger.kernel.org, neil.armstrong@linaro.org,
  m.szyprowski@samsung.com, linux-kernel@vger.kernel.org, 
  alim.akhtar@samsung.com, mani@kernel.org, linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813310; l=2304;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813310; l=3668;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=PvMQqxP/vLf/cToZUqad3bULoy1A/9sMmTW302DESYU=;
- b=NHbFXJ/wdlJSEc76b+LxxSO9QPI+E+Bl9mYm5kbHBQ7xOUTGpvJafadXT+8lv87rDZUyB1DrO
- BVAoNka9MmMDRzlFzHwGzL1bEyAkw4TjEFdJOP9QODYOzeHu4MBW1L9
+ bh=3mtEgCfweWCQbwd8ljD25cguhtNibTgGKsvTlLOBjTM=;
+ b=2DcSC8j9hlc1j2+TIgZHW00tRISs30RW0rDFM+xaOTCdQzFV9OCpCzplrIK1fzNnHgm5fVZUo
+ jQYHWm31dwlA1G4rI5hZUVYpw81jM+PGZO7AQqSLM6nusx/yJTdJbYk
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Describe the nine PHY inputs and add the power sequence for the
-internal modem link. This series builds without the FSYS0 clock
-changes. A board using the modem also needs the separate Exynos7
-FSYS0 clock series to provide the inputs.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Samsung universal7420 lists the bus and bridge clocks on both host
-and PHY nodes in arch/arm64/boot/dts/exynos7420.dtsi. The PHY also
-programs the EHCI interface during power-up. Keep these clocks for
-the full sequence. The default Exynos7420 CAL implementation releases
-host reset before setting up HSIC without a separate reset pulse.
-The older Exynos5250 implementation uses a different sequence.
+Exynos7420 exposes a single host HSIC PHY at index zero. Describe the
+reference and bus clocks, three bridge clocks and four functional
+clocks. Isolation uses a PMU bit and there is no mode switch. Keep the
+two-clock interface on older SoCs. The internal HSIC link has no VBUS.
 
-Changes in v3
-- Split the PHY from the clocks as requested by Krzysztof Kozlowski.
-- Restore host then HSIC and wait 50 us after a failed isolation.
-- Exclude VBUS from the internal HSIC link. Keep the clock assignment
-  and normal reset sequence unchanged.
-- Link to v2: https://lore.kernel.org/r/20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com
+The Samsung Exynos7420 device tree lists these bus clocks on both the
+host and PHY. Keep the bridge and 48 MHz host clocks available for the
+whole PHY power sequence, which also programs the host interface.
 
-Changes in v2
-- Rename the two 60 MHz inputs to free and hsic_phy.
-- Select a separate Exynos7420 object and explain the reset sequence
-  and shared clock requirements.
-- Link to v1: https://lore.kernel.org/r/20261220-phy-samsung-usb2-exynos7420-hsic-v1-0-42e5517ef001@gmail.com
-
-Sashiko flagged issues in v2. OpenAI Codex (GPT-6) assisted with
-review, code, commit messages and local testing. The changes were
-built on v7.4-rc7. They have not been tested on hardware.
-
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-Jiang Tianyou (2):
-      dt-bindings: phy: samsung,usb2-phy: Describe Exynos7420 HSIC
-      phy: samsung-usb2: Add Exynos7420 HSIC support
+ .../devicetree/bindings/phy/samsung,usb2-phy.yaml  | 53 +++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 2 deletions(-)
 
- .../devicetree/bindings/phy/samsung,usb2-phy.yaml  |  53 ++++++-
- drivers/phy/samsung/Kconfig                        |   5 +
- drivers/phy/samsung/Makefile                       |   1 +
- drivers/phy/samsung/phy-exynos7420-usb2.c          | 158 +++++++++++++++++++++
- drivers/phy/samsung/phy-samsung-usb2.c             |  85 +++++++++--
- drivers/phy/samsung/phy-samsung-usb2.h             |  15 +-
- 6 files changed, 301 insertions(+), 16 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261220-phy-samsung-usb2-exynos7420-hsic-b26c033fe52a
+diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+index 7db7605..0caf417 100644
+--- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+@@ -20,6 +20,7 @@ description: |
+     2 - HSIC0 ("hsic0"),
+     3 - HSIC1 ("hsic1"),
+   Exynos3250 has only USB device phy available as phy 0.
++  Exynos7420 has only the HSIC PHY available as phy 0.
+ 
+   Exynos4210 and Exynos4212 use mode switching and require that mode switch
+   register is supplied.
+@@ -32,17 +33,34 @@ properties:
+       - samsung,exynos4x12-usb2-phy
+       - samsung,exynos5250-usb2-phy
+       - samsung,exynos5420-usb2-phy
++      - samsung,exynos7420-usb2-phy
+       - samsung,s5pv210-usb2-phy
+ 
+   clocks:
++    minItems: 2
+     items:
+-      - description: PHY module gate clock.
+-      - description: Reference rate clock of PHY module.
++      - description: PHY module gate clock
++      - description: PHY reference clock (12 MHz on Exynos7420)
++      - description: USB high speed AHB bus clock
++      - description: USB high speed AHB to AXI bridge clock
++      - description: USB high speed AXI upsizer clock
++      - description: HSIC PLL output gate at 480 MHz
++      - description: USB host clock at 48 MHz
++      - description: HSIC free-running clock at 60 MHz
++      - description: HSIC PHY clock at 60 MHz
+ 
+   clock-names:
++    minItems: 2
+     items:
+       - const: phy
+       - const: ref
++      - const: ahb
++      - const: ahb2axi
++      - const: axius
++      - const: hsic
++      - const: usbhost
++      - const: free
++      - const: hsic_phy
+ 
+   "#phy-cells":
+     const: 1
+@@ -73,6 +91,25 @@ required:
+   - samsung,pmureg-phandle
+ 
+ allOf:
++  - if:
++      properties:
++        compatible:
++          const: samsung,exynos7420-usb2-phy
++    then:
++      properties:
++        clocks:
++          minItems: 9
++        clock-names:
++          minItems: 9
++        samsung,sysreg-phandle: false
++        vbus-supply: false
++    else:
++      properties:
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
++
+   - if:
+       properties:
+         compatible:
+@@ -100,3 +137,15 @@ examples:
+         samsung,sysreg-phandle = <&sysreg_system_controller>;
+         samsung,pmureg-phandle = <&pmu_system_controller>;
+     };
++
++  - |
++    phy@15530000 {
++        compatible = "samsung,exynos7420-usb2-phy";
++        reg = <0x15530000 0x100>;
++        #phy-cells = <1>;
++        clocks = <&host_aclk>, <&hsic_ref>, <&ahb>, <&ahb2axi>, <&axius>,
++                 <&hsic_480m>, <&host_48m>, <&freeclk>, <&phyclk>;
++        clock-names = "phy", "ref", "ahb", "ahb2axi", "axius",
++                      "hsic", "usbhost", "free", "hsic_phy";
++        samsung,pmureg-phandle = <&pmu_system_controller>;
++    };
 
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
+-- 
+2.56.1
 
 
