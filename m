@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797852825;
-	b=Yv4zG4L967URcwf+33iswLmIZ96kIZoPd3XQ3Veoddyw0vDFcO7/JLDZlnX5BTMezDXy
-	 jxx1b8PNL1gwog+d7jhxdYv00ehxoZDv/gZ9BNEDHNS/M4Yujc1koFCwZXas2N+HoFWhy
-	 VkdHvIMsvbMDZ6K2FtS+2nOvfW4Gw41wKevUfUNZPC2cgF/qXqhgzU1OTncKnzNNRXjCy
-	 6rGgSVBoMWYlYbsqMac+Vo25GL8Tg0IkAWxpZmfjS0UFjQ+yHvJNIoz/pJ1UEGSSjUkit
-	 EZtBXTZTlk64tqY1B7/UUaQwnSXey2UjGYSFIS8s8qAclQhUJClPLivg+BnaVbQIz6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852825;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797854046;
+	b=q4G586cr02VO2fKhFrxpoexSAGg3YwmcwmERIeSmAgwiOOOhEyJJN2qS/TmF5KcvgYa+
+	 PrX8mxBQIFtqdPfDnWQnIK4hXFPFDDoNHbHOf3PyqyuAI+zDxqoRkGj7FftMuv1T4khTV
+	 5iSplSYL7vNRiOXzzcfiwh3qGg3c4JeZWeAMkU8sHxJRLvDPozP7EHIkF6epFde7xwXQg
+	 07WNpt2udntb8jeoHieUpkqbO3gqg4dV3ceVngvRe765vV1CUfheRfUUgrfrq4lf8f+ao
+	 JlrxhgVo9vwlz/xqb8aTZpAdzH1CxqgbrM5Nqff1hysE1F8ZGz5JFM03RaASj7yAVrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854046;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qlRRfwd7cZOBiZO71B3/+xEjNF73HGUaeQRMmC60QsM=;
-	b=EFgVzmB2fMC9gXehly0pwpRhPMgVCeiUV694L+1qfQbXjSg4f3DogGL1TVKQ+wc9WEUi
-	 crZb25Yq7lOu5ufmsVUfnET4C/g2tfbV9fFCalg/rTOzdESej2ubs5ssi9nKjjroeyKtJ
-	 HYc/aRPU8Q9L1QN4CZn6aX+b4ewIIgVXCpCAt1l6HA3iZN3UGrqtnE38uVtoo12bRsZA4
-	 EhaTbReDje6c0UGpBzUPU90JUnDr4oNlEEc4NMxLuvsDDrS7ALxjKRlmtvCK6MH1tMoSp
-	 kJ1HB1M8wHhMTy4JH2VclR7Znvsw4JdhDyk8+bm3+r51/7plGHW2p6beV7kIjES+hcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=;
+	b=p6Wo5BDCrFqfc9HetSv8ySojyB3fBaOg7IwQjzDEZu1Shloa+f4kUnnUnpOLzciAMaWy
+	 k6uPdGO+/eut6sMPYqffj5aWzCrsvdgumxQ6wN8FIH/bO7eJRbkpqX8n+cU9z0qtDt1Cr
+	 5YyoHqnIft4OAFHYsAoXIjun58lAQtJSnJeNiIxkcugEqhwyaflW6vCdrg7y2NTii5vS+
+	 l7hTGXWLLhhGI0H0Q7oH2yfMYwkJOkK6Azp6+mSFl6cDyoiSK4UpmN1rzUXxCzpChr/x1
+	 /AOdfT+bKdB2Z96bvcNfGK9J94mGYG2gPCvpOlrOsVkiGA3pRefceTqcMD8xB6zTp4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=z6NIH2Zv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oVV2DVOx;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146FC606A332
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 21 Dec 2026 11:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 146FC606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B3D606A333
+	for <linux-samsung-soc@vger.kernel.org>; Mon, 21 Dec 2026 11:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B3D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=z6NIH2Zv
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso4706976a12.3
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 21 Dec 2026 03:33:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797852822; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HsypSEZH2LjgQKnreTVs6KiyLmyhUhdUjmemfTKfmjl4fOcyw1gEZGv13LpM8y0DYH
-         bZm+FxInpbXCu3LWLjzQs24igqZg/s69wosxt5bGr7a23LNgiyOGJ7qZJZXgpxoG4VFH
-         fEwXkJlsCmAZo+RhCyx7AbRr6gaE+8bpEO+5gaIr7bHJGrp9rofRnw+P76P0lW2G6VzB
-         qnyU0I8oaPX2pt/f6xbCNI3sWCEQMClaqOE74dbJLWMZnmhW0ukuc2IfhDC7zFYtCDDG
-         xaJRv/gluKURYA/ZtT1Ywwj7/pvabr8HzsTv7ayMz9Xjtq5igMUdRL9D1swMxbuiJkgp
-         lXJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qlRRfwd7cZOBiZO71B3/+xEjNF73HGUaeQRMmC60QsM=;
-        fh=ofaYNXeDvWxRGq34TnxC/Lm65yQ5oie15axPnF8XwkA=;
-        b=HOMIbHzDwohc2fUgdFCUvji2UE1G0Pt6pb9iE4K3Mo53gX/V98wIH6neRdhgj3EjZ2
-         Py7p4YTt7WjQuwCYrbEtjYrag143UxO97bo/JGa6sUvDPy4LnK6x8j00BYYzjJ0XM5BM
-         Wh/feZtKy2pP5Bf3JuomL12EPw3KGBw6HpkiSCG6s7Auno6OiImZB8MDZz2lmHUnBXKj
-         NgUN5AjCbM5WTyoy9H7aKhFMuQgfj+Zib4fPcKocq943OMkHk31rRdqjowhfecJtVOr8
-         9dE1tnpZzYlYOIYMmY5RPPFyPz+xATUq3YupgvEChdyiZ2kHhrI2HfMGSj/ld4dROBmG
-         Peyg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oVV2DVOx
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so5604131a12.3
+        for <linux-samsung-soc@vger.kernel.org>; Mon, 21 Dec 2026 03:54:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797852822; x=1798457622; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qlRRfwd7cZOBiZO71B3/+xEjNF73HGUaeQRMmC60QsM=;
-        b=z6NIH2ZvRHHkzGrMzcZuNS9KyuJsLLWj925jRjlGTk/S468nfuJ3KPmXnE8LS26iei
-         ddeANNbPA2bKLI2UJTvW9R0D5USaq35vHTeUXYKL1UYkZ7dNSlC5T6MJmtq3Qb8+Da5p
-         GfaM2KN7OAFnryLD5dAn8vyHu7Z7lSeOlOWsQKm1YOBp1q1fsLmEEFYGmgOnGl4J9W1G
-         1Eth+F0ComqUy2MeZRu9gFtP+V+YAAkESkWPgnAEMCXHgcBKGGZD/sr8plH7NPtFHf8F
-         lxiKJXPijERvkwbaBzfp7Gk/Vg/2J2vgQ8zTLLxP4VSIW3lrd28cKLJjR3+DUtOUd9vq
-         dLdg==
+        d=linaro.org; s=google; t=1797854044; x=1798458844; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=;
+        b=oVV2DVOxq8TI91Hc1T9CuHCK0M8s191pRVq2LrnqbfRXeVe5cJmFGDXOKWmes6HHem
+         SqihF4Kly4p8geau8ZaWJbF/d7BcieEBvrAzT7tUqq0U5CFWhgsMH3UqV6VeicukNY4H
+         MKu1S3ccEKq4pJmzr3mbjsLnDFK1Tya/9SXDq9A5qF1JvtIA9jHql9k2MdQrevXaqou0
+         HAhq6L/8D7n81VwFBcr+U9qopDjkziy6hFsIfuMhZt09YEEn18yeuRz8z9j2juSwTIL6
+         Gua4VzfZ78uZEYqA68UvzOdY3WBpL90nEqH8WvTSM5AeayZVISaK8JpJaJ3PA2X0qiPq
+         T/8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797852822; x=1798457622;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qlRRfwd7cZOBiZO71B3/+xEjNF73HGUaeQRMmC60QsM=;
-        b=LUk3cvGiXd5GY9NxzgkA3qv9mXRDofvKrz8b0PUd/XO6QCJ4TTzZCz4HELTpu/ST50
-         gbfuLJqkDzmlR39fa8bxcrKeWM3+ZzM0mcsHM3aJtpAU9aHp+/nNuZ6Iz5AdXPelDKn6
-         R3ZJEuXA0t0HbdkBCgk/orp0MbMN3miuc/YL0DItBZj8cRpjHxxFGnN7zmeDo2L0ojvT
-         qGzgaZdUDwCG47rI3SCAE8GGPfB2ZGdS0g5evP8CYdcPjowx/112vq+wW0AMeFkd7mXw
-         sH2UDPO2PEMm6SS8SJYJyef73+LL0ra1cSRPV5k+5byS2gICNPKJfdLyrPlTgfQb6uex
-         WFHw==
-X-Forwarded-Encrypted: i=1; AL+hErHDUP6I59SvV1x1ZqeQBpbxvqorJBMLcpWpf9R7f0rwLRwZ99uvKMrfxcupnQsdLa/oaBggf3I3EI/i7I6qVyCaRA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIVDLV+A1ypmtW51d1FhPvIA9M3FB8L+LpFHAdl+/UnyOPQrza
-	5G0gC73eKcz8zNK2fpZD0voF/Uwkj3vFIy8SzVTfESuaah8X2suR5XqdHZcGv0eqIunl6WkfYBE
-	SFUdPfff+3tN5G3j3+YrnAuf3oTW8uOfKLFxKFjfGDA==
-X-Gm-Gg: AZFdTZfS1o8Jq3rvtmBKJsb7uA3v+LrvLuPhgzyNE637h+dCzW3Q0IQKcXc1j45MBrX
-	mlo/RTqSdRizy84/DBLRWo16OXbdERUYDepk1tXeUU1VsaNwOotPHJm9UrJFStu9rzWpL+OSnu0
-	KaV4eIeRlejLzFuBPXQm5+6BQpq2wzvEswJ3eB2AKbSDWGld7T/IrLJPXupqI3pos9r1rNbG6Yj
-	KJaY4PIy8m35iJOY+IUYYU9yl6lZrg0fPfDOoKBTJpZkozYu4rg6NxXExm1UYj7mS30tOSaT+CG
-	pPAlgsagKP5jenRpcz0VtwhuQFe+GEYxP45eJWbVJBZH25xRNsNjqDtb8RpFzH0R/d2YC61zvS0
-	kJykuR7idVsyKACu9dEhTEWcWgnL/kJTbv4BpFBjHndG1kDZ7QHehHPXqkCVAFwhgEbsAUStMfY
-	5Gd/8MUd6HWfSl2BFE
-X-Received: by 2002:a05:6402:a0da:10b0:6c8:7d56:a0d8 with SMTP id
- 4fb4d7f45d1cf-6ce646a3f51mr2812064a12.41.1797852822370; Mon, 21 Dec 2026
- 03:33:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797854044; x=1798458844;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=;
+        b=lXSkL+4kuGrXFoEwQNX3TzGGqWiXlkenUoj6MhbZPuE/SoqTv7FC3+/SQ88QKZvCyA
+         nxFSxZLlNWkR4bnE/UwJ27MXrHHMlNrJq8O2K9SlXtctf8TotXNNMpOiYFSmQ+QbxgQE
+         x9wQ1m/06r0bkqzsXUnUZjTzgS4CTL7H6A7sKQGVUXTZRYCEi98+4MUQzCggvCgj8ZLb
+         nv2jXgsGAwbUVrAcUo0iYZDJTVq3NVXTb7vWokeeWsoTqCy+C33MaK4NwikxSkHvcryd
+         /YE5yO94SJy3BhwMeoFolSvthLubOHxeUnNN7BfEa900hwchAmugeFE3GEm7j5wxYzjE
+         qnNQ==
+X-Forwarded-Encrypted: i=1; AL+hErER3bOReZbpR5VPU3Cnz3fGqSBIYgb3PTBYO/85AySa6HsNL0JhgtikUwfAODKAloQM0iwOx6+o6tGiKgyL10rAlQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHycWJKZcYPjIvCHxv2CyioEDG+TlgADxyIAdinIPjuhrI/P/Df
+	nmEkKr8INzFeApFX3JFyVv52kI9IS9p2r8l9uQBA3l6y0EEM4839Zf4MZ+RuoNubcF8=
+X-Gm-Gg: AZFdTZc8J35tCvUhnK3+oZpRApgvltfwQ4VGAmnd3zxcuaaM0uT8PlK85Sz/LC3r9xf
+	1iyszb8yRX/fMtRtR8UDKo/ySWpFbjEOuddNbzEOSQxLtVler9tJ+HR8mB6INL6ddYluVaXAIms
+	6hWL/RfpHvCHYA/BklQDxN5Z57RK0mshUFEZnEb0S3RPZY0ajEB5acyeInOAO1NV2L765DziQeE
+	ZWgTss1QT2kTaugxvGCEoq/52Rr9JUVX0SO2ApSr6wEvO4qz7jeuVWOaf794vtM2K0VxY5edvkh
+	AvToEd51Ea2l1peW/c2OF5OaokwUl64CUnYtTzSqf/5NYOIkBW0afBgEf7G7SCGgl/qX5SAh7RM
+	DUXuFybQ8BF9kdiXm/3Ka5Z3x6sR9xPR/qAjJRUFs+fpon0ICxuE5WOjNnK0kpT9Q5+MMvnBpvM
+	cfrge0OMGhjbNLK71xoNIYKCYCj02VAsSnhbBb3Zs6UUidj28pS2sFf2G4PP8H9XXuygCGYXtPS
+	2nLxRBUTmk3hbxAjcpVtp+Q1nt5xQU+ienLfExNV1hzxNC6d0OnvBcalFEnv+NqkLz8Rr6gOZZx
+	WHws3iTlrbHo01nR1wrsAGanJHPt1z3bIkf8BhI0vdXu4hzsj6/Rr5F7YFtCnlaEFUhEQmdz8aM
+	kmyk7GO5F+NM8bcArC7cWQse70SIi6R/aEBkDa7/vvEJWTx48R94LVGaLZXJlpso=
+X-Received: by 2002:a05:6402:4613:b0:6cf:673b:a590 with SMTP id 4fb4d7f45d1cf-6cf673baa6amr2315021a12.31.1797854043886;
+        Mon, 21 Dec 2026 03:54:03 -0800 (PST)
+Received: from petegriffin.c.googlers.com (131.44.147.34.bc.googleusercontent.com. [34.147.44.131])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60b09sm1813773a12.8.2026.12.21.03.54.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:54:03 -0800 (PST)
+From: Peter Griffin <peter.griffin@linaro.org>
+Date: Mon, 21 Dec 2026 11:53:47 +0000
+Subject: [PATCH] MAINTAINERS: Split Google Tensor SoC entry for Exynos and
+ Google silicon
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -105,99 +93,139 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
- <ayVn_tMn2vUQ8Z0C@google.com> <b05d854c-7238-44e8-9352-5fab3ce94599@linaro.org>
- <b0179aed-5a92-4145-8baa-b16106223218@kernel.org>
-In-Reply-To: <b0179aed-5a92-4145-8baa-b16106223218@kernel.org>
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Mon, 21 Dec 2026 11:33:30 +0000
-X-Gm-Features: Aa3M54pjE6YndqfdTnbtvUTKAlSIgtp0xpHkbcnR84MZZ4BcFgTqPK7pfWfImcQ
-Message-ID: <CADrjBPo=6GUUQM0VM1qOmWbjfwcMHq1+c=-g42QkFCsYC17=ZA@mail.gmail.com>
-Subject: Re: [PATCH] MAINTAINERS: add google-soc mailing list
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Tudor Ambarus <tudor.ambarus@linaro.org>, Brian Norris <briannorris@chromium.org>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	Douglas Anderson <dianders@chromium.org>, Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	google-soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261221-tensor-maintainers-split-v1-1-c54132ed14a1@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAEoTKWsC/yXMQQ6CQAyF4auQrm3C1CDEqxgXA3SkRgfSDoaEc
+ HcGWbzFt3j/CsYqbHAvVlD+ickYM9ylgG7w8cUofTZQSTdH5DBxtFHx6yWmPFZDmz6SsA5VE6h
+ py766Qr5PykGWf/rxPG1z++YuHT3Yth2TLUs+fAAAAA==
+X-Change-ID: 20261221-tensor-maintainers-split-7f58f28b0d53
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>
+Cc: Brian Norris <briannorris@chromium.org>, 
+ Douglas Anderson <dianders@chromium.org>, Juan Yescas <jyescas@google.com>, 
+ kernel-team@android.com, google-soc@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4145;
+ i=peter.griffin@linaro.org; h=from:subject:message-id;
+ bh=wyP7l0/5sI2D5HNERlTse4ymbIkPVJGcYyLyVcOQOXw=;
+ b=owEBbQKS/ZANAwAKAc7ouNYCNHK6AcsmYgBrKRNax/mUWSVHF5oyYy9aFjE32zTIAjuD18Rxp
+ 0WSQRcM8GCJAjMEAAEKAB0WIQQO/I5vVXh1DVa1SfzO6LjWAjRyugUCaykTWgAKCRDO6LjWAjRy
+ ulNbEACSTeupmzE+yZ1MADTbEvBEhCrNK7Uhf6vrYwKt7iLF6COec972CrZ+y9KsrMX1qzKm055
+ wuVffYUfHwkTBp3bMXUOPlODuhxZn3b+P07DHbnmNgNTdPyBpiLfvtNtrmX8jBoMgL9F7u9fxq/
+ bO8geqE+z40eN6T9ikCjAA4FTRnMU/AFUdc0561cxvzd0DN7I/51Y/41ZK92xO4XPaBc6jmIlmk
+ EwPM1rtCLTrzc96tk4vGjnwh2nkzyFNbojejbw5bjkDzSiSKvxC61KCsULAXInNzupYwR7HARzo
+ O8HFIJFdZQ0eCx+6MyrZsNd0impu8GuLF6dZNVPYlAURhATTjVUjnn4Gb1oSMBOyT20KfYkdRSg
+ BkbHXgotiW3qqn4kSkZ5qUzC7/pAV5qrQJcYXG/RWsskQnYkGjpKx2dNz2hkxdmHibGAvBh/Zi1
+ NWYz2cqtSjbZXhLUHI62Lv/vvzCILJOasQsKNHIMVgCT1VRh1u0Nr8Cu49FZx6RxlNu2pw9w97c
+ m4owjpH7FQCd7F88hEAzW4y9H6DGL6MkmST7PztI5p6V1n/53IDdxGHLzaoybC8Y6lBKcz4nr4I
+ IHwMkAu78qRxqOikrIraBPYm+sTa5Lxl6faubo3XnWMcUgywnYvkm1lH8OlwWvzu5jsE2jXGJRN
+ JLFES4BW1Pi4Udw==
+X-Developer-Key: i=peter.griffin@linaro.org; a=openpgp;
+ fpr=0EFC8E6F5578750D56B549FCCEE8B8D6023472BA
 
+The first four Google Tensor SoC generations (G1-G4, such as gs101) are
+derivatives of Samsung Exynos SoCs enabled via ARCH_EXYNOS, with device
+trees under arch/arm64/boot/dts/exynos/google/ and patches reviewed on
+linux-samsung-soc@vger.kernel.org.
+
+Starting with Tensor G5 (Laguna / lga), Google Tensor SoCs are
+Google-designed under ARCH_GOOGLE with no Samsung Exynos commonality.
+Keeping both families under a single entry causes Laguna patches to be
+CC'd to linux-samsung-soc@vger.kernel.org unnecessarily.
+
+Split the entry into two sections:
+- GOOGLE TENSOR (EXYNOS) SoC SUPPORT for gs101 and Exynos-based Tensor
+  SoCs, keeping linux-samsung-soc@vger.kernel.org, the Pixel 6 IRC
+  channel, and narrowing its keyword match to (?i:gs101).
+- GOOGLE TENSOR SoC SUPPORT for Google-designed Tensor SoCs (G5+ /
+  Laguna), routing patches to google-soc@lists.linux.dev instead of
+  linux-samsung-soc@vger.kernel.org and adding a google,lga keyword
+  match alongside [gG]oogle.?[tT]ensor.
+
+While at it, add the previously unlisted arm/google.yaml binding to
+both entries, add nvmem/google,gs101-otp.yaml to the Exynos entry, and
+fix the C:/P: and F: entry ordering.
+
+Signed-off-by: Peter Griffin <peter.griffin@linaro.org>
+---
 Hi folks,
 
-On Sat, 19 Dec 2026 at 14:14, Krzysztof Kozlowski <krzk@kernel.org> wrote:
->
-> On 19/12/2026 08:17, Tudor Ambarus wrote:
-> >
-> >
-> > On 12/18/26 7:06 PM, Brian Norris wrote:
-> >> On Fri, Dec 18, 2026 at 03:46:45PM +0000, Andr=C3=A9 Draszik wrote:
-> >>> A dedicated mailing list for Google Tensor SoC development is now
-> >>> available at google-soc@lists.linux.dev, archived at
-> >>> https://lore.kernel.org/google-soc.
-> >>>
-> >>> Add google-soc@lists.linux.dev to the GOOGLE TENSOR SoC SUPPORT entry
-> >>> alongside the existing lists.
-> >>>
-> >>> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> >>> ---
-> >>>  MAINTAINERS | 1 +
-> >>>  1 file changed, 1 insertion(+)
-> >>>
-> >>> diff --git a/MAINTAINERS b/MAINTAINERS
-> >>> index 08f70fe7acaa..409e4e1b0fe7 100644
-> >>> --- a/MAINTAINERS
-> >>> +++ b/MAINTAINERS
-> >>> @@ -11595,6 +11595,7 @@ GOOGLE TENSOR SoC SUPPORT
-> >>>  M: Peter Griffin <peter.griffin@linaro.org>
-> >>>  R: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> >>>  R: Tudor Ambarus <tudor.ambarus@linaro.org>
-> >>> +L: google-soc@lists.linux.dev
-> >>>  L: linux-arm-kernel@lists.infradead.org (moderated for non-subscribe=
-rs)
-> >>>  L: linux-samsung-soc@vger.kernel.org
-> >>
-> >> Since we'll have two soc lists (Samsung and Google), does that mean it
-> >> doesn't really matter if Google SoC stuff all goes to both, even thoug=
-h
-> >> there's a pretty distinct line between "Tensor built on Samsung design=
-s"
-> >> and "Tensor built on Google designs" SoCs (and therefore drivers, DTs,
-> >> etc)?
-> >>
-> >> As a developer of "Google SoC" stuff, I don't care -- I probably want =
-to
-> >> see both. But I wonder if a developer/maintainer of "Samsung SoC" stuf=
-f
-> >> would think differently about the non-Samsung-Tensor work.
-> >>
-> >> Or maybe I'm thinking too hard. Information overload is the default, a=
-nd
-> >> everyone always has to apply their own filtering (manual or automated)
-> >> regardless.
-> >>
-> >> If we did care though, I suppose we'd want to split the MAINTAINERS
-> >> entries.
-> > +1 for the split, otherwise one ml entry is enough. The idea for a
-> > dedicated google-soc list was to not pollute the linux-samsung-soc
-> > list. Keeping both under the same MAINTAINERS entry defies that.
->
-> I think the problem is merging GS101 and LGA SoCs together in one entry
-> as well. Or rather having two mailing lists is the result of that merging=
-.
->
-> Years ago I was using Patchwork to manage Samsung SoC queue, I stopped
-> it probably somewhere around 2020 but now I am back to it, epsecially
-> after b4 review interface. Since GS101 patches are sharing Samsung code,
-> thus are supposed to be taken via Samsung SoC, then I need them to be in
-> the patchwork.
->
-> If you remove samsung-soc mailing list from GS101 entry, I won't get its
-> patches into the queue, except being CC-ed.
+Now that we have a dedicated google-soc mailing list, split out the
+entries for Tensor SoCs into Exynos-based and Google-based. This is a
+follow up to André's patch [1].
 
-I'll send a patch in a moment to split out the entries. I meant to do
-this after creating the dedicated google-soc mailing list anyways.
+@Krzysztof Can you take this patch via the Samsung SoC tree?
 
-Thanks,
+[1] https://lore.kernel.org/lkml/20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org/
+---
+ MAINTAINERS | 30 ++++++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-Peter
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 006c0f8075d1..edf82c16944c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -11594,28 +11594,42 @@ S:	Maintained
+ F:	Documentation/networking/device_drivers/ethernet/google/gve.rst
+ F:	drivers/net/ethernet/google
+ 
+-GOOGLE TENSOR SoC SUPPORT
++GOOGLE TENSOR (EXYNOS) SoC SUPPORT
+ M:	Peter Griffin <peter.griffin@linaro.org>
+ R:	André Draszik <andre.draszik@linaro.org>
+ R:	Tudor Ambarus <tudor.ambarus@linaro.org>
+ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ L:	linux-samsung-soc@vger.kernel.org
+ S:	Maintained
+-P:	Documentation/process/maintainer-soc-clean-dts.rst
+ C:	irc://irc.oftc.net/pixel6-kernel-dev
++P:	Documentation/process/maintainer-soc-clean-dts.rst
++F:	Documentation/devicetree/bindings/arm/google.yaml
+ F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
+-F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
++F:	Documentation/devicetree/bindings/nvmem/google,gs101-otp.yaml
+ F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
+-F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
+ F:	arch/arm64/boot/dts/exynos/google/
+-F:	arch/arm64/boot/dts/google/
+ F:	drivers/clk/samsung/clk-gs101.c
+-F:	drivers/phy/phy-google-usb.c
+-F:	drivers/soc/samsung/gs101-pmu.c
+ F:	drivers/phy/samsung/phy-gs101-ufs.c
+-F:	drivers/usb/dwc3/dwc3-google.c
++F:	drivers/soc/samsung/gs101-pmu.c
+ F:	include/dt-bindings/clock/google,gs101*
++K:	(?i:gs101)
++
++GOOGLE TENSOR SoC SUPPORT
++M:	Peter Griffin <peter.griffin@linaro.org>
++R:	André Draszik <andre.draszik@linaro.org>
++R:	Tudor Ambarus <tudor.ambarus@linaro.org>
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++L:	google-soc@lists.linux.dev
++S:	Maintained
++P:	Documentation/process/maintainer-soc-clean-dts.rst
++F:	Documentation/devicetree/bindings/arm/google.yaml
++F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
++F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
++F:	arch/arm64/boot/dts/google/
++F:	drivers/phy/phy-google-usb.c
++F:	drivers/usb/dwc3/dwc3-google.c
+ K:	[gG]oogle.?[tT]ensor
++K:	google,lga
+ 
+ GPD FAN DRIVER
+ M:	Cryolitia PukNgae <cryolitia@uniontech.com>
+
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261221-tensor-maintainers-split-7f58f28b0d53
+
+Best regards,
+--  
+Peter Griffin <peter.griffin@linaro.org>
+
