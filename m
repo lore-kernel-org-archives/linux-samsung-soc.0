@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797813308;
-	b=HaqaNdLfg0f76reqaONlMhDPFLWtDGxvcIwbHoSo88R8VraHuLyz4MqCMcbYfqW6syX/
-	 FtIhbWjn6dN6dmgxrLJCZyey2Vnex+vrVfnv9/sAfk3ZVyWoMtZAtdKn7A2hfAmtuWx26
-	 4QSefLImzOSJdLmeDa5bpXN/Wszz9363eM5ibwQAGq9p4qX0/91h22xkL7S+aPH4Ir8xe
-	 S7EuT02FDJi5iqcDRvDdITpnE7SnL2CvlEHhXZAMiSyJqIFmnOA9ktOPNTSNZhSbHi9zQ
-	 EgyxLys9AiNVzPslJGS20Yv4Vrk+YTyMstM2SF2qHzEERUcjVBX0oLOH3QNKaYFi76g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813308;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LDf0xKNAasPZRQ6bflmv1yP3W7gj4fJUe8uYZ86GEK0=;
-	b=PMfgAdETWe9zU1b4yU95NWEX7YphZe98McYh+hX3kUzSHGKeYmknhNTo++QvF7BeCyHK
-	 gmOUGqJb7wxTg8/MhJYjd/clHTUbDxpkYDhLbiDjLR5H4T965FHitsM73y6F/DAo5hJ2O
-	 rJoinUUVIegoJbEQJomBbiH6D9GhsvvXA01GhC0xvcBZrSkJazC3kDSe2b8dmKcgC/V9X
-	 fh2nCDsmgwUdpqyUF5e/6xdA93OGuHg11onfFnn0xse5xzbGc6MdrS5IrHPPZoLRkXNua
-	 kwNDhuJTuMIaG2TvBntAjri7n3n5oEz/kHS+Aac1bitGlRecw73m2HwFzsgs+gOKuQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOXCLRRk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797839512;
+	b=Es+BH91EYJhAzw8OoaRnK0le5CTx4ODHcWDud24HMblcq935obEEeLZ5mvlwTjj1w9Q0
+	 ESNQV1wh6tC9KIl66UfmgHaFc1Ea9Gz4p0JY8BXKolCt19ljT3mHcRFQUcF/uads9M2bo
+	 QZMHlEj2FyzEtDd71uz7aIZjUwSWDeSZJxKqHlQQyEBSIm15LilCZRbvevQMvkjtPUwDE
+	 WaKj1cKkAaY5wAHnGW6a3RFmFKMqX/ZWf0NVhG5nZJS+3Mh/9xHs6jkuw1I/UCg8MQTha
+	 EHoeSSt681g7LGyJ55Vbl3wfK3Y8Bk9cZ2wFmO0fyEWg/hcO9bfV8atsMmhgVnb+PcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839512;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jP/6stOF75+E7+TnikLjMLctgyPGsZ37OpQA27QjcJM=;
+	b=IxtCeUXS60h+HO/M2h5X3V3MJd6jc4SwEplC4QFgc0azFSHcTDF0V6xHHLBgecZBucl6
+	 g9DUr/g0OSJWma9Jvuk7n44XvQw0eaMv0FDSzYiNGPzCQUcCj1aDCDhxaUx0C9uUcVBvN
+	 YmYyhBM2mI6CEECUFAqTOpVokByuhIPvB+tNYnez1iZdpn09k/u+xTHiXwyhrvEbdA2Dr
+	 mcs/OXK6POivIij4J0beGd4TicP73cuWt3mfNz70JBZk2PWNL4WLShssQqgB0etq/MXrB
+	 OKsErAQTLntvlZMMAXJ1Xd5TZJg+SUUu3ZI7UHaWqPt0KI2t91H9tyzlm8pCmJ2fZ3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRg9pETA;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF12460A5BC2;
-	Mon, 21 Dec 2026 00:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A3B606A31A;
+	Mon, 21 Dec 2026 07:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOXCLRRk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797813308;
-	b=EHrIKnkWRscHCvX7cFGg73Hxthh86Kwmu0qwr0hd0L+RLaHrorwsKM52MwTQEocMNTKp
-	 JjFsse4QaYbHd51q99rxDXLmbjAY3GT6qGRO1HLNNCOU9wljRi4rbKqy92Zf5OQ+aXWXG
-	 OBSC2goyzgYZG82ywmU4powf7dk+Gr3eR9mQ86b46rHurWDLF+sbWOhZVLwxQQVK0FOd4
-	 DK2BFsOTZhDtCXVP5ViZEds1iNMt4l8+SEdHXxQvEA3TZgNg+/jlA0cD7pGw4OkKsogJL
-	 unZCYicYsqsKUx42NdWhFHVK8ZCA74IImsKdsq9pdxi8uuGgHNAHY7Lzp/97vxOp7bg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797813308;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LDf0xKNAasPZRQ6bflmv1yP3W7gj4fJUe8uYZ86GEK0=;
-	b=VNjaIbBdCpBf1qgl8naghla0/OU5Jg5vpkCitk+pbd88MTs9yyr6Nio8sH924D7AwmXo
-	 R2TrD+5+8PBfxRNzKUktTbvfLDa9kcLLEEATKhWQUgSfTLtgnlfV/dVMX+wyBH+Cc8no9
-	 3OY6auEjsbCY1PNuCjyndht+3uGhLLo6+JUPX6LbE89bpTXCxuYBwT8y9HTr9OAWR4pBW
-	 eDCVbB49QBVV22mV6e6QLf6c2YKwV4BDQXYJ2bgcIFxyfxIewBmy0s9BqTt98LhCUJsVT
-	 5LhJjH5MeONA3Xj2yRMEB9ke2sh1AJzHcD5og3lklrnNujd6+6c7HSRflqCu3lKaP9w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A4DC61F01D41;
-	Mon, 21 Dec 2026 00:35:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRg9pETA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3ED1F000D9;
+	Mon, 21 Dec 2026 07:51:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813308;
-	bh=LDf0xKNAasPZRQ6bflmv1yP3W7gj4fJUe8uYZ86GEK0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mOXCLRRkoIJRPPbdb2p76HAQ+ZZUq+CDA13mbbRf81wi9G6TNLd8je/bJ6Z39hG8f
-	 orvp1hGbaEQoJnY4Kgq69iV3wJAZbEMJ6mpw59cULV93EZeixbNgtGrmO86wLiKDtC
-	 wooHNTedWlvezrJ2tsK1MdYud6LAX0sbcdrigA2bIuHW9sT2E5mXeybS1nOpcuPXAF
-	 3eRt4GSArlEXtn+pDl9fOQqYQjWUG0q4pRciSWiqpehY+OGA+9yJSdKLAbbzu7NLjY
-	 KpaxEBZlqOU0aBHeTTbZNE/fNO2bKiXXa4FDrnI0H2/JCHs7dgP4AW8u/mo4hCOBXf
-	 Jw7+lHOz4apRA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A894A55E74;
-	Mon, 21 Dec 2026 00:35:06 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 00:35:06 +0000
-Subject: [PATCH v3 1/4] clk: samsung: Undo PLL enable on lock timeout
+	s=k20260515; t=1797839511;
+	bh=jP/6stOF75+E7+TnikLjMLctgyPGsZ37OpQA27QjcJM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GRg9pETAyFj9q786X+fDLMlUwlkB3F3zq2iyL/HcFRYghlGX5hQBIXe7xOcfcgl6i
+	 uxhhGFAdiei1K8oRzTRtclfZhSTk/ZFy9gilw5Ki5NJHO8ReysW4cqYygThs5KqB2H
+	 GYSDUDm6Jj4gtcqdEnynLe2rXz+wUZJMmOJI2p7hdaUKTiP6PAnv7WSvSb51C6Va+/
+	 Q0O8bpE+7ykaKcxTctT2vfmD1/zm7/XHApDnHjTNAGdq8Keu0lKSJwol+8I3+6DIOX
+	 WjI4N+ShUPLs4MRQdWUuth73g4Lvm/szwYAYBreVRUFZNmjowGaEr8DPHJBKLMMS2W
+	 d1em8UI4RYP6A==
+Date: Mon, 21 Dec 2026 08:51:49 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Mateusz =?utf-8?Q?Trzesi=C5=84ski?= <matjss3346@gmail.com>
+Cc: krzk@kernel.org, alim.akhtar@samsung.com, peter.griffin@linaro.org, 
+	linux-pwm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pwm: samsung: keep the output running after a polarity
+ change
+Message-ID: <ayjZcIqAa4DD2QzZ@monoceros>
+References: <20261220221714.982616-1-matjss3346@gmail.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -82,78 +58,86 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-clk-exynos7-fsys0-hsic-v3-1-6e9545fa24b4@gmail.com>
-References: <20261221-clk-exynos7-fsys0-hsic-v3-0-6e9545fa24b4@gmail.com>
-In-Reply-To: <20261221-clk-exynos7-fsys0-hsic-v3-0-6e9545fa24b4@gmail.com>
-To: krzk@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- cw00.choi@samsung.com, robh@kernel.org, s.nawrocki@samsung.com, 
- sboyd@kernel.org, conor+dt@kernel.org, peter.griffin@linaro.org
-Cc: linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- alim.akhtar@samsung.com, linux-clk@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813305; l=1584;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=Jiwj11TWIyKah5tDLU11sdzGIGYojrlsLW8DscBYtE0=;
- b=cHpzOlmgz+IMpj0qKYadwF7Yu5dTC1KkqLOu238VKZcUORhxug6kP6JDJafxMTQpzSE/EorEe
- w3WR8HrRUZGAegfejbovnnbQfZqRZFB0o5CqtGp+G0GP1EmFD1DMe3T
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
-
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-
-If the PLL fails to lock, the clock core releases its parent without
-calling the failing clock's disable callback. This can leave the PLL
-enabled with an enable count of zero.
-
-On timeout clear the enable bit only if this call set it. Read the
-current value to preserve unrelated fields and leave a PLL enabled
-by firmware alone.
-
-Fixes: 44a9e78f9242 ("clk: samsung: Prevent potential endless loop in the PLL ops")
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/clk/samsung/clk-pll.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
-index 3d837bd..286eec1 100644
---- a/drivers/clk/samsung/clk-pll.c
-+++ b/drivers/clk/samsung/clk-pll.c
-@@ -100,13 +100,20 @@ static int samsung_pll_lock_wait(struct samsung_clk_pll *pll,
- static int samsung_pll3xxx_enable(struct clk_hw *hw)
- {
- 	struct samsung_clk_pll *pll = to_clk_pll(hw);
--	u32 tmp;
-+	u32 enable = BIT(pll->enable_offs);
-+	u32 val;
-+	int ret;
- 
--	tmp = readl_relaxed(pll->con_reg);
--	tmp |= BIT(pll->enable_offs);
--	writel_relaxed(tmp, pll->con_reg);
-+	val = readl_relaxed(pll->con_reg);
-+	writel_relaxed(val | enable, pll->con_reg);
- 
--	return samsung_pll_lock_wait(pll, BIT(pll->lock_offs));
-+	ret = samsung_pll_lock_wait(pll, BIT(pll->lock_offs));
-+	if (ret && !(val & enable)) {
-+		val = readl_relaxed(pll->con_reg);
-+		writel_relaxed(val & ~enable, pll->con_reg);
-+	}
-+
-+	return ret;
- }
- 
- static void samsung_pll3xxx_disable(struct clk_hw *hw)
-
--- 
-2.56.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="njylpwnd5nvoqnbr"
+Content-Disposition: inline
+In-Reply-To: <20261220221714.982616-1-matjss3346@gmail.com>
 
 
+--njylpwnd5nvoqnbr
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: samsung: keep the output running after a polarity
+ change
+MIME-Version: 1.0
+
+Hello,
+
+On Sun, Dec 20, 2026 at 11:17:14PM +0100, Mateusz Trzesi=C5=84ski wrote:
+> pwm_samsung_apply() stops a running channel before it changes the
+> polarity, but then decides whether to start it again by the old state,
+> pwm->state.enabled, which still says that it runs. So the counter stays
+> stopped while the PWM core reports the PWM as enabled, and the output
+> holds a constant level until the PWM is disabled and enabled again.
+>=20
+> Start the channel when it was stopped for the polarity change.
+>=20
+> $An AI assistant (Claude) helped to find the bug, write the patch and
+> test it.
+
+Did it help hitting the bug, or only fixing it?
+
+> Fixes: daa986d5f8d8 ("pwm: samsung: Implement .apply() callback")
+> Signed-off-by: Mateusz Trzesi=C5=84ski <matjss3346@gmail.com>
+> ---
+> Tested on a Siflower SF21H8898 (Banana Pi BPI-RV2), whose PWM timers are
+> of this kind; OpenWrt carries the support for them. With the output
+> running, writing "inversed" or "normal" to polarity in sysfs left the
+> auto-reload bit in TCON clear and the counter (TCNTO) standing still,
+> while sysfs still reported the PWM as enabled. With this patch the
+> counter keeps running after each change of polarity. I have no Exynos
+> board to test it on.
+>=20
+>  drivers/pwm/pwm-samsung.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/pwm/pwm-samsung.c b/drivers/pwm/pwm-samsung.c
+> index a30bd7c305ee..da76774ffa6d 100644
+> --- a/drivers/pwm/pwm-samsung.c
+> +++ b/drivers/pwm/pwm-samsung.c
+> @@ -455,7 +455,7 @@ static int pwm_samsung_apply(struct pwm_chip *chip, s=
+truct pwm_device *pwm,
+>  	if (err)
+>  		return err;
+> =20
+> -	if (!pwm->state.enabled)
+> +	if (!enabled)
+>  		err =3D pwm_samsung_enable(chip, pwm);
+> =20
+>  	return err;
+
+I'm not yet decided if I want to send a fixes PR. Given the issue is old
+and nobody reported that issue since 2022 (5.19), I think it's ok to
+delay it till the next merge window. But if I send a fixes PR, I'll
+probably send it along given it's simple and obviously (to me) correct.
+
+Best regards
+Uwe
+
+--njylpwnd5nvoqnbr
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso2pIACgkQj4D7WH0S
+/k7IPgf/QZvDQil7+AfOdKr56S22w8dh6ORIDY6v4Wh0GA2m7729Fmxhm0e6cwO5
+FGj3uc+LGVCADjpuo547zGWgtuZn4lh79QHNY4tMnMs5z+LWA8k5W+2+BDl8hQgq
+0W/JO4/WprvWykWf5oAZ8cm1APeoY6oCoc67IN6rWMXYFpl6c7nlkHhyB2c4Vo8T
+NYSnEJA2Mff0ZgnKcm3iP9lk2bE7q/OlEBF+5iN309q3xHXCicQI3JckUU9HB9ah
+3q9oF4KfBe4jH7Vu+OCVZTTadXkHudkrhsbwN4aSW/q/wqh10ULbXAagxAtrWqOf
++UdnyRLoDyDIX6VXKPNA4nQJ99kBkA==
+=OnPJ
+-----END PGP SIGNATURE-----
+
+--njylpwnd5nvoqnbr--
