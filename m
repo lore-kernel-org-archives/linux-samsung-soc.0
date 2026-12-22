@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797888859;
-	b=LIh5WpWnm1lQjo13zToW24Zv5gH3PBdCxwnSY5t2oLuYIpbnXjU0Rq247aKYapfPJE6A
-	 AXgSKKH6KU1fB8cdWNBbUnHJFLGcrPaTicP1y961QqintzRNVayWjUdYDtKMJl88C8F3r
-	 Mn/q0EQqh1FF0ef2wWPF1rX0OaCl1XLrP8wmhkiO4RtHZpBvwNaLJFjdJ8snGjgzOB7i7
-	 0azHTCyL1o+I3GVDSTuRmhfG/wrB6gicBCQvMmHakDEgrhPgXSES8tUefZdThvh43cLz9
-	 /nHpW1CAHTlsvIsV07Jxk140Br9EBgoGPEatZIR04vXxVZ6fmwkK4+t60xagiDZhfeA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888859;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Rg9Se6Y3lkHleBgRA75nhaumjB8lsUKHzYzLqka2GXs=;
-	b=BlKFuxQKu9KG2srEDJQ+mi6yojsTKiojVxOE98PrDE/TW0yszDN3sa8jzcXm6MEVsccZ
-	 kDskyB1TqedFctEWsNfIHNWsnRoQTuUmMos2tE2lXCCvM24668whYcmJZ2iuZqXx7Bt69
-	 xFuGvbIv4xmLffjzZ5fgTy9QubFt7uc9Kly4yiv87bpHCEIP3aluU37cOmhe84SZybMjM
-	 fHLm5vRBN53cJ4l2VlQTZkYCmOVoi1km79LII035MgQv91NV9nVWZXAz/PqhMkF4Hcze1
-	 dE+05E4qeG81hcJnEmDK4OZ42IcxNm9DBYUemdXZybOCayPQNmLMTkVq1haDIKYZiqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redaril.me;
-	spf=pass smtp.mailfrom=redaril.me;
-	dkim=pass header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=mLnSXfwc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
-Received: from sender-op-o11.zoho.eu (sender-op-o11.zoho.eu [136.143.169.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797928115;
+	b=RpRKp2JO3iKg3sKzpaAIqg7Z9v2yZ9/FW2ZDNlol1gXtTyBAYmMPyqa440mr8VyDAqr2
+	 4cAWiAYSDGAIwy8rSeFNFKCj3FqwHz0MCh3vC8vxk05VHqh1QIqi0GpX1YQCjR6KOaLtw
+	 DpPVsaQRfEpiThnYgZAyKNJfRpa/MkWN5Tc6L9wm4+DzCHATlh4upRwPlT6HRzR6sHml7
+	 Ix/g9tTipwUQwEcxvwvnmeh44WoLbL5DLvWiGL9NQ5emMqp/Eymai7+I7E/jLPxaMEWaR
+	 gnpCB1BowqKmLUNBL5TDyAZoSBv/uR9/Q3FUMaEh0Cfh+hKu8OQC1xKHEdUFb67cZNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928115;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7FpEZEhKygWc+ivpFNQ0M6CxchLRVKfuZE2l0+RjZuw=;
+	b=ZkG8l24L8bhjtcPJ6KYT7l9NXQjk73Os4WRtwUuVWzjeWPVDcDWcVBR8XN8h/9J/fY1L
+	 gdbKUsGoDmnRGTGL7NuPc325QblJVHmds1syM4bXbQ/LjTG4OBgpDcJVv9T4FbiTauEye
+	 9W3RN8Au61uE+d4jLuKMMvyP56PkQqzJCie0fL4PuI+TAtofQbXkrMOQSw30smoJ1N42D
+	 PVIoS5qNChdxonEB5uZKbp52MlBc41ToHjLZWa7k+o7NlvS1+Wlbm6WJXBebcmqzx3uZI
+	 fioOilRHxdIZx7ywVvSAKy1y2kyIC9A1hqjaGWSHyFX/1NZDfsadoC0+krB4NMe0kZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAJifrF9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FBB3606A31A;
-	Mon, 21 Dec 2026 21:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FBB3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redaril.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redaril.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACC2606A31A;
+	Tue, 22 Dec 2026 08:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redaril.me header.i=@redaril.me header.a=rsa-sha256 header.s=zmail header.b=mLnSXfwc
-ARC-Seal: i=1; a=rsa-sha256; t=1797888834; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=HdpGuTU+QpB9/b5T/AvNlwUsVfWPoZVSuh1KrcAKczCni3tmXLHBeCYq0Dz9OrY4yWoiyTWzV9KHSTn/ZuYI6CuUFh1lY6Uqd8wYAnCrG8YiPSYoLN+a6ezzKrBfTKHSn1n8dhlvkctflDkgGfHJynOYw3FcY9N/6tRJpnxeUpE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797888834; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Rg9Se6Y3lkHleBgRA75nhaumjB8lsUKHzYzLqka2GXs=; 
-	b=e8TMtbj7aDbGm42QcNVxgFCPqMgI4277M/gDR4phM8BQzZuoW0jvmqsU2lsNM2gOIWCsa9Dp3vcMFjZgB/737eRXp7DPoUUIUMITwvxNL2Dczgz8HGx4QaUjx8VM13Z8EAKDz3TKQWotcvxFzGdGjZi7bWWhR90cmH1jd2AOU1U=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=redaril.me;
-	spf=pass  smtp.mailfrom=fabio@redaril.me;
-	dmarc=pass header.from=<fabio@redaril.me>
-DKIM-Signature: a=rsa-sha256; b=mLnSXfwcMgJw6Rmy2ZexPH9ysUbCZG362E5CsKMdaD75br4VY0GB4bx4lUNANkTnAMvDzWRYnn2BkYP7joA9Y4kxK6JTa816ST28DJyfUTWqGstA5w7gjKLQ881A5JfvDjfHTB7IK+nH0Xac7hjDXhde8fg7kCOcbIkpgq+p7mo=; c=relaxed/relaxed; s=zmail; d=redaril.me; v=1; bh=Rg9Se6Y3lkHleBgRA75nhaumjB8lsUKHzYzLqka2GXs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797888831481140.87411709804996;
-	Mon, 21 Dec 2026 22:33:51 +0100 (CET)
-Message-ID: <25dcfe58-fca1-45aa-a304-197ae58b923d@redaril.me>
-Date: Mon, 21 Dec 2026 22:33:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAJifrF9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D421F000D9;
+	Tue, 22 Dec 2026 08:28:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797928114;
+	bh=7FpEZEhKygWc+ivpFNQ0M6CxchLRVKfuZE2l0+RjZuw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IAJifrF9Hu4+bH7HX6lG046YWaIGOu1faAewaFSckQYIwoQNlGM/HOGJDzlvs6Vs/
+	 W7QZ1AVN4QDhk9oix3o4Xqmg67Vzssm/2aepXN0BJtBdC0Nqo4La0OaSG+d7LFjjIQ
+	 TfBVcUibnzXkQ6FYZyM3i1ViAbAxN1FzQlK9/RjmKsQO76SP2W3VslwKrwBVBX+E1Z
+	 58SKVn5AaSaEiC/NRPl/YJzfuL/hAafUbSMhv7zhIAD6/7W9YtWh8mZo453DI472zq
+	 6vu21Wf2+hSeX9KpPPXVwWhRQVBYRjlqWVdi/xTOU5Afu4Yt8NoAV6+OnCTHrRPZEn
+	 1hkHLl3GIzYOg==
+Date: Tue, 22 Dec 2026 09:28:31 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aiden Isik <aidenisik@member.fsf.org>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/5] dt-bindings: soc: samsung: exynos-sysreg: Add
+ compatibles for Exynos5515
+Message-ID: <20261222-weightless-vague-robin-d2ec7a@quoll>
+References: <20261221-for-next-lucky7-v4-0-53db140646c2@member.fsf.org>
+ <20261221-for-next-lucky7-v4-1-53db140646c2@member.fsf.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -58,40 +61,23 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 13/18] iio: adc: s2mpg10-meter: add chip info structure
-To: Jonathan Cameron <jic23@kernel.org>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
- Tudor Ambarus <tudor.ambarus@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>,
- Juan Yescas <jyescas@google.com>,
- Vincent Guittot <vincent.guittot@linaro.org>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Fabio Forni <development@redaril.me>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-13-662d53412758@linaro.org>
- <20261220201758.2560acb6@jic23-hlaptop>
-Content-Language: en-US
-From: Fabio <fabio@redaril.me>
-In-Reply-To: <20261220201758.2560acb6@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261221-for-next-lucky7-v4-1-53db140646c2@member.fsf.org>
 
-On 20/12/26 21:17, Jonathan Cameron wrote:
-
-> https://lore.kernel.org/all/20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me/
-> should proved helpful once it lands.
+On Mon, Dec 21, 2026 at 08:08:55PM +0000, Aiden Isik wrote:
+> Add Exynos5515 compatibles for the following sysreg controllers:
+> - top
+> - peri
+> - fsys
 > 
-> +CC Fabio.
-> 
+> Signed-off-by: Aiden Isik <aidenisik@member.fsf.org>
 
-Thanks for mentioning me. I submitted v3, let's see how it goes.
-https://lore.kernel.org/all/20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3@redaril.me/
+I won't take these until merge window finishes, so to clear DT patchwork
+backlog:
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
 
