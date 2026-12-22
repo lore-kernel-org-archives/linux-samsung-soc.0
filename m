@@ -1,112 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972638;
-	b=ndm0XiD1ZIcnh5BbuQKkuyhFqTnxI0KRiXrKz0pPubr7mpOi0c8/vGEYZWUsoltPmXHN
-	 ZJB1Vik5Nv5c9aC8yw5+Z2jvgavFo9+kAthpxGHNW9akzbT3HQCGFiBp8qfjDceDruGl9
-	 6lLfgyKWXyVTNbljLMN9HOBoAybybJVII5DAyqzo2theIeuGYD0ujaf0mwITMoYLGhuVF
-	 bnGu4NRv3eIPu7PwvMYlWY3I76cZzpUKZmdrutRVW0N4BXeBAxGt5F6KEvIEGQrL3eQHx
-	 G/21SC3+FhhWwdiJKhH1+DeWch6tg1+gnGEDXQdBgYtmOt+RT8gjlxggP/3yNcWbauQ==
+	t=1797975065;
+	b=rN1qMehbcVBxmfPaE0bQkdmluNwe+Htv8n8pjNyFmLvP0C47L6O60xtB5reT4Vi2EyOI
+	 p9SJiij2LHIsrgtv1bNZ/NwLZZiOuitDz6I7jXp48TtFmDpcwAnowniR1z3CYW/6ZGIaE
+	 DyzaSyQq9VGTTrAGFuKOW/47zqKzCA8ShRkubkPzBLQ1dOUiLkU8BJ49zTMpL0jOthe6z
+	 wJS6lfyl832sm2peJhMetM8XPz1JWirnHghaLcETOKT+FhKMYSUkFSgX9g3+s1j/JOwBD
+	 BvRePFVJ3UgAu1mWJkhIKBJ14cQir7Z6LyZQQqkqw0dVJxMj2pJXmo+QgsAEVKMgIsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975065;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
-	b=cpeekpB7vgiLnoUIhB2ndbxYrNFpj8W4PJ0hKbqJnaH8yAcW2rDxSU/jjh6vnvsftENB
-	 L2rHTIeYrYBFThCbEIeG5whbZ7MAk6/E0PFn7VkuxKOT675yBQWpWNggupg+OPs1NI/JJ
-	 Gev7tTZ1aPgvjnmEKd5Ij8KnOLHZjZUS4jw+vUunvLMoEeWjg+IzwC39wEpWJSOkMJp5J
-	 ktAd39+cZWAI7vc0/1j02+jT3noFr0UluZS4/5Kh1+7CcNJZkEZi2zqrptdihD3Rnxfxv
-	 ugZeprEjoPWH0oxHGZXpUM468/RxT4pk8zG+wlpGxvZ/CGkYN30rrGhTF3Tv4plf+2g==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
+	b=Yo694AWifLcIki3jvxV6C4aaBQp3Ceb3trKXTeEB6m9dRDbBSSXNOtRQ3SVWmMLUiXhz
+	 uf1xvGn+Ua9gZdFMEpo4fN/wP/AVFBWqQoQte2X2hjclxKFNmL7Ee+OewCZTe5fLYNhgh
+	 5TB/Wu3PE731FgyaBRKolMsjDC6sEFuWtfIRNqyT6nHgOdvP/SZrWmp4x1QeBF8P1m+6a
+	 /uGXRqeM8OoTPQcNRpPcERdQvmdIh/AoqC7Fg+Ggx/fUZWF3JC6tscSd1ddLUJhpfR6k6
+	 hHJJxvWOONnkTJY1LxPC949KRujhtto4EJTYs5LjPzPf1LQgVbe3Xd9i4Nilb0sql+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npyWqR67;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ebaz7q76;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D618A606A333
-	for <linux-samsung-soc@vger.kernel.org>; Tue, 22 Dec 2026 20:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D618A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A1C606A31A
+	for <linux-samsung-soc@vger.kernel.org>; Tue, 22 Dec 2026 21:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A1C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npyWqR67
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efa36da9ccso737428f8f.0
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 22 Dec 2026 12:50:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ebaz7q76
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f13c94e364so334523f8f.0
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 22 Dec 2026 13:31:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797972636; x=1798577436; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
-        b=npyWqR67qv3vF0i7djuurDb6QcSbyDrIfHMM8MqyMXGPgG3Ns9hBp76rjnY/xoNrxO
-         XkRaULsNAZf8IRtD5JozGi1q1ZYgTteWKW2JRYaASIXc2NnI5liu9axZwUr5gyL+Z6qO
-         DMDHenG30EKdXTjwEZukErmTNUB0oW2hUp07Hpo0TH6y1f3oF7t47e+fFjfWQ3IT2HKs
-         Wyjl/z5B2gJV7Ox3aFI+ZO9Q6LHaWIjgN4s7e5uIHgnvRj9pwzjY4pXL8NPaNc/ydn8h
-         wnqwiDA5I0SSmO/XTpsyRGFJZcA5fqtQuBVcwak9x5AQ7sfvhecbMlWAeHZghheVPnL2
-         atRg==
+        d=linaro.org; s=google; t=1797975063; x=1798579863; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
+        b=Ebaz7q76sx6o61p4QfLXbsovECvWkcwi/x/mA3eh83Mf8vhXJFoar0g3hewXifMB5M
+         /PupeZ0dvkPgB2xR7bkkmCI8S2WdSHSAk98Z/mIKTdNngOjzdeYns6OE0tc9KAEqi+6B
+         r1hUcK3Oq1kNvfz4tSjTsDem1fKDKwHf2FVw4ombe5TtjI722BO3WjH3bfyDKoncBLkL
+         Na7+dRB6+P5Pnw7Pffmi+tFMwRP+KOPmIdgq2yU5o73eg3JdZ3fsNi8GaucPEprIBRzu
+         1HlAP4ByCdCAcgcCG4FWxZcBdNkKgR+KxKFq95+xn34jNmtmBqAM4QKjC+EyxYHcwLzi
+         z1KQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972636; x=1798577436;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797975063; x=1798579863;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
-        b=prJixWCd+ddo0UiR9v96TXoDJVx9IWZnnMVcne0he71wI6vg/t2lStFvUqU8E9Mffh
-         lvPEB861UdZ/MyIMCqmahkAg0OFIpwOWe93+xsGNeS2UDFWjIRaBKePhWmdaI7YG2ME3
-         aPqRpZL9iKASfzq3xjsaFCrfMMBdV0LGUQOYfx7tJIkYiL8vkUakrRktdyxTAQa96Vbv
-         Fnw+2TJuWTgivAO1aO1N+YPHvfwaGm+NQsz8YCqlrvBa1KNtFEBJEFdJPLHipHX5uDRI
-         617W9w6urZWGpJmNxUbofdgw5xOU4nmQMpXJF9W8yrPIzv+k1apbknbY1IP8GNNlDEv9
-         2DNg==
-X-Forwarded-Encrypted: i=1; AL+hErGWErRaOJerA3d9iWpNaO72LrY2Sn9VNB6MnWfIg65hsR3KExpmSNwsQUyvHGJjfGgv6yLR0uwov9a/dK1+k7K4VA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5sB4LbSkE/cDaKpxTC07NCwunkTP79e85IWiRdOGyYt6d8uVN
-	9aZDGa5LCjVStNv/D+JVYvhM0ns6x0buzS6JiutaRKRuy28sFy18VPMLOgJUbmoTN/c=
-X-Gm-Gg: AZFdTZdaNhNLiS1RB84LH1Fp0dVvgzKzlECH4IAh1sAiP5XGy2M1YXL3uM+lC6rAAzO
-	tjz8j6Ol89XxfhRbPh94hsvm41zck0s+Iqz+PwsF5TKLcIjvrJ/+zNszI9stJomb5Kq10+4k4kN
-	u+udfzr1YjOl4tSRN0WWaRv4j40L/TzkjlyFN+JNk+BpceITukzbYBAUmaABUNw3gUlZ1lreHnL
-	sdTVvl8TcHsY61Cmf0HDF1Nj2um1Lo7K7SrvU7mP9LXskqwBjUtgbuIwMBRYVnCJUjmuymNmMBJ
-	0/j764jth7lJASbYX/rx6sNFPbOIm1M3y6ObVyUzNvWXNx2EVVfGZWGW+WJhvoEMphe+yv68j8d
-	B/0C/HabFkY1uFNY9qxdiWMyVasrx+ssMUZhpD/9aajx1IWIsgPWZJaHCeurYp/5bRRQJTx5sI5
-	CB51MTYf1NWn8GbOA4rOqiYPDldZofStzVU6QjddcGQZcq4DxpGmuA6wODIOZqjJ/bl8/OFVsZD
-	QS3C/Erp3j5YGF0HdAqNzK8n9tmW5Wsw9yYREzFhrSSX9OEQu7UdaGd7uE5XgAhLHuqRo+eJoVD
-	dhzO823AFX15e/wSVQa7YGB/zeYeix/xgYKqeU2tIeXvLOMkSXQcPCI=
-X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr61525965e9.12.1797972636152;
-        Tue, 22 Dec 2026 12:50:36 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm26651213f8f.59.2026.12.22.12.50.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:50:35 -0800 (PST)
-Date: Tue, 22 Dec 2026 21:50:33 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
-	Stanley Jhu <stanleyjhu@google.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
-	Pedro Sousa <pedrom.sousa@synopsys.com>, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
-	Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Peter Wang <peter.wang@mediatek.com>, Chaotian Jing <chaotian.jing@mediatek.com>, 
-	Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-scsi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, imx@lists.linux.dev, 
-	devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com, eballetb@redhat.com, 
-	echanude@redhat.com
-Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
- driver
-Message-ID: <ayrhfWe9YcS5ggNy@monoceros>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+        bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
+        b=O+ZCdE08SN0T4VOzYSNbC9CbKr+FgdRXyP1DG94omOYo7c7GxBq8EKj2pUO1J32oAA
+         /29ge6Jpv6jwwo3HtS9ShWGUaz8/jkdg14oR+U1YeAZyvghDrnr0fcTTjExNpI7Gai8s
+         GfSoFO1AFosL231mDARvZOlEXBUdxdvnfYgf4nNDKs2VPmaP8qLaNPvdImKV05vWuR3E
+         JwVE18j27xPX75ammsTVDWt9QLAI63eLufgU1PFAKlHU4ZP0bRIzvcVsl+S6X8hMfwAD
+         R4iW4+B21dOPMfMWlQ/lBHcwoWhDzz9rmcEYc1M/nruCRX7VAfpGLPBo2ZeGAuiIgdyW
+         9uOA==
+X-Forwarded-Encrypted: i=1; AL+hErHJo5DThwX3YEib0AcZ5CeXpynk9CnfuRMKhh5l4ZMTMy2WeJCGZ7nwiTydiUUJS4TdxModroIHd0WCXZKtNDlqZw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpgV4q4Srl2H/SCSzSMj9pVcSurmSMiWOBmCSsJ2CXZBkvGgIs
+	V2KHXRXanxXsPXgGfhiR93nRy30jwuDWujp7h0IzUym4quVmHYgDjiKGQBPD1RMTn1o=
+X-Gm-Gg: AZFdTZeZZvLgPWOWosDI+RXh2VieeQX55H0YDGiWwdRRUe64Dc8cCfeQGntucp6Q0ky
+	gTU+BRgu22/Bl4NRRyp9X4AMna+uWBCtgS/uCGQjv1AnAWuEYV4MTUV4sgMHCAdXOeOj5hpTa1+
+	WjGT8CnEd7UxuefDWGsgrNeKCDLlCBo8cGoThxydgxUgh7VB1R1Lbv7RxiRI2H0BdcXJdkATaec
+	J8LvEyptWs6avFcBeuAluMCLa8sQpaBqCLS7ystlpxUGO1E67MmY639hY3RampPLH0grb/ZkX7a
+	x1CrJoeWv+yS/DiRRYuBYVV6LGnGfHXsmauEepnDmk8hdUNMhuCgnMkAJUj8RoIjas/XfHBX/S+
+	hRKj2nM+YnpIBMz/kDEVqIgVJZ4t5HdsDs/OtB3UP6tq69rO/nLMTGeCSFpZIsgVuS6V/qBHz1r
+	n8D+fB5mkCyqj5G3HkHfIpP1WOl5egWzmlD8VpOYLz7PhGkjNKGt9ILTSKATBOt74DiwqPBl0Zt
+	GKx4F1TEE78E5z2sVQ3sYoiDFDgVXEz/tz/iK1zbLGjC0TJU2AelKaE96BOAJc3zYZ1j0mlXA6r
+	Ntb60X5uHX51ArOBCrd8a1+NLMZnweYIU6vbCtjebGT/IsOWRx01q/aCZnPdCpAR00pw5pTpgR5
+	WnBTZvG9Fijrua5N7C041Z8aqKE8zksP8D1dwzXkE+KAVfo5ybMZoUwr/YfKdCOnk1/9yLYPpNv
+	vmOEsUKUMQ0+0k3tIPTKfSpYsplN5658p7z0Vv03Szlt4GMgftvm+WdrC3/8QbMuwaVcyoBpEOh
+	3PI77Bt9dQIzSAw3iDb/2+DG2DDX04jmL+A43bqHtNjRJmFLdI/ulPszt9PGHfR6es=
+X-Received: by 2002:a05:6000:144d:b0:4ef:69d9:46b5 with SMTP id ffacd0b85a97d-4effbcba456mr6046445f8f.18.1797975063290;
+        Tue, 22 Dec 2026 13:31:03 -0800 (PST)
+Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm21526312f8f.58.2026.12.22.13.31.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 13:31:02 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -115,69 +90,87 @@ List-Subscribe: <mailto:linux-samsung-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="26wtxk5j2ktwlu6c"
-Content-Disposition: inline
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 21:31:00 +0000
+Message-Id: <DNRKYRZNTI68.IAQUFTSOUNUQ@linaro.org>
+From: "Alexey Klimov" <alexey.klimov@linaro.org>
+To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>, "Thomas
+ Turner" <tturner@lineageos.org>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "Sam Protsenko" <joe.skb7@gmail.com>,
+ "Krzysztof Kozlowski" <krzk@kernel.org>, "Sylwester Nawrocki"
+ <s.nawrocki@samsung.com>, "Chanwoo Choi" <cw00.choi@samsung.com>, "Peter
+ Griffin" <peter.griffin@linaro.org>, "Alim Akhtar"
+ <alim.akhtar@samsung.com>, "Stephen Boyd" <sboyd@kernel.org>, "Brian
+ Masney" <bmasney+clk@redhat.com>, "Jerome Brunet"
+ <jbrunet+clk@baylibre.com>
+Subject: Re: [PATCH] clk: samsung: exynos850: keep APM RTC PCLK always on
+X-Mailer: aerc 0.21.0
+References: <20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com>
+ <DNL8NDTLARJN.2DZ1YYGP5MCD6@linaro.org>
+ <20261216200820.3705962-2-tadilhusrev@gmail.com>
+In-Reply-To: <20261216200820.3705962-2-tadilhusrev@gmail.com>
 
+(adding Thomas to "To" list)
 
---26wtxk5j2ktwlu6c
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
- driver
-MIME-Version: 1.0
+On Wed Dec 16, 2026 at 8:08 PM GMT, Adil H=C3=BCsrev Tepe wrote:
+> Hi Alexey,
+>
+> On Tue, 15 Dec 2026 10:35:54 +0000, Alexey Klimov wrote:
+>> Well, I don't see any data that confirms that APM is Cortex-M based.
+>> It looks like Cortex-M though.
+>
+> Agreed -- I don't have a documentary source for the core type either, jus=
+t
+> the look of the firmware. I'll drop the specific claim and call it "the A=
+PM
+> microcontroller" in v2 so the comment doesn't assert something I can't ba=
+ck
+> up.
+>
+>> How to reproduce this?
+>> Or did you manage to pull ACPM logs somehow?
+>
+> It's deterministic on the XCover5 (SM-G525F):
+>
+>   - Leave gout_rtc_pclk gated (the stock state once rtc-s3c has probed an=
+d
+>     disabled its unused pclk). Then power up any of the APM's coprocessor
+>     peers -- WLBT (easiest: bring up the Wi-Fi stack), GNSS, CP or CHUB -=
+-
+>     and the whole SoC warm-resets about a second later, every time.
+>   - With gout_rtc_pclk marked CLK_IS_CRITICAL (this patch) it's gone: the
+>     coprocessors power up and stay up, and the 1 s reset never happens.
 
-Hello,
+Nice findings. I am too far to bringup smth from that list now on
+WinLink board but I think Thomas already was playing with Wifi on A21s.
 
-On Tue, Dec 22, 2026 at 12:34:04PM +0100, Larisa Grigore wrote:
-> +#include <linux/mod_devicetable.h>
-> +[...]
-> +#include <linux/platform_device.h>
+Thomas, have you observed/reproduced this? (there is also v2 of this
+patch on the list)
 
-Please don't include <linux/mod_devicetable.h>. You can just drop it as
-<linux/platform_device.h> already gives you of_device_id. That way your
-driver gets less unneeded dependencies and working on removing
-<linux/mod_devicetable.h> I have to handle one driver less.
+> I couldn't get the APM to emit a log over any channel, so for the "why" I
+> traced it statically in the ACPM firmware image instead. The routine the =
+APM
+> runs for a coprocessor MIF/power-grant request does an APB read of the RT=
+C
+> CURTICCNT register before it issues the PMU grant. With gout_rtc_pclk gat=
+ed
+> that APB access has no clock and never completes; the APM spins there wit=
+h no
+> fault reported and its watchdog warm-resets the SoC ~1 s later -- which l=
+ines
+> up exactly with the behaviour above. (That 1 s reset is in fact what I'd
+> first misread as a coprocessor-side fault.)
+>
+> I'm happy to share the exact image offset / the register access off-list =
+if
+> that's useful for confirmation, or to fold a trimmed version of the above
+> into the commit message for v2.
 
-> [...]
-> +static struct platform_driver ufs_s32n7_driver = {
-> +	.probe = ufs_s32n7_probe,
-> +	.remove = ufshcd_pltfrm_remove,
-> +	.driver	= {
-> +		.name	= "ufs-s32n7",
-> +		.pm	= pm_ptr(&ufs_s32n7_pm_ops),
-> +		.of_match_table	= ufs_s32n7_match,
+Yes, that would be interesting and useful.
 
-Don't bother trying to align the = if you don't do it consistently. Just
-use a single space before a = and not the tab and space mix you chose
-here.
-
-> +	},
-> +};
-> +
-> +module_platform_driver(ufs_s32n7_driver);
-
-Typically no empty line between the driver struct and the module_driver
-macro.
-
-Best regards
-Uwe
-
---26wtxk5j2ktwlu6c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsq4pYACgkQj4D7WH0S
-/k7PYAgAqLTNAG2frv8awollAms3Ll4ImdsdUrT43OpSCcn2zpDumSuiWQG1SJLO
-aUKtsojU48bELaIz8NTiLr/TNN6g/SarzwEOG66eOtqwFA3tj7eCPrisXucMcILC
-jVlJxGedzpGrBMxKQok/IHtacpr0735TyUC8iFsaqtZafCE+wJEoyCtNuuepRBFG
-og3UTpVFZTAfth2TT/EzHwVpwUq/M+lDLZgJnsVV7XTf0kxWhlaQmpqFM8ONsTBo
-lU4f1gkktu3+Q55suJwbTdQIc0xcfSpNnIuB5242peYO2SC0M4fcHlr5LbXxDxXv
-JUgcN8efHATco0BAflaH83kGBABl4g==
-=L+bF
------END PGP SIGNATURE-----
-
---26wtxk5j2ktwlu6c--
+Best regards,
+Alexey
