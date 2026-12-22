@@ -1,87 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975065;
-	b=rN1qMehbcVBxmfPaE0bQkdmluNwe+Htv8n8pjNyFmLvP0C47L6O60xtB5reT4Vi2EyOI
-	 p9SJiij2LHIsrgtv1bNZ/NwLZZiOuitDz6I7jXp48TtFmDpcwAnowniR1z3CYW/6ZGIaE
-	 DyzaSyQq9VGTTrAGFuKOW/47zqKzCA8ShRkubkPzBLQ1dOUiLkU8BJ49zTMpL0jOthe6z
-	 wJS6lfyl832sm2peJhMetM8XPz1JWirnHghaLcETOKT+FhKMYSUkFSgX9g3+s1j/JOwBD
-	 BvRePFVJ3UgAu1mWJkhIKBJ14cQir7Z6LyZQQqkqw0dVJxMj2pJXmo+QgsAEVKMgIsw==
+	t=1797976358;
+	b=oPl9ohnpqCGLxrg9kDNh1RMbWNU6hdwWQBvt6tHIjMtBZhlEWuZjfNToeu8kjl50+45P
+	 5uizYsjztkuPzda3uzcMXw1VZAhbDTZiZtyQQz1mzv3ZNDDNX77HXpRJx/kCO4FNg+XQY
+	 iu8jqvpECnBd8QQ7QFHTY2Hub8NfMqYZaHd3duu5fOvd2B8/D7hxbO4emQD1dqKmlGd3h
+	 FHN9yQSari8EEwo+yNRTubjd8ELbGyYhbIbTDRhbJkrQlv7sNBNPAQo6r3tjS48jzETIJ
+	 Ca3nB0aLTvfjs6h/0hzhO5/JLd3dqhiM9SPdxTV335bDLHDg+F0ptpiqy+xcfAdMW9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975065;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
-	b=Yo694AWifLcIki3jvxV6C4aaBQp3Ceb3trKXTeEB6m9dRDbBSSXNOtRQ3SVWmMLUiXhz
-	 uf1xvGn+Ua9gZdFMEpo4fN/wP/AVFBWqQoQte2X2hjclxKFNmL7Ee+OewCZTe5fLYNhgh
-	 5TB/Wu3PE731FgyaBRKolMsjDC6sEFuWtfIRNqyT6nHgOdvP/SZrWmp4x1QeBF8P1m+6a
-	 /uGXRqeM8OoTPQcNRpPcERdQvmdIh/AoqC7Fg+Ggx/fUZWF3JC6tscSd1ddLUJhpfR6k6
-	 hHJJxvWOONnkTJY1LxPC949KRujhtto4EJTYs5LjPzPf1LQgVbe3Xd9i4Nilb0sql+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976358;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
+	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=93qDsgZsVMnwmpFDz39nPUH0HMdI+HtXlcZNHpcC2eA=;
+	b=h9VZFdbg2lOPffO3GEMi8jowxBomtBAfRmA8pSi0I1/BobHJ2W0KpQ9hE/NRMHEAO7qH
+	 J1kRRoxcKMYeLOZSNrmy5erM1M8HAyk5HvEAMupBtGjLwtL9JEHqC89m+EpyUju/t/JJm
+	 jqYU+gdUUQqymGZPSIXg6B72i/hcKZuSO4dxtP+ZrvSo/Tgddpqyk8s9SeOxbwx1BgXD/
+	 9uCxLGCWMeEbhUn1PxfCsFIAFEuFJ5zdTpl6S9Ip3n1GsnrYfja6x4WKSeHh2m5bh3yJp
+	 HwVMQdFXADyGMWQ1j99AIGK9XuUxudSKco2tvodTzRX6W/JtRYyNMzZoaPGiuHPCrww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ebaz7q76;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=U0bM2D8k;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A1C606A31A
-	for <linux-samsung-soc@vger.kernel.org>; Tue, 22 Dec 2026 21:31:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A1C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90992606A336
+	for <linux-samsung-soc@vger.kernel.org>; Tue, 22 Dec 2026 21:52:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90992606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ebaz7q76
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f13c94e364so334523f8f.0
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 22 Dec 2026 13:31:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797975063; x=1798579863; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
-        b=Ebaz7q76sx6o61p4QfLXbsovECvWkcwi/x/mA3eh83Mf8vhXJFoar0g3hewXifMB5M
-         /PupeZ0dvkPgB2xR7bkkmCI8S2WdSHSAk98Z/mIKTdNngOjzdeYns6OE0tc9KAEqi+6B
-         r1hUcK3Oq1kNvfz4tSjTsDem1fKDKwHf2FVw4ombe5TtjI722BO3WjH3bfyDKoncBLkL
-         Na7+dRB6+P5Pnw7Pffmi+tFMwRP+KOPmIdgq2yU5o73eg3JdZ3fsNi8GaucPEprIBRzu
-         1HlAP4ByCdCAcgcCG4FWxZcBdNkKgR+KxKFq95+xn34jNmtmBqAM4QKjC+EyxYHcwLzi
-         z1KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975063; x=1798579863;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9ZwevVLUBE2CU2lt0LtueYR2WrQPR4hmcnEFejO7xHo=;
-        b=O+ZCdE08SN0T4VOzYSNbC9CbKr+FgdRXyP1DG94omOYo7c7GxBq8EKj2pUO1J32oAA
-         /29ge6Jpv6jwwo3HtS9ShWGUaz8/jkdg14oR+U1YeAZyvghDrnr0fcTTjExNpI7Gai8s
-         GfSoFO1AFosL231mDARvZOlEXBUdxdvnfYgf4nNDKs2VPmaP8qLaNPvdImKV05vWuR3E
-         JwVE18j27xPX75ammsTVDWt9QLAI63eLufgU1PFAKlHU4ZP0bRIzvcVsl+S6X8hMfwAD
-         R4iW4+B21dOPMfMWlQ/lBHcwoWhDzz9rmcEYc1M/nruCRX7VAfpGLPBo2ZeGAuiIgdyW
-         9uOA==
-X-Forwarded-Encrypted: i=1; AL+hErHJo5DThwX3YEib0AcZ5CeXpynk9CnfuRMKhh5l4ZMTMy2WeJCGZ7nwiTydiUUJS4TdxModroIHd0WCXZKtNDlqZw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpgV4q4Srl2H/SCSzSMj9pVcSurmSMiWOBmCSsJ2CXZBkvGgIs
-	V2KHXRXanxXsPXgGfhiR93nRy30jwuDWujp7h0IzUym4quVmHYgDjiKGQBPD1RMTn1o=
-X-Gm-Gg: AZFdTZeZZvLgPWOWosDI+RXh2VieeQX55H0YDGiWwdRRUe64Dc8cCfeQGntucp6Q0ky
-	gTU+BRgu22/Bl4NRRyp9X4AMna+uWBCtgS/uCGQjv1AnAWuEYV4MTUV4sgMHCAdXOeOj5hpTa1+
-	WjGT8CnEd7UxuefDWGsgrNeKCDLlCBo8cGoThxydgxUgh7VB1R1Lbv7RxiRI2H0BdcXJdkATaec
-	J8LvEyptWs6avFcBeuAluMCLa8sQpaBqCLS7ystlpxUGO1E67MmY639hY3RampPLH0grb/ZkX7a
-	x1CrJoeWv+yS/DiRRYuBYVV6LGnGfHXsmauEepnDmk8hdUNMhuCgnMkAJUj8RoIjas/XfHBX/S+
-	hRKj2nM+YnpIBMz/kDEVqIgVJZ4t5HdsDs/OtB3UP6tq69rO/nLMTGeCSFpZIsgVuS6V/qBHz1r
-	n8D+fB5mkCyqj5G3HkHfIpP1WOl5egWzmlD8VpOYLz7PhGkjNKGt9ILTSKATBOt74DiwqPBl0Zt
-	GKx4F1TEE78E5z2sVQ3sYoiDFDgVXEz/tz/iK1zbLGjC0TJU2AelKaE96BOAJc3zYZ1j0mlXA6r
-	Ntb60X5uHX51ArOBCrd8a1+NLMZnweYIU6vbCtjebGT/IsOWRx01q/aCZnPdCpAR00pw5pTpgR5
-	WnBTZvG9Fijrua5N7C041Z8aqKE8zksP8D1dwzXkE+KAVfo5ybMZoUwr/YfKdCOnk1/9yLYPpNv
-	vmOEsUKUMQ0+0k3tIPTKfSpYsplN5658p7z0Vv03Szlt4GMgftvm+WdrC3/8QbMuwaVcyoBpEOh
-	3PI77Bt9dQIzSAw3iDb/2+DG2DDX04jmL+A43bqHtNjRJmFLdI/ulPszt9PGHfR6es=
-X-Received: by 2002:a05:6000:144d:b0:4ef:69d9:46b5 with SMTP id ffacd0b85a97d-4effbcba456mr6046445f8f.18.1797975063290;
-        Tue, 22 Dec 2026 13:31:03 -0800 (PST)
-Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm21526312f8f.58.2026.12.22.13.31.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 13:31:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=U0bM2D8k
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	by cmsmtp with ESMTPS
+	id g61jxVqUc4vCDg7mexAquM; Tue, 22 Dec 2026 21:52:36 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id g7mexCiStqJ31g7mex7BIq; Tue, 22 Dec 2026 21:52:36 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b2af124
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=KKAkSRfTAAAA:8
+ a=A28nrgJ7nHenuIUtve4A:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
+ a=cvBusfyB2V15izCimMoJ:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=93qDsgZsVMnwmpFDz39nPUH0HMdI+HtXlcZNHpcC2eA=; b=U0bM2D8kFb3t
+	vFi9XAe+hfrizjwXcfmkes9WH9x2ZZWz77pAQXS06MvNft8cv8uNHun9wyhqPxvRQkW77vkHk72tm
+	i+ihkIOU+ndR40yOVB4ItOwARUjiN3O8Mo60jOx/TYHevI44caSXF1gNwwq1BjkeCLqTs9uAnO2IN
+	LDUQ7aGwyxa7q7e6b09eNUn5mqQiprSmPHYwT7EBy+QipcyEUhjCQeOcYOwbKzt5/S+ad8MQtqnCb
+	GH3OIaTbEBXAS5zM7jZzsYg68SqJkr4s6t6qgUGjaqTc/NPeolC9C0jYJkRAED9/RdBikXKcbRsjL
+	YykadjktU9j4gs3r4clq8A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33170 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xg7mb-00000000NTD-047Q;
+	Wed, 23 Dec 2026 03:22:33 +0530
+Date: Tue, 22 Dec 2026 13:52:31 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v2 00/18] iio: adc: add Samsung S2MPG10/S2MPG11 power
+ meter
+Message-ID: <5caf8346-dfc4-4020-892b-3f8118d91d2e@roeck-us.net>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+ <20261220182029.64e4080f@jic23-hlaptop>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -90,87 +97,68 @@ List-Subscribe: <mailto:linux-samsung-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 21:31:00 +0000
-Message-Id: <DNRKYRZNTI68.IAQUFTSOUNUQ@linaro.org>
-From: "Alexey Klimov" <alexey.klimov@linaro.org>
-To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>, "Thomas
- Turner" <tturner@lineageos.org>
-Cc: <linux-arm-kernel@lists.infradead.org>,
- <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "Sam Protsenko" <joe.skb7@gmail.com>,
- "Krzysztof Kozlowski" <krzk@kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>, "Chanwoo Choi" <cw00.choi@samsung.com>, "Peter
- Griffin" <peter.griffin@linaro.org>, "Alim Akhtar"
- <alim.akhtar@samsung.com>, "Stephen Boyd" <sboyd@kernel.org>, "Brian
- Masney" <bmasney+clk@redhat.com>, "Jerome Brunet"
- <jbrunet+clk@baylibre.com>
-Subject: Re: [PATCH] clk: samsung: exynos850: keep APM RTC PCLK always on
-X-Mailer: aerc 0.21.0
-References: <20261214-clk-exynos850-rtc-pclk-v1-1-fe2c5f437a2e@gmail.com>
- <DNL8NDTLARJN.2DZ1YYGP5MCD6@linaro.org>
- <20261216200820.3705962-2-tadilhusrev@gmail.com>
-In-Reply-To: <20261216200820.3705962-2-tadilhusrev@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261220182029.64e4080f@jic23-hlaptop>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xg7mb-00000000NTD-047Q
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:33170
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 14
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBB1pmgd6PKogXWR27F6cG4Z0WXplNFQG3X+FD5xJrD2RtuDjxHR3aHg91JO4YnA553OkhB+QRvqh0tuHlO1tg9H+F1iYMSUVRsusKfv+kD+TEbB4t9T
+ xj5vCxEIA6kv6lfk0IyDNxTqMnyi6BVpwoGpblzBK0qMt89iVgRWzjsJsCcoen5fUXMmsCtVTnCSdG+vNJ+4VumJarXNKjFbUf8qFGQ1Cjx/TAcNHBrs1JBN
 
-(adding Thomas to "To" list)
+On Sun, Dec 20, 2026 at 06:20:29PM +0000, Jonathan Cameron wrote:
+> On Thu, 17 Dec 2026 22:34:01 +0000
+> André Draszik <andre.draszik@linaro.org> wrote:
+> 
+> > The Samsung S2MPG10 and S2MPG11 PMICs, used on Google Pixel 6 (oriole)
+> > and Pixel 6 Pro (raven), contain an on-chip power meter. Each PMIC
+> > measures the power or current of up to eight of its buck converter and
+> > LDO outputs, and of three external rails sensed across shunt resistors,
+> > using a multiplexed 12-bit ADC, and accumulates the power samples.
+> > 
+> > This series adds DT bindings, an IIO driver, and Pixel DT support for
+> > the power meters, providing:
+> >   * single-shot power and current readings for all regulator outputs
+> >     and the external rails described in DT, the voltage of the external
+> >     rails, and the battery voltage;
+> >   * a triggered buffer with up to eight inputs and the accumulated
+> >     energy of each buffered rail;
+> >   * hwmon support through iio-hwmon nodes in the Pixel DT.
+> 
+> There are some hints at possible reasons in here, but in general for
+> a device that is clearly meant for hardware monitoring, please add
+> some description of why an IIO driver makes more sense than a HWMON one.
+> 
+> Also, please +CC Hmwon list and maintainers. It is good to make sure
+> they are aware and accept the reasoning.  A few times we've made what
+> with hindsight were somewhat dubious decisions on this!
+> 
+> +CC Guenter.
+> 
 
-On Wed Dec 16, 2026 at 8:08 PM GMT, Adil H=C3=BCsrev Tepe wrote:
-> Hi Alexey,
->
-> On Tue, 15 Dec 2026 10:35:54 +0000, Alexey Klimov wrote:
->> Well, I don't see any data that confirms that APM is Cortex-M based.
->> It looks like Cortex-M though.
->
-> Agreed -- I don't have a documentary source for the core type either, jus=
-t
-> the look of the firmware. I'll drop the specific claim and call it "the A=
-PM
-> microcontroller" in v2 so the comment doesn't assert something I can't ba=
-ck
-> up.
->
->> How to reproduce this?
->> Or did you manage to pull ACPM logs somehow?
->
-> It's deterministic on the XCover5 (SM-G525F):
->
->   - Leave gout_rtc_pclk gated (the stock state once rtc-s3c has probed an=
-d
->     disabled its unused pclk). Then power up any of the APM's coprocessor
->     peers -- WLBT (easiest: bring up the Wi-Fi stack), GNSS, CP or CHUB -=
--
->     and the whole SoC warm-resets about a second later, every time.
->   - With gout_rtc_pclk marked CLK_IS_CRITICAL (this patch) it's gone: the
->     coprocessors power up and stay up, and the 1 s reset never happens.
+I gave up arguing about this. In my experience, anyone who wants to
+implement an IIO driver will insist to do so, and nothing will convince
+them otherwise. That the iio-hwmon interface is broken (it was not one
+of my best ideas) will most definitely not be accepted. On top of that,
+nowadays you can simply ask some AI "give me arguments for implementing
+support for this chip as IIO driver and not as hwmon driver", and it will
+provide you with a large number of compelling sounding arguments.
 
-Nice findings. I am too far to bringup smth from that list now on
-WinLink board but I think Thomas already was playing with Wifi on A21s.
-
-Thomas, have you observed/reproduced this? (there is also v2 of this
-patch on the list)
-
-> I couldn't get the APM to emit a log over any channel, so for the "why" I
-> traced it statically in the ACPM firmware image instead. The routine the =
-APM
-> runs for a coprocessor MIF/power-grant request does an APB read of the RT=
-C
-> CURTICCNT register before it issues the PMU grant. With gout_rtc_pclk gat=
-ed
-> that APB access has no clock and never completes; the APM spins there wit=
-h no
-> fault reported and its watchdog warm-resets the SoC ~1 s later -- which l=
-ines
-> up exactly with the behaviour above. (That 1 s reset is in fact what I'd
-> first misread as a coprocessor-side fault.)
->
-> I'm happy to share the exact image offset / the register access off-list =
-if
-> that's useful for confirmation, or to fold a trimmed version of the above
-> into the commit message for v2.
-
-Yes, that would be interesting and useful.
-
-Best regards,
-Alexey
+Guenter
