@@ -1,94 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976358;
-	b=oPl9ohnpqCGLxrg9kDNh1RMbWNU6hdwWQBvt6tHIjMtBZhlEWuZjfNToeu8kjl50+45P
-	 5uizYsjztkuPzda3uzcMXw1VZAhbDTZiZtyQQz1mzv3ZNDDNX77HXpRJx/kCO4FNg+XQY
-	 iu8jqvpECnBd8QQ7QFHTY2Hub8NfMqYZaHd3duu5fOvd2B8/D7hxbO4emQD1dqKmlGd3h
-	 FHN9yQSari8EEwo+yNRTubjd8ELbGyYhbIbTDRhbJkrQlv7sNBNPAQo6r3tjS48jzETIJ
-	 Ca3nB0aLTvfjs6h/0hzhO5/JLd3dqhiM9SPdxTV335bDLHDg+F0ptpiqy+xcfAdMW9Q==
+	t=1797986949;
+	b=hQPefM9trizaO+QX+/nXiRL1stc4HbMEmLyOxUdaN0TNrlyl9n53RSn0u2guFPD447fW
+	 qFV4NvB7/RPyqK3VsOMXR/uH78a7Sl6XB2Rwe9h7SGrmI5wYeU7MBtcoK8zQkvCm38pek
+	 v8j4Ckef0bgb5QwuosblbPoBMYq8aHKJD2IHMGC35KdQNpfuDNhwHnQvG0Blu6tBV/1qP
+	 IchGm2l6t7Hfkf/EYCdNh2AN+v68aHUYKjgjM+DVz9RcDBQ0pyU74vhSLLB4oW2n2w2Tp
+	 QYBqSSCd03RzcAwvUV3yfKR2PKTTlH8hRuE+H1geluwfq8gXB78J6T9s0aLCzxqGuTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976358;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
-	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=93qDsgZsVMnwmpFDz39nPUH0HMdI+HtXlcZNHpcC2eA=;
-	b=h9VZFdbg2lOPffO3GEMi8jowxBomtBAfRmA8pSi0I1/BobHJ2W0KpQ9hE/NRMHEAO7qH
-	 J1kRRoxcKMYeLOZSNrmy5erM1M8HAyk5HvEAMupBtGjLwtL9JEHqC89m+EpyUju/t/JJm
-	 jqYU+gdUUQqymGZPSIXg6B72i/hcKZuSO4dxtP+ZrvSo/Tgddpqyk8s9SeOxbwx1BgXD/
-	 9uCxLGCWMeEbhUn1PxfCsFIAFEuFJ5zdTpl6S9Ip3n1GsnrYfja6x4WKSeHh2m5bh3yJp
-	 HwVMQdFXADyGMWQ1j99AIGK9XuUxudSKco2tvodTzRX6W/JtRYyNMzZoaPGiuHPCrww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986949;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
+	b=GciuwFtCZtCr1UbmOuhHAb82cla5ZBwtGkSCy/zqoIL0bhkBihbIkYjY22bsTujyvEq+
+	 Bnrwnts9X/Ne/od9+h0XQFE5Xc2U5X7k4OcD5RqKjXv/sksB6IlqyxeS2Q/CrEN+JfNhW
+	 rdp7MxEzi3YYfJAhUYHuUnA5zcAMts/KyDl4hnelrGq0RK193HRv5S5DPtlZ6NvnyzLi6
+	 YY9emyGji8zPOc2YyLEcr3IxmW4Mcdd3CWu6xmXONGzcQokaLlaMfrjuFQe7sZRO6o+HP
+	 I0+Gjmh6br6aJUAnejaXk/vQLrHUrH9XIIXZYI1UP2jZOwDZ3vQfMGO7kEDhkOvMnnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=U0bM2D8k;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+;
+	arc=none smtp.remote-ip=156.224.83.79
+Received: from mail-m8379.xmail.ntesmail.com (mail-m8379.xmail.ntesmail.com [156.224.83.79])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90992606A336
-	for <linux-samsung-soc@vger.kernel.org>; Tue, 22 Dec 2026 21:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90992606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6842C606A333;
+	Wed, 23 Dec 2026 00:49:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6842C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=U0bM2D8k
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
-	by cmsmtp with ESMTPS
-	id g61jxVqUc4vCDg7mexAquM; Tue, 22 Dec 2026 21:52:36 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id g7mexCiStqJ31g7mex7BIq; Tue, 22 Dec 2026 21:52:36 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b2af124
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=KKAkSRfTAAAA:8
- a=A28nrgJ7nHenuIUtve4A:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
- a=cvBusfyB2V15izCimMoJ:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=93qDsgZsVMnwmpFDz39nPUH0HMdI+HtXlcZNHpcC2eA=; b=U0bM2D8kFb3t
-	vFi9XAe+hfrizjwXcfmkes9WH9x2ZZWz77pAQXS06MvNft8cv8uNHun9wyhqPxvRQkW77vkHk72tm
-	i+ihkIOU+ndR40yOVB4ItOwARUjiN3O8Mo60jOx/TYHevI44caSXF1gNwwq1BjkeCLqTs9uAnO2IN
-	LDUQ7aGwyxa7q7e6b09eNUn5mqQiprSmPHYwT7EBy+QipcyEUhjCQeOcYOwbKzt5/S+ad8MQtqnCb
-	GH3OIaTbEBXAS5zM7jZzsYg68SqJkr4s6t6qgUGjaqTc/NPeolC9C0jYJkRAED9/RdBikXKcbRsjL
-	YykadjktU9j4gs3r4clq8A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33170 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xg7mb-00000000NTD-047Q;
-	Wed, 23 Dec 2026 03:22:33 +0530
-Date: Tue, 22 Dec 2026 13:52:31 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
-	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v2 00/18] iio: adc: add Samsung S2MPG10/S2MPG11 power
- meter
-Message-ID: <5caf8346-dfc4-4020-892b-3f8118d91d2e@roeck-us.net>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261220182029.64e4080f@jic23-hlaptop>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71e506c7b;
+	Wed, 23 Dec 2026 08:48:56 +0800 (GMT+08:00)
+Message-ID: <9faf03ba-ecc9-44f6-ab97-4d5e84e5fe09@rock-chips.com>
+Date: Wed, 23 Dec 2026 08:48:53 +0800
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -98,67 +48,243 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com,
+ eballetb@redhat.com, echanude@redhat.com
+Subject: Re: [PATCH v14 11/15] ufs: pltfrm: Add a flags argument to
+ ufshcd_pltfrm_init()
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
+ Pedro Sousa <pedrom.sousa@synopsys.com>,
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+ Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
+ Chaotian Jing <chaotian.jing@mediatek.com>,
+ Stanley Jhu <chu.stanley@gmail.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Chunyan Zhang <zhang.lyra@gmail.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
+ <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261220182029.64e4080f@jic23-hlaptop>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xg7mb-00000000NTD-047Q
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:33170
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 14
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBB1pmgd6PKogXWR27F6cG4Z0WXplNFQG3X+FD5xJrD2RtuDjxHR3aHg91JO4YnA553OkhB+QRvqh0tuHlO1tg9H+F1iYMSUVRsusKfv+kD+TEbB4t9T
- xj5vCxEIA6kv6lfk0IyDNxTqMnyi6BVpwoGpblzBK0qMt89iVgRWzjsJsCcoen5fUXMmsCtVTnCSdG+vNJ+4VumJarXNKjFbUf8qFGQ1Cjx/TAcNHBrs1JBN
+X-HM-Tid: 0aa2a05f65cb03a4kunm2e77598054b59
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMfVk0aGk4fTx4YGB4aGFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	tNT01VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=DAdeOpX+agHkwe6ge7QnRAasB7SAtsihHGMBnY6mxhEzSCGu9PDI5ylt9KxHbTCx+YP/uM7HJo4UTMg9z0Cky7oqUvlzLCnh/NoRUe1sLqu3hP67Pfrciaxnh4sZdfkTuebKmAL4IhHE4bRb413QOcdYK7wiXtjE+UF/u8fB8SI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sun, Dec 20, 2026 at 06:20:29PM +0000, Jonathan Cameron wrote:
-> On Thu, 17 Dec 2026 22:34:01 +0000
-> Andr� Draszik <andre.draszik@linaro.org> wrote:
+在 2026/12/22 星期二 19:34, Larisa Grigore 写道:
+> Add a flags argument to ufshcd_pltfrm_init() so that glue drivers can
+> request optional behavior from the common platform code without
+> affecting the other users of the helper.
 > 
-> > The Samsung S2MPG10 and S2MPG11 PMICs, used on Google Pixel 6 (oriole)
-> > and Pixel 6 Pro (raven), contain an on-chip power meter. Each PMIC
-> > measures the power or current of up to eight of its buck converter and
-> > LDO outputs, and of three external rails sensed across shunt resistors,
-> > using a multiplexed 12-bit ADC, and accumulates the power samples.
-> > 
-> > This series adds DT bindings, an IIO driver, and Pixel DT support for
-> > the power meters, providing:
-> >   * single-shot power and current readings for all regulator outputs
-> >     and the external rails described in DT, the voltage of the external
-> >     rails, and the battery voltage;
-> >   * a triggered buffer with up to eight inputs and the accumulated
-> >     energy of each buffered rail;
-> >   * hwmon support through iio-hwmon nodes in the Pixel DT.
+> No flags are defined yet, so all callers pass 0. No functional change.
 > 
-> There are some hints at possible reasons in here, but in general for
-> a device that is clearly meant for hardware monitoring, please add
-> some description of why an IIO driver makes more sense than a HWMON one.
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> ---
+>   drivers/ufs/host/cdns-pltfrm.c        | 2 +-
+>   drivers/ufs/host/tc-dwc-g210-pltfrm.c | 2 +-
+>   drivers/ufs/host/ufs-amd-versal2.c    | 2 +-
+>   drivers/ufs/host/ufs-exynos.c         | 2 +-
+>   drivers/ufs/host/ufs-hisi.c           | 2 +-
+>   drivers/ufs/host/ufs-mediatek.c       | 2 +-
+>   drivers/ufs/host/ufs-qcom.c           | 2 +-
+>   drivers/ufs/host/ufs-renesas.c        | 2 +-
+>   drivers/ufs/host/ufs-rockchip.c       | 2 +-
+
+Acked-by: Shawn Lin <shawn.lin@rock-chips.com> # rockchip
+
+>   drivers/ufs/host/ufs-sprd.c           | 2 +-
+>   drivers/ufs/host/ufshcd-pltfrm.c      | 4 +++-
+>   drivers/ufs/host/ufshcd-pltfrm.h      | 3 ++-
+>   12 files changed, 15 insertions(+), 12 deletions(-)
 > 
-> Also, please +CC Hmwon list and maintainers. It is good to make sure
-> they are aware and accept the reasoning.  A few times we've made what
-> with hindsight were somewhat dubious decisions on this!
-> 
-> +CC Guenter.
+> diff --git a/drivers/ufs/host/cdns-pltfrm.c b/drivers/ufs/host/cdns-pltfrm.c
+> index 3ef62acb04fa..f6a19a5d7f14 100644
+> --- a/drivers/ufs/host/cdns-pltfrm.c
+> +++ b/drivers/ufs/host/cdns-pltfrm.c
+> @@ -292,7 +292,7 @@ static int cdns_ufs_pltfrm_probe(struct platform_device *pdev)
+>   	vops = (struct ufs_hba_variant_ops *)of_id->data;
+>   
+>   	/* Perform generic probe */
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
+>   
+> diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+> index 454ac88c357d..5ac1bc8ee7ce 100644
+> --- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+> +++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+> @@ -62,7 +62,7 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
+>   	vops = (struct ufs_hba_variant_ops *)of_id->data;
+>   
+>   	/* Perform generic probe */
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
+>   
+> diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
+> index d9dc6716257d..03f5ded60d3e 100644
+> --- a/drivers/ufs/host/ufs-amd-versal2.c
+> +++ b/drivers/ufs/host/ufs-amd-versal2.c
+> @@ -385,7 +385,7 @@ static int ufs_versal2_probe(struct platform_device *pdev)
+>   	int ret;
+>   
+>   	/* Perform generic probe */
+> -	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops);
+> +	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops, 0);
+>   	if (ret)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", ret);
+>   
+> diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+> index 265e01467a9b..c96ebf12c218 100644
+> --- a/drivers/ufs/host/ufs-exynos.c
+> +++ b/drivers/ufs/host/ufs-exynos.c
+> @@ -2137,7 +2137,7 @@ static int exynos_ufs_probe(struct platform_device *pdev)
+>   	if (drv_data && drv_data->vops)
+>   		vops = drv_data->vops;
+>   
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
+>   
+> diff --git a/drivers/ufs/host/ufs-hisi.c b/drivers/ufs/host/ufs-hisi.c
+> index 5217e2e294f8..8537602a594a 100644
+> --- a/drivers/ufs/host/ufs-hisi.c
+> +++ b/drivers/ufs/host/ufs-hisi.c
+> @@ -528,7 +528,7 @@ static int ufs_hisi_probe(struct platform_device *pdev)
+>   
+>   	of_id = of_match_node(ufs_hisi_of_match, pdev->dev.of_node);
+>   
+> -	return ufshcd_pltfrm_init(pdev, of_id->data);
+> +	return ufshcd_pltfrm_init(pdev, of_id->data, 0);
+>   }
+>   
+>   static void ufs_hisi_remove(struct platform_device *pdev)
+> diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
+> index 1a25fa0814d1..af3d61ae858d 100644
+> --- a/drivers/ufs/host/ufs-mediatek.c
+> +++ b/drivers/ufs/host/ufs-mediatek.c
+> @@ -2457,7 +2457,7 @@ static int ufs_mtk_probe(struct platform_device *pdev)
+>   
+>   skip_phy:
+>   	/* perform generic probe */
+> -	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops);
+> +	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops, 0);
+>   	if (err) {
+>   		dev_err(dev, "probe failed %d\n", err);
+>   		goto out;
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 059be29f32c6..9e7785cffb76 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+> @@ -2980,7 +2980,7 @@ static int ufs_qcom_probe(struct platform_device *pdev)
+>   		vops = &ufs_hba_qcom_vops;
+>   
+>   	/* Perform generic probe */
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init() failed\n");
+>   
+> diff --git a/drivers/ufs/host/ufs-renesas.c b/drivers/ufs/host/ufs-renesas.c
+> index e418c5878038..4267202185d8 100644
+> --- a/drivers/ufs/host/ufs-renesas.c
+> +++ b/drivers/ufs/host/ufs-renesas.c
+> @@ -535,7 +535,7 @@ MODULE_DEVICE_TABLE(of, ufs_renesas_of_match);
+>   
+>   static int ufs_renesas_probe(struct platform_device *pdev)
+>   {
+> -	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops);
+> +	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops, 0);
+>   }
+>   
+>   static void ufs_renesas_remove(struct platform_device *pdev)
+> diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
+> index a97d1523f016..20336d9a8d1f 100644
+> --- a/drivers/ufs/host/ufs-rockchip.c
+> +++ b/drivers/ufs/host/ufs-rockchip.c
+> @@ -254,7 +254,7 @@ static int ufs_rockchip_probe(struct platform_device *pdev)
+>   	if (!vops)
+>   		return dev_err_probe(dev, -ENODATA, "ufs_hba_variant_ops not defined.\n");
+>   
+> -	err = ufshcd_pltfrm_init(pdev, vops);
+> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
+>   	if (err)
+>   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init failed\n");
+>   
+> diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
+> index c812eb3e6b11..4ccba216fb03 100644
+> --- a/drivers/ufs/host/ufs-sprd.c
+> +++ b/drivers/ufs/host/ufs-sprd.c
+> @@ -423,7 +423,7 @@ static int ufs_sprd_probe(struct platform_device *pdev)
+>   	const struct of_device_id *of_id;
+>   
+>   	of_id = of_match_node(ufs_sprd_of_match, dev->of_node);
+> -	err = ufshcd_pltfrm_init(pdev, of_id->data);
+> +	err = ufshcd_pltfrm_init(pdev, of_id->data, 0);
+>   	if (err)
+>   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
+>   
+> diff --git a/drivers/ufs/host/ufshcd-pltfrm.c b/drivers/ufs/host/ufshcd-pltfrm.c
+> index c238f6073ad0..f8b2d64b6b4b 100644
+> --- a/drivers/ufs/host/ufshcd-pltfrm.c
+> +++ b/drivers/ufs/host/ufshcd-pltfrm.c
+> @@ -641,11 +641,13 @@ EXPORT_SYMBOL_GPL(ufshcd_init_host_params);
+>    * ufshcd_pltfrm_init - probe routine of the driver
+>    * @pdev: pointer to Platform device handle
+>    * @vops: pointer to variant ops
+> + * @flags: bitmask of UFSHCD_PLTFRM_* flags
+>    *
+>    * Return: 0 on success, non-zero value on failure.
+>    */
+>   int ufshcd_pltfrm_init(struct platform_device *pdev,
+> -		       const struct ufs_hba_variant_ops *vops)
+> +		       const struct ufs_hba_variant_ops *vops,
+> +		       unsigned int flags)
+>   {
+>   	struct ufs_hba *hba;
+>   	void __iomem *mmio_base;
+> diff --git a/drivers/ufs/host/ufshcd-pltfrm.h b/drivers/ufs/host/ufshcd-pltfrm.h
+> index 0a18a8aed94d..0dc48c8d89d5 100644
+> --- a/drivers/ufs/host/ufshcd-pltfrm.h
+> +++ b/drivers/ufs/host/ufshcd-pltfrm.h
+> @@ -31,7 +31,8 @@ int ufshcd_negotiate_pwr_params(const struct ufs_host_params *host_params,
+>   void ufshcd_init_host_params(struct ufs_host_params *host_params);
+>   void ufshcd_parse_gear_limits(struct ufs_hba *hba, struct ufs_host_params *host_params);
+>   int ufshcd_pltfrm_init(struct platform_device *pdev,
+> -		       const struct ufs_hba_variant_ops *vops);
+> +		       const struct ufs_hba_variant_ops *vops,
+> +		       unsigned int flags);
+>   void ufshcd_pltfrm_remove(struct platform_device *pdev);
+>   int ufshcd_populate_vreg(struct device *dev, const char *name,
+>   			 struct ufs_vreg **out_vreg, bool skip_current);
 > 
 
-I gave up arguing about this. In my experience, anyone who wants to
-implement an IIO driver will insist to do so, and nothing will convince
-them otherwise. That the iio-hwmon interface is broken (it was not one
-of my best ideas) will most definitely not be accepted. On top of that,
-nowadays you can simply ask some AI "give me arguments for implementing
-support for this chip as IIO driver and not as hwmon driver", and it will
-provide you with a large number of compelling sounding arguments.
-
-Guenter
