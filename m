@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798216873;
-	b=wzPMSdMgxMwqlW77IAKXuOXFTTmM9rF1xooLMQFeVN157wm19IduSe3xMYCqH7zman5o
-	 Jma4B76jwyFvgzp7LtYqKCkGny1ZpDKHJYZ2qyJJCUZLs1zqTSM8KI0buQF5jtbe6g0uj
-	 h6XPwBEbRJjPN0A30FwtDbK01q72+iei+oneKCR78SCCTggG4WlEIu6cVQ80Dm/L837jz
-	 D1JHnfp/jcH5Jw4cF91BAxEFHmacTX1zAcVEwZcxkYVj6HkWeLu1nIbMpgHHJWKbbWtTg
-	 sWKnnfi1NZOBTaMmtQXvHiy+4kgn7cdrJoGhE1YMWW4atYPXIpGMeEYWBnHdwmrgqCg==
+	t=1798221204;
+	b=HSK+JZDzj0llJlV+O350/ZFMDdni6Zb4YMJ+oUyb177s2O5LFT9tDEPixaez2yDNHktv
+	 FtVPcOD0IgrKwlt4Vbq3HtaWlglg57fA09C1H8a5J1kHgkHh88nyk5QC/hQK8FW3Sm8HN
+	 lNRzvSe0bYvwK2IjfCv0UQMhffpXsBGEAYINyS6wTzuXTMlGZeK8zfSA2ZO0iOD/GuO2E
+	 7ECT09gM1wyuwbXPgg3w60JUfVEBGedZYjZODS/oBrQqnoV7XMyOO3b5UydcUHQinaUtK
+	 wh53x/J8eFfvK1Oz1a0IrOaQhrl+zRdgdhqe1Lfe57+BfITyPyu2r0in4sFTwxksFJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798216873;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SPMEDNQV1/kid3y11Ph6f4Nu49dghB7x/MfK6D530s8=;
-	b=h4rNBo7T6UX6prKYvj1aSW57GxG4FK6x75sULP2B1bMnhKlysSC8Jx1hkrv18ml2Ig9w
-	 FS2jWOJp3Z25HDecxmrNs6/mtA9xw0ZsGjjmPzRph6YgSpA2MnMg821SHU0P7fal84Ugn
-	 L2XC3DMn6VvpOZ9yYWwvypEG9tSPT3yKZy9geG923EBk39DAao1+A7oSNHBGKZ2oMWiWt
-	 W9tvro9/FnpA0X/o6j0sFyZQhabGpjM7Z3ztWkcFKZku+S5etw8IA4i5SIXnEy9S9VScb
-	 flr4L5XTLqOmK8MwZvDMH8m11GX6/ZYC3jjJrXIBvn14L0JkLh/UVYZ8OKVcDtHUC8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221204;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XV9sZVeYVJ5unxPTYC6KSaYyfUbdf6HT0tuyAwE5Bbc=;
+	b=k7IOttKF78y9SeV8j2JshlV2YWz5qiv+UHMJpw2FJx4AnX4tC11EpwxFN26NwXRwPrph
+	 DPjXbasv0gzNRsJ2P8y8FuV73tXiippKpKYn6e0OBYMuvZesZwW9HO1Y1KEPNk84YEHsg
+	 E5KsqfU/LnQWgf4hLo67HwKFmu0RdoTB+Dpy3Mag+9Ah2igXsAgyr8oOnuY2ao4mIwOcy
+	 DPw9bhSaRCd5p8yqBKjkJKo1Crl9A5Tl3Nk74yu861ul+6WQnQlEgGpqJxpxMI62q+3Vi
+	 3qiyzFl8XKRyUpAjRBGOsaYulkBFOxknE7jc1q5b7G7mO5PTfP8izye2vE566ogjNbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t152CGQj;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIbSfKwU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C42B606A321
-	for <linux-samsung-soc@vger.kernel.org>; Fri, 25 Dec 2026 16:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C42B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA46E606A31A;
+	Fri, 25 Dec 2026 17:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t152CGQj
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso31344685e9.0
-        for <linux-samsung-soc@vger.kernel.org>; Fri, 25 Dec 2026 08:41:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798216872; x=1798821672; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SPMEDNQV1/kid3y11Ph6f4Nu49dghB7x/MfK6D530s8=;
-        b=t152CGQjzCFpwawaDYdiqfF4g0HzhuhDWUw/TuBFHIiFjEz2ndlB72SouQt0xHQzzh
-         RnAGFIMoCdY0lrr9WZUmRczUhmpaGsceUAsT0mSt28Bpt1wfP7OL2OUxKV+sDstmkNGc
-         6K+culHa64b3y8awOmkwfE0LMAMnMwItYU5Y4Jdcw+bdXbAmSFAfH77T3JdT7+xF8tzt
-         /lKksmfwWz9Q2Ok4RxzjDBglyrfuPNiMMJ8h/kNx+veR/qau2C0zKgT6W6ZyEj7HLL4h
-         jxuQuDqGceN3pvYRckPBLz64L+/YKHj/GbHC8KJfNcEQ+kwPPHMWV9a6f4z3qIG/6TcR
-         MYrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798216872; x=1798821672;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SPMEDNQV1/kid3y11Ph6f4Nu49dghB7x/MfK6D530s8=;
-        b=zroihk4H+E2XQzikII24waRv7H+kd9mFBkw2I20pQy+xP4g1V56r4ZTgoZuHoNYX/E
-         k2gdAnx3eoUqSKL+9+n1GJSKx/ihF5nqtvI0Ko+fa8qMPsfs7OxNHhtU8RCtbtDHlDD8
-         moLyKJmjeMS7eSKcLlJvT7/96S5M9R2lyI2rKjXm/7po1Qv/z+8QFwfCrOzJ7Zx7fTHm
-         AU9FdBlTe2T/89NIIm3WCNRo2iMtMHOJhqJrO3MmsargK/x3zYFRslSJroQ65de+sKZ6
-         r4GDeERcUra7/xrMK+HSomR2ytA2B/bTlD5Puk3JDlXJI72a1UlYXlM0ggX1uxUAHU3A
-         MS7A==
-X-Forwarded-Encrypted: i=1; AL+hErG5sS8aXtZ6B/nya/jm/MqYuVIK3M7l9KVJSD2yn5WfLKvozJ1cVtG9YjfxV6bbvpIiEZtRGjzVxag19w9nk8Ykmw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBT2P7dCJ6VUP9UzF6R5DPANdXDicbPI7D/PDqX7yJrnJZ+8Ja
-	FC/sre7niVVERSNkosH7QYASUrquwfvxnoORP4nWT6wbBwcjXO0LFWba
-X-Gm-Gg: AZFdTZdUUkBCbBvOZzTzzedFAiQtok+mmpQGDjD4bJFe2wdMgGKurykTIEvpl2bwABY
-	V1mmi0VmPZH2zGMWarm2w64aNhIN2bKzRGneXFx1/bOQRhvWCb+Ih3ZOGUk6thjRuFxFddJH/j1
-	7toNNqI+T/mwfyyDezmywxsM1WQ0JM7lkC8EHdnpoikKn5ZCZBv8I8ZiZio0n7tb/RuFPgvYVSU
-	+cREJAMiiKpsIqi9PPlkiXneUui5/mjZZL37vSb/Q5eIOfHuvZW87rSQDQDQA9rrD7j+ChfVfkA
-	7ZjVlwfxYLvtVJRq8T3acXeVODtF4hxFnwiJmqLuFNzdktQmZiJaL/vgj0FbnZhAotVJ5wZM0p3
-	wwwx646NDwmfHOqKnsvIMfL0DZnKAb9X+wiXfCZwIC5H6ckMJuWFne3yN6FPKsAz1kVYyvZVDgt
-	j5jeMw8RF8B37xZntZ0yQHAJA6s+aQiofvm7i1LBQ0Lm/1m+HsURLZhnsTjBWYOgnqcHqjK9c+J
-	AtZxK5RP80SPgt8vjycWJ6aJao+b8+xg/lynus0/uI+xXZSqbpPOs8jB/CLcE0jctAVZMlAmqAL
-	/pfYKqBASKZ5cUZkJr9wMZbwoK9BLKSOgz0DVA==
-X-Received: by 2002:a05:600c:348c:b0:4bc:1be9:99bc with SMTP id 5b1f17b1804b1-4bdcf8aaeb5mr217153075e9.12.1798216871882;
-        Fri, 25 Dec 2026 08:41:11 -0800 (PST)
-Received: from fedora ([2a02:587:201e:ce00:efa8:cae3:b27d:ee5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm256423005e9.0.2026.12.25.08.41.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 08:41:11 -0800 (PST)
-From: George Karagounis <taterraster@gmail.com>
-X-Google-Original-From: George Karagounis <mail@taterr.org>
-To: dri-devel@lists.freedesktop.org,
-	inki.dae@samsung.com,
-	lyude.paul@maintainer.cc
-Cc: nouveau@lists.freedesktop.org,
-	linux-samsung-soc@vger.kernel.org,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	mail@taterr.org
-Subject: [PATCH 2/2] drm/nouveau: Replace create_singlethread_workqueue with alloc_ordered_workqueue
-Date: Fri, 25 Dec 2026 18:40:03 +0200
-Message-ID: <20261225164003.53845-3-mail@taterr.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261225164003.53845-1-mail@taterr.org>
-References: <20261225164003.53845-1-mail@taterr.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIbSfKwU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D67D1F000D9;
+	Fri, 25 Dec 2026 17:53:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798221204;
+	bh=XV9sZVeYVJ5unxPTYC6KSaYyfUbdf6HT0tuyAwE5Bbc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DIbSfKwUXQFQpTLCzfslFvaB//BNhWpEXqhYL5WhziS3AArYuzQ0ysGbseschjg3d
+	 kDpJVTxmf+rqSKs3Uj4NqFG1B6xTT5chdcPheY1h3FTuFB3M70aZXEYD0/q2g0Lvwr
+	 VL/qdkfzv28tuxRHO/NjbmYc4Z5KmkkmYCWXFIUwy8OiOT36wozbnzjMEkpAA6o2X5
+	 sgnclSoRO3sxoJXTS77wc5HvCTgTifunv6NQHybC7CAAit5UjvtYvgIU5YYzyXj5lI
+	 5a8enHda9EcfH5MY8oI82tV1a/2G6FE575lYQ8wbu4n1b//xYxw3YdTUQG101TZau/
+	 qiV72qPklexQw==
+Date: Fri, 25 Dec 2026 18:53:20 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: lee@kernel.org, broonie@kernel.org, krzk+dt@kernel.org, 
+	robh@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
+	lgirdwood@gmail.com, linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+	dsankouski@gmail.com
+Subject: Re: [PATCH v4 1/4] mfd: sec: Skip IRQ handling during sleep without
+ an IRQ chip
+Message-ID: <20261225-lemon-flamingo-of-perfection-c879bd@quoll>
+References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
+ <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -103,36 +61,29 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
 
-create_singlethread_workqueue() is deprecated. Replace it with
+On Mon, Dec 21, 2026 at 01:27:32PM +0000, Jiang Tianyou wrote:
+> S2DOS05 was added without an IRQ chip. Its probe could succeed
+> without an interrupt because the driver ignored the result of
+> sec_irq_init(). The suspend and resume callbacks still operated on
+> IRQ 0. Returning NULL explicitly for S2DOS05 later allowed the same
+> callbacks to mask a supplied interrupt that the driver never owned.
+> 
+> Clear the saved IRQ number when no IRQ chip was registered and skip
+> both the wake and interrupt operations in that case.
+> 
+> Fixes: bf231e5febcf ("mfd: sec-core: Add support for the Samsung s2dos05")
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> ---
+>  drivers/mfd/sec-common.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
 
-alloc_ordered_workqueue().
+Sashiko and my previous comment seem to be valid...
 
-The nvkm-disp workqueue processes display hotplug and event work
-
-triggered from IRQ context. It is not part of the memory reclaim
-
-path, so it does not require a rescuer thread. Use flags=0.
-
-Signed-off-by: George Karagounis <mail@taterr.org>
----
- drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
-index d44c4316a578..eb812e4ceafb 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c
-@@ -249,7 +249,7 @@ nvkm_disp_new_(const struct nvkm_disp_func *func, struct nvkm_device *device,
- 	}
- 
- 	if (func->super) {
--		disp->super.wq = create_singlethread_workqueue("nvkm-disp");
-+		disp->super.wq = alloc_ordered_workqueue("nvkm-disp", 0);
- 		if (!disp->super.wq)
- 			return -ENOMEM;
- 
--- 
-2.56.1
+Best regards,
+Krzysztof
 
