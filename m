@@ -1,47 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798189656;
-	b=Wg00SYvDUwrOwmW8aHGmS6L6Ve77t1Y2qO2GsnlYpx7YJ6h6tNBVOPJfDQ2V1r+Tw6QF
-	 aDEnuub0uSxns6jfqfRsOXt/1xFRh5Kg814F1cs0D2naz4eDcGE0bgLfBBwAhhgTKxBSu
-	 9Chbz1keBeVw6qvJ86eYHVoLvGCLcMCmo+UAarFCQyrU0LrRrXV3ZdMigA3igUjzUtvhq
-	 iq9FTQTJphNb635wO+Xn372upcfAQGltx9oJzigUjE8kqowKvxezYHM84lXv5c4zxbxB2
-	 VugxpYiEHxFv0BK4QfXBJac1aVXavTb7AEtoBvFz8mCf1y6oAgDkOAfq/o+9UXTTvAA==
+	t=1798216871;
+	b=UVaSplwDQN1zFNN/wBCdk9Pp2bFPzeLHRZM8wx5OpobkYrM6tRBM6u9AiRpe62qIwtj7
+	 OOTgXLLS/EFGuFx5y93ADaULKfVVjqkXoazpD+ikZneWruezMP7wgWBmxoWcIII4N8pz0
+	 BtBo4/KD4GckIRtqOSueryFSBN+u8M2O653hSRlS/sg/XfUKgpISbqL3DY75g+w9iMPh6
+	 CTHyaGYGV30CTD5ockXV5btWqUuIRrKp9/p4u3PxZFpSYqzfvjdAlMyfkGNu3uRyHCtiB
+	 gFx6eVxKXSEXyWh1Emn1o+EP2rNloz+cAosj0ggSyInRFU+0rHFmBs4beD78bRx4fiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798189656;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=p6z8AU7hjnc+kChzI/npTRR4KHXLF/h+5hoK+FsDlFI=;
-	b=lXTr1FIcoaK6QkrSs7m9K9avo4tIjpMqRtV0YVQ8jUGdoH6sCy3d4OnHPle1XnY8Qv8K
-	 4VMQl/QWV4LwRp9Q4zn61YF6IeHlHZ/3U+lUh92rsRY0EZbEoCoq9Ih3hfHn6CTWQmxmu
-	 4TGYlzLSg4k1vS9+EmG6K5YcUfiz+6lYztZb9yGesJFaBvqjZH1cKiV7HdIyEX2z8S1dV
-	 R6mjnkUtGrJQrhkFW3i2ptLvA4+eja/PeM7KU2Ay4szIn+oBjZsSX/62oikcBWXxkvk2R
-	 TCEKszKGBvUrnDiiuwfZmR1PyhVg/aLz0UW2UTo01CxVsrZIa0PJmGO/aStXnu4gUKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216871;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Trud8nOS9+71uXnP5LLp68AuyKhsfqqqdEQygtRqQ2w=;
+	b=vgYWHBRWaO2XLOqnof01G9wbd/UYJSQ8G41FIm+XRFP6tb8eS+MivfRoIUBPOMxrGhT1
+	 UU2ZUdmY6rMHvfYPftR/KZK+IsV1jpjjasJp+TI+4Uy1IJ4jYXB7VHR7bnCaoekHe0VuP
+	 SJxBmif6YGVwGeqehKxDxmEk4Arz69xI/gpmz7pYgSJo/STR1R0UFx9b4Ca2nKZrp6ne2
+	 wRVc91zytahQ53F57HLnCxKp2eyMsaexDZCRhW3Rlzo4rJAObHfnt1/WVs5Hz2svpkcRg
+	 +GSk4w+ys8p6DxA9hAVbkobF1ytD1iQrqxVPpFJaFl7kbDsn0+rhmLWdBFozAiUAKXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUP+iD6a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FdmZ9aMZ;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E01606A31A;
-	Fri, 25 Dec 2026 09:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7330606A324
+	for <linux-samsung-soc@vger.kernel.org>; Fri, 25 Dec 2026 16:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7330606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUP+iD6a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077411F000D9;
-	Fri, 25 Dec 2026 09:07:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798189656;
-	bh=p6z8AU7hjnc+kChzI/npTRR4KHXLF/h+5hoK+FsDlFI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nUP+iD6aDNUvZcyouGorlpTErPSGu8dDPtSkTlv8GzK3yoZRNvEVnYcfSZdrOV3mh
-	 afsxTb5EPLMaTNGSV/vjUDYaxCitHs8aAhTOBS0NQAn6rDqlI+0iC1dMsI7i0W4MwX
-	 ua0Hg4FIEPKgppApyu/xTJ4l/63oIFRC5vmvWnM3TFaUYu3/d9Q4h+1pAolRfn+QAr
-	 TdunibnKSux74z8bVgpac5jfBTh9IaGewlqLw7ISgcWFNY5NiO9Uw/5zrLMTihVbZQ
-	 CQkh6mynIuCk9hOaaAfSAuV1kOgi8XXB9kyfHvrIr6/30KhfLGaXpXtUzGBJ1LIUeY
-	 RQjunRKcXtV8w==
-Message-ID: <931641e5-2e6f-4c08-b33c-5bbf54efc8df@kernel.org>
-Date: Fri, 25 Dec 2026 10:07:28 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FdmZ9aMZ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so25873685e9.2
+        for <linux-samsung-soc@vger.kernel.org>; Fri, 25 Dec 2026 08:41:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798216869; x=1798821669; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Trud8nOS9+71uXnP5LLp68AuyKhsfqqqdEQygtRqQ2w=;
+        b=FdmZ9aMZPrDWuWwrbuO5MG4tE2IVavfNzc19UQt0KSjRj8eNgQzu0keR2C3VgrjAy6
+         icBiiFnxYERFYkG1S27dgUahnQj4TDB49ntz+KW+kiDQcSryOu3S5LRorAIyPJs/50qe
+         FxtX+k7BXifndGc+tO8uycrP7qQZmWmVGSU9x2UQpeSOrd64+gs+EOAKyQrjXcn4LzUi
+         LiCgCAPXSzoQRaRw+nGS6vgcLNpPpd0SFHk7J7vb77uP/hDVhqvTjyQ86QvPDl8rxDRW
+         WoqnzIzORKXxF3kPJp79FpDmBxD+Kamaw22FCvvTj0Au4C0fQSRh1jLFgwa6UKB7hEBl
+         3/tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798216869; x=1798821669;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Trud8nOS9+71uXnP5LLp68AuyKhsfqqqdEQygtRqQ2w=;
+        b=E6CuJ9+FIbSt4IJyGRRb1Wm2NpMsgoAAP2QT3UzfCiw3o3b/zVlHaST/7iPbXfRENN
+         zJA8MuX0mkqxJAgvpn6OQ0zbrFAP2sFpzUHPI3AQw0nz+2EvA8RKBQHVEIew7d3KxKz5
+         EL8tRjrni8n+fHrogVDvNJFuB41fM8Bj/tJPjePDcs2zkv2Kx+TDIF56Eql00MzSUxS7
+         YM+QjB8P0pYDyht9wYpWvDXTRHw25/ysKTNEGqX+LzJor6RdJhW/Fpg4CTH0cly1N3Z6
+         2xxJ0dxVaEE6szeywYo3c7DpXQ5521I/ZnFb6YLI5o8DyxJDTW2aDIjVXTf7nBdQBHvq
+         Mu0g==
+X-Forwarded-Encrypted: i=1; AL+hErGLpJGvP7ApLCBPzqoMrnmp2We1znjncAJZ4EEdUjQD/drZlDE+KQZEQhxrJMubH2UCAe6T1J5PmN9HtKtXroRxEA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5WWLbXBUOdaFkC+3Tjnx6IJsfBWHmfljMRluNvDeSe25zcEjp
+	fY44qdD4Q7/dtYFxRd49KDYRrZqx6djfT2vxNVrvEYdZaLWvgW8v6w/o
+X-Gm-Gg: AZFdTZc+zp8nSKDCnyGxoC7z3MUVDV04fh8TZLlgqvd6LhSb5KUfW4mSbVuGHVnz1+9
+	B9dm0YBrMDepSkq85CaY8HH8aqEqHsXefsNS8kuRjkhFiZ9oxbtllxrkh34seaaorjDAP109EVq
+	U5UTaK7H647FBmF5vUnRl7YlBu7395bUO+VEKuFhdg97kZtGcj8QzFSOoH+ecCwThy2ngwIX9wR
+	+P+Ee/ZmnA2qRLSmySuZ1Y+4r1RCGvAE0bHvylZEhjzYhJxUW84R2zin6lGO+54IB89pXazROsV
+	gJwsS+YiikK+Rvs2o4SNJYgx2jDLeu2q81jOoWzaGcsZTfWnF/eZtYkvWpcBWmCkS2SqJ+D4kWz
+	8/zRJ5gaU78wT6lYhxUTjc3M4mDRGL0bIm1XY7LaqVEYbnESeeGHLT27XDcp9kPLU2f/QAoZsLm
+	gJ997AAIJiRzUH7q70MQFsKBAtRg1XYR2sVAs/DDETpxS5ykTEWz1HA/OH4gk4UTHXK6/zND7Cy
+	vUUSwJdj9YKC+rooqyWeJRb/XkKvetMHkP60dGYeX9Y4jkPexj++EA5zccrGc4NO3H+agnD54wX
+	5YOFFvTUOQqHyrgYpaI0E/l0XeXsvBhY6JK6VVY=
+X-Received: by 2002:a05:600c:8b17:b0:4bc:67b9:d1ed with SMTP id 5b1f17b1804b1-4bdcf8e8992mr210509415e9.35.1798216868837;
+        Fri, 25 Dec 2026 08:41:08 -0800 (PST)
+Received: from fedora ([2a02:587:201e:ce00:efa8:cae3:b27d:ee5])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm256423005e9.0.2026.12.25.08.41.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 08:41:08 -0800 (PST)
+From: George Karagounis <taterraster@gmail.com>
+X-Google-Original-From: George Karagounis <mail@taterr.org>
+To: dri-devel@lists.freedesktop.org,
+	inki.dae@samsung.com,
+	lyude.paul@maintainer.cc
+Cc: nouveau@lists.freedesktop.org,
+	linux-samsung-soc@vger.kernel.org,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	mail@taterr.org
+Subject: [PATCH 0/2] drm: Replace deprecated create_singlethread_workqueue
+Date: Fri, 25 Dec 2026 18:40:01 +0200
+Message-ID: <20261225164003.53845-1-mail@taterr.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -51,91 +100,30 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] dt-bindings: arm: samsung: add Exynos2400 and Galaxy
- S24 (e1s)
-To: Nitescu Ion Laurentiu <me@nyl.ro>
-Cc: Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Linus Walleij <linusw@kernel.org>, Tomasz Figa <tomasz.figa@gmail.com>,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <cover.1798121855.git.me@nyl.ro>
- <949198be008452dfc94595f9cbbf461a6dedd9b5.1798121855.git.me@nyl.ro>
- <179818892435.33409.7695376578219695679.b4-reply@b4>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <179818892435.33409.7695376578219695679.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 25/12/2026 09:55, Krzysztof Kozlowski wrote:
-> On 2026-12-24 17:06 +0200, Nitescu Ion Laurentiu wrote:
->> Document the Samsung Exynos2400 SoC and the Galaxy S24 (SM-S921B, e1s)
->> board compatible strings.
-> 
-> Recently, for Exynos SoCs, we switched to naming based on SoC Id, rather
-> the marketing name, partially because marketing names tend to conflict
-> with older designs - you are catching up here with exynos3250 for
+Hi maintainers,
 
-... or wait till we resolve:
-https://lore.kernel.org/all/20261225090624.37619-2-krzysztof.kozlowski@oss.qualcomm.com/
+This series replaces the deprecated create_singlethread_workqueue()
+with alloc_ordered_workqueue() in the exynos and nouveau DRM drivers.
 
-> example.
-> 
-> You also should update the chip Id driver in this patch.
-> 
-> 
-> Best regards,
-> Krzysztof
-> 
-
+Both workqueues handle event driven work (userspace ioctls and display
+hotplug IRQs) and are not part of the memory reclaim path, so flags=0
+is used.
 
 Best regards,
-Krzysztof
+George
+
+George Karagounis (2):
+  drm/exynos: Replace create_singlethread_workqueue with
+    alloc_ordered_workqueue
+  drm/nouveau: Replace create_singlethread_workqueue with
+    alloc_ordered_workqueue
+
+ drivers/gpu/drm/exynos/exynos_drm_g2d.c         | 2 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+-- 
+2.56.1
+
