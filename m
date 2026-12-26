@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798285807;
-	b=G35fGR4gUB0MHoN0M44LD7eDdNUw7fCocnoYyAetV2ZKHSDgz8+5XKBx7biUQXTf4lGl
-	 dnsjgJSgBbKNsT+y1icM2LQLelcqQ49UgtdhyXSr7OpvGr8LFjsRQ5OMpoZVMJ7FQMLIl
-	 qSJH+6jQZEPsVx5zZ1SeArtJrByifYauQnv+ovy4aY3MLOVub/Xgb5sGcT/GR37zdkMg0
-	 KiMUPXK6rJTBeCEMUhgxnPVJ/z7vuHe1U8v8MrqPVshgYZ+5fckIVA9JpGYtPSTADc8mZ
-	 +c7u2h+Jz5G+tCu8hZoYZ6+DOgB3h0OM6w+f81ChpBrNrEGPWbYlfE9NMV8P5KCkx7A==
+	b=tWHK/TD/BtNm2obvD3i1K2sTGEvCiWAlZMDJuQvKQd7Mo+pBw6/qqpLhD9phX4kw0clm
+	 bor7hWnCP4WndPypP4ugpE0DeOiUjVmcO/43yRYuRQbfoICaRzVD+SBjyTdGZvIYH6NYf
+	 NqT/73wYv1D6UM6f0XUyGptPUYeA5Ky26nVGsyMHy1b7KpTKHyZujQ2bFUupvr0y34ga/
+	 itvreRKG2jDD+0xxBnaw1kT+SJj1F6b2eHwXetrXdy82CklS9QeXMcobD17YjpdvrHNIB
+	 zlPrDzooLOoD3GuFfhHZdFhMYOUEh7Yv/4WfxcwAA4qGAvpUEps0HXynW6eKGhrB5oQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798285807;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Sp9R5HLxX7enBUTgP7MZ6siSbMMYwi50cW1XkQpzqKk=;
-	b=HDoWt/aZbCi3NobNFzseoP8khMdxn3TM16e1Pz5WX1MBox0xiHR2al3E88L9s7LXJ9wt
-	 PTsaANHH2Q8yuLQ/RpfeXUt85aqfwKvdVf8zXUCYUovcDn7lXmxWmFNFIJO4D176MovUQ
-	 zVcnZoW9qUD1bZonXGvnft6JlxlqVUmKixaTdUMIv3FPCmd9AlO+2cwCZodAmBRMjRI5S
-	 CgRA8lVtKLe0Jbnt8d8T6trYfQ66VDgGET+frnwMTOhilpCOaVoOvqJGuBFxGWoZpD3la
-	 z3nHf6up9TtuLFW9ZWQl4iygB+8Jr8KK23cKzDp5zA5/q2FA7+uLXLMVhAOxtzi+hBg==
+	bh=5gdfsGqUvf6SHnR8I0RnwtJCKdnCsFbOBKb5smP8SxU=;
+	b=16YHBDqS+Zb7moeQDe3MJR4ySrZU3ZII5huN2ShP8s7K34Z+Sf757Qmplqd2GdDNHv9W
+	 EWb1n+zkJGvZ2OhYf4z5zCQPfbVno3jEJ0ESQ3d7QRoI4pbE6s1/KviD3dr7I6xS/7NK6
+	 tHRHCdfnBDZCAmqkO24eJakraLczP9/836nbRRB5MaP4mkTkr/Fpp7VrkPQyR5nNOoLeV
+	 EM6/fuKr575feMpver27QEKCmX0MvlJX9gwUQ7UVgSAv+PYujbUaXvSCFVKA6lGJsVYdi
+	 73c8X3KLsmc3WNddJs6cy20TOs9Y4HTEiXnJ9XMi8J2QZWVziNbANhwDVGrYmKnR4Bw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrQQ4EoC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBJvtjOG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C01606A6A8;
-	Sat, 26 Dec 2026 11:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9929160A261F;
+	Sat, 26 Dec 2026 11:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrQQ4EoC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBJvtjOG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285806;
-	b=LfTJU/oV2Z2pXohxq48K3+9+zNK2KaH+nWVXqT8Vb8JTbFd0phT+JwLA1pwDBGLP2ru5
-	 CoheYO7nOLvBA/yeCG6Vy5TqSPZSi2RN0jRIG31UTVd/sd2yZTIb+QLuJ4bW2hcIhdZg7
-	 isO0welqO4RdJruD25IJtM7Qu3gjejv5q4ZaIFfEvtAR13qhlXEN/WQyvGE2FxW+Kz+u/
-	 mNeWrsllel1fhXXZcbgEyzZs9lPxFnyVk/AUQdEpaFsRKdzCIs4tnDtogdwjVS1ICCTYF
-	 pqSkMxlshq4rWjjLZj4Al7RwHM23hwBYjovguCSFBW0BlabI/Ws9C6d5TSHxbDkfmYA==
+	t=1798285807;
+	b=dOgr+P7OyLTeCnk1CEt76CnqYwt9bXfL5xia0tJ7GMCJT6LKQc+53GrpWAt/rW9mjgzD
+	 nK4FIqkL1xqN85zYUorr0MpihBq/XnBGhuc2AF8JA28YcYw7OoxBKYLYKVGjZpnQuXExh
+	 h9P8KhLUBmQlheisThUuk65g1hsSp3tcNca1O2eQCP68OX9mWr9KlpNTnn0aK++/oKFZL
+	 /GsaF5eWlD8kj0SvLysNOUGQzFAWhQykBsrIWMtIng6fXl8wB5Cn+4uc4P0jAo/RSUGRZ
+	 AahAqyXnsc/PR7ACFyKcja1WUXFrbhm2HDV+iUGqy3LSyCQk8cfiPYU+kRckfO7Zn0A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285806;
+	c=relaxed/relaxed; t=1798285807;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Sp9R5HLxX7enBUTgP7MZ6siSbMMYwi50cW1XkQpzqKk=;
-	b=BlD/ytuIHMkhqpO90+Rgwl1tc9D8vARxPkBmBnW10SNqIFlxdoUDqXbs2dXXKSt9O2iW
-	 GYqfhDiJkivv4owTOQ1JASEnlOdF2iuwudM8Om5vo2AKSI35xZmJUpYhNDgYoHMYaBsxM
-	 FX+27PrL7p7ZZ6mnBb0wVcXMves8qTqEnZyCdOFEDuJyMuTDspen5E1gU08E5dxyKXCMi
-	 ExN3fNPcKXhCDf0FZGbCMKXWIh6Yl5zBl53ynRPW01VMsYlWpP8x9gl2RR4iEv7r6qTRB
-	 2x5Hugt3Ja/Brs6ypVWUr9ZPPSCBiyXD/IhOm2xKE3BCsOCjEFJ2+LFamNbxoh9GcGA==
+	bh=5gdfsGqUvf6SHnR8I0RnwtJCKdnCsFbOBKb5smP8SxU=;
+	b=2cCTsg4aQaFoS4E/Bx5gm+Pvs+0/7L1Pkm6Z+uy03zuNRMUrqTd73DRfaVtX1Z0XQdB7
+	 m4RVWk+NzXwktgLi0+Ip7izMBUvFNUtk32iWKD3gx4ymYb2livmPC0zkBTpiVuUNsur+0
+	 UYlrkVqnMJa/DNKNRjy+3n8GvoRnUVP01wBSyrmLArm/urCc2AZwZ8C18ENAF2F/aeUJx
+	 pci2WtVwnthBz/HjvNCQ/zGlOuvEt4Rh5MOh6v4DiWD0AHsGjvjJQw4BcPeWSICm0t/he
+	 wY05ceCOpsBNyZUz7IaicTjQKoHMgKJbR3qCVher94nafmN05GSimdawr69T82gH43Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D5CE11F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9568C1F000E4;
 	Sat, 26 Dec 2026 11:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285806;
-	bh=Sp9R5HLxX7enBUTgP7MZ6siSbMMYwi50cW1XkQpzqKk=;
+	s=k20260515; t=1798285807;
+	bh=5gdfsGqUvf6SHnR8I0RnwtJCKdnCsFbOBKb5smP8SxU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BrQQ4EoCYZwYNHxbhVR7rKLi3U4FqJqUrrfDrU8vAoNx3Uc1m9pvALVSTROIG4/Pb
-	 cYxmEgRfDX2hxKCP7wgRbV8dL1xDZ8Lcl2C2ghf0r22dvJdA03E+MIYVt3p3hhYam+
-	 kHYuhw6UsbWp7RrIFrnfWfQ/mbdW+ljjuIGuxQr1Da4r5GYN9IeMfgTElG4ZOQLGvU
-	 a+FbsIW6HmStYwtly2wlALK12IeyXaNao+CvOP1XXd1D6Llzu3K6ILa/mMA3ciXOWJ
-	 7axzLSAVt3DptpI8C0jmHYCu1qPcBYsrJF+fBrrSBHHTHD9rQAfv3+M4jjFnCDemS8
-	 Xep3cxsj9X/iA==
+	b=bBJvtjOG0cuvKmbugogrqthnQgqcLYCSZKYTQXACFHs0e7ppQHkBJk/CJyn39Nv0y
+	 xuNUHsvAOmCoN5ZvOtg8+vuqZs8GtuqQu3IHFWXALBai72eoeEybhfOEpY0BpBKMHI
+	 xZoiyQtbsm98ZSHO/ElxrBWZZ/7NnlEdamSvP5G5F7RhN+sv5KVRAyJets9zNsa6JN
+	 iufa6nKPiNgMI7VeOIemjsM9nAxTT0S8P2pgopzNbUfG4cPJpJ+hW6W3t9JuBZJGDO
+	 DYpKHs4UDKdy3wfGvqoC9f5vABL2xjKovY2cZe5KJWKItg5LT+5o5b0ndqZ2Vw37lI
+	 OHn9jqT0l6qXA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 618E157CA3;
+	by lkml.kernel.org (Postfix) with ESMTP id 20B7657C9F;
 	Sat, 26 Dec 2026 11:50:05 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:50:06 +0000
-Subject: [PATCH v5 4/5] phy: samsung-usb2: Allow internal links without
- VBUS
+Date: Sat, 26 Dec 2026 11:50:05 +0000
+Subject: [PATCH v5 3/5] phy: samsung-usb2: Support additional clocks and
+ rate checks
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-4-e116e4d745e1@gmail.com>
+Message-Id: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-3-e116e4d745e1@gmail.com>
 References: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
 In-Reply-To: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
 To: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
@@ -94,11 +94,11 @@ Cc: m.szyprowski@samsung.com, linux-arm-kernel@lists.infradead.org,
  linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, 
  alim.akhtar@samsung.com, linux-phy@lists.infradead.org, mani@kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285802; l=3034;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285802; l=10987;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=Q96llDBicxBvoF//4gzikLDWNNmX+etgPp2wV4W0H/0=;
- b=yFpxffXfxdI2y9TYvcXnvVpD5x9Gfg/geq7jvMdOWwtI7EjkCAT+a99EmeOtmETJndJl43Lnf
- DNaR3fFPo7jBB5DBlgf65Ap3jPpzm+ii6FDMPhD2a5QkRDfR+4nXvja
+ bh=nq3T9AreRttb2xqdjyIKGJYoEDxBpp4Vj/55RsSWDEo=;
+ b=9hCwsQPr9i/IE2zkenucNU81jDYWs1e+e9FbmIv5cYzjKaSGe0ucFZ8CHAI5AtQSqonei4ZlQ
+ RzKfTCxbvY8CEIvqNqDQKg6CTMgKGG4/q47J6edQdxB9tTCY1EeU8X1
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -109,78 +109,344 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-An internal HSIC link has no VBUS supply. Let the SoC configuration
-skip acquiring a regulator for such a link. For external ports, use
-devm_regulator_get_optional() so missing optional supplies stay NULL
-while real errors such as -EPROBE_DEFER or -ENOMEM are propagated.
+Some PHYs need multiple bus gates and clock branches with a common
+parent. Allow a SoC to request additional clocks in dependency order.
+Before changing any clock, snapshot the current rate of every
+rate-configured extra clock so sibling perturbations are tracked. Skip
+clocks already at their target rate, verify ref_rate and all
+configured extra rates after all changes complete, and refresh
+rate_to_clk() whenever ref_rate is configured or the live reference
+clock rate has changed.
+
+Roll back modified rates in dependency order (parents before child
+dividers) on any power_on() failure, and restore them when the last
+powered instance powers off. Skip 0 Hz pre-change snapshots on restore
+rather than passing 0 to clk_set_rate(), and verify the post-restore
+rate via clk_get_rate(). Log rate mismatches and restoration failures,
+keep rates_changed and the original snapshot if any clock fails to
+restore, and restore ref_rate and ref_reg_val if power_on() fails after
+rate setup. Document the new configuration fields and keep the
+two-clock path for configurations without extra clocks.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- Documentation/driver-api/phy/samsung-usb2.rst |  4 +++-
- drivers/phy/samsung/phy-samsung-usb2.c        | 15 +++++++++------
- drivers/phy/samsung/phy-samsung-usb2.h        |  1 +
- 3 files changed, 13 insertions(+), 7 deletions(-)
+ Documentation/driver-api/phy/samsung-usb2.rst |   9 ++
+ drivers/phy/samsung/phy-samsung-usb2.c        | 193 +++++++++++++++++++++++++-
+ drivers/phy/samsung/phy-samsung-usb2.h        |  12 ++
+ 3 files changed, 208 insertions(+), 6 deletions(-)
 
 diff --git a/Documentation/driver-api/phy/samsung-usb2.rst b/Documentation/driver-api/phy/samsung-usb2.rst
-index 533aa44..fa18302 100644
+index c48c8b9..533aa44 100644
 --- a/Documentation/driver-api/phy/samsung-usb2.rst
 +++ b/Documentation/driver-api/phy/samsung-usb2.rst
-@@ -46,6 +46,7 @@ struct samsung_usb2_phy_config::
+@@ -40,12 +40,21 @@ directory. Each SoC's configuration is stored in an instance of the
+ struct samsung_usb2_phy_config::
+ 
+   struct samsung_usb2_phy_config {
++	const struct samsung_usb2_phy_clk *extra_clks;
++	unsigned int num_extra_clks;
++	unsigned long ref_rate;
  	const struct samsung_usb2_common_phy *phys;
  	int (*rate_to_clk)(unsigned long, u32 *);
  	unsigned int num_phys;
-+	bool no_vbus;
  	bool has_mode_switch;
    };
  
-@@ -56,7 +57,8 @@ is non-zero, the driver verifies that the reference clock matches that
- rate on power-up before enabling clocks and invoking rate_to_clk().
- 
++The optional extra_clks array (with num_extra_clks entries) lists
++additional clocks in dependency order; entries with rate == 0 are
++gate-only clocks whose rates are not managed by the driver. If ref_rate
++is non-zero, the driver verifies that the reference clock matches that
++rate on power-up before enabling clocks and invoking rate_to_clk().
++
  The num_phys is the number of phys handled by the driver. `*phys` is an
--array that contains the configuration for each phy. The has_mode_switch
-+array that contains the configuration for each phy. Set no_vbus for
-+internal links (such as HSIC) that have no VBUS supply. The has_mode_switch
+ array that contains the configuration for each phy. The has_mode_switch
  property is a boolean flag that determines whether the SoC has USB host
- and device on a single pair of pins. If so, a special register has to
- be modified to change the internal routing of these pins between a USB
 diff --git a/drivers/phy/samsung/phy-samsung-usb2.c b/drivers/phy/samsung/phy-samsung-usb2.c
-index f786d9b..2a24a53 100644
+index 1d2d364..f786d9b 100644
 --- a/drivers/phy/samsung/phy-samsung-usb2.c
 +++ b/drivers/phy/samsung/phy-samsung-usb2.c
-@@ -389,12 +389,15 @@ static int samsung_usb2_phy_probe(struct platform_device *pdev)
- 			return ret;
+@@ -15,10 +15,152 @@
+ #include <linux/mutex.h>
+ #include "phy-samsung-usb2.h"
+ 
++static int samsung_usb2_phy_check_clk_rates(struct samsung_usb2_phy_driver *drv)
++{
++	const struct samsung_usb2_phy_config *cfg = drv->cfg;
++	unsigned int i;
++
++	if (cfg->ref_rate) {
++		unsigned long actual = clk_get_rate(drv->ref_clk);
++
++		if (actual != cfg->ref_rate) {
++			dev_err(drv->dev, "Reference clock rate %lu Hz != expected %lu Hz\n",
++				actual, cfg->ref_rate);
++			return -EINVAL;
++		}
++	}
++
++	for (i = 0; i < cfg->num_extra_clks; i++) {
++		unsigned long rate = cfg->extra_clks[i].rate;
++		unsigned long actual;
++
++		if (!rate)
++			continue;
++
++		actual = clk_get_rate(drv->extra_clks[i].clk);
++		if (actual != rate) {
++			dev_err(drv->dev, "Clock %s rate %lu Hz != expected %lu Hz\n",
++				cfg->extra_clks[i].name, actual, rate);
++			return -EINVAL;
++		}
++	}
++
++	return 0;
++}
++
++/* Caller must hold drv->lock. Restore parents before child dividers. */
++static void samsung_usb2_phy_restore_clk_rates(struct samsung_usb2_phy_driver *drv)
++{
++	const struct samsung_usb2_phy_config *cfg = drv->cfg;
++	bool all_restored = true;
++	unsigned int i;
++
++	if (!drv->rates_changed)
++		return;
++
++	/*
++	 * .rate == 0 entries are gate-only clocks whose rates are not managed
++	 * by this driver. Skip 0 Hz pre-change snapshots rather than passing
++	 * 0 to clk_set_rate().
++	 */
++	for (i = 0; i < cfg->num_extra_clks; i++) {
++		unsigned long saved = drv->saved_rates[i];
++		unsigned long actual;
++		struct clk *clk;
++		int ret;
++
++		if (!cfg->extra_clks[i].rate || !saved)
++			continue;
++
++		clk = drv->extra_clks[i].clk;
++		if (clk_get_rate(clk) == saved)
++			continue;
++
++		ret = clk_set_rate(clk, saved);
++		actual = clk_get_rate(clk);
++		if (ret || actual != saved) {
++			dev_warn(drv->dev,
++				 "Failed to restore clock %s rate to %lu Hz (actual %lu Hz): %d\n",
++				 cfg->extra_clks[i].name, saved, actual, ret);
++			all_restored = false;
++		}
++	}
++
++	if (all_restored)
++		drv->rates_changed = false;
++}
++
++/* Caller must hold drv->lock. */
++static int samsung_usb2_phy_set_clk_rates(struct samsung_usb2_phy_driver *drv)
++{
++	const struct samsung_usb2_phy_config *cfg = drv->cfg;
++	unsigned long old_ref_rate = drv->ref_rate;
++	u32 old_ref_reg_val = drv->ref_reg_val;
++	unsigned int i;
++	int ret;
++
++	if (!cfg->num_extra_clks && !cfg->ref_rate)
++		return 0;
++
++	if (drv->power_count > 0)
++		return samsung_usb2_phy_check_clk_rates(drv);
++
++	/*
++	 * Snapshot every rate-configured extra clock before any change
++	 * perturbs siblings. Keep the original snapshot if an earlier
++	 * restore failed.
++	 */
++	if (!drv->rates_changed) {
++		for (i = 0; i < cfg->num_extra_clks; i++) {
++			if (cfg->extra_clks[i].rate)
++				drv->saved_rates[i] = clk_get_rate(drv->extra_clks[i].clk);
++		}
++	}
++	for (i = 0; i < cfg->num_extra_clks; i++) {
++		unsigned long rate = cfg->extra_clks[i].rate;
++		struct clk *clk = drv->extra_clks[i].clk;
++
++		if (!rate || clk_get_rate(clk) == rate)
++			continue;
++
++		drv->rates_changed = true;
++		ret = clk_set_rate(clk, rate);
++		if (ret)
++			goto err_restore;
++	}
++
++	/* Verify ref_clk and all branches sharing a parent after changes. */
++	ret = samsung_usb2_phy_check_clk_rates(drv);
++	if (ret)
++		goto err_restore;
++
++	if (cfg->rate_to_clk) {
++		unsigned long ref_rate = cfg->ref_rate ?: clk_get_rate(drv->ref_clk);
++
++		if (ref_rate != drv->ref_rate || cfg->ref_rate) {
++			ret = cfg->rate_to_clk(ref_rate, &drv->ref_reg_val);
++			if (ret) {
++				drv->ref_rate = old_ref_rate;
++				drv->ref_reg_val = old_ref_reg_val;
++				goto err_restore;
++			}
++			drv->ref_rate = ref_rate;
++		}
++	}
++
++	return 0;
++
++err_restore:
++	samsung_usb2_phy_restore_clk_rates(drv);
++	return ret;
++}
++
+ static int samsung_usb2_phy_power_on(struct phy *phy)
+ {
+ 	struct samsung_usb2_phy_instance *inst = phy_get_drvdata(phy);
+ 	struct samsung_usb2_phy_driver *drv = inst->drv;
++	unsigned long old_ref_rate;
++	u32 old_ref_reg_val;
+ 	int ret;
+ 
+ 	dev_dbg(drv->dev, "Request to power_on \"%s\" usb phy\n",
+@@ -30,27 +172,45 @@ static int samsung_usb2_phy_power_on(struct phy *phy)
+ 			goto err_regulator;
  	}
  
--	drv->vbus = devm_regulator_get(dev, "vbus");
--	if (IS_ERR(drv->vbus)) {
--		ret = PTR_ERR(drv->vbus);
--		if (ret == -EPROBE_DEFER)
--			return ret;
--		drv->vbus = NULL;
-+	if (!cfg->no_vbus) {
-+		drv->vbus = devm_regulator_get_optional(dev, "vbus");
-+		if (IS_ERR(drv->vbus)) {
-+			ret = PTR_ERR(drv->vbus);
-+			if (ret != -ENODEV)
-+				return dev_err_probe(dev, ret,
-+						     "Failed to get vbus regulator\n");
-+			drv->vbus = NULL;
++	mutex_lock(&drv->lock);
++	old_ref_rate = drv->ref_rate;
++	old_ref_reg_val = drv->ref_reg_val;
++	ret = samsung_usb2_phy_set_clk_rates(drv);
++	if (ret)
++		goto err_unlock;
+ 	ret = clk_prepare_enable(drv->clk);
+ 	if (ret)
+ 		goto err_main_clk;
+ 	ret = clk_prepare_enable(drv->ref_clk);
+ 	if (ret)
+ 		goto err_instance_clk;
++	ret = clk_bulk_prepare_enable(drv->cfg->num_extra_clks, drv->extra_clks);
++	if (ret)
++		goto err_extra_clks;
+ 	if (inst->cfg->power_on) {
+-		mutex_lock(&drv->lock);
+ 		ret = inst->cfg->power_on(inst);
+-		mutex_unlock(&drv->lock);
+ 		if (ret)
+ 			goto err_power_on;
+ 	}
++	drv->power_count++;
++	mutex_unlock(&drv->lock);
+ 
+ 	return 0;
+ 
+ err_power_on:
++	clk_bulk_disable_unprepare(drv->cfg->num_extra_clks, drv->extra_clks);
++err_extra_clks:
+ 	clk_disable_unprepare(drv->ref_clk);
+ err_instance_clk:
+ 	clk_disable_unprepare(drv->clk);
+ err_main_clk:
++	if (!drv->power_count) {
++		drv->ref_rate = old_ref_rate;
++		drv->ref_reg_val = old_ref_reg_val;
++		samsung_usb2_phy_restore_clk_rates(drv);
++	}
++err_unlock:
++	mutex_unlock(&drv->lock);
+ 	if (drv->vbus)
+ 		regulator_disable(drv->vbus);
+ err_regulator:
+@@ -65,15 +225,20 @@ static int samsung_usb2_phy_power_off(struct phy *phy)
+ 
+ 	dev_dbg(drv->dev, "Request to power_off \"%s\" usb phy\n",
+ 		inst->cfg->label);
++	mutex_lock(&drv->lock);
+ 	if (inst->cfg->power_off) {
+-		mutex_lock(&drv->lock);
+ 		ret = inst->cfg->power_off(inst);
+-		mutex_unlock(&drv->lock);
+-		if (ret)
++		if (ret) {
++			mutex_unlock(&drv->lock);
+ 			return ret;
 +		}
  	}
++	clk_bulk_disable_unprepare(drv->cfg->num_extra_clks, drv->extra_clks);
+ 	clk_disable_unprepare(drv->ref_clk);
+ 	clk_disable_unprepare(drv->clk);
++	if (drv->power_count && --drv->power_count == 0)
++		samsung_usb2_phy_restore_clk_rates(drv);
++	mutex_unlock(&drv->lock);
+ 	if (drv->vbus)
+ 		ret = regulator_disable(drv->vbus);
  
- 	for (i = 0; i < drv->cfg->num_phys; i++) {
+@@ -201,8 +366,24 @@ static int samsung_usb2_phy_probe(struct platform_device *pdev)
+ 		return PTR_ERR(drv->ref_clk);
+ 	}
+ 
++	if (cfg->num_extra_clks) {
++		drv->extra_clks = devm_kcalloc(dev, cfg->num_extra_clks,
++					       sizeof(*drv->extra_clks), GFP_KERNEL);
++		drv->saved_rates = devm_kcalloc(dev, cfg->num_extra_clks,
++						sizeof(*drv->saved_rates), GFP_KERNEL);
++		if (!drv->extra_clks || !drv->saved_rates)
++			return -ENOMEM;
++
++		for (i = 0; i < cfg->num_extra_clks; i++)
++			drv->extra_clks[i].id = cfg->extra_clks[i].name;
++
++		ret = devm_clk_bulk_get(dev, cfg->num_extra_clks, drv->extra_clks);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to get PHY clocks\n");
++	}
++
+ 	drv->ref_rate = clk_get_rate(drv->ref_clk);
+-	if (drv->cfg->rate_to_clk) {
++	if (drv->cfg->rate_to_clk && !drv->cfg->ref_rate) {
+ 		ret = drv->cfg->rate_to_clk(drv->ref_rate, &drv->ref_reg_val);
+ 		if (ret)
+ 			return ret;
 diff --git a/drivers/phy/samsung/phy-samsung-usb2.h b/drivers/phy/samsung/phy-samsung-usb2.h
-index 1cc0bdf..22086b9 100644
+index e5d8832..1cc0bdf 100644
 --- a/drivers/phy/samsung/phy-samsung-usb2.h
 +++ b/drivers/phy/samsung/phy-samsung-usb2.h
-@@ -71,6 +71,7 @@ struct samsung_usb2_phy_config {
+@@ -35,6 +35,10 @@ struct samsung_usb2_phy_driver {
+ 	const struct samsung_usb2_phy_config *cfg;
+ 	struct clk *clk;
+ 	struct clk *ref_clk;
++	struct clk_bulk_data *extra_clks;
++	unsigned long *saved_rates;
++	unsigned int power_count;
++	bool rates_changed;
+ 	struct regulator *vbus;
+ 	unsigned long ref_rate;
+ 	u32 ref_reg_val;
+@@ -55,7 +59,15 @@ struct samsung_usb2_common_phy {
+ };
+ 
+ 
++struct samsung_usb2_phy_clk {
++	const char *name;
++	unsigned long rate;
++};
++
+ struct samsung_usb2_phy_config {
++	const struct samsung_usb2_phy_clk *extra_clks;
++	unsigned int num_extra_clks;
++	unsigned long ref_rate;
  	const struct samsung_usb2_common_phy *phys;
  	int (*rate_to_clk)(unsigned long, u32 *);
  	unsigned int num_phys;
-+	bool no_vbus;
- 	bool has_mode_switch;
- 	bool has_refclk_sel;
- };
 
 -- 
 2.98.0
