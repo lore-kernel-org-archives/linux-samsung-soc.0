@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273757;
-	b=gWYaMy1VcXzjn+UY4KAWRsfb3tXkSXXWToHhrJJ+bBpn40H3TOXETibCatpgiq8mlirS
-	 KdWbC/EyWSDKLQW9JZbAWB/oJuZCH83BICiz05oZpPLYMezUh77Q8VV/8XzgwNSTiDbju
-	 CpQX2DVOKa4surX9KfSVC8xcwGwRtvhke1cqw9nj2o2TkcdT5dZNUpL3qunS19PZ4Ptiv
-	 LwXQXeagM2kKBlMCzxrleqWnGfPRMN69qLoRfI5KDOY8a+N94HmtndPl9tl19B6myhMug
-	 PXAnItrPoIXjYyjYnXILVRQWyzONti6yPbHrMwvfpTIYs317hs66F7Tkfh4Du6eY6SA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273757;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ZbReEeCiz1a7mESAS4S8NlFq4tKE/B/3sF8HQuXT1fA=;
-	b=YewzXcdt/SsB16rFzQgmqVE5CSv1qMS1L3ZZK4UVLsXUfyXD9kCwC6ltNi0jBcVEC8Ai
-	 jBVXPYDcxZ/Xw6F5dZooP4zPdrS+ESUL7oki6ct3m2COIzolKp5RmAp54kmO2gbATH5eo
-	 sAGazY+fdVDLlWKxQTRasgvKNFs7Q55wH9RSAviMH/GNlNkhgT1pIc7/gXhC04ScAmph8
-	 ncrs+zKZ7DO0nfypkGcj3lImrFwfTEE0Rr/Skw7j4wYeshNk7vhvERJV2+9V5WYA/JSjY
-	 L78yp2RYTSUcgJbp+i1e+If6OEsWr9z6lFT1N8qgW8vAIZrtZAtJCSZhQ+ZlO/ZE5cA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pFzQjycv;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798285643;
+	b=f21WPDV7GjgOcg0j+HVTRV0lcf31d0Vphq7WSQScvV9ZgGDpluNPrPrz96o7GMXRbTYP
+	 DT67PspNeO/kNl7NSVmXr4ELnCWzvVIO3bWBjBTKkq2qsjr8Fomwk8IC4uXML37UbJQA7
+	 XiXu0eM8iK3khVZALhjHgqZb6WHLpJwk7/ESWpx8LqaySDpVSJHxsjf3M5w6Ek7Cx4Xuk
+	 Nn6Hmk6nnxKUXQu+rFx1SiXeH+xUzGQTtZkWdfmWPHJa77FyWGtTmZv2VA58IooTBcT0x
+	 v9btK1MDm5p4nZE/qkr15OVoez6TWWLPBXLHOR6G0SqzsYyi3xwjpD6V73yjXqI1urQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285643;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KREEwoQOm0uSVQ588jtNEAQhcPVA0J0aJE6vhUj8v3k=;
+	b=buyJ5fbL5ZijTGhB7gyiYomyeXj0Nx0mtM1Kj1TwJQYDfvXCcyBmQaMCm2ATN4wfF/Vp
+	 Kc28OCsLPmXcMud2p3UZK+zN/9ydiIuE1LIlNDu/OXe9PYDZTr0WuyhIOD9v3RSTPrCsn
+	 a89lfi7qfjobnEi9zCD5tPxNfoiU+pWgBVgxVHlukrLzito5NMxkzUDBOBN9K/WU+YvOl
+	 LRat+uYqRbnmehqh6BhaFDaWae6/O+2h/PhVx10V7uTiokQVaZEdw7YNEOI2KoBgI5C8h
+	 /X6UcoObGOlHmwxw1QYfxjwqBSYZ6KT/8UlEbeWQVSihUqrFbqVSvvj/ZNVU5ysn8AQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJHyFKUL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD0F606A31A;
+	Sat, 26 Dec 2026 11:47:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJHyFKUL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798285643;
+	b=Tr4PyQLri1nMqmvhRxoN+Ec+me6FZpsTpuTDymaM4pt1L+3N1m7hlWkcAgoVbPBdDlgV
+	 hcp+7zlGffKNd1lWRX6TRjtJC57hC1dvWQj7tJLQIh6FfgRGB11+B8gvDhaqxO5MrwOWd
+	 CYuYp6oVnBIra9Il9YatQaoj/xvkl0nzf8NpTwjpVPWRDsH4CBYftc+xfGGCKjL/7vTxl
+	 VL5jHoTn33uMkmzyrEEu6EGzyBQqvcdFKOiorU/AxOPuoEev1Yoc1oO3nKss2+eIfA247
+	 9UEp4eOgkuHI2fn9vxv1oRGHaxDQKLGYKvDQKhwT0T1cjwty4ztEgeB4Xct3R8oaLqg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798285643;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KREEwoQOm0uSVQ588jtNEAQhcPVA0J0aJE6vhUj8v3k=;
+	b=RUvCf8AtUSM6DxJKY/XaWB0chANvytpjQolPsuAKo198USvQUIbiEpWrHniA/kL3fhJW
+	 bI6RuRJVm3xKad1hxIrmlCJ2GcCk3isMp4v45yipOWkFcux5+R7UcsuNbfYJ+H3zkuYtk
+	 x6iIcwEroF0+gxk9hF9w8nTipSNRWe/XpDe997bMWJi6X3UUQmZnK88g6REG4B7YxLguv
+	 rLGuIib81/eSY+FZ+tCJqxvKMa0DrSFaLeglHO479Hh4dKXj0K6neakSDQ5p4kuwYT+0v
+	 ZbFGTibFu9Q9IDbN9jt4835l9Yhlfx4WLZU0EeCGoDl68TKAA1o3bvyaSJV4VdZK/MA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC33606A6A2
-	for <linux-samsung-soc@vger.kernel.org>; Sat, 26 Dec 2026 08:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDC33606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pFzQjycv
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6da6da36764so447289a12.0
-        for <linux-samsung-soc@vger.kernel.org>; Sat, 26 Dec 2026 00:29:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273755; x=1798878555; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZbReEeCiz1a7mESAS4S8NlFq4tKE/B/3sF8HQuXT1fA=;
-        b=pFzQjycvlx20Wv6fOWO3kCb2nTayUHKFKvt7jPulDj0krvvuPWXn2CfTPrESB3fhFv
-         uqQJkW9dLIg1Mk8wAPUg9bJ4nQVyEom+zfa0KhV/MtMU0jNDYFORTRsIFG6lUAKTYrnD
-         Ta0iiPyQYnazaqwajCyu5FG9glAh1UOhEs2aR1AsPrGWDwR/FgsGvG2gOdcUEB+5wkqB
-         t7M+wFq734SRNX5iqRkTyU0nZ+9DnS1B9DnD+Bfot8rD/uPBwZxYTqZd0OJCLcoUF1EZ
-         K0nxfkuMvniYQOHOyzoxONwkPQBL/tVxyRi51mVYGvJZ1cL1omyqyGyTDusIodc/OBJE
-         8GGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273755; x=1798878555;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZbReEeCiz1a7mESAS4S8NlFq4tKE/B/3sF8HQuXT1fA=;
-        b=DOjVGAbCMwdvLSk/j3KsCeUnlDQkKKz0At96RtKJ7DsvhMlZKohnj6diy9gW70Juk7
-         e0/Wp8vbonxHxd7Bh6AJg6VPYv17tFAo1cIDgTvLZwigLzWao+/6PcxanqOUg7cAG9YB
-         +s6EFHhIJyQZeRp1mTbGqMvrVdFbIMk2H3Al6WGaOXUm0mv/+phepoqABnaHPBCPvZlR
-         EMAgE433H0nAph0eI38PYpUmFuYJyrF2x9Wvo95DyDUNmFhOgorpsfFA6gSQFoPEKdrN
-         tSMWyQm1rJLpbgBTMoAyq2YBsk+5/pfmecwFycE7A7kAJbVtKGovkMMURhclbIUWsNRq
-         iPLg==
-X-Forwarded-Encrypted: i=1; AL+hErH43vqhPk+Wm3X6lMKFZ55ibB4zO39/SKTssfv28eoycGG9Gt720xc+5/O4Sw0jIGN1ciAS73adzUyRrTYE/l3sSQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYIa41N6LbBGZNH1x8cddYUkFeyXNAEvHZrXNjf5uV+rTTh7pa
-	jl+31EzgsEtuhu7PSp64mN2ktYGY7sE9dYyATtUE2BgWOjBM9ywYW4lyDR0ML2atkzY=
-X-Gm-Gg: AZFdTZezMN5RFPm54jDkn345rPV71IMDlLQbgzuoAXkP9/kt6p1l/VJz4AuaceZ7Xg2
-	vgK1vVyE7BspFzf6VhYZiGRSaTQrI/UdHaYSwodn7OSQjyld6SGA1gYshzRb1X11sIdyK/DJuYT
-	sQaZhnuOeuFziXVofnJrRELTvvHhNW8nbqvMRTIzvLdZD9SOay9ZLZ+LLHfitDuUNVXv0d0Qlxj
-	TTwf8hvaaFGYQzj1M/oOmZFMlLa+bjv28+X7CJMSTODBtuLlgHHGwHECDojZFV104SM83nAEZSU
-	33v8uKM894KL6VczBkgt4HJT2GybpE10PWXcSoVOYhc0/EkJOfP/1bvv0InIaYol7ovNMjhH2A2
-	AZI/8hbXZRyuNio5zl3W3KZw4VNUD5rTwftK6b0fumecvUteQ2DZg8vDAEy+kgDrnh3L/AgCLcI
-	ictq2d1lVmdZ+n+G0UYIvdz07wAZuKDT7ALJQDoA5CdvQ46OSAY1p28GVVfGmD3JdQYwe6ZVLFi
-	5emqXUwNQl9NOILRc9x5VC8S4G5IrRXez4js14x+rzEy9FAGgxSJfJepBSGrQtOA0I7EEyQNFO2
-	NNfFVl9yYs+TVrYgoweYi9CnfPa3f71zDMuAyZVRAqA6QMv8jCVMWjUH8lIudTeimkOQKLArBjZ
-	IpKAn9tBZr+bPpFhShkYjnBrI/wMtZuYVPF3Ns4s=
-X-Received: by 2002:a05:6402:4597:b0:6bb:3374:42c1 with SMTP id 4fb4d7f45d1cf-6d2ff9c68f0mr7723577a12.19.1798273755291;
-        Sat, 26 Dec 2026 00:29:15 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3d4ab5458sm3656519a12.28.2026.12.26.00.29.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:29:14 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:29:02 +0000
-Subject: [PATCH v9 9/9] pmdomain: samsung: add support for google,gs101-pd
+	by smtp.kernel.org (Postfix) with ESMTPS id 001971F000DB;
+	Sat, 26 Dec 2026 11:47:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798285643;
+	bh=KREEwoQOm0uSVQ588jtNEAQhcPVA0J0aJE6vhUj8v3k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aJHyFKULJ+kuXPJqNc3sNohBJc1PvMe24SFoEOj0aCmR4BDjLzoruNvju0l/F8Ehp
+	 DC5e+o4cT5YD9J1Di3+JqQjjEa2nHh84J6kYL1wp5UaSJrLPfEdpApBZxo6ed/Tno2
+	 +lzLEqzN0lN35RQZq97SkU2xYuxjO3zGibiWWQUGSYZRnyjNlcxz/GsptA6YaI/Ht6
+	 mzkQud7ZHdOvF5UJk3GVdly1e1cmDfvtnWhnHmDxlZPqdBXJp/3ozBHnU10B2V7MvW
+	 HZrNrsDqmbrW8ezWOM4mVLd4jhBH6zfgOI1MINuSaEC70d072EYkTEsNQfeKR54xCs
+	 VY7ri0bYeGppg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7CA2257C01;
+	Sat, 26 Dec 2026 11:47:22 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 11:47:20 +0000
+Subject: [PATCH 1/2] clk: samsung: pll: Sign-extend KDIV for pll_1460x and
+ mask updates
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -93,72 +84,181 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-gs101-pd-v9-9-82aed26e3e52@linaro.org>
-References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
-In-Reply-To: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
-To: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Alexey Klimov <alexey.klimov@linaro.org>, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-pm@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.15.2
+Message-Id: <20261226-clk-samsung-pll1460x-v1-1-b337082de12b@gmail.com>
+References: <20261226-clk-samsung-pll1460x-v1-0-b337082de12b@gmail.com>
+In-Reply-To: <20261226-clk-samsung-pll1460x-v1-0-b337082de12b@gmail.com>
+To: peter.griffin@linaro.org, bmasney+clk@redhat.com, sboyd@kernel.org, 
+ krzk@kernel.org, s.nawrocki@samsung.com, jbrunet+clk@baylibre.com, 
+ cw00.choi@samsung.com
+Cc: linux-clk@vger.kernel.org, alim.akhtar@samsung.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285640; l=6395;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=oLi5orF01zr1hKHnVt64PU1HYASxunx5LpRy47CXKYo=;
+ b=lw7E6IwZK4iIoEzxWXsrDswP9YXBbO5pPA+CxKojGq+hXqGTc2sUfHkGmpEclgoXHbOGP2Frb
+ FEplTdps8JDCkOZgnxRkZmIEmV02AG/BHPEE7ElaSRqccNKKjxYDKwO
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Now that parent-PMU regmap lookup, driver removal, DTZPC SMC
-save/restore, and optional domain-supply regulator control are in
-place, wire up Google GS101 power domains.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-On GS101, power domain local power configuration and status use a
-single bit (BIT(0)), registers are accessed via the parent PMU's
-regmap, and DTZPC SMC calls use offset 0x0204 from the access
-controller base address.
+For pll_1460x, the 16-bit fractional K divider in CON1 is a signed
+two's-complement value, matching Samsung's universal7420 vendor driver
+(drivers/clk/samsung/clk-pll.c:799-837) and mainline pll_36xx,
+pll_0831x, pll_2650x and pll_2650xx. Mainline
+samsung_pll46xx_recalc_rate() treats KDIV as unsigned.
 
-Add gs101_cfg and the google,gs101-pd match table entry.
+On a Galaxy S6 (SM-G9209, Exynos7420), the bootloader leaves
+AUD_PLL_CON0 at 0xa0210122 and AUD_PLL_CON1 at 0xffffc49c (M=33, P=1,
+S=2, K=-15204). Unsigned interpretation reports fout_aud_pll as
+202,608,032 Hz instead of 196,608,032 Hz, shifting dout_aud_cdclk
+(101,304,016 -> 98,304,016 Hz) and sclk_i2s1 (12,663,002 ->
+12,288,002 Hz).
 
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Sign-extend KDIV as s16 for pll_1460x only. Keep pll_4600, pll_4650 and
+pll_4650c unsigned because Exynos4 EPLL uses unsigned KDIV values above
+32767 (for example, k=47710 in clk-exynos4.c). Also guard against
+pdiv == 0 (divide-by-zero in do_div()) and compute m as s64 returning 0
+when m <= 0 (preventing u32 wraparound when mdiv == 0 and kdiv < 0).
+
+Also fix two related bugs in samsung_pll46xx_mpk_change() and
+samsung_pll46xx_set_rate():
+- Pass struct samsung_clk_pll * to samsung_pll46xx_mpk_change() so
+  pll_1460x uses PLL1460X_MDIV_MASK (10 bits) instead of
+  PLL46XX_MDIV_MASK (9 bits), pll_4650c uses PLL4650C_KDIV_MASK, and
+  old_kdiv is compared against (rate->kdiv & kdiv_mask).
+- Use kdiv_mask (PLL4650C_KDIV_MASK for pll_4650c, PLL46XX_KDIV_MASK
+  otherwise) when clearing and writing CON1 so negative values stored
+  in unsigned int do not clobber MFR/MRR or bits [23:22]/[31:29],
+  matching samsung_pll0831x_set_rate() and samsung_pll2650x_set_rate().
+
+The recalc_rate() change was verified live on a Samsung Galaxy S6
+(SM-G9209, Exynos7420). The pdiv/m guards, mpk_change() and set_rate()
+paths, and this v7.4-rc7 patch were compile-tested only.
+
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/pmdomain/samsung/exynos-pm-domains.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/clk/samsung/clk-pll.c | 54 +++++++++++++++++++++++++++++++------------
+ 1 file changed, 39 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdomain/samsung/exynos-pm-domains.c
-index 6e42ca8f5a4d..ff9976aee88b 100644
---- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-+++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -10,6 +10,7 @@
- // based power domain support is included.
+diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
+index 3d837bd..e18ecb8 100644
+--- a/drivers/clk/samsung/clk-pll.c
++++ b/drivers/clk/samsung/clk-pll.c
+@@ -777,7 +777,9 @@ static unsigned long samsung_pll46xx_recalc_rate(struct clk_hw *hw,
+ 				unsigned long parent_rate)
+ {
+ 	struct samsung_clk_pll *pll = to_clk_pll(hw);
+-	u32 mdiv, pdiv, sdiv, kdiv, pll_con0, pll_con1, shift;
++	u32 mdiv, pdiv, sdiv, pll_con0, pll_con1, shift;
++	s32 kdiv;
++	s64 m;
+ 	u64 fvco = parent_rate;
  
- #include <linux/arm-smccc.h>
-+#include <linux/bits.h>
- #include <linux/container_of.h>
- #include <linux/delay.h>
- #include <linux/err.h>
-@@ -265,8 +266,17 @@ static const struct exynos_pm_domain_config exynos5433_cfg = {
- 	.local_pwr_cfg		= 0xf,
- };
+ 	pll_con0 = readl_relaxed(pll->con_reg);
+@@ -786,29 +788,45 @@ static unsigned long samsung_pll46xx_recalc_rate(struct clk_hw *hw,
+ 				PLL1460X_MDIV_MASK : PLL46XX_MDIV_MASK);
+ 	pdiv = (pll_con0 >> PLL46XX_PDIV_SHIFT) & PLL46XX_PDIV_MASK;
+ 	sdiv = (pll_con0 >> PLL46XX_SDIV_SHIFT) & PLL46XX_SDIV_MASK;
+-	kdiv = pll->type == pll_4650c ? pll_con1 & PLL4650C_KDIV_MASK :
+-					pll_con1 & PLL46XX_KDIV_MASK;
++	if (pll->type == pll_4650c)
++		kdiv = pll_con1 & PLL4650C_KDIV_MASK;
++	else if (pll->type == pll_1460x)
++		kdiv = (s16)(pll_con1 & PLL46XX_KDIV_MASK);
++	else
++		kdiv = pll_con1 & PLL46XX_KDIV_MASK;
  
-+static const struct exynos_pm_domain_config gs101_cfg = {
-+	.local_pwr_cfg		= BIT(0),
-+	.smc_offset		= 0x0204,
-+	.use_parent_regmap	= true,
-+};
+ 	shift = ((pll->type == pll_4600) || (pll->type == pll_1460x)) ? 16 : 10;
+ 
+-	fvco *= (mdiv << shift) + kdiv;
++	if (!pdiv)
++		return 0;
 +
- static const struct of_device_id exynos_pm_domain_of_match[] = {
- 	{
-+		.compatible = "google,gs101-pd",
-+		.data = &gs101_cfg,
-+	}, {
- 		.compatible = "samsung,exynos4210-pd",
- 		.data = &exynos4210_cfg,
- 	}, {
++	m = ((s64)mdiv << shift) + kdiv;
++	if (m <= 0)
++		return 0;
++
++	fvco *= m;
+ 	do_div(fvco, (pdiv << sdiv));
+ 	fvco >>= shift;
+ 
+ 	return (unsigned long)fvco;
+ }
+ 
+-static bool samsung_pll46xx_mpk_change(u32 pll_con0, u32 pll_con1,
+-				const struct samsung_pll_rate_table *rate)
++static bool samsung_pll46xx_mpk_change(struct samsung_clk_pll *pll,
++				       u32 pll_con0, u32 pll_con1,
++				       const struct samsung_pll_rate_table *rate)
+ {
+-	u32 old_mdiv, old_pdiv, old_kdiv;
++	u32 old_mdiv, old_pdiv, old_kdiv, mdiv_mask, kdiv_mask;
+ 
+-	old_mdiv = (pll_con0 >> PLL46XX_MDIV_SHIFT) & PLL46XX_MDIV_MASK;
++	mdiv_mask = (pll->type == pll_1460x) ? PLL1460X_MDIV_MASK :
++					       PLL46XX_MDIV_MASK;
++	kdiv_mask = (pll->type == pll_4650c) ? PLL4650C_KDIV_MASK :
++					       PLL46XX_KDIV_MASK;
++	old_mdiv = (pll_con0 >> PLL46XX_MDIV_SHIFT) & mdiv_mask;
+ 	old_pdiv = (pll_con0 >> PLL46XX_PDIV_SHIFT) & PLL46XX_PDIV_MASK;
+-	old_kdiv = (pll_con1 >> PLL46XX_KDIV_SHIFT) & PLL46XX_KDIV_MASK;
++	old_kdiv = (pll_con1 >> PLL46XX_KDIV_SHIFT) & kdiv_mask;
+ 
+-	return (old_mdiv != rate->mdiv || old_pdiv != rate->pdiv
+-		|| old_kdiv != rate->kdiv);
++	return (old_mdiv != rate->mdiv || old_pdiv != rate->pdiv ||
++		old_kdiv != (rate->kdiv & kdiv_mask));
+ }
+ 
+ static int samsung_pll46xx_set_rate(struct clk_hw *hw, unsigned long drate,
+@@ -816,7 +834,7 @@ static int samsung_pll46xx_set_rate(struct clk_hw *hw, unsigned long drate,
+ {
+ 	struct samsung_clk_pll *pll = to_clk_pll(hw);
+ 	const struct samsung_pll_rate_table *rate;
+-	u32 con0, con1, lock;
++	u32 con0, con1, lock, kdiv_mask;
+ 
+ 	/* Get required rate settings from table */
+ 	rate = samsung_get_pll_settings(pll, drate);
+@@ -829,7 +847,7 @@ static int samsung_pll46xx_set_rate(struct clk_hw *hw, unsigned long drate,
+ 	con0 = readl_relaxed(pll->con_reg);
+ 	con1 = readl_relaxed(pll->con_reg + 0x4);
+ 
+-	if (!(samsung_pll46xx_mpk_change(con0, con1, rate))) {
++	if (!(samsung_pll46xx_mpk_change(pll, con0, con1, rate))) {
+ 		/* If only s change, change just s value only*/
+ 		con0 &= ~(PLL46XX_SDIV_MASK << PLL46XX_SDIV_SHIFT);
+ 		con0 |= rate->sdiv << PLL46XX_SDIV_SHIFT;
+@@ -862,11 +880,17 @@ static int samsung_pll46xx_set_rate(struct clk_hw *hw, unsigned long drate,
+ 			(rate->sdiv << PLL46XX_SDIV_SHIFT);
+ 
+ 	/* Set PLL K, MFR and MRR values. */
++	kdiv_mask = (pll->type == pll_4650c) ? PLL4650C_KDIV_MASK :
++					       PLL46XX_KDIV_MASK;
+ 	con1 = readl_relaxed(pll->con_reg + 0x4);
+-	con1 &= ~((PLL46XX_KDIV_MASK << PLL46XX_KDIV_SHIFT) |
++	con1 &= ~((kdiv_mask << PLL46XX_KDIV_SHIFT) |
+ 			(PLL46XX_MFR_MASK << PLL46XX_MFR_SHIFT) |
+ 			(PLL46XX_MRR_MASK << PLL46XX_MRR_SHIFT));
+-	con1 |= (rate->kdiv << PLL46XX_KDIV_SHIFT) |
++	/*
++	 * pll_1460x kdiv is 16-bit two's complement stored in unsigned int;
++	 * mask it so negative values do not clobber MFR/MRR or [23:22]/[31:29].
++	 */
++	con1 |= ((rate->kdiv & kdiv_mask) << PLL46XX_KDIV_SHIFT) |
+ 			(rate->mfr << PLL46XX_MFR_SHIFT) |
+ 			(rate->mrr << PLL46XX_MRR_SHIFT);
+ 
 
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.98.0
+
 
