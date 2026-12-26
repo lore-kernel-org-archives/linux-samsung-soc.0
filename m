@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273526;
-	b=ZOXwEnRUHPwgl4h6KnO7Ir3vzMqS27Hw60cZAf8TCXHQtsuphfJ3kMzOytkq1y/VyTNP
-	 nLrM26ZvWsYdSC+Fg+qYjGyf+1mINCjmvUtP3pZIV04CCYWjvtx70QtuRfFpzf9CY5KBO
-	 mkicQYR+pMEg66RX6TfCokY7pcIDbPrn4d5OaPoRu3DtCgDTWnJfVxd/unwWqw4zWJMf7
-	 MOj1Ky5uPtdhJgekpjOH8hNJzOHecPjcy2+k0qzw3utluW/A76oO07SRjNx1XtIzRm3JN
-	 5EE8dcQqiNgCyuTZMVR2fsEgYMRgeFsN6ylEiVRCZZjKL2uhU7duzzGuBH5A848tRDw==
+	t=1798273527;
+	b=OM/TsUXrWX9sceMq7M5wDY3ondbB5HSwq2ioYUIhhAqpTtG6ApwMZ+/mSg7vBuBqH8Aj
+	 v+JKP3096MBj18BOynE8h7Oq6wEVgH0gzW4D6f6PXFHpDDbZYJpoEMszFYEhqLUtUhM95
+	 uxBEuqKavRZ6Fj/GRHJrtzY2TOLFE9sXSfRzvCHJW1h3izKWQjrAap2mXIkVZ9I5KmiD2
+	 BLvZ7DQO7YKBBgucXrsXOvGtCmHDbLGI6UptfujeeHnaubnGTEZZoQl4ASrBs6IDUnUoj
+	 kUwo7CTyuhJpK6/h94BHR9/1kJjxYk2H0QtVStQpaN73vrHQvpsw/ke6P4h2MWd55yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273527;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=T+oFnYa2hcnV+LbzHdLZGetBH4GcY8DPVdcez2cTkmo=;
-	b=x0ICEzHEqf1jw84cMtneuj46ZR9D1a3xuCNicNfy3QLd2ONFt0wvlcv8rBiNbYRNCqo1
-	 Q8hOSdcr3Z64vfQpoWq1eYVM3a/BfI6uwcUgIx43aPUjAJMhewSh5Y+7i86RkRWJQNQcB
-	 dFO7jvhvZ3V4nWGV/7JdWPKhMVxWFCF95MygDghaYbSfFbOwne4WGTg8RIM3yNAEiPw9A
-	 R4cL1ip1H+yDShVF4rQBT4tCga2qgVqG3jiddv7p6IQ7+x44hMrN/tst3EN19HLqS1GRK
-	 FkmURZ9D6rxTYx5Vo5nUnj1Pj1Dm1W6AuGp4xeBjznJH/rkgXE/TUb797jWp+gPIV8Q==
+	bh=Bl1L3RvSCoCYb3X6v82uW0db/gBQCkxTkqmPYKMBvpk=;
+	b=upFb2wuCvu5svL4Nyhf6nEuhn720ExH/fzF5qsi0pwQq2QIOWtxlufnX5I1lg1fdUpoF
+	 wmfYcX2IqmbSLPUwE3npeGMgvGLk/dV03N10Yag2Tszk4WCENMihe+3kalH0ner6nHnDM
+	 c52PtyT1HpYW1SFccoSEMLv7QV4lNIMxSgQoYwEodwTW2RkLCENjLqPZtmEaCebVqaVSU
+	 fWSSyAQLYxbGR462d0/tRAxRn8B9z1Leui4f0/R7vZvi0dLYUgDK3uI1beKTKPpveTQpT
+	 mMNSHmpk9eCsVJu+lBFl1yEmGi4aMHoTUD4AXZXBFNzUTpV/pd3ahgoWRabStG4wz3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZV5k0jmH;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jyrhA1Xk;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCCC606A337
-	for <linux-samsung-soc@vger.kernel.org>; Sat, 26 Dec 2026 08:25:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCCC606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AFE8606A683
+	for <linux-samsung-soc@vger.kernel.org>; Sat, 26 Dec 2026 08:25:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AFE8606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZV5k0jmH
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c521de65d01so552232066b.1
-        for <linux-samsung-soc@vger.kernel.org>; Sat, 26 Dec 2026 00:25:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jyrhA1Xk
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55abbe80d3so578133366b.3
+        for <linux-samsung-soc@vger.kernel.org>; Sat, 26 Dec 2026 00:25:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273524; x=1798878324; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798273525; x=1798878325; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=T+oFnYa2hcnV+LbzHdLZGetBH4GcY8DPVdcez2cTkmo=;
-        b=ZV5k0jmHc6OcPGPBMqTilrmfb6wXAOGB2oUJctcOD2B/G/5pfS7lAhWPZWxPxfwOvq
-         /r+NxZz/gRFbjB8/xAyq4JPPbobfRz1VBnBkAUxset9CiV0NQNOWlGlmrd+uoXHbW8+g
-         XeEL7OcdSPvCkwuTYpYzbU//FIH1cW5z/MXS0vux5V68J97t0vVXUFd67ktOyDAJwGrY
-         50J/k+2TH+XvXHpgHntHFpIUJA6ISqslj1awOdmtkkGZolYkUIG6nR2Yxq7KvXJvNje+
-         mbVeGlGesaHG3IrsfayNYpnXom5LxOmLOm7PobVhWYBO4wSMsKKxEebqy3M/DIjq14Zq
-         3ogw==
+        bh=Bl1L3RvSCoCYb3X6v82uW0db/gBQCkxTkqmPYKMBvpk=;
+        b=jyrhA1XkvOTBrlwF7kk6ZOUBuFSv9L5DwjrcO2IZOzd6Wf8xPiBkTknSEqm8IV9vCP
+         5Oxb1KOmDjjyUsFov9Qu/1xtiJ8t+jYpdvpkTq/CSU4GwJH0z46ZFnA9PNl2tLb+hjoc
+         0u4Sr6Iij8pdtL2+/98hwgxSe1cD756UTYBh6UXwwsAf88pUEhjNTkg/JGTyWU/5PkQi
+         ovg+0BOOqQwt35PZ0GZrLG2KiMM/kKCmoJCNMjL7F2lZoT/4NboyBrh0R29xkjf4nhQA
+         h8bbRUou0FNygX0XohbKxtRCxw3C+z2x+CAkNztlOLStkravhjPmJTmYPRylNKjHz64y
+         BAVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273524; x=1798878324;
+        d=1e100.net; s=20260707; t=1798273525; x=1798878325;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=T+oFnYa2hcnV+LbzHdLZGetBH4GcY8DPVdcez2cTkmo=;
-        b=mg8nqALue7YGI1igW1wyaoH5MoXi/w9uCALNi0AiHmhkj6c4X9uLVK7jdekfOLW0oH
-         N5Cop3EniTL+f11H+Fbhrrh/7BSFoLKjO7fydGqS8S41C6aQ/1u32hswIkIlfYT9zuhQ
-         U3uN7IwUW/K0xLlPk5fh826K/xJhez2CZ+Vc2j5hoaWAUwr2eh4TZmJXBXsbD9aAUrg2
-         liN8iy22AQJDQ2kuTWzsFvq9L3FVjm8y3PbiN/c03ekML5Gi4BRjMMzUtg8C2fqPidA7
-         edDXgbW6Z1C4I5PTZJBdKvvrJpJSbzj2WoaNtoV4bo/PasM1YTEpSmsJYCwswvcN+KHj
-         UnGg==
-X-Forwarded-Encrypted: i=1; AL+hErHHBW4efhGZRkCqwnGqEVmVgm36G/K+83zaCYZnmjoHzqtjphITaKhPkluClTUAkTczN69O8HUON4eDqX0jYYuYMw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFncLassmstWrvOJ36W2yi3Mi1zO+AeOz3BC2xDmcZALQQem9gy
-	QrBEt6+RqFIjnuqIVgZgy90hiA/FgsmT5x314Cso6W5stLs+fRAoJJDxXfKwdXWN2Ao=
-X-Gm-Gg: AZFdTZdPtefpu/F8w5ZSO6eZoG940Tv2nCnchz14Cv/C+n8K4rjBcI4kv+Jb/7xTeCJ
-	Wof2D6eY0DUCrfmyxkNtVQBI/ZBI871+zx0aoyEXrNyTVXHcQR44ZST6Lq3Wtj+j/XHgPCdHJFS
-	N6cnuJIsFcGLx/upnKfa8g15tZYVbyY9imYdUXP6LSq1u4TXm2jlYM1YpoSsGXHeOQEQH2uUyFk
-	IUU/8X9nrdXwAHJQJBGGp5vvx6lsuWRq2dmu1lfLvnUBYlIFrWwb7BRVyq+FpUbb8ENbdKhwOBS
-	ex1mJXTgE3Zz5VFzWvisxPRZn4E4S4iYHZk4F1iHunThKCMrfCb0ZvcsGqxNCFZ4otUpR+nCSLp
-	4UfO7GEPkoYg473PvaM/tkFxTRLPvzX6S+YP7gjIpmuEAlK7v8w+WZslg9a8FGyJ/NR7B2M8MM3
-	HEoLasF+jw7B03xZpjlFi+TIjt5WZIOxqQqJIvmENmjBkTj5Q1TYRrwqb+yApHpWtCEqHsMJZqr
-	aoIHPJNI0EsWAlllQygU+R/L6kQt7zb2e3mR+jbYnbABmGyBORrHxvw7jrADNCmiLGYz/BN/3X2
-	Lf5wGoaJ+qipKhoLVPasiUlxyzNXLNWSnJc3yDRPG755c6AHSrGz9brV1SFC6CnwAXiHb7A/JXe
-	wCnzlK5bjL5g1QSYeJCovoeLgBy97pJqLm1iJH+awwUcRDC9UBHxqTaP7/wLI
-X-Received: by 2002:a17:906:478c:b0:c4d:4e5f:b138 with SMTP id a640c23a62f3a-c59ea818facmr874835366b.20.1798273523685;
-        Sat, 26 Dec 2026 00:25:23 -0800 (PST)
+        bh=Bl1L3RvSCoCYb3X6v82uW0db/gBQCkxTkqmPYKMBvpk=;
+        b=RbgL2/naobsPyTjZOxzelGr7Ra4N2kCUpC6k54j/jEPTgkpCX223LRQ7qGmBnrMGlX
+         oNM7vgFIsLIC9lIUqhVtFxDa2FmLwGDTb3xkUwxR0acnSxWRlcx18AjLQAoFMFlv2P9+
+         CVyt9lqs6hbk9EZvv03VEODEeR5OKQTaDFR6ZEgl88FSgjD3TgsjQEId99MXZpUQjSjB
+         M8tBJ4R7039weHPSMyIYP+N2lOTROqubdlQ968z3R2Dk3LVszsCVuLeiQVhIM5tJREcK
+         Oskx7UfvXV0iqIRbwjltg9qxOkjPGh1/iOLZpOWqtDlDEk+gnx71u7UqxQ4pGZKycKfe
+         aeMg==
+X-Forwarded-Encrypted: i=1; AL+hErFHLjc1qsW5+WB3o6f5TxMXuf7Ip5zaQH4E1SuzfmtHvTdwThgMriPSBX0chE/3nBT2F4UtzC0+wNPEGbWlp+t+TA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGYWzg3pLMK4+J47CuPjAbWshpiZLKKEEF4eSGd9sWbIOsBE6N
+	qOrtX+SGyrhjc5RqmCMnU6XwqQsjwSTx7bNYHpsf1NbQy83izclTk/WH5xPnAjKHTEM=
+X-Gm-Gg: AZFdTZe8RdASkHGHKZSaRjmc2et/aFx3EmO365aB4riLjU35QeY1l6Q5BreepgGQX/C
+	AkbO1LDDyX8PJgBfpcAVo2oPzvbslIfaBd2DO1oq9z0UTumePsEK5G64+tcdPnR6Uk5tNvptoPE
+	Bf1gKlOjpJS5504JO6ZAsNObEvxqLFZxcmJC7byETPwdyYwaalwGslJHwtLT4htiR18NBS9FBxW
+	T5p2IGvo8m+njlRu7sOClAP+kdnLSODFrSXeohaOf9RNZZ9oAowxNfIh/vCVEnCrW4D55smSlcn
+	6eotFS9ItGzYM4wAPk0T3FclA/ZxsZL08SnJpLhgW8X8Y2Ysk/ncx8yN0G+V0qEWQVqBaPAgguI
+	Ppg45GzKEvEdvnt+emFcsQjkufOBsOkyGM8z722FK8sDbI3e+7x7qA2VX2IsLrCd3c7KP0iYI/g
+	vMtV/julyrwMCLqrHubtZojofMseavPPnlGrCtqcCpCy1yXEBIZutHRoQWXaBmvOopyHSPbxW8d
+	BHihoiO8MgPArVQRksh3kIG0qr3VRuwu076owzeEK4aoEiiQ+E/+biqD3NderGHKH+qQyoPX5cj
+	7m90Fm0YxLfBLt8LJ13JY9tVVM7F1IYRqFf1u76awE9KsiHSG/DGL7tsO1uEkPOcfRzKrxWG5mL
+	VZ/ipf2fcGztNp3W4hU8qoeC6dtyi2vlU4OxAYeA=
+X-Received: by 2002:a17:907:daa:b0:c51:f492:3396 with SMTP id a640c23a62f3a-c59ea8193c2mr872200666b.19.1798273524813;
+        Sat, 26 Dec 2026 00:25:24 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ddd0sm579293966b.71.2026.12.26.00.25.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ddd0sm579293966b.71.2026.12.26.00.25.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:25:22 -0800 (PST)
+        Sat, 26 Dec 2026 00:25:23 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:25:11 +0000
-Subject: [PATCH v9 2/3] dt-bindings: soc: samsung: exynos-pmu: split out
- google,gs101-pmu
+Date: Sat, 26 Dec 2026 08:25:12 +0000
+Subject: [PATCH v9 3/3] dt-bindings: soc: google: gs101-pmu: allow power
+ domains as children
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-b4-gs101-pmu-bindings-v9-2-838d7d490cd5@linaro.org>
+Message-Id: <20261226-b4-gs101-pmu-bindings-v9-3-838d7d490cd5@linaro.org>
 References: <20261226-b4-gs101-pmu-bindings-v9-0-838d7d490cd5@linaro.org>
 In-Reply-To: <20261226-b4-gs101-pmu-bindings-v9-0-838d7d490cd5@linaro.org>
 To: Krzysztof Kozlowski <krzk@kernel.org>, 
@@ -110,175 +110,120 @@ Cc: Peter Griffin <peter.griffin@linaro.org>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-The google,gs101-pmu binding is going to acquire additional (pattern)
-properties that do not apply to other PMUs supported by exynos-pmu.yaml.
+Power domains on Google GS101 are implemented in the PMU and should be
+modelled as child nodes of the PMU.
 
-Split google,gs101-pmu, along with its google,pmu-intr-gen-syscon and
-reboot-mode restrictions, into a separate binding file.
+Allow power-domain@ child nodes (requiring compatible) and the
+corresponding ranges, #address-cells, and #size-cells properties.
+Conditionally require ranges, #address-cells, and #size-cells when any
+power-domain@ child node is present, and link them via dependentRequired
+so partial bus properties without children are also caught while
+existing GS101 DTS files without power-domain children continue to
+validate cleanly.
 
-Omit the following exynos-pmu.yaml properties that do not apply to
-GS101:
-- clocks, clock-names, and #clock-cells: specific to the legacy
-  Exynos3/4/5 PMU CLKOUT provider and not used on GS101.
-- interrupt-controller and #interrupt-cells: only used by older
-  Exynos3/4/5 PMUs acting as a wakeup interrupt controller. On GS101,
-  PMU interrupt generation uses the separate google,gs101-pmu-intr-gen
-  syscon, and wakeup interrupts are handled by the ALIVE pinctrl nodes.
-- dp-phy and mipi-phy: already disallowed for google,gs101-pmu in
-  exynos-pmu.yaml (specific to older Exynos3/4/5/7870 SoCs).
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- .../bindings/soc/google/google,gs101-pmu.yaml      | 73 ++++++++++++++++++++++
- .../bindings/soc/samsung/exynos-pmu.yaml           | 27 --------
- MAINTAINERS                                        |  1 +
- 3 files changed, 74 insertions(+), 27 deletions(-)
+ .../bindings/soc/google/google,gs101-pmu.yaml      | 63 ++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml b/Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml
-new file mode 100644
-index 000000000000..9974941af439
---- /dev/null
+index 9974941af439..ecc64b5932f6 100644
+--- a/Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml
 +++ b/Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml
-@@ -0,0 +1,73 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/soc/google/google,gs101-pmu.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Google GS101 Power Management Unit (PMU)
-+
-+maintainers:
-+  - André Draszik <andre.draszik@linaro.org>
-+
-+properties:
-+  compatible:
-+    const: google,gs101-pmu
-+
-+  reg:
-+    maxItems: 1
-+
-+  reboot-mode:
-+    $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
-+    description:
-+      Reboot mode to alter bootloader behavior for the next boot
-+
-+    patternProperties:
-+      # Negative look-ahead to disallow unsupported modes. The '$' has to be
-+      # part of lookahead group to work, instead of trailing outside of ().
-+      "^mode-(?!(bootloader$|charge$|dm-verity-device-corrupted$|fastboot$|reboot-ab-update$|recovery$)|rescue$|shutdown-thermal$|shutdown-thermal-battery$)": false
-+
-+    unevaluatedProperties: false
-+
-+  syscon-poweroff:
-+    $ref: /schemas/power/reset/syscon-poweroff.yaml#
-+    unevaluatedProperties: false
-+    description:
-+      Node for power off method
-+
-+  syscon-reboot:
-+    $ref: /schemas/power/reset/syscon-reboot.yaml#
-+    unevaluatedProperties: false
-+    description:
-+      Node for reboot method
-+
-+  google,pmu-intr-gen-syscon:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Phandle to PMU interrupt generation interface.
-+
-+required:
-+  - compatible
-+  - reg
-+  - google,pmu-intr-gen-syscon
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    system-controller@17460000 {
-+        compatible = "google,gs101-pmu";
-+        reg = <0x17460000 0x10000>;
-+
-+        google,pmu-intr-gen-syscon = <&pmu_intr_gen>;
-+
-+        syscon-poweroff {
-+            compatible = "syscon-poweroff";
-+            offset = <0x3e9c>; /* PAD_CTRL_PWR_HOLD */
-+            mask = <0x00000100>;
-+            value = <0x0>;
-+        };
-+
-+        syscon-reboot {
-+            compatible = "google,gs101-reboot";
-+        };
-+    };
-diff --git a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-index 5bd39876e3b3..48e48069be2c 100644
---- a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-+++ b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-@@ -12,8 +12,6 @@ maintainers:
- properties:
-   compatible:
-     oneOf:
--      - enum:
--          - google,gs101-pmu
-       - items:
-           - enum:
-               - samsung,exynos3250-pmu
-@@ -110,11 +108,6 @@ properties:
-     description:
-       Node for reboot method
+@@ -16,6 +16,14 @@ properties:
+   reg:
+     maxItems: 1
  
--  google,pmu-intr-gen-syscon:
--    $ref: /schemas/types.yaml#/definitions/phandle
--    description:
--      Phandle to PMU interrupt generation interface.
--
++  ranges: true
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
+   reboot-mode:
+     $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
+     description:
+@@ -45,11 +53,47 @@ properties:
+     description:
+       Phandle to PMU interrupt generation interface.
+ 
++patternProperties:
++  "^power-domain@[0-9a-f]+$":
++    type: object
++    description: Child node describing one power domain within the PMU
++
++    additionalProperties: true
++
++    properties:
++      compatible:
++        const: google,gs101-pd
++
++    required:
++      - compatible
++
  required:
    - compatible
    - reg
-@@ -190,26 +183,6 @@ allOf:
-             # part of lookahead group to work, instead of trailing outside of ().
-             "^mode-(?!(bootloader$|download$|fastboot$|recovery$))": false
+   - google,pmu-intr-gen-syscon
  
--  - if:
--      properties:
--        compatible:
--          contains:
--            enum:
--              - google,gs101-pmu
--    then:
--      properties:
--        reboot-mode:
--          patternProperties:
--            # Negative look-ahead to disallow unsupported modes. The '$' has to be
--            # part of lookahead group to work, instead of trailing outside of ().
--            "^mode-(?!(bootloader$|charge$|dm-verity-device-corrupted$|fastboot$|reboot-ab-update$|recovery$)|rescue$|shutdown-thermal$|shutdown-thermal-battery$)": false
--
--      required:
--        - google,pmu-intr-gen-syscon
--    else:
--      properties:
--        google,pmu-intr-gen-syscon: false
--
++dependentRequired:
++  ranges:
++    - "#address-cells"
++    - "#size-cells"
++  "#address-cells":
++    - ranges
++    - "#size-cells"
++  "#size-cells":
++    - ranges
++    - "#address-cells"
++
++allOf:
++  - if:
++      not:
++        patternProperties:
++          "^power-domain@[0-9a-f]+$": false
++    then:
++      required:
++        - ranges
++        - "#address-cells"
++        - "#size-cells"
++
+ additionalProperties: false
+ 
  examples:
-   - |
-     #include <dt-bindings/clock/exynos5250.h>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 5e5417a48d0b..44ec861a7733 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11615,6 +11615,7 @@ F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
- F:	Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
- F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
- F:	Documentation/devicetree/bindings/soc/google/google,gs101-dtzpc.yaml
-+F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml
- F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
- F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
- F:	arch/arm64/boot/dts/exynos/google/
+@@ -57,6 +101,9 @@ examples:
+     system-controller@17460000 {
+         compatible = "google,gs101-pmu";
+         reg = <0x17460000 0x10000>;
++        ranges = <0x0 0x17460000 0x10000>;
++        #address-cells = <1>;
++        #size-cells = <1>;
+ 
+         google,pmu-intr-gen-syscon = <&pmu_intr_gen>;
+ 
+@@ -70,4 +117,20 @@ examples:
+         syscon-reboot {
+             compatible = "google,gs101-reboot";
+         };
++
++        pd_g3d: power-domain@1e00 {
++            compatible = "google,gs101-pd";
++            reg = <0x1e00 0x80>;
++            #power-domain-cells = <0>;
++            label = "g3d";
++            samsung,dtzpc = <&dtzpc_g3d>;
++        };
++
++        power-domain@2000 {
++            compatible = "google,gs101-pd";
++            reg = <0x2000 0x80>;
++            #power-domain-cells = <0>;
++            power-domains = <&pd_g3d>;
++            label = "embedded_g3d";
++        };
+     };
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
