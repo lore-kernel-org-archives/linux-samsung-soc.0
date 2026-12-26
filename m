@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285794;
-	b=Sebb03niraziASaW4ZVORBFZzaOAnUzgDU/9aW6NYnXXjpNaRJPWDWCNQRvPn2RcYGIh
-	 lV97qkDDXvRmKNhdnQQxf8TdEatKAhTgHE722uA4hI8SIIzlHQ4/BiKINrziQ0/i+fTnb
-	 SJW6YtF3VymFvDwtgriq4KL3V6svtopq/1Fq7ai60jhm5vn4gxVtD/6fDW0fuLGHlP7zx
-	 pR4IvkO7bYqvgzXRm+FgvotoRijpDoZdVXwUDXfW0RvrdNoJ7LXxA8G3PSQ/nPveWhCEk
-	 YtpAD4Xq6lTD1q2t3e8mp1QRjLBxcpn3uPCh30XdQ7/EJPa5B0X1tHZ1zSTH18c8qSg==
+	t=1798285807;
+	b=G35fGR4gUB0MHoN0M44LD7eDdNUw7fCocnoYyAetV2ZKHSDgz8+5XKBx7biUQXTf4lGl
+	 dnsjgJSgBbKNsT+y1icM2LQLelcqQ49UgtdhyXSr7OpvGr8LFjsRQ5OMpoZVMJ7FQMLIl
+	 qSJH+6jQZEPsVx5zZ1SeArtJrByifYauQnv+ovy4aY3MLOVub/Xgb5sGcT/GR37zdkMg0
+	 KiMUPXK6rJTBeCEMUhgxnPVJ/z7vuHe1U8v8MrqPVshgYZ+5fckIVA9JpGYtPSTADc8mZ
+	 +c7u2h+Jz5G+tCu8hZoYZ6+DOgB3h0OM6w+f81ChpBrNrEGPWbYlfE9NMV8P5KCkx7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285807;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xZrnGGqVL3eibpN1umLHPiHUPlmlB+nq6W6id0L5TXw=;
-	b=R+V/pyWYdsRFTOzAASWYWXi51ML7dphM/Q/g3oCp517YlS1Iw3qosEnyxiL2Lrtgf9+U
-	 PbdMjzwjveLq+PHCT6B2hIoegbpLgZIaq+WgM5h0Uj0MRkg3+Oz0H7lZau6726oovOM9m
-	 M+kn1vBigqf1bFn0J5E4/83+tT81iDlxZZPmsEFMi14dcXU0OOiLlqpuc4ifojSYxAKpc
-	 ZpUNAA77rrk8Ik6DzvyMhunQYHvEtzH8gixZTDQVPGneWlyam8LD2mI6DjN5lyPbaVXNC
-	 lOFCQ0IL2/HH/QH6T+gzr+47ASDxzWg/h1iVOtRK86jh0ZUEwfe5ZV70XPn0n8JE+Hw==
+	bh=Sp9R5HLxX7enBUTgP7MZ6siSbMMYwi50cW1XkQpzqKk=;
+	b=HDoWt/aZbCi3NobNFzseoP8khMdxn3TM16e1Pz5WX1MBox0xiHR2al3E88L9s7LXJ9wt
+	 PTsaANHH2Q8yuLQ/RpfeXUt85aqfwKvdVf8zXUCYUovcDn7lXmxWmFNFIJO4D176MovUQ
+	 zVcnZoW9qUD1bZonXGvnft6JlxlqVUmKixaTdUMIv3FPCmd9AlO+2cwCZodAmBRMjRI5S
+	 CgRA8lVtKLe0Jbnt8d8T6trYfQ66VDgGET+frnwMTOhilpCOaVoOvqJGuBFxGWoZpD3la
+	 z3nHf6up9TtuLFW9ZWQl4iygB+8Jr8KK23cKzDp5zA5/q2FA7+uLXLMVhAOxtzi+hBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OclN6aZz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrQQ4EoC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA616606A69E;
-	Sat, 26 Dec 2026 11:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C01606A6A8;
+	Sat, 26 Dec 2026 11:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OclN6aZz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrQQ4EoC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285794;
-	b=Pzv5TrGhx5aPpvr9Z6J6cNhVc6eV3ZstBZCnIx3iAqidmcnKCWXbXMwZJgf0wDWJ3vRn
-	 xpnvsMvnczRwpfACe80cZ8wT5zjq2i3ZwVekeP5UcfQ4o/oQsiopXiX7XZSvnLlCJm0iv
-	 0Zog7yADhbKhm0/H/3j/AC5Pl3hNe3XMmVqRs0XVo2dmWvD5OT+H8d/VvO2HpBWIsZksq
-	 MqEXMJHi9hZrzkcmYnX/694vftTMQY0zmLkAFCfU5LKlsx0QZvr2qUxW4STzBqLpkAtQL
-	 RhMbxebCczbrH2rNgzlmvHQuUe7mwTtQYlvtjzRqXcbbR26dIZgEU15PupyxEmW73hg==
+	t=1798285806;
+	b=LfTJU/oV2Z2pXohxq48K3+9+zNK2KaH+nWVXqT8Vb8JTbFd0phT+JwLA1pwDBGLP2ru5
+	 CoheYO7nOLvBA/yeCG6Vy5TqSPZSi2RN0jRIG31UTVd/sd2yZTIb+QLuJ4bW2hcIhdZg7
+	 isO0welqO4RdJruD25IJtM7Qu3gjejv5q4ZaIFfEvtAR13qhlXEN/WQyvGE2FxW+Kz+u/
+	 mNeWrsllel1fhXXZcbgEyzZs9lPxFnyVk/AUQdEpaFsRKdzCIs4tnDtogdwjVS1ICCTYF
+	 pqSkMxlshq4rWjjLZj4Al7RwHM23hwBYjovguCSFBW0BlabI/Ws9C6d5TSHxbDkfmYA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285794;
+	c=relaxed/relaxed; t=1798285806;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xZrnGGqVL3eibpN1umLHPiHUPlmlB+nq6W6id0L5TXw=;
-	b=XCvYLZbQODtT4oY+U9BpdD0lwHylz/jfOimmwL/gCGX0emG9BOqrE7cCZVz1abiWxPXE
-	 VZtmNtKkJgwKLFr9x6ZNCvLHbJVVQOSdrgmRkuAwRca0FS6VpReRobcOqbgfhL6S+0bOU
-	 qjAu3Sv3afl9hRrf/g8FJAR8IHIwvnFyNPCUoJqDqfUstqcKxk+r9NscBTGvO4M9XDvGx
-	 atwY4AdWFV6mZoaDR2vDqr1u26mPtQbw7kYHw1En6GiYTbhiFsX+sz/7POsk1/nUVe0Qc
-	 Hg+b5n0Xyg1jRWm3x2io8kXiVlSsqj39xkB3mYrdfUO0pFB34sX8ZbfFwNJzwfwDhWw==
+	bh=Sp9R5HLxX7enBUTgP7MZ6siSbMMYwi50cW1XkQpzqKk=;
+	b=BlD/ytuIHMkhqpO90+Rgwl1tc9D8vARxPkBmBnW10SNqIFlxdoUDqXbs2dXXKSt9O2iW
+	 GYqfhDiJkivv4owTOQ1JASEnlOdF2iuwudM8Om5vo2AKSI35xZmJUpYhNDgYoHMYaBsxM
+	 FX+27PrL7p7ZZ6mnBb0wVcXMves8qTqEnZyCdOFEDuJyMuTDspen5E1gU08E5dxyKXCMi
+	 ExN3fNPcKXhCDf0FZGbCMKXWIh6Yl5zBl53ynRPW01VMsYlWpP8x9gl2RR4iEv7r6qTRB
+	 2x5Hugt3Ja/Brs6ypVWUr9ZPPSCBiyXD/IhOm2xKE3BCsOCjEFJ2+LFamNbxoh9GcGA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D2771F00AEC;
-	Sat, 26 Dec 2026 11:49:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D5CE11F000DC;
+	Sat, 26 Dec 2026 11:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285794;
-	bh=xZrnGGqVL3eibpN1umLHPiHUPlmlB+nq6W6id0L5TXw=;
+	s=k20260515; t=1798285806;
+	bh=Sp9R5HLxX7enBUTgP7MZ6siSbMMYwi50cW1XkQpzqKk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OclN6aZzmGD8h5WQ8RiKQi5KPCHqUtklEWyMEWW48wCC500hEBVKgF8Rw1U7ZdXLA
-	 XXWfqTHiSsu6Ml1Qu8DEnXsnrgPMWw9B6NqpfSgCAteHc3+vHx5mM998FreV/8cTa2
-	 6c40ae8lEUhPaiYmmCEBkIPEh4CbNaurzpE1VzKszn2xTHYq9cTh8rLHxvkVGs3Zqj
-	 iJDcbhxPJlPWoPuvWqZO4Gprm00+jRO226dG+aCpl9OR67BxyUUV6IYtg1sJu8JKce
-	 loktZyYL/rrdmYZW/8mi+PifsKKI7ldRZZJKKGmfVqvHMGX0s9Eqjf4vrSqChdjZVK
-	 V8Pv1Ih13eXCg==
+	b=BrQQ4EoCYZwYNHxbhVR7rKLi3U4FqJqUrrfDrU8vAoNx3Uc1m9pvALVSTROIG4/Pb
+	 cYxmEgRfDX2hxKCP7wgRbV8dL1xDZ8Lcl2C2ghf0r22dvJdA03E+MIYVt3p3hhYam+
+	 kHYuhw6UsbWp7RrIFrnfWfQ/mbdW+ljjuIGuxQr1Da4r5GYN9IeMfgTElG4ZOQLGvU
+	 a+FbsIW6HmStYwtly2wlALK12IeyXaNao+CvOP1XXd1D6Llzu3K6ILa/mMA3ciXOWJ
+	 7axzLSAVt3DptpI8C0jmHYCu1qPcBYsrJF+fBrrSBHHTHD9rQAfv3+M4jjFnCDemS8
+	 Xep3cxsj9X/iA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC3D657C8D;
-	Sat, 26 Dec 2026 11:49:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 618E157CA3;
+	Sat, 26 Dec 2026 11:50:05 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:49:53 +0000
-Subject: [PATCH v2 2/2] mfd: exynos-lpass: Add Exynos7420 support
+Date: Sat, 26 Dec 2026 11:50:06 +0000
+Subject: [PATCH v5 4/5] phy: samsung-usb2: Allow internal links without
+ VBUS
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -83,20 +84,21 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-mfd-exynos-lpass-exynos7420-v2-2-88eb74fe39b1@gmail.com>
-References: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
-In-Reply-To: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
-To: peter.griffin@linaro.org, s.nawrocki@samsung.com, conor+dt@kernel.org, 
- robh@kernel.org, lee@kernel.org, krzk+dt@kernel.org
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Message-Id: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-4-e116e4d745e1@gmail.com>
+References: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
+In-Reply-To: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
+To: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ vkoul@kernel.org, peter.griffin@linaro.org, s.nawrocki@samsung.com
+Cc: m.szyprowski@samsung.com, linux-arm-kernel@lists.infradead.org, 
+ neil.armstrong@linaro.org, linux-kernel@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, 
+ alim.akhtar@samsung.com, linux-phy@lists.infradead.org, mani@kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285791; l=7524;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285802; l=3034;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=URpdSgmLzYHJjheJl51FYYYvCphMfDKXG5IJc9j6WSI=;
- b=hjDW3Q1MNNO4RnhV/xdQ++qMswlpoK+xbkvZI9MLSJWJPBjAAZwsbFvLt/c2KIaTQ91A2wsuZ
- SWMitXHFjTCANumeXS4Kc7RjXwZUKHTY+QMYClHU2iO+I/4qooSysHN
+ bh=Q96llDBicxBvoF//4gzikLDWNNmX+etgPp2wV4W0H/0=;
+ b=yFpxffXfxdI2y9TYvcXnvVpD5x9Gfg/geq7jvMdOWwtI7EjkCAT+a99EmeOtmETJndJl43Lnf
+ DNaR3fFPo7jBB5DBlgf65Ap3jPpzm+ii6FDMPhD2a5QkRDfR+4nXvja
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -107,234 +109,78 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Use the Exynos7420 LPASS sequence from Samsung's universal7420 audio
-driver (sound/soc/samsung/lpass.c:634-641, 685). Hardware VERSION
-register 0x00370100 was observed on Exynos7420 silicon; vendor lpass.c
-maps the compatible to the LPASS_VER_370210 software enum at lines
-1209-1210 without reading a version register. Keep sramc enabled while
-LPASS is active and enable dmac only around the LPASS_DMA_SW_RESET
-pulse, immediately releasing it afterward so ADMA can clock-gate
-independently. Release memory before I2S and DMA and leave UART alone.
-Route SlimBus and PCM to the CPU and only SFR to the audio core,
-matching vendor intr_ca5_mask 0x01 and intr_cpu_mask 0x5f
-(sound/soc/samsung/lpass.c:120-123, 1111-1117). Keep the existing
-Exynos5433 masks and reset order.
-
-Set match data explicitly on both OF match entries, avoid touching
-LPASS registers when a clock fails to enable, unwind failed probe
-before enumerating children, and propagate errors on runtime resume.
+An internal HSIC link has no VBUS supply. Let the SoC configuration
+skip acquiring a regulator for such a link. For external ports, use
+devm_regulator_get_optional() so missing optional supplies stay NULL
+while real errors such as -EPROBE_DEFER or -ENOMEM are propagated.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/mfd/exynos-lpass.c | 163 ++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 125 insertions(+), 38 deletions(-)
+ Documentation/driver-api/phy/samsung-usb2.rst |  4 +++-
+ drivers/phy/samsung/phy-samsung-usb2.c        | 15 +++++++++------
+ drivers/phy/samsung/phy-samsung-usb2.h        |  1 +
+ 3 files changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/mfd/exynos-lpass.c b/drivers/mfd/exynos-lpass.c
-index 646bdb8..81c325c 100644
---- a/drivers/mfd/exynos-lpass.c
-+++ b/drivers/mfd/exynos-lpass.c
-@@ -13,4 +13,7 @@
+diff --git a/Documentation/driver-api/phy/samsung-usb2.rst b/Documentation/driver-api/phy/samsung-usb2.rst
+index 533aa44..fa18302 100644
+--- a/Documentation/driver-api/phy/samsung-usb2.rst
++++ b/Documentation/driver-api/phy/samsung-usb2.rst
+@@ -46,6 +46,7 @@ struct samsung_usb2_phy_config::
+ 	const struct samsung_usb2_common_phy *phys;
+ 	int (*rate_to_clk)(unsigned long, u32 *);
+ 	unsigned int num_phys;
++	bool no_vbus;
+ 	bool has_mode_switch;
+   };
  
-+#include <linux/array_size.h>
- #include <linux/clk.h>
- #include <linux/delay.h>
-+#include <linux/dev_printk.h>
-+#include <linux/err.h>
- #include <linux/io.h>
-@@ -21,2 +24,3 @@
- #include <linux/pm_runtime.h>
-+#include <linux/property.h>
- #include <linux/regmap.h>
-@@ -50,39 +54,47 @@
+@@ -56,7 +57,8 @@ is non-zero, the driver verifies that the reference clock matches that
+ rate on power-up before enabling clocks and invoking rate_to_clk().
  
--struct exynos_lpass {
--	/* pointer to the LPASS TOP regmap */
--	struct regmap *top;
--	struct clk *sfr0_clk;
-+struct exynos_lpass_data {
-+	const char *clk_name;
-+	const char *dma_reset_clk_name;
-+	u32 intr_ca5_mask;
-+	u32 intr_cpu_mask;
-+	u32 resets[4];
- };
+ The num_phys is the number of phys handled by the driver. `*phys` is an
+-array that contains the configuration for each phy. The has_mode_switch
++array that contains the configuration for each phy. Set no_vbus for
++internal links (such as HSIC) that have no VBUS supply. The has_mode_switch
+ property is a boolean flag that determines whether the SoC has USB host
+ and device on a single pair of pins. If so, a special register has to
+ be modified to change the internal routing of these pins between a USB
+diff --git a/drivers/phy/samsung/phy-samsung-usb2.c b/drivers/phy/samsung/phy-samsung-usb2.c
+index f786d9b..2a24a53 100644
+--- a/drivers/phy/samsung/phy-samsung-usb2.c
++++ b/drivers/phy/samsung/phy-samsung-usb2.c
+@@ -389,12 +389,15 @@ static int samsung_usb2_phy_probe(struct platform_device *pdev)
+ 			return ret;
+ 	}
  
--static void exynos_lpass_core_sw_reset(struct exynos_lpass *lpass, int mask)
--{
--	unsigned int val = 0;
--
--	regmap_read(lpass->top, SFR_LPASS_CORE_SW_RESET, &val);
--
--	val &= ~mask;
--	regmap_write(lpass->top, SFR_LPASS_CORE_SW_RESET, val);
-+static const struct exynos_lpass_data exynos5433_lpass_data = {
-+	.clk_name = "sfr0_ctrl",
-+	.intr_ca5_mask = LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S,
-+	.intr_cpu_mask = LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S |
-+			 LPASS_INTR_UART,
-+	.resets = { LPASS_I2S_SW_RESET, LPASS_DMA_SW_RESET, LPASS_MEM_SW_RESET,
-+		    LPASS_UART_SW_RESET },
-+};
- 
--	usleep_range(100, 150);
-+static const struct exynos_lpass_data exynos7420_lpass_data = {
-+	.clk_name = "sramc",
-+	.dma_reset_clk_name = "dmac",
-+	.intr_ca5_mask = LPASS_INTR_SFR,
-+	.intr_cpu_mask = LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S |
-+			 LPASS_INTR_PCM | LPASS_INTR_SLIMBUS | LPASS_INTR_UART,
-+	/* Release SRAM before the DMA controller can access it. */
-+	.resets = { LPASS_MEM_SW_RESET, LPASS_I2S_SW_RESET, LPASS_DMA_SW_RESET },
-+};
- 
--	val |= mask;
--	regmap_write(lpass->top, SFR_LPASS_CORE_SW_RESET, val);
--}
-+struct exynos_lpass {
-+	struct regmap *top;
-+	struct clk *clk;
-+	struct clk *dma_reset_clk;
-+	const struct exynos_lpass_data *data;
-+};
- 
--static void exynos_lpass_enable(struct exynos_lpass *lpass)
-+static int exynos_lpass_core_sw_reset(struct exynos_lpass *lpass, u32 mask)
- {
--	clk_prepare_enable(lpass->sfr0_clk);
-+	int ret;
- 
--	/* Unmask SFR, DMA and I2S interrupt */
--	regmap_write(lpass->top, SFR_LPASS_INTR_CA5_MASK,
--		     LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S);
-+	ret = regmap_clear_bits(lpass->top, SFR_LPASS_CORE_SW_RESET, mask);
-+	if (ret)
-+		return ret;
- 
--	regmap_write(lpass->top, SFR_LPASS_INTR_CPU_MASK,
--		     LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S |
--		     LPASS_INTR_UART);
-+	usleep_range(100, 150);
- 
--	exynos_lpass_core_sw_reset(lpass, LPASS_I2S_SW_RESET);
--	exynos_lpass_core_sw_reset(lpass, LPASS_DMA_SW_RESET);
--	exynos_lpass_core_sw_reset(lpass, LPASS_MEM_SW_RESET);
--	exynos_lpass_core_sw_reset(lpass, LPASS_UART_SW_RESET);
-+	return regmap_set_bits(lpass->top, SFR_LPASS_CORE_SW_RESET, mask);
- }
-@@ -95,3 +107,51 @@ static void exynos_lpass_disable(struct exynos_lpass *lpass)
- 
--	clk_disable_unprepare(lpass->sfr0_clk);
-+	clk_disable_unprepare(lpass->clk);
-+}
-+
-+static int exynos_lpass_enable(struct exynos_lpass *lpass)
-+{
-+	const struct exynos_lpass_data *data = lpass->data;
-+	unsigned int i;
-+	int ret;
-+
-+	ret = clk_prepare_enable(lpass->clk);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(lpass->top, SFR_LPASS_INTR_CA5_MASK,
-+			   data->intr_ca5_mask);
-+	if (ret)
-+		goto err_disable;
-+
-+	ret = regmap_write(lpass->top, SFR_LPASS_INTR_CPU_MASK,
-+			   data->intr_cpu_mask);
-+	if (ret)
-+		goto err_disable;
-+
-+	for (i = 0; i < ARRAY_SIZE(data->resets) && data->resets[i]; i++) {
-+		bool wrap_dmac = lpass->dma_reset_clk &&
-+				 (data->resets[i] & LPASS_DMA_SW_RESET);
-+
-+		/*
-+		 * Tighten Samsung's universal7420 lpass.c (which wraps
-+		 * MEM/I2S/DMA resets): enable dmac only around the DMA
-+		 * software reset pulse, then release it immediately.
-+		 */
-+		if (wrap_dmac) {
-+			ret = clk_prepare_enable(lpass->dma_reset_clk);
-+			if (ret)
-+				goto err_disable;
+-	drv->vbus = devm_regulator_get(dev, "vbus");
+-	if (IS_ERR(drv->vbus)) {
+-		ret = PTR_ERR(drv->vbus);
+-		if (ret == -EPROBE_DEFER)
+-			return ret;
+-		drv->vbus = NULL;
++	if (!cfg->no_vbus) {
++		drv->vbus = devm_regulator_get_optional(dev, "vbus");
++		if (IS_ERR(drv->vbus)) {
++			ret = PTR_ERR(drv->vbus);
++			if (ret != -ENODEV)
++				return dev_err_probe(dev, ret,
++						     "Failed to get vbus regulator\n");
++			drv->vbus = NULL;
 +		}
-+		ret = exynos_lpass_core_sw_reset(lpass, data->resets[i]);
-+		if (wrap_dmac)
-+			clk_disable_unprepare(lpass->dma_reset_clk);
-+		if (ret)
-+			goto err_disable;
-+	}
-+
-+	return 0;
-+
-+err_disable:
-+	exynos_lpass_disable(lpass);
-+	return ret;
- }
-@@ -126,2 +186,6 @@ static int exynos_lpass_probe(struct platform_device *pdev)
+ 	}
  
-+	lpass->data = device_get_match_data(dev);
-+	if (!lpass->data)
-+		return -EINVAL;
-+
- 	base_top = devm_platform_ioremap_resource(pdev, 0);
-@@ -130,5 +194,16 @@ static int exynos_lpass_probe(struct platform_device *pdev)
- 
--	lpass->sfr0_clk = devm_clk_get(dev, "sfr0_ctrl");
--	if (IS_ERR(lpass->sfr0_clk))
--		return PTR_ERR(lpass->sfr0_clk);
-+	lpass->clk = devm_clk_get(dev, lpass->data->clk_name);
-+	if (IS_ERR(lpass->clk))
-+		return dev_err_probe(dev, PTR_ERR(lpass->clk),
-+				     "Failed to get LPASS clock %s\n",
-+				     lpass->data->clk_name);
-+
-+	if (lpass->data->dma_reset_clk_name) {
-+		lpass->dma_reset_clk = devm_clk_get(dev,
-+						    lpass->data->dma_reset_clk_name);
-+		if (IS_ERR(lpass->dma_reset_clk))
-+			return dev_err_probe(dev, PTR_ERR(lpass->dma_reset_clk),
-+					     "Failed to get LPASS clock %s\n",
-+					     lpass->data->dma_reset_clk_name);
-+	}
- 
-@@ -142,5 +217,12 @@ static int exynos_lpass_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, lpass);
--	pm_runtime_set_active(dev);
-+	ret = exynos_lpass_enable(lpass);
-+	if (ret)
-+		return ret;
-+
-+	ret = pm_runtime_set_active(dev);
-+	if (ret) {
-+		exynos_lpass_disable(lpass);
-+		return ret;
-+	}
- 	pm_runtime_enable(dev);
--	exynos_lpass_enable(lpass);
- 
-@@ -166,5 +248,3 @@ static int __maybe_unused exynos_lpass_resume(struct device *dev)
- 
--	exynos_lpass_enable(lpass);
--
--	return 0;
-+	return exynos_lpass_enable(lpass);
- }
-@@ -178,3 +258,10 @@ static const struct dev_pm_ops lpass_pm_ops = {
- static const struct of_device_id exynos_lpass_of_match[] = {
--	{ .compatible = "samsung,exynos5433-lpass" },
-+	{
-+		.compatible = "samsung,exynos7420-lpass",
-+		.data = &exynos7420_lpass_data,
-+	},
-+	{
-+		.compatible = "samsung,exynos5433-lpass",
-+		.data = &exynos5433_lpass_data,
-+	},
- 	{ },
+ 	for (i = 0; i < drv->cfg->num_phys; i++) {
+diff --git a/drivers/phy/samsung/phy-samsung-usb2.h b/drivers/phy/samsung/phy-samsung-usb2.h
+index 1cc0bdf..22086b9 100644
+--- a/drivers/phy/samsung/phy-samsung-usb2.h
++++ b/drivers/phy/samsung/phy-samsung-usb2.h
+@@ -71,6 +71,7 @@ struct samsung_usb2_phy_config {
+ 	const struct samsung_usb2_common_phy *phys;
+ 	int (*rate_to_clk)(unsigned long, u32 *);
+ 	unsigned int num_phys;
++	bool no_vbus;
+ 	bool has_mode_switch;
+ 	bool has_refclk_sel;
+ };
 
 -- 
 2.98.0
