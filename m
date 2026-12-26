@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285760;
-	b=AocA4pBxV2Tva6BDXaAq21MM5JCa85nnE9Ra5vnRXi3auwZLJL2HgJFSJUbLhDzPd1BY
-	 h/41hh9A3rIMuSSuIvLwAkGDvTD2PJSRVYwVWO+X2SQj+j60QPXq3a0TxBdNLBGJdIiQb
-	 cXuo6zrJ7Rv3zBVEb2WWmZGtK44055PN7uFuJC+w7/twwpRVzxQHSD4Ak6Eb9OncucAiZ
-	 2hOW/hUrZ9EGijdL+JuAO9lFKqWq+MltBvtupBe5EfOAm+ZPe4FGOyLauGuV/O2pRXtWq
-	 IW2wvR51eQgMRhpEt3QudcOonEiWhXJW4al9In6mxyQimSz3rBD01XMGpxLS5dotEeQ==
+	t=1798285771;
+	b=hjZX+ofoDuBPr8Nso29ahSIDEIHLJdSQ4+ZWllEbf0C0Nwi53P6A5RXKUez3gQINs266
+	 eex0k6YwMGNihdd53hI6fYPcs8IFRcR4lt+sqGzU/Fe+5JS+a2IfuNIFMCDv5Mp93SFgD
+	 wL6Zb6SZAimCVcS5ZFj9kv6/D5ToejyZHeeYy+zReYU8jA2H716M9xr8Njh4rn/kHV/Q8
+	 QqPCdrqkz8aCzpAdCgVjr3l+xKyb9obeikn2AsGkwjyTnp8NTkRNhyAcc49K73DCN4XaQ
+	 Erx5mdq0L29ux+u90y+b3+b9JOdNz0DaUWa641urLeBpSvKXOvW/Dwfb3JKl5rCc3jA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285771;
 	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
 	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=k3TDVB/A/aaecfIGWpaskUJOyaNk05L3/RdDMXh1SrM=;
-	b=lfrxRwIYqXhVHgpLZU4wX2SXPrcQgwjvnu8yRMJ7hUebdeg7SLZp7x6JZeHZZMREHN5j
-	 gH40Ad5kQ9jOyV7igxKc5ZrETSJCAZOioitbWYLyB9PhIwd3qOYwx/ilacIps7og6ICRG
-	 W+IJdkG896BhaHFxJakOXMng63STYFuZeDHNXxbfYoFkMwb6UziaSTwvPdk9NvZLsQI0G
-	 gxVU6xpsZh/efdpUfkpmogRLlXdJb1SgW55JQpj1iOQFnDPDaCjLyijTcKrhad7CtJurf
-	 jWuTVwlaN+HLM9PTAIo/z59dNJ4+J7YGPZkaDM3WKVEHivrdw6fJ2AhjCkUV/bipG9A==
+	bh=84z6XK3vSdj3O1OYRGmAQ8HpeSvjvSi30YMUdjFWPL8=;
+	b=4KycocS/30qoRMV5flJq7ZdKHaCx8gbHViDGJB+oRwjImpc88/x7n9qhRUEV+BGYy9oG
+	 rrZHRqG76Vznd+kY56Z9/QOmr0KMg/p2k7hF/jUbsaOPhk4RsZLfXwVwCRLExtcSjrEb/
+	 HE1B9HesLCcFWupzPOIoN8WWhAtNzXPLQp3YXqUW9gAvio6kaEVGQdyu1oH0JQtxBvu3e
+	 RrSMV5ojD2BygpOlF8z8HZA3CfnmTHGlICh3+doP9B6s1lxDIcHG4M0u/hUW1ZRD7KsRr
+	 HYkkJbzj/O7/DBWC5WRU1q0w6xF8Hv4mQ98OqNnp/Wr3VeR3REuR5KoGMDVV8yoCUUQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8ZHEB4o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiakMq+0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6CE606A31F;
-	Sat, 26 Dec 2026 11:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6843C606A32D;
+	Sat, 26 Dec 2026 11:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8ZHEB4o
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiakMq+0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285760;
-	b=a5fEl7hXMvFWiHRWIe8bEypQPJl1oRF0Ly5P05h/PiVDemioBzfPrx1J5Kw24bkonmbj
-	 +gRSBxSwHM1eGStnaGUQ+csLB8o0MnEicdE+uyhjG/LEL1PtsGJhB83FwyizjXqA+bHTK
-	 VG+wjXiYI3AH2/eg2vywpjvb/o0hVPUr17IpNqzHDH5iyYofGrGbybLmfec/8LXYJ1miN
-	 6DaCWVJm7LhgtajVzu8mc+eYs/kNzPPImQ23UrsjBn/4CpF2Y65cUwQwV87sjk3h2uTZk
-	 218qNGoq+MmOEWL8VejSW6T56lsmO1MIUNRaAdreIHTB1TL1SYJ7YDcvlJ+Sxp6rs4g==
+	t=1798285771;
+	b=cNH9ez1/Dg1g6HSENDpW6U5X7aFaXdr5avpY02uRHoNqz3pbzhA/Xa/GD1eflC9Ei447
+	 1I51iU/UgDJnXzydPQrWYCWq6EzL4Z8WlvQGrMUWya6fsWiD3r/kFtv5IA3FhIjsQ/ISL
+	 nkZ/7b2Wqe5y+VPHpgiKKhN/zc4Z3yS8ZUOzh7oaT1Zmv8uk4imTZPBeCPmjr6eV/EYVg
+	 GVC1OUQuKTOTJOEjReFZjKNMzDPpd1nTnbcrDucuwiRoeMzSVyv9pclcbyp9NgqMW6d6O
+	 tyef/8qUmZENjOZTS/ucnrn8XiCH7XmoU4MkNVHrxwR4n2LyUvE1qg0+kyKAP/NGxeA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285760;
+	c=relaxed/relaxed; t=1798285771;
 	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
 	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=k3TDVB/A/aaecfIGWpaskUJOyaNk05L3/RdDMXh1SrM=;
-	b=18fqlmoJm0qsBAhEFD5GKdk1aJi13H6wHuy/rObDvi7fwaAuADesfbmupWkC42wfdIc5
-	 fyf6un6fEj9DkbzXkWau2MybLPairWAL/V+hTU2T+pCHVe/Dl92MU2EevLMyPGrWZcos7
-	 7TnEMpdxsAQKLPtjbTb23KuGuZNsLpj275SnkuyC1wccx2RAmiD0zRiPVMGRhxlJ/Cj32
-	 +iYZcRXDYpZbU2OvqChG/P03X/wc6BDJOrBilHUtMUe4RycP4r/34AEfwpcZ04OPNn3z3
-	 SUHydODePPs55uHR6ohGPTY1ercbcr5/OAeCSrDZHYt3kOMezrHZarqA/aT+FotgV+w==
+	bh=84z6XK3vSdj3O1OYRGmAQ8HpeSvjvSi30YMUdjFWPL8=;
+	b=UiOG3PxyaiMk82Ugcj/SbC8415RagI54Izl3JfAeflCHLOS4GPjXt2LLmglmglRW8gmo
+	 6xGK4EwnzaT/xmtQ6sKSqezT8+payQdCLuwGz0tzsD9Vc+h1mF+20mw1obW2h2xsmHSIH
+	 0xywKz+Hmu1L6c0w2HdguFFQ+F7Upc+F0ahKKGAAs+ZL+DeQ8evarkBQY5XW7+ts2ic51
+	 kXS+gUAJM4qf2ZxpW2y7Dng0Ji1Sl8gsfywUvmxHXW+jl5/OW8N7wVnKDwLt2MDamoxqZ
+	 fwXHGx5MFzFkqmWrrkBBsdeQ3JWpASSU0A1R6BKekcW8fGcaky0dB+YVb0Xv8aRGokw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D33101F000D9;
-	Sat, 26 Dec 2026 11:49:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8B9831F000DB;
+	Sat, 26 Dec 2026 11:49:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285760;
-	bh=k3TDVB/A/aaecfIGWpaskUJOyaNk05L3/RdDMXh1SrM=;
+	s=k20260515; t=1798285771;
+	bh=84z6XK3vSdj3O1OYRGmAQ8HpeSvjvSi30YMUdjFWPL8=;
 	h=From:Subject:Date:To:Cc:Reply-To;
-	b=m8ZHEB4ohKzw5Uns6+FNKvn9sMxcWXcExqF02zPDQ1H0iRa0LmSQ7ULSmdZRX4s23
-	 B6v9hf1CYXiZrzid2IGBcafavKED0s7nWI9vTmYVWIP/v4hZTOJftT3x3CdAcGX5yT
-	 Zx7wfmYkXxYBVytTUJAYu1leIXvxaUU8f68/cyLc2WP9MCIdzfITomXK+wPMZtK+cr
-	 q20fyiR+T1tE9yMrwMuc81AAQjoLX8YJj3iB+A6uL8ndEcWTI6NMFtJvvVpdKelWhB
-	 8Z21UWsuSwXmPYGU5/YlkC4hGuNPO+O6IanbIjba34EgHHqXEXQRfL3pEhYJ195dp1
-	 /W6AQMDGL8G7w==
+	b=JiakMq+009Q0YHk+iG5wweSHiDbXP+qsiuuTYtLJvmKuOM/NTSW2wNTm0F/qo4ajr
+	 Taa5yfdtMC7C6+bhdDOzMdJG9lVJvwD/pUtbOSH81alAsuCRBzL6+ebtz+anVEOyhq
+	 ClhLQbZ3iFSCHmuKHZq/CaK0JgRXA+BuYcQ+MBGrPkkvIlU1LnpW0MBR6RTjmrjrBp
+	 2uIfJxsu0VIF/1peQ4/nMgsR4h760VQ1n9V1hf81z/BBsuaCKYVyaTpwhxyySDTE85
+	 wYTLyJSrqO6qYSESBkdZIykI0TMVtAh4beEg37t7rjQPmloQR41JLb4fD8shnCjkpk
+	 3LynIvqfAcBXQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6050757C46;
-	Sat, 26 Dec 2026 11:49:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 18C1C57C46;
+	Sat, 26 Dec 2026 11:49:30 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Subject: [PATCH v5 0/4] mfd: regulator: Add Samsung S2MPB02 companion PMIC
+Subject: [PATCH v4 0/5] power: supply: Add Maxim MAX77843 wired charger
  support
-Date: Sat, 26 Dec 2026 11:49:17 +0000
-Message-Id: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
+Date: Sat, 26 Dec 2026 11:49:28 +0000
+Message-Id: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -86,24 +86,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XQTW7DIBAF4KtYrEsFAzZ2Vr1H1QU/g0MVxwnYV
- qvId+/E6SKKqmb5pJnvDVxYwZywsF11YRmXVNJ4pFC/VMzv7bFHngJlBgIaCSB4xn4+2GnMvMB
- wcgK4FBq98LIRLjLaO2WM6Wsz3z9uuczuE/10hX4nMp5nKptuY8zZgtyPw5CmXSU8OG/QmNhaT
- a11aIJVxgrdUopoQtAOQbOrvk+FjvneHrDIDfvn1kVywWtZd0oI7Jpo3/rBpsMrVW/aAk8FIMF
- 7ZWhfgHf6UVD3gvxLUCR0Lf1XDAati4+CfipoEkC5rg5WOvDdvbCu6w+EStzJ1gEAAA==
-X-Change-ID: 20261220-regulator-s2mpb02-104ec0c160bf
-To: broonie@kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com, 
- conor+dt@kernel.org, robh@kernel.org, andre.draszik@linaro.org, 
- lee@kernel.org
-Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org, 
- linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
- linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XPTU7DMBAF4KtEXmPkv8SmK+6BWIztSWrUNKmdh
+ FZV7s40ZVGxAZbPevrm+coK5oSF7aory7ikkoYjBfNUsbCHY4c8RcpMCdVIpQQfh0/MvMzjeLj
+ wHs7WOqM5dXNH7w4kBglQeycZGWPGNp03/+39nsvsPzBMN/S7kfE00+HpXmMeCvIw9H2adpUIy
+ geL1rYODC2oYxNBWxDGUWrRxmg8KsNu+j6VaciX7TOL3LA/7l4kF7x50QSGxtROv3Y9pMMzzdj
+ kRf1LU6RFZwC1E02A+FPTj5r8TdOkoTfgbASQUj1q67p+AUlZAHzEAQAA
+X-Change-ID: 20261220-power-supply-max77843-charger-8a1ec1aa5b81
+To: lee@kernel.org, sre@kernel.org, krzk@kernel.org, cw00.choi@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, mfd@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285757; l=4145;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285768; l=2984;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=BLkwfiz4jQJDRz+jniEdJvNORjmSW3vJJpKeSk2+MR4=;
- b=J3uawxjgkMb1Mio+6dU/xTjetIzEJJQ1SGQGF6mU+ut3Vpg9+GBkbqNvsSPecaecgm0oYFtNI
- Z/ud2d/lGwmCMvyuKqglaS4KkoKq5jMOdAtepWFrxtqNllztThlOBh1
+ bh=62YodJu4T6H2OWfnqHpdM9I9JdczA01u9py04Qr8aGE=;
+ b=+SIh+afPQPTjedVMB5PO7x3qn4nNLysoD6iwxmRkblYV3XPIemyGoAvfV0/w0p5sZ7fSGmyyx
+ Chk0pr9uAhOBA3jdNQ1myA2KIA2UmVRl8Rp8+rgFhjry85511W2zNbL
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -111,84 +108,62 @@ X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
 
-The S2MPB02 shares a single I2C address between the regulators and
-flash controller. Use the Samsung MFD core and register 21 regulators.
-The MFD driver registers the PMIC interrupt chip when interrupts is
-present in DT; flash LED support can be added separately.
+First fix MUIC and MFD teardown on adapter removal and preserve the
+OTG limit when programming the charger regulator. These fixes can be
+applied independently of the new driver. The MUIC cleanup should
+precede enabling MFD child removal.
 
-The first patch also fixes suspend on existing PMICs without an IRQ
-chip. It can be applied independently. Enable MFD_SEC_I2C and
-REGULATOR_S2MPB02 for the new device.
-
-Changes in v5
-- Correct the no-IRQ probe explanation and give two examples from
-  the DTs at the commit that changed non-wakeup PM handling.
-- Give S2MPB02 its own register bounds, add s2mpb02_irq_chip in
-  sec-irq.c with an 8-bit _UNUSED mask and .init_ack_masked = true
-  (per Andre Draszik's review), mark INT1 precious, cache INT1M under
-  REGCACHE_FLAT_S, document the ID register and share register offsets
-  with the regulator.
-- Omit child regmap IRQ resources when sec_irq_init() returns NULL and
-  track enable_irq_wake() success so resume stays balanced.
-- Share S2MPB02 register offsets, regulator bitfield masks and
-  enum s2mpb02_regulators in include/linux/mfd/samsung/s2mpb02.h,
-  add explicit <linux/array_size.h>, <linux/dev_printk.h> and
-  <linux/err.h> includes, use rdev->desc->enable_mask in
-  s2mpb02_buck_enable() and replace raw 0xff with
-  S2MPB02_BUCK_VSEL_MASK (GENMASK(7, 0)) (per Andre Draszik's
-  2026-12-26 review).
-- Allow COMPILE_TEST for REGULATOR_S2MPB02 like the sibling drivers.
-- Carry Krzysztof Kozlowski's Reviewed-by on patch 2/4 (unchanged
-  since v4) and drop his v4 Reviewed-by on patch 4/4 due to the
-  regulator driver updates.
-- Link to v4: https://lore.kernel.org/r/20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com
+The last two patches use the existing platform cells without a new
+DT binding and add read-only status polling every five seconds while
+awake, with an immediate refresh after resume. Boards loading the
+driver will see the new power supply.
 
 Changes in v4
-- Trace the sleep failure to S2DOS05, the first user without an
-  IRQ chip, and drop the earlier Fixes tag.
-- Show the interrupt and flash LED in the binding example.
-- Reuse the uncached 8-bit regmap. The downstream interrupt handler
-  services LED completion, so defer IRQ support to an LED consumer.
-- Explain why enabling a buck must preserve PWREN control and drop
-  the redundant device table include.
-- Link to v3: https://lore.kernel.org/r/20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com
+- Fix child and work lifetimes and preserve the OTG current limit.
+- Serialize MUIC IRQ flags with a dedicated spinlock so the shared
+  threaded IRQ does not block on worker I2C or extcon notifiers.
+- Avoid duplicate charger init error logging in max77843_probe().
+- Drop both unsupported firmware lookups and clarify MFD matching.
+- Align top-off and high-temperature foldback reporting with the
+  in-tree MAX77693 driver and refresh state immediately on resume.
+- Compare the fields used by the charger, including both programmed
+  currents. Cover the new file in the Maxim PMIC MAINTAINERS entry.
+- Link to v3: https://lore.kernel.org/r/20261221-power-supply-max77843-charger-v3-0-eb4a87daa112@gmail.com
 
 Changes in v3
-- Guard PM operations for devices without a registered IRQ chip.
-- Move I2C matching to sec-i2c and use a regulator platform child.
-- Add BB1, including its voltage range and boot enable mode.
-- Link to v2: https://lore.kernel.org/r/20261220-regulator-s2mpb02-v2-0-cc370e902cb4@gmail.com
+- Drop the proposed DT child. Match the charger by platform name,
+  use the parent firmware node and provide a platform module alias.
+- Remove the redundant OF and device table includes.
+- Link to v2: https://lore.kernel.org/r/20261220-power-supply-max77843-charger-v2-0-d84ae3806cad@gmail.com
 
 Changes in v2
-- Put the shared PMIC binding in mfd/ and describe BB1, IRQ and LEDs.
-- Use a named initializer for the I2C ID.
-- Link to v1: https://lore.kernel.org/r/20261220-regulator-s2mpb02-v1-0-5159300e96fa@gmail.com
+- Ignore self-supplied VBUS in OTG mode.
+- Poll the OTG state as well as the input and battery status registers
+  and discard incomplete samples on read failure.
+- Link to v1: https://lore.kernel.org/r/20261220-power-supply-max77843-charger-v1-0-693fe7c64583@gmail.com
 
 OpenAI Codex (GPT-6) assisted with development, commit messages and
 local tests. Sashiko assisted with review. No hardware testing yet.
 
 ---
-Jiang Tianyou (4):
-      mfd: sec: Skip IRQ handling during sleep without an IRQ chip
-      dt-bindings: mfd: Describe Samsung S2MPB02
-      mfd: sec: Add support for Samsung S2MPB02
-      regulator: Add support for Samsung S2MPB02
+Jiang Tianyou (5):
+      extcon: max77843: Drain MUIC work before releasing the IRQ domain
+      mfd: max77843: Remove children before releasing the charger regmap
+      regulator: max77693: Preserve the MAX77843 OTG current limit
+      mfd: max77843: Match the charger and fuel gauge by platform name
+      power: supply: max77843: Report wired charger state
 
- .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 128 ++++++++++++++
- drivers/mfd/Kconfig                                |   2 +-
- drivers/mfd/sec-common.c                           |  92 +++++++++-
- drivers/mfd/sec-i2c.c                              |  32 ++++
- drivers/mfd/sec-irq.c                              |  20 +++
- drivers/regulator/Kconfig                          |  11 ++
- drivers/regulator/Makefile                         |   1 +
- drivers/regulator/s2mpb02-regulator.c              | 190 +++++++++++++++++++++
- include/linux/mfd/samsung/core.h                   |   6 +-
- include/linux/mfd/samsung/irq.h                    |  12 ++
- include/linux/mfd/samsung/s2mpb02.h                |  65 +++++++
- 11 files changed, 550 insertions(+), 9 deletions(-)
+ MAINTAINERS                             |   1 +
+ drivers/extcon/extcon-max77843.c        | 170 ++++++------
+ drivers/mfd/max77843.c                  |  69 ++---
+ drivers/power/supply/Kconfig            |  11 +
+ drivers/power/supply/Makefile           |   1 +
+ drivers/power/supply/max77843-charger.c | 462 ++++++++++++++++++++++++++++++++
+ drivers/regulator/max77693-regulator.c  |  11 +-
+ 7 files changed, 597 insertions(+), 128 deletions(-)
 ---
 base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261220-regulator-s2mpb02-104ec0c160bf
+change-id: 20261220-power-supply-max77843-charger-8a1ec1aa5b81
 
 Best regards,
 --  
