@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798300541;
-	b=Cd374jCx/kCOry5Bzk/WXgXmexeUvFJaVWgVPiuspXae+SJLO73FNJoxWLAXc8vqpy2D
-	 ye5aXe+QbjjqFnPqt/KyZk6KiUixDiwY0y2KvaFmJYq0I72Q8JOiDiw/txOHz/cHXZ9j7
-	 o/aJyPbzZjsAfC4RQIK0yDZRYogbWXbKF0gB+t9ujkYcZv0MeboAT5fO+Moz1Z6vXfEuT
-	 HdU6UcjTNU8+NBL12yCGSChVDAvnyqPooTo4gqRmKM+qc7eimIt97j5y86KS2+3oKdA//
-	 VK+g+0YOwgE5t0gW1TuDpnWs1lruBiul4AcQ8+EaOWZJXgKm8SfBz0kLbIM6sr3yjqw==
+	t=1798300545;
+	b=3FoL62f6caDoFjroxA/rjOKIq5597Pm7kbK9SLvJ991Z4g6VmMxNyuEuPZBSxGzu/iKP
+	 AziIYAa8wruSoc1/kBacpdGGZgnIJU8gTD+BcesHeyaffqiIRufJSUGlLnHXQU68vPP3P
+	 hFKEkOd4xKa2PHqkLiRqQqlWKXAEQcqjWwjVnEq9rxtKik8v+X39kQV2J4ouKakVPs6eO
+	 WmNil2aJC0nNIFvXZSI36bZWnCwjvjl+oRhWAvYOVrxN0L6jlkJ5WTrUkOKeQUf6AN2rn
+	 0q3XfcEnLkG2Q8mkJTLQ36hllmLyyf4W1+B7EtdBV1pY1yZUkWExZLJBqG3KBSokaQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798300541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798300545;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
 	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
 	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
 	 X-Report-Abuse:X-Report-Abuse-To:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=+YY1vZbyMGkckPcHAXgMkDiT7DMr9V8z4+tsT3GZzeE=;
-	b=Xl55tKMFmm8ETNNbO/cInWlE/5IrJoDaWC1zGd8SFb8W68BeQJObq0bXwFYyNYSAdWWN
-	 Ky75aIy92xyKjyWhnV099sFfmr0A+fb47ZfY43DLGMF+F016EHSeitMcSjLcsiISPpXl5
-	 33EFvgXz0shM24S1XlVEgA+f9qAEnfnU9BXTv6rr/020hfD8RxzPR/MBHxdICDZLOsJ+j
-	 0MuAX3ieU3D58DLtDogj4CUw5uf/gwJFSDVEMmcjIKr7UWyDvsIjxfBe9jVjiNOT/5Pzs
-	 6l3dNBljsnvZkfodsi91ynyeTBa4feIrbSh0V6cOZCb9meVzqSo5eKWR60sbKWBPiUg==
+	bh=4cVwWSkU2LQ5tdwxq3onVvCE8CEGJpA/rjtKc2s0jBQ=;
+	b=HoOYlaUallTQC8wDuJA6/2bID1oF9A7xpSuDUDT94hFdTdkyVwslRBoyCPrpVGE0oPkq
+	 HE51tLI0pFgXWZCPE/I06YoZnOoBxq6pHrj3p5ibf+kDVogJoZED0PXVjfHAqTJzyalY2
+	 Ye188l3vscwF4vCLXKszzJ5DAHVPZ1yFve3hNH92BoahZiBXneWhZN7ZBTVDPY9bgxYdb
+	 pQNxf5IUOU4fgGyrSl4+8CUyxBb7eLomwyJcVEJcLaEcJKB2IRCIIzKkOKIhykGpFc8sI
+	 4LatxjQDk2WQVt5xLAj3N2rDBdkoxdP4CoKzuSBm3cLePCBJ6Bct+jolJzUIDGWlsMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lineageos.org;
 	spf=pass smtp.mailfrom=fe-bounces.lineageos.org;
-	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=YHpP689t;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=gT3pV35F;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=p+UXpxxy;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=BfAaLbpe;
+	arc=none smtp.remote-ip=121.127.44.66
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A52606A32C
-	for <linux-samsung-soc@vger.kernel.org>; Sat, 26 Dec 2026 15:55:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A52606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F2E606A33C
+	for <linux-samsung-soc@vger.kernel.org>; Sat, 26 Dec 2026 15:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87F2E606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lineageos.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lineageos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=YHpP689t;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=gT3pV35F
+	dkim=pass (1024-bit key) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=p+UXpxxy;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=BfAaLbpe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lineageos.org;
  h=Cc: To: In-Reply-To: References: Message-Id: Content-Transfer-Encoding:
  Content-Type: MIME-Version: Subject: Date: From: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-2eefaa527c; t=1798300535;
- bh=+YY1vZbyMGkckPcHAXgMkDiT7DMr9V8z4+tsT3GZzeE=;
- b=YHpP689tq7PLCNud7l4kqI7TnTQiGgBvZCohTXZo4cjitwBC4Y/3/8LnY+/4bfTo4ueQ2Nqaa
- 3IZIJ2JJ/9x8EVMBZVBvtI8ZDkZ7mEHUWHt7+8Zhro+8MyxrQHvAg4w8RNXBI1VTLxBhpILMMGK
- q4nCsQLFhJ1RkwPUE3jArXo=
+ CFBL-Feedback-ID; q=dns/txt; s=fe-2eefaa527c; t=1798300538;
+ bh=4cVwWSkU2LQ5tdwxq3onVvCE8CEGJpA/rjtKc2s0jBQ=;
+ b=p+UXpxxySoZrZNtRDPNKY+IqpRk8v+do184zhOKdFYBdR/kilAgdhM437gIM0tSPPOJdE9ult
+ i0dieNXz0qUKwBX0zHB1MCpy7GUz0f03XVUdIWTDaqUbpc4TCAKc1YFPfywD87k/E3ovzJ078+O
+ 0lEhFwwV4GaeX+QRUPla9XY=
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
  h=Cc: To: In-Reply-To: References: Message-Id: Content-Transfer-Encoding:
  Content-Type: MIME-Version: Subject: Date: From: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1798300535;
- bh=+YY1vZbyMGkckPcHAXgMkDiT7DMr9V8z4+tsT3GZzeE=;
- b=gT3pV35FXssBdlmeRF2H2T/P48ds9lxPLmAdmJL6PdoTQ+iBzRAjsLLqrM8xsWyA7/2CIqzXv
- W1cCvcQUkNTViY2nnZUJuA6ZS6csdRCO8KNV9NTRok+xnkIXCteZ4L43Q/QfLZAB6Qymqc6xzmT
- 1oeUjEQvl960RYjNMGtC5Oo=
-CFBL-Feedback-ID: 6b2fe37665b735d5819236e7:9c09c2e6d452dc044a3fbdc067a5c9a7
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1798300538;
+ bh=4cVwWSkU2LQ5tdwxq3onVvCE8CEGJpA/rjtKc2s0jBQ=;
+ b=BfAaLbpeHuRI8rit6f7E0oWyyO5MRNfroAM7o5ayYdYa6PG580abLNEXUUCG8nwQ2VjAteB0y
+ zCt3pbxHJvcnBM3IzZaV1V0Vk3bFN8ZIxdy4NFISfNd93rnVGR4LutaRVAAAg+4RhP3T2bCXTIs
+ QUJVU31pUrvgClI5Cxnu+Os=
+CFBL-Feedback-ID: 6b2fe37965b735d581923784:c7654e2605363cf63754206abaa61226
 CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b2fe37665b735d5819236e7
+X-Forward-Email-ID: 6b2fe37965b735d581923784
 X-Forward-Email-Sender: rfc822; niclimcy@lineageos.org,
- smtp.forwardemail.net, 121.127.44.73
+ smtp.forwardemail.net, 121.127.44.66
 X-Forward-Email-Version: 2.19.56
 X-Forward-Email-Website: https://forwardemail.net
 X-Complaints-To: abuse@forwardemail.net
 X-Report-Abuse: abuse@forwardemail.net
 X-Report-Abuse-To: abuse@forwardemail.net
 From: Nicholas Lim <niclimcy@lineageos.org>
-Date: Sat, 26 Dec 2026 23:55:11 +0800
-Subject: [PATCH 2/3] ARM: EXYNOS: Restore S5P_CENTRAL_SEQ_OPTION after
- suspend
+Date: Sat, 26 Dec 2026 23:55:12 +0800
+Subject: [PATCH 3/3] ARM: dts: samsung: exynos4210-i9100: Turn off VARM,
+ VINT and G3D in sleep
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -79,7 +79,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-i9100-suspend-v1-2-47d9e9d9a361@lineageos.org>
+Message-Id: <20261226-i9100-suspend-v1-3-47d9e9d9a361@lineageos.org>
 References: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
 In-Reply-To: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -93,51 +93,59 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Nicholas Lim <niclimcy@lineageos.org>
 X-Mailer: b4 0.14.3
 
-Suspend sets S5P_CENTRAL_SEQ_OPTION to wait for CPU0 only and never
-restores it. Coupled AFTR on Exynos4210 needs the boot value,
-so after a suspend CPU1 resumes from AFTR into a corrupt context.
+Nothing needs these supplies in sleep.
+The L2 cache loses its contents with them,
+so this needs the L2 invalidate on resume.
 
-Save the register on suspend and restore it on resume.
-
-Fixes: 712eddf70225 ("cpuidle: exynos: add coupled cpuidle support for exynos4210")
 Signed-off-by: Nicholas Lim <niclimcy@lineageos.org>
 ---
-Commit 865e8b76a04d ("ARM: EXYNOS: apply S5P_CENTRAL_SEQ_OPTION fix only when
-necessary") describes the same lockup in the AFTR path.
+Depends on patch 1: the phone does not wake up without it.
 
-In use on a Galaxy S II with a kernel based on the Android Common Kernel
-(6.18.70). Only build-tested on mainline.
+Tested with a kernel based on the Android Common Kernel (6.18.70) and its
+own device tree: 3 of 3 suspend cycles resume. That kernel also restores the
+enable bits in max8997-regulator.c on resume. This should not be needed
+here, as PWREN keeps the supplies on while awake. Power saving not measured.
 ---
- arch/arm/mach-exynos/suspend.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ arch/arm/boot/dts/samsung/exynos4210-i9100.dts | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/arch/arm/mach-exynos/suspend.c b/arch/arm/mach-exynos/suspend.c
-index 3510e98cd..afe1815e6 100644
---- a/arch/arm/mach-exynos/suspend.c
-+++ b/arch/arm/mach-exynos/suspend.c
-@@ -376,10 +376,14 @@ static void exynos5420_pm_prepare(void)
- }
- 
- 
-+static u32 exynos_pm_seq_option;
+diff --git a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts b/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
+index 85e4d334a..d19e52d04 100644
+--- a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
++++ b/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
+@@ -630,6 +630,10 @@ varm_breg: BUCK1 {
+ 				regulator-min-microvolt = <65000>;
+ 				regulator-max-microvolt = <2225000>;
+ 				regulator-always-on;
 +
- static int exynos_pm_suspend(void *data)
- {
- 	exynos_pm_central_suspend();
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
+ 			};
  
-+	exynos_pm_seq_option = pmu_raw_readl(S5P_CENTRAL_SEQ_OPTION);
+ 			vint_breg: BUCK2 {
+@@ -637,6 +641,10 @@ vint_breg: BUCK2 {
+ 				regulator-min-microvolt = <65000>;
+ 				regulator-max-microvolt = <2225000>;
+ 				regulator-always-on;
 +
- 	/* Setting SEQ_OPTION register */
- 	pmu_raw_writel(S5P_USE_STANDBY_WFI0 | S5P_USE_STANDBY_WFE0,
- 		       S5P_CENTRAL_SEQ_OPTION);
-@@ -423,6 +427,7 @@ static void exynos_pm_resume(void *data)
- 		exynos_cpu_restore_register();
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
+ 			};
  
- early_wakeup:
-+	pmu_raw_writel(exynos_pm_seq_option, S5P_CENTRAL_SEQ_OPTION);
+ 			vg3d_breg: BUCK3 {
+@@ -645,6 +653,10 @@ vg3d_breg: BUCK3 {
+ 				regulator-max-microvolt = <1200000>;
+ 				regulator-microvolt-offset = <50000>;
+ 				regulator-always-on;
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
+ 			};
  
- 	/* Clear SLEEP mode set in INFORM1 */
- 	pmu_raw_writel(0x0, S5P_INFORM1);
+ 			camisp_breg: BUCK4 {
 
 -- 
 2.98.0
