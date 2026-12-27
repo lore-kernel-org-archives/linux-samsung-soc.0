@@ -1,71 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380685;
-	b=CXEAKMc3Pbj5c0Ie6qMh4BTEOg+juqr37DopTBiAgfm3tr+PNjZ/vsv7OE8bAYfe7c5W
-	 Gbrryc+oTaaQ6l6PJtfh99lJvmy6GgmuJKh4oUE5hJy9+PuvgEokgiXwXGaahaPJCPqXv
-	 N70p2mnPCy0K+8y+UuD4qxNhIbp8KMtY0ZMncot8MiWiu2GzW2qHQJJOdivIoSZjNqxIl
-	 DwUGJle0qasOur8wbQtC22NRIm68htGYrjXfBaF3FgDaeb/3EV1Q5VVAf0bBJvFsBmotB
-	 SV8Ow4XyaBfvKXzFkTft0/NCHyHpVJFKRe2f8DKxd33P/p3Gu/yhI8x++cjoRji/xJw==
+	t=1798391656;
+	b=x/bEOexcOgoAOv/tovLi7yTNRPD43eYXeSmcwGi1X+T0BcrIRSUEn/B23NZ7CvaCGm39
+	 waykAHMpN/1Qnn52QqIXUqlhXV+R+BpHGgzxKW5lsIb9vLUrctA3hPIPM2Y+OdfHMYp0l
+	 NmiMduY8RXq+BmW3/qjE3MpOikXpSOM8tiZywY2Kf8AYato38QuspL1NIjb3TRfg9fC1w
+	 X9yZYO8/iYSWZPXkWjvIzUYPKBY2u5eF4LrnSwnqhJ9tAARfqfzo51bJyz0LzYJM+d4X7
+	 cVuiigzL+6Gcrj78NJmeL6y16i6HSZ8Y71AjYyhherZVmig5GyJoW+YM6y4w49hC4Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380685;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=fLEgqUdBIbE6apXhN4VqEkFS8VStDyMuQeMUC/4mkBI=;
-	b=ON7DNS+PurMidc5vt+sDbq1NkMMo5Y8Lx4/n/N94crJ9xkQ1b92AHaMHIoQIeI3r4dZU
-	 5vwgM4f9dcuvtgF56V0v9K3TjDLntJelFhwb7TQTLuIyw3lWqMF1KUfZPnQ/IlzGNFmDF
-	 NWAg39TIB1RrnLRW+mBvNIOW9RTr7rQBIMJ/3nN03spK1vgOkvGLXQhdnrs7Fzm0qS7+N
-	 ckRAQkZaa6UG3l6X2UmVxFTKA0+tjAanMkV/DTbz5RKnUbLNTewLUstQNSvutOFK8N1fs
-	 zOF38Nmp0+JUA9c4xIrmZxcYkdc9OTT9W84p6BYUdm8xsZSx8/lLTlgX2tzUQccSCJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391656;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GTDCFNY4+qIqwZZEKQFetUYQNkj+yr+wZUBxMsdssdc=;
+	b=OyeA//PDGExphpxCdhR45Db8vwuBv4RH/fx3FFQEgrMV1MlphiGKqrPudCOjzaTTqeC8
+	 kKhUEvw2TSbGW07IxU2B4TyBwfjDEvnO7z6GMTpfbOQndU4NL6W+InGkUNKd8pE3NbXEu
+	 rRqKUbr4RsyZrLP42HIG9l0WjLeKiK/MUEfOp+rgH4aNnpTS8A0w1IGwhIBY0DyTmVuLz
+	 QJxltk5Tkbfkjn4kovY+ANjhJqFogxfrd4yJLS9CoaLnOifIGIRrNc8LgbhDQaLi8JN/X
+	 ytmlfON5HL04F6B0sn9YQho8e0vredZT972NmBGQYWbHac2MJkeLkOvBa8ml4TEbqAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=w3reV6tx;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=grimler.se;
+	spf=pass smtp.mailfrom=grimler.se;
+	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=B3BjJSIm;
+	arc=none smtp.remote-ip=91.218.175.187
+Received: from out-187.mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E34606A31A;
-	Sun, 27 Dec 2026 14:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E34606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46491606A31F
+	for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 17:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46491606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=w3reV6tx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=fLEgqUdBIbE6apXhN4VqEkFS8VStDyMuQeMUC/4mkBI=; b=w3reV6txK5jMQIG5qf+LtZ0mhs
-	C8UEOXirooaoX4+0y1yDHOnzkUwi/WB1R+D7oqV0silhQs/1O3KOERv5TFGr+tkQzRkP3WnAGblPZ
-	51X/Mm9IDtMg8F3sYzNta7+X9KtcPI/C0eV+EZIDDQOpjFSJSPkmwSSf4cr9JoQhNUC9pWUlbOMln
-	wCWwoF8RTvZP358TgDiU8nQQf6ZrkSBNBdTfcQeJxpUscovNiKP+rdC1j0m86hvzcpmT1TLyyFAR9
-	OUeFFDPClGDHNFUg+VT0a+4wBopuJFbBheBNXQmR6H473A0Gt/LROFzjQ5z5E9Q1ystyQySQYLh3Z
-	bdxLAQJQ==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Yuho Choi <oss.patchbox@gmail.com>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Linus Walleij <linusw@kernel.org>,
- Alexander Kochetkov <al.kochet@gmail.com>,
- Srinivas Kandagatla <srini@kernel.org>, Vineet Gupta <vgupta@kernel.org>,
- linux-snps-arc@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Yuho Choi <oss.patchbox@gmail.com>
-Subject:
- Re: [PATCH 08/12] clocksource/drivers/rockchip: Put the clocks on init errors
-Date: Sun, 27 Dec 2026 15:11:14 +0100
-Message-ID: <1S74tKlRRVijnVZfIPHHLQ@sntech.de>
-In-Reply-To: <20261224013057.3518964-22-oss.patchbox@gmail.com>
-References:
- <20261224013057.3518964-14-oss.patchbox@gmail.com>
- <20261224013057.3518964-22-oss.patchbox@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=B3BjJSIm
+X-Envelope-To: linux-samsung-soc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=orq6DyHTOj3o3Z94Q8pNj431m2s/KRHqlrbCYhOLTEo=;
+ c=simple/simple; d=grimler.se;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798391652; v=1; x=1798996452;
+ b=B3BjJSImpjJtcgMDKnfoc3sVFt95r0Ac25EDEvlAyvTX/G5Lw6yB0a2F+Q3oe1P4MN3WfguG
+ MMUCCJNfXFtcK6qf1pGmAJfC5lYouyPFa/Rf1gPfGMDrtkhzhMNp6MuIQkzIU2bCFuDiYhT8jyH
+ R8XztCJK2wkfDoylBKDErIO0=
+X-Envelope-To: linux-samsung-soc@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id fe4c0ffab71d8ac8;
+	Sun, 27 Dec 2026 17:14:11 +0000
+X-Mizu-Trace-ID: fe4c0ffab71d8ac8
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 27 Dec 2026 18:14:09 +0100
+From: Henrik Grimler <henrik@grimler.se>
+To: Mohammed Benachir <hacenbm144@gmail.com>
+Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, krzk@kernel.org,
+	peter.griffin@linaro.org, alim.akhtar@samsung.com,
+	linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tty: serial: samsung: Allow baud rates up to 4 Mbaud
+Message-ID: <20261227171409.GA133626@l14.localdomain>
+References: <20261227123318.615-1-hacenbm144@gmail.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -75,30 +65,69 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227123318.615-1-hacenbm144@gmail.com>
 
-Am Donnerstag, 24. Dezember 2026, 02:30:24 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Yuho Choi:
-> The error path of rk_timer_probe() and rk_timer_cleanup() disable the two
-> clocks of the timer but do not put them.
->=20
-> Put them as well.
->=20
-> Fixes: 468b8c4cf396 ("clockevents: rockchip: Add rockchip timer for rk328=
-8")
-> Fixes: 5e0a39d0f727 ("clocksource/drivers/rockchip_timer: Implement clock=
-source timer")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Hi Mohammed,
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+On Sun, Dec 27, 2026 at 12:33:17PM +0000, Mohammed Benachir wrote:
+> The Bluetooth controller of the Broadcom BCM4389 in the Samsung Galaxy
+> S22 Ultra (Exynos 2200) runs its UART at 4 Mbaud. The driver limits the
+> rate to 3 Mbaud since commit ec18f48bbc41 ("tty: serial: samsung:
+> Increase maximum baudrate"), so a request for 4 Mbaud is not honoured.
+> The controller has already switched to the new rate at that point, and
+> the download of its firmware stalls.
+> 
+> Raise the limit to 4 Mbaud.
 
-Though I guess in a real world scenario, this won't matter much.
+Does the vendor kernel for S22 change the max baud rate in the same
+way as done in this patch?
 
-If the clocksource does not come up because the clock controller failed,
-the system will have way huger problems and not do anything at all.
+> The UART is clocked at 200 MHz on this SoC,
+> for which the driver already computes an exact divisor (UBRDIV 2,
+> UFRACVAL 2). The value is only an upper limit, ports that use lower
+> rates are not affected.
+> 
+> The limit was found and this patch and its text were prepared with the help
+> of an AI coding assistant (Claude). The test below was done on the phone.
 
+The above paragraph belongs below the ---.
 
-Heiko
+> Signed-off-by: Mohammed Benachir <hacenbm144@gmail.com>
+> ---
+> Tested on a Galaxy S22 Ultra: the function from v6.17 with this change sets
+> the port to 4000000 baud (UBRDIV 2, UFRACVAL 2), the firmware download of
+> about 780 kB completes and Bluetooth starts. Built and tested on v6.17 only;
+> v7.4 has the same code here. Not tested on other SoCs.
 
+Please test on 7.4 as well, you might very well discover some other
+regression when doing so.
 
+Best regards,
+Henrik Grimler
+
+> A 4 Mbaud limit was proposed in 2012 and not applied:
+> https://lists.infradead.org/pipermail/linux-arm-kernel/2012-February/083151.html
+> 
+>  drivers/tty/serial/samsung_tty.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
+> index 7ce8f2f..285e2b9 100644
+> --- a/drivers/tty/serial/samsung_tty.c
+> +++ b/drivers/tty/serial/samsung_tty.c
+> @@ -1485,7 +1485,7 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
+>  	 * Ask the core to calculate the divisor for us.
+>  	 */
+>  
+> -	baud = uart_get_baud_rate(port, termios, old, 0, 3000000);
+> +	baud = uart_get_baud_rate(port, termios, old, 0, 4000000);
+>  	quot = s3c24xx_serial_getclk(ourport, baud, &clk, &clk_sel);
+>  	if (baud == 38400 && (port->flags & UPF_SPD_MASK) == UPF_SPD_CUST)
+>  		quot = port->custom_divisor;
+> 
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> -- 
+> 2.43.0
+> 
