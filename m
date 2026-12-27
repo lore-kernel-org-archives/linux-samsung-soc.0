@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364438;
-	b=MWfHNhkJJv6zX3LRJw88rvr+/9Wuc5DEp0voAVV5fjZVdhGJsJpYNzMW0sur+VivOHeF
-	 8ZNDZ2358gi/PmybTZ/nfKaAQdAW+1mUj9o/xCcva4FtIQe4ptCMjbCkrxOlwi8dR2faL
-	 uu9SVKcYHWhG0m9IoS95cJCAPAvHkSZqrECHAYDlKqavhFnJTf2p9P4xgtJXB3CJvvPXv
-	 fz42p2pXfeUGG5E0YX+QlVh1r0LnbpVTIvU9Va7K1EGIOA6weJ+UMBX/VDTat7Rx4CbaL
-	 f4BT+6ddmUl7yERYiGUO0uxtvXQ08qM0vnJtVtXFsg1L9IorqAgwpEh/iBieZnyoaJg==
+	t=1798364769;
+	b=ymbGVg98FxgBYK7sTkWZWDfu1VYUA8QAvO2LAL39ELIf3eCsmEZvesj/QNIiHmtAYbhb
+	 up3cAlvrbCgcrALXgS7VYemZ7KwGXGHQgoMLWZ/wYA+t1LlWdHkN1k4K6eQDLe58Ua06A
+	 q6bS3UuFuIRnyPblHvh0Io+hvC3lDyc6teYj9kmHxg1Ju1FuAWGMDtDiOB9kfYoiHkYMY
+	 ti1VwaqySycq4KXJppSVH7GowjVk3R2fRcgV1IFekCvg4aQv3lJyfRrS84b9OaoCI2mYZ
+	 TKJ9ZZDpda+RfNsx77Cqvlw1qhCLV/cF+kuBIcBOf1lcK8HEKKRnd0y4WTCt1LMgk0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798364769;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=MbIpHNXVsxGC7kHxPTdHtR43TyOGTG0iKvUbg0Io674=;
-	b=Mxc707NYlZZLOrVYRxtTOs0HEb+TgZtIuwhy9C0B6bF0870bH2p11QspnRjhyX10aaNY
-	 WpEOUjzN1Hv8xzX8+4foJqRQkmQqFKMmmbh9czz85ZGVuFOXc5aLjKuglpvN0/X2pjuO3
-	 ACfC4TI961gw97mbUzWeVc9axRr6+T4EX2DLZmOUAdBprOn+ekJduSdcfPR3UH9mnHzZx
-	 5UuNSApcqM5lIj5O2dzrhi9J9J2lgQgJeStzyJH/p5yEqucrICcE1BJyu7GrQvTRq4jH4
-	 GMvHSWDrgT3u6coYxsnm5f9E/3pf59ljSNc5t4LLCLMFvYysdVj+VFhBY3vDWLevnMg==
+	bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
+	b=rNnPdkd15JOAvpc+0TmK952ZhdLCUtF+7gyMeWbDmXKwBl86gXinPQvrpuyy4jB+upt8
+	 MBLmEluf/3LqkvY61uqcTwUzChWfX8L3BKVB4fYTwczQVP8z8gKltplHaZPIiGUVVAQn8
+	 WLsW8ZNP/reXDf0zKT49vBg+g+HihFqVZjsxKMqv+wdPhGwKOaO+Ul+mXF+bha0YR4CV3
+	 FVt5ZM2KdQcbw6zhFTmhzj+Zd40iUrGauRp7LwIwAhqpx6WyBaUmZLZgkik2tNPYZrmff
+	 wTVHqyICH8xV5fVWaZHTUQVdDAMavM2akJGS5mihNwNHmglEBwX9DBw5BH+vkVxbHbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dn8ZTCNp;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U5L2W3wd;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ADCD606A31F
-	for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 09:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ADCD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64954606A323
+	for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 09:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64954606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dn8ZTCNp
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so30553835e9.3
-        for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 01:40:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U5L2W3wd
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so36838775e9.3
+        for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 01:46:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798364436; x=1798969236; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798364767; x=1798969567; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=MbIpHNXVsxGC7kHxPTdHtR43TyOGTG0iKvUbg0Io674=;
-        b=dn8ZTCNpWNvZzIJ4Z/7TJbzdLKahx+lPlssrlakSMVru7GI5nf+Ms5wCSfsgF9lR6A
-         VOMy4BENbxuS6eKmPvI2VxiKs8i1WbkZOixgw/ty9WH+dDKn6EN4WukEDsvvGy9Lf3Lu
-         M9HUQE6/6f8qRYhYKmyhtQwm3ogTdmFkUmvFMr03bFYWN0hE507d6tDFURVC7rwzHjsd
-         w9sNMot+qP6u6LjEwd/0K1Wp2pxwNJ6Sd1012WToaRWJJt+RytwKytkaPCvTt0iRvKCZ
-         afHMjm18fjEKXs20QgFiOqFMM9pT3287Ts4Y1cGXHDuWVdO6Y606UdE7c0kdSJs7q30+
-         vLkQ==
+        bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
+        b=U5L2W3wdH78Z/d27vyOkDZD+1PYl6BhNJgYj315baLRPMZkAsOfXBcVXJiMZB3CQfl
+         gRaxxfWPNzh8Q+Dx7A5g6yK9c8hup4n/yoG3nAE745oYtlGR03mYiv6gYBUwn/2gcFoM
+         Xbnwa2+6G6mFkTH2Q+Iz2hzmym04AE7zsKsJkknWG+hcU6Yqyy26CZYGsLDTMmYoR4RN
+         nOBicJnyDTGodykSIcetpgo+xOMjCFM38ZLkUgDXbIBN67he8G+VfSOsXVpkhH3L5fmp
+         9KWnggbigxHSb56ASs1QqBD8U9AWututTyajcwkTAgrsKpLwRaNWHd1S4NyUCQY5FBlY
+         A9PA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798364436; x=1798969236;
+        d=1e100.net; s=20260707; t=1798364767; x=1798969567;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MbIpHNXVsxGC7kHxPTdHtR43TyOGTG0iKvUbg0Io674=;
-        b=ocp/lnzLkuNcizk/+QIAzlSA2wx6YJ7v1c3sjBwGBkqoq4kpScdyfHv8iRhiKHJb1u
-         8Mf1QEnZO/zOjJ5iRmG9ARxQLTtc+PX4ElWWYOOqtBa5Tb35b1FE/jr2NeyGAU2Hknob
-         Gf9oOzYpfEO9flMfTCCZLPhqFXgJn7mGxg+BUyv/a2AUCZePwrNqctJZFrTS0U/oBe9E
-         tlV4+5OYGjihYr0qaXHPOfIUXUH7GImqRC/dVkCHvIMPQPzBN7zYEVZMu/Y91/DGEioj
-         iSPTS/8v2U1PpzaKAvhy6PjnsnL5Hu3JI5Cpn+eWai/MLNRCQiYofoGcnlZxh7L/z62k
-         4CzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFF9zcEk9zPMfMDAmqadFSqqyvR9pfzqZFbu5USpHOXiApogblk3BUsgMG9w1xBMTU4kDzQUe7oDBo8pEjpnOl+Vw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uERDp5TOPgamSsm1l6OOzKLUq9PIIf9E1NYMbGRAltXPr5DOpYH
-	VcsYj0xQLFbDG4ReBe2I2wlL6dzYkPvVNLBfebi94cZw4rhHcDwUbqIy9AtGNd9TP6I=
-X-Gm-Gg: AZFdTZeNzM6xKkJ9UqwMbvZsGrfzn3TvYrQt9H8sOZbkgpWxwG5sbsGdnhP+V4u9aZ7
-	h56G9C7oBQsr7QE/gGGRy0XlyLgyvstP1XJdQ7Pt0W7drIKKihr5py6ra9bJDCa9e7kAkP59R0j
-	FFNGg6rdHkMG0AjGv1AOJcPrLOU21djKZqVIrMVOTRYZqsbBMIwNDRbAe4lcb3ZxKkMMclIU3ii
-	BN+/yXDdLIvCDpvkLeKJ/JiL22GO12025UhP6rZzg58xh9UrN5NUBS28V10AF7yU28x8kIppUjv
-	XGmYbfM4kuKapo3YoCTU7rEAGofvY3Ce9wGrJIkPfdaw4JjycRcniLIKuwYblit2VhMuOWP2lIs
-	hrnfWjJ0aKdX7mE+XYv46UbNtsrwso2ax88XWMjyBvs/TmuhL4sox1pWcQWNIL0CtnVgH/n7pZ1
-	XuOJd8+TgcdCUqaHy9L59XmcnMHwkIpKPXDHX1v/blhC8PFACHUE3ZUt8EDbme9J8iFYQXoQL18
-	/vsNhyi0+OH4i6J+f17MSQHfq0AzDVJ6akN7/740ZtXbe8PqwEQMwYWx82cdS7h5PRnm9NHolX7
-	rY5OGSEFnynjSAW+yu1JRbu58F5+1vpR7aWlbK3Lu4ZDXUaOMI3+WGw=
-X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id 5b1f17b1804b1-4bdcf8b091emr277221495e9.24.1798364436369;
-        Sun, 27 Dec 2026 01:40:36 -0800 (PST)
+        bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
+        b=c1CSg+h9mEZqkwPMrfWuaH+dcbLuWB4z6vdhJB7+C3N/fw+zHxoDbeZfQfYSXPju+l
+         YfowD7+PURL94JwC6N+hTcyViOUYNZ0bmbhJ9tJc4L5w/DZkDzywH1waRnfIB5asebBR
+         el0hMHmlaSr7a8jv+N9dk5rWRF1GpaftF+QoSDOrsCTCiGylVJ9o5wbnnS9GZqpI+iuV
+         xOiW79vfDzRLaDuJWfqdHsIkQU7RsbDjg6b9DAMAbOepJnBvQ7ViKBm6HAomkIi23xFj
+         DwB47ib+kzUGC0HtDAqNmiG7MVR3TF1Ngmf5ihRRKIzWGPEKvqXTMLVepI/rILa3g5HB
+         ejTA==
+X-Forwarded-Encrypted: i=1; AL+hErHRUkJq4wVZX7QLLpDDhjCC15zsnvPio9utoOX7l9Z00LLdLU0mJM+ywl/WJpvoqzYifA8rvO2Pc3xGJ+lfdgT/Iw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0+3ZuWxnUvhtlY5LZZg49IDsC4U6ev/J0YafXaVT1LRD/qJr9
+	bHiXeACXaNjwjyMYanS0yHrZ0jVK0QoM3c9iUpp0WVKEcZV1VbnBvMiFLlgMaq9oBaw=
+X-Gm-Gg: AZFdTZepNagPTJHvUltPVQ44J4QtOvX6kxwqVSxR9hBodPZfZmKtsGttgMn7yF21TvS
+	ImcAqnxqIR/QJvtVJkIb82hdCB1UDhJVkci0bv1qzSn96QtPG96dmhX5bhTis1FVSRITcOiT1Jw
+	ICxsN4cEBpHWtr3RDdGsyezt+ze70OwTB0l2yCCPEc3qFroGYyl4iK5niBl94zccztTnQ4bgqAn
+	/Adxx3vtUegA96RA06neWCsY/gvRsas/JKPomNpR5i2DBurm90zgI5djt4hDXkFGZpSGv2S85Ef
+	FuSvB3Kk2Hnnz+wMDUocmfHpTkCdiFDo2PeTp/ORdhTA/Y0SKbfmQT0wknVWa1DHWxC7rm2sFkT
+	7GCl5fb+9GTqwDitWQwIrrTAqb0B6cUoZfTqGwU22q3ge6jJrObDoOGMy7Z4absUaWGJHlNlU1V
+	3kIfRWl3obzSWWuKpDfUsbbnTrpmKKM6X/6iGcGa7FCIN+WfJfGSn6MONhUW8LOCXJHMjRHRczQ
+	78pNgogFmwSle4QZSnBRGK6W1nOqGhkKMorn5ouZ6XDW5q9X8Mfft9fkyT+7inRlLFnw2mwMz3U
+	VA2u5RR2q4ASp5Fsctt3vpNAuMmhUqaBUun95YuRx76eTwcwNJlV0pI=
+X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr273173135e9.21.1798364767630;
+        Sun, 27 Dec 2026 01:46:07 -0800 (PST)
 Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm555321235e9.1.2026.12.27.01.40.34
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm704189235e9.3.2026.12.27.01.46.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:40:35 -0800 (PST)
-Message-ID: <24cc18722111c87bc7d96026d2992b2ddec23414.camel@linaro.org>
-Subject: Re: [PATCH v5 4/4] regulator: Add support for Samsung S2MPB02
+        Sun, 27 Dec 2026 01:46:07 -0800 (PST)
+Message-ID: <a87ffbd9e82d98dccd24bf26961645829ec15846.camel@linaro.org>
+Subject: Re: [PATCH v5 3/4] mfd: sec: Add support for Samsung S2MPB02
 From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
 To: jiangtianyou189@gmail.com, broonie@kernel.org, krzk+dt@kernel.org, 
 	lgirdwood@gmail.com, conor+dt@kernel.org, robh@kernel.org, lee@kernel.org
 Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org, 
 	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
 	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
-Date: Sun, 27 Dec 2026 09:41:24 +0000
-In-Reply-To: <20261226-regulator-s2mpb02-v5-4-85b0775f4213@gmail.com>
+Date: Sun, 27 Dec 2026 09:46:56 +0000
+In-Reply-To: <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
 References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-	 <20261226-regulator-s2mpb02-v5-4-85b0775f4213@gmail.com>
+	 <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.1-4 
@@ -107,28 +107,42 @@ MIME-Version: 1.0
 On Sat, 2026-12-26 at 11:49 +0000, Jiang Tianyou via B4 Relay wrote:
 > From: Jiang Tianyou <jiangtianyou189@gmail.com>
 >=20
-> Register both buck converters, the BB1 buck-boost converter and all
-> eighteen LDOs using the Samsung MFD regmap. Look up constraints on the
-> parent PMIC and tie the regulator lifetime to its platform child.
+> The S2MPB02 companion PMIC shares its I2C address between the
+> regulators and a flash controller. Match it in the Samsung I2C
+> transport and limit accesses to the common register range through
+> LDO_DSCH3. As on S2MPS11 the revision register is at offset zero.
 >=20
-> The two-bit enable field also selects external control. Disabling a
-> buck clears the whole field. The generic enable helper would then set
-> both bits, bypassing PWREN on a rail such as the DDR supply on
-> Zeroflte. Remember the boot mode for the next enable so the SoC can
-> still control the rail during sleep. Use the always-on mode only if
-> the rail was initially off and there is no mode to restore.
+> Add a regmap_irq_chip for S2MPB02 in sec-irq.c so that, when
+> interrupts is present in DT, all eight bits of INT1M (0x02) are
+> masked at probe while future child drivers can consume the domain.
+> Cover the documented IRLED_END source (bit 5) and group the seven
+> undocumented bits under an explicit 8-bit _UNUSED mask matching the
+> S2MPG10/S2MPG11 convention. INT1 (0x01) is clear-on-read in
+> Samsung's vendor driver, so omit ack_base, set .init_ack_masked =3D true
+> to perform an initial status read during probe, mark INT1 precious,
+> and keep INT1M non-volatile under REGCACHE_FLAT_S so incidental reads
+> do not clear pending status or trigger zero-initialized cache warnings.
+> When interrupts is absent in DT, sec_irq_init() still returns NULL.
 >=20
-> Allow COMPILE_TEST builds like the sibling Samsung PMIC regulator
-> drivers, since MFD_SEC_I2C depends on I2C=3Dy.
+> Define the register offsets, regulator bitfield masks and regulator
+> IDs shared with the regulator driver in
+> include/linux/mfd/samsung/s2mpb02.h.
 >=20
 > Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 > ---
-> =C2=A0drivers/regulator/Kconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 11 ++
-> =C2=A0drivers/regulator/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 1 +
-> =C2=A0drivers/regulator/s2mpb02-regulator.c | 190 +++++++++++++++++++++++=
+> =C2=A0drivers/mfd/Kconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2 +-
+> =C2=A0drivers/mfd/sec-common.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 8 +++++
+> =C2=A0drivers/mfd/sec-i2c.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 32 ++++++++++++++++++
+> =C2=A0drivers/mfd/sec-irq.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 20 ++++++++++++
+> =C2=A0include/linux/mfd/samsung/core.h=C2=A0=C2=A0=C2=A0 |=C2=A0 1 +
+> =C2=A0include/linux/mfd/samsung/irq.h=C2=A0=C2=A0=C2=A0=C2=A0 | 12 ++++++=
++
+> =C2=A0include/linux/mfd/samsung/s2mpb02.h | 65 ++++++++++++++++++++++++++=
 +++++++++++
-> =C2=A03 files changed, 202 insertions(+)
+> =C2=A07 files changed, 139 insertions(+), 1 deletion(-)
 
 Reviewed-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
