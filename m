@@ -1,103 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798367111;
-	b=UZONJr5Y0g4ctnTo7ZVuQeXykVHjJQ6gCDlOa7YBTCb4cCRbN9EZ985WDhSdm8iy3pH4
-	 e3+QolAR9TNWgI/u+IwLGCWvGjfNxxrj8QqcAGb3lIwGegC0dD48WBcqgzJdSdRi8NI4h
-	 Hx/jSuX6eqp7CwmPimzxeqslqCU50Nyvn5lObN6bZpYe7bawAx/Mt+Wg2VcZGLegiiiC2
-	 tgZ5++mIqcl4lzkKoauH+oEcYGqQmkEYQ3zmCQwSdPHDl88bXXuqdFPmjb/ynftaHglnR
-	 39GY02T/wC9GBP8FHR8hGJvKmt2do0KQy6xRnf4f3+4p6GH9INQXOrp6vrEWKIKiUYA==
+	t=1798367303;
+	b=U9rmv7PM+H+QP9sYq3bQ1hl97icAr9tkafuJc+Sh18tR6j/Aff2ugjqswju/rQJABJlg
+	 hBEpQ0PV7CWA/ETBxkvEZQJebUdJe2bST+N8fPz32P295K8T7AZwLqCl/Ay8xr+eVUCIU
+	 P5HS3kWM/2pqgJDKnBhMNGAVwbGL5NMtBuguow76OL2st6EeDWwCcPPmjXnXC6g2G0I3D
+	 LIH5XG3YTlTdwAzRCBmIn2sDoDQpiZgL7Dtxlpn+6Xos91YfGX/kWXHB/VrOda0rcHGp1
+	 DWTC41R5KHHseVf1JL+j+pp367m9AkE0SiUzJoAroMSdfZm3OoDC36Z07Fy+pi5UE7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798367111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367303;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OvcBiw+T7s2q+DzoDf1MoFLNF9hKlVze+5cKUbUVv7s=;
-	b=N7eVWqslrCaEo0t8d/Rl75oakgqmsrJ4oxSyGOX/oiPYN3L8sm5Ygtjvp6uVzlpLl8lH
-	 TXjuwsFPw3w5UguzuqJN1J2QFdSaWxMS6WYvgZc8TI9C1Eu2LNI0pTrlGmlU3oTqv76Fh
-	 Bgp5fWecbrqnvlXQgCTcuwB+U28TuJnZJGgvxLa5xKtyLENRFHCdanGc6BAjqWPGsxcqk
-	 WC6c2MGTokX1c11fwuHJ9N6Fowh6ls6iwFwRNEPB+ISPdtPbbFKXkWej5lI93K0TwasRm
-	 08X7ypg3iuhONie9+Jz+APMcjBOlWJS6KpXXl8tuq8GcrtyklmrBBadgOnyJxY2FMKw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ltU3xWVfw/bu9TflfjIwX1uKMXtmDnEbYB6UItBikYI=;
+	b=y3DdIb0dfD1nnw1dhyYtO3xjAYXwA1vC+Kw6pKFMHlxhSuH383IQBU9xKOUaVcSLXhBI
+	 fh0dkh424KNOTiG0Xu3dqYeikVBBXeJ3GgpE8SGf2SOaOYp/gtsJPuns1qy/S/v/q5XoL
+	 ZC/0EOwTCmyaUFkAYnGdAAyYWFoWRRV7u9WS3NYEdgeMRQ1FbeRrJV4z4PVIL8YIFJ1F7
+	 aLGgSMTPiy/+/WUSiirVwfEgroCWH4KpGIvCMeiFbcPU5+93KQJCN3pAt3s1na7crSHm0
+	 5XLvSLrdxVJ1PFfPjsp5tCvb3neONebEXisbm1QP+3utAJGrS5GTp07E3UKIKmhb/rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sn+CuCve;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pb/eog6N";
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACA8606A31A
-	for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 10:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ACA8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFE1606A31A
+	for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 10:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDFE1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sn+CuCve
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so26576165e9.3
-        for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 02:25:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pb/eog6N
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so2505536f8f.0
+        for <linux-samsung-soc@vger.kernel.org>; Sun, 27 Dec 2026 02:28:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798367110; x=1798971910; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OvcBiw+T7s2q+DzoDf1MoFLNF9hKlVze+5cKUbUVv7s=;
-        b=sn+CuCveyw7Epj0mF0J1Fb5SZeJ74loNzdhRMu1yh4phae4+mfanzSqU3NcaJFTW8E
-         8R8BS0NOy3l+99tqIUAmEs60lVI8yvkzhbrmkT0HSPlauKZJ80/CjwpHIslptgTP19JJ
-         HgE5zYcE2mYbyjiqUzAFcNAfdw0hIWL1yV4U8FdS6jI8XuxnE2NL/PvrUQv+bjA8Ozj3
-         Bl4OigZZn296s4D2YrsdWoHsyI8GGbwDdppBwty/3USZBIqL3M51UASLO8OOQkR06j5X
-         OXhBOevDgW8GEva1atvtdScGWm6m+WHZcodlQdYfBBCdxP7I7/cRxZMxywP/wFKRh5of
-         xWrA==
+        d=gmail.com; s=20260707; t=1798367301; x=1798972101; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ltU3xWVfw/bu9TflfjIwX1uKMXtmDnEbYB6UItBikYI=;
+        b=pb/eog6N6EbA6b1kIoQiRGnBJugbz/ZU/0OuFkx1J0lqKOt3AR6wMYZCckb0FgU2Pn
+         zkenomi6+8p0pniAYxGyoUSbwfkghi65cyNTHK96QbumE5dXwKbIEOkfO4r27Xp7Repr
+         diHvXCtD8/iRiPI1fwsgWBDwgx9RzU9XDbdgeKtr5PHSpoT80mo1vpEvWw2UQFVb26M+
+         N1spR+BNDf0+4IreVGmY+l6WGOt9vWh+nIkm4Htpsfidg4w6o+LHdHuF6fhQRfk7Wsa2
+         Ydq6WdhivvTgPJEverDbYqnnQQXRZKqrX3R2fQSDZzTfWVcCNvAdYqJEkBxJQKpjqZ1s
+         8oHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798367110; x=1798971910;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OvcBiw+T7s2q+DzoDf1MoFLNF9hKlVze+5cKUbUVv7s=;
-        b=Jd5Bem7PlpHLVIzoguhajeiyH3tDgM5H2swYXux1cvLVwxLQBz4C4FCnrayQA5JjL6
-         RuA9imA4B9XBbcWiIcxEi4fhLkGL7Z4/1GKZruDYPNiOcLeQspT7KflkaDZQS0n/JjC0
-         /AN6Aqy/SEmHlxiyaEU0L50MalszKNj91qr1JkQKBlyYsrXTxAvgJQ4HDxEIhB9vPE2F
-         uGIvQKo9M/83MCBVLQ9Kl0SJsHCG+4VA731kygv9jq6IgSXiOcmHMiHlclTkGaEWQYL8
-         LYIxj5TExSZVCTaUYcHs7Ue+fkCRssXSnmIXjTfQBRHlBUT/sMPthMd9xbZd3ycwk6Ni
-         V69Q==
-X-Forwarded-Encrypted: i=1; AL+hErGvE4Q/ryppBYoxOJ5bcD1mh9P3zIpCsq+U6lITtOmFcWywHc9gYEJ8OUelBcV/0LajFvbojusybPqXtqqnL61pUQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5YDzDNfwVBSsoV50CQDcTGSBx+agEy7UtR1OoVQIUl+RI/UM8
-	9AsxsVT90EWvmYyDXy32RkyYT1tMe1OdqXw/HEq7zo+9kGkLvULY83kk
-X-Gm-Gg: AZFdTZeoKJYHyIBL6IHvKdarEYtLy5X7wTucAiG2g6O1hDath2J2t1JwGzBxR/97wH3
-	JN9UA0E5i+SXXDMEv74dJE9FB3njbLY0bSbsxZX2MAQXuMaC/iovZmZkbzRLLxNqKvw01d+aiU8
-	gAALUjY2Uzd1OEdNAFq/3Vd1UzqIFA3JTaj99CtD19Uk76hPqL2LkXKRGYNW5z2+Vlb0GpLTa/E
-	lAJxU+khkgOHxLYlJ4pZoCE35j1663ymoTj5z5OUZbCRpfD26OlCY8OFdFgoYkmMDuwpyByKKsm
-	AAIzi0dvE+53aTWL2G/K6rGR1fwnuMfWDFUXUzNlPoZh32R74mdsxVYbBuH22Q6Rk+H0vUFC6oZ
-	FaKrEJIQjbqYvvbTN1qp2eOnAT8dCR3y8S2uLKDTcU5UP6nbZ0DJNviSMrk+Orm+ZxFezLvvP5S
-	TMLbcbum/rtFTswtwxA5M1vTGzBnXNIqoDk8En7AD48FK3VIb5oIKniMj55uhec6Cnz7ZUzd89+
-	H2qwSSzW28CkM3wMQgHvjTIP85vxGdQ3i+NpHEsCLKMxofsl85SqmeHsaIW8F5GvOihahWYJGaN
-	t74lvGjiN9CrV/rv2Z27Pzt7Pmd3mMoeHoc6lg==
-X-Received: by 2002:a05:600c:c4a7:b0:4bd:b54d:318e with SMTP id 5b1f17b1804b1-4bdcf8d71c0mr268056925e9.21.1798367109758;
-        Sun, 27 Dec 2026 02:25:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798367301; x=1798972101;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ltU3xWVfw/bu9TflfjIwX1uKMXtmDnEbYB6UItBikYI=;
+        b=nSOtmd0c1hVfdRBv7NwUhX3ZZf0LscInffEzB2RvaOip8D6lFuf4eeDdP+GKbN9DiI
+         P+t2TnZdiexk3DQBrxRg/l7YClB1cspG2DtslkZ23zrzp04i9r9JhM0N+ZGjuI5z+nzY
+         Lv58X8BfqbOeriT/ykYdnkprsigqW/2MiedVzGqKMoKQxnE6UO0iuzM/WHBEx6Rn+Om+
+         Mw7maDWTCVVygc8ebHHIIV3y2DYam620lwo65ZgtmIbzgS4zmrGxS+5Sxn6zqIpYCa+Y
+         pRPZlFt0axdTPj7vb8nYGZzDnLtvgosb1L16M1t1Q/lSA1gio1hyvcmbxvWdaWStnqtI
+         H2Sw==
+X-Forwarded-Encrypted: i=1; AL+hErGxWVDL5jo5HvttEIeYvWOySKexHg4a9uyJ4zvLgA7Un+gK6W+GnKZkoAtTlhXWHLmuCU1aPx5BV8ZAyHtmNbkGmA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIpY+cQsPEIrk8xOSDkDk3XTxcZFQcMOBVD8sewyv5XPcaaTB9
+	n7DuKXkBO+cx24bwfF54t/iaTheZ7/m3Ggymf9y5IdEvUjI8FvqKt18S
+X-Gm-Gg: AZFdTZcfnjbW78xQ6E1HTqQ4ymYmJ0uiO1a4//VjOj+pQATrS8wLr6hztyU7HyBEf0/
+	I7rtrQlxfScmSMuw15rXg/0NkgKV1hPMRPFNtxDwfT5A4f0GVADKicHmEHJ5yXyMKY/o1difYn9
+	wPYsA9KIhGbGVGic8ER9ifODau8XLPOh8OpRHGCHEHW4Yti12/idI51YIVn7WWuZ9y94g4WJcTl
+	e8S9GkwIUZryE3CuOZsK+kxP72CmZcCX3Jp2grffyMBR22Ah8CgMjKoaHSQcbhcd8lyw+BlhZRK
+	+/pXKbWcwG2gXVCdsrt04gbolp1EeNGYoQ6lLzbiSCG86bjODl0wcSrWthxbxjjGwfgQrlAgz6n
+	bstbb4tKGiQUt9at51L/AzJupoW7wdG90BLw0GD8oZA/ILqyTeegP0X0qlXj0hCQygCyNzHxRK9
+	fjf5KxbFC6RDWg1YsR7UenYv9UrxQHpkUGW9fFcKFLFFWU9rWGIMNWRX+6TkcADyGbiUBkhbUaB
+	0wujQOS58VaarIBd4/vOka2l9ybLKurnmBwoaQqlHRkCgdGXQK5hs50dRQLKdBms8tyMdRfh9f5
+	l3hCtfoWNPcfwIaLWmROrtno0xqiSp9SzcVceQ==
+X-Received: by 2002:a05:6000:24ca:b0:4a8:647c:f965 with SMTP id ffacd0b85a97d-4effe7bd1edmr25283252f8f.41.1798367301100;
+        Sun, 27 Dec 2026 02:28:21 -0800 (PST)
 Received: from fedora ([2a02:587:201e:ce00:efa8:cae3:b27d:ee5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm632685115e9.5.2026.12.27.02.25.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm54379273f8f.40.2026.12.27.02.28.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 02:25:09 -0800 (PST)
+        Sun, 27 Dec 2026 02:28:20 -0800 (PST)
 From: George Karagounis <taterraster@gmail.com>
 X-Google-Original-From: George Karagounis <mail@taterr.org>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
+To: dri-devel@lists.freedesktop.org,
+	Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Inki Dae <inki.dae@samsung.com>
+Cc: nouveau@lists.freedesktop.org,
+	linux-samsung-soc@vger.kernel.org,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Cc: mail@taterr.org
-Subject: [PATCH v2 2/2] drm/exynos: g2d: Replace create_singlethread_workqueue with alloc_ordered_workqueue
-Date: Sun, 27 Dec 2026 12:24:54 +0200
-Message-ID: <20261227102456.7865-3-mail@taterr.org>
+	mail@taterr.org
+Subject: [PATCH v2 0/2] drm: Replace deprecated create_singlethread_workqueue
+Date: Sun, 27 Dec 2026 12:28:05 +0200
+Message-ID: <20261227102805.8134-1-mail@taterr.org>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261227102456.7865-1-mail@taterr.org>
-References: <20261227102456.7865-1-mail@taterr.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -109,32 +103,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-create_singlethread_workqueue() is deprecated. Replace it with
-alloc_ordered_workqueue() in g2d_probe().
+v2:
+- Preserve WQ_MEM_RECLAIM in both drivers. create_singlethread_workqueue()
+  passes it, so dropping it was a behavioural change, not a conversion.
+  Sashiko review flagged the nouveau case: disp->super.wq is on the modeset
+  fence path and removing the rescuer risks deadlock under memory pressure.
+- Correct the nouveau commit message: disp->super.wq runs modeset supervisor
+  handlers, not hotplug (hotplug uses drm->hpd_work).
 
-create_singlethread_workqueue() passes WQ_MEM_RECLAIM; preserve it so
-this remains a pure API conversion.
+No functional change intended in either patch.
 
-No functional change intended.
+George Karagounis (2):
+  drm/nouveau: Replace create_singlethread_workqueue with
+    alloc_ordered_workqueue
+  drm/exynos: g2d: Replace create_singlethread_workqueue with
+    alloc_ordered_workqueue
 
-Signed-off-by: George Karagounis <mail@taterr.org>
----
- drivers/gpu/drm/exynos/exynos_drm_g2d.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/exynos/exynos_drm_g2d.c         | 2 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/disp/base.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-index 280c1a41342a..a470ee58fead 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-@@ -1464,7 +1464,7 @@ static int g2d_probe(struct platform_device *pdev)
- 
- 	g2d->dev = dev;
- 
--	g2d->g2d_workq = create_singlethread_workqueue("g2d");
-+	g2d->g2d_workq = alloc_ordered_workqueue("g2d", WQ_MEM_RECLAIM);
- 	if (!g2d->g2d_workq) {
- 		dev_err(dev, "failed to create workqueue\n");
- 		ret = -EINVAL;
 -- 
 2.98.0
 
