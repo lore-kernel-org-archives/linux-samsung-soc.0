@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443645;
-	b=GeqxKQ0h7Mv0YD7BhtljW/5E5XWsjQNwVXPyvNg4CHns8aWK3ujF4Yx4G8kACMJCMgUv
-	 JvANIGIW+20UJQAJuk8/uarrgZIPEAH9AVNnlMJ2494Bz0Idik/gklDEZv2E3QsUMs520
-	 pJQyoG0ZWH0d+easgyoml2yLHR1/rhVLEuzODJxbohVh8DED/msnKypHXYDmjOIXnCn68
-	 EBdNh48+Vsz/TKWdOjZidJri6jdRzdkD6fuiNb3cC95cMvRYYKJYkS8dam5Q4E6pfP39w
-	 x9vkixbZnUsTFhp64JFub0tDWKBm3CZU0TMI2mGhKEEOTspOoFuZq4eo1HIQzamFcbA==
+	t=1798445814;
+	b=pnPpsbNllbQIhJWQlW/bNSWdCbL6keHBBFLyiEeSgIIxYCvKdq93XuE2sOJtq9JG5omG
+	 uH+kozGVSxY8Bei0RE4beI8jqOMWuXQN5/NZ5wmN0AN+kqwKUTNj48+OncvUplNRBDsFA
+	 4MFNZ0Vn+WzwgaoePAcCacyiz9wfGayjcVatNwXCBpb6Mo2yoMwgqXgw7cI3XPeqLIjsn
+	 D+taiTfgzc+n7kwTwh43914Up+yqA8OpaqksW0I6rd7X/Ec96M1ZTxNS5V2JtyUBjCHuB
+	 +hm1AG4j2PTl6gwiG5qFh2RtLqIVjFuxLi0+BjrATnvHFbXFu/n7d3aDeVyBke1lKIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798445814;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+c/vg/Thhm997hZDcrE5AXMTqYDTCt6KwoGZXehe54Y=;
-	b=XORWFjQqu3bm/I1RMtbf674L4bcku7r8olTD/8ijdQFpLDjUA7DUVqJw6SMHhU7fTbh8
-	 mBcatk+418fwuSDua/fwnoTBNu66Yugrki9ISvFfJDbScOwpTYO52dGzclWqAz/E2mVnW
-	 6oRL6Xtl4F3hJcAMW8sP0qQaOXF3T09lrQj9rQVEgDIll6ymxxtTGBpRe36vnOioOh1so
-	 Hb2UJGkQlHIvrJXnkE1UTFLq1/x9F9/9PTiA2YW9fNk8sw2gXtY8ahGnQHrqxQaqeykFx
-	 tlxKDF+kZ4sYUtYKCy4pXlu0mWcUZGf+Gw2Q0BoRtPEKCTJze5BJYkzkQdgFf2ziKIA==
+	bh=BwOH02qDpxeHQIgft6wZeSVA3usnsxoYp9BF8pcDuqc=;
+	b=TAu2IYi06QO3ZtykgarMOMjllN+0FWVPJKW6oZpP3+fPS+7YYMfNCtu2S3Epmaba3WOJ
+	 SBEQ4LV3ne/1PDVyUWgMj9QLZ8y/sa1kOcqxhWMRbTx10Dr2/uR12/XazE2nuQ2VB4qog
+	 3ThAMG/OG2kQrHr5iRF87xZ+s+n1riVsFbAxqrz33BMbQWlphRQ73JXF8u6k4+xATaxJ3
+	 kRQmkk08l9vY9cs3MiZlZN1uOn7SKMOWSnsa0hORpQ1vfEKDRRMWZFkWnv0ukrRZQMD9V
+	 H0L4mC/6NvTKKYFOZu3UvyldXrHt6S5+zWOKxsVWfFZSBM0jG8UudBMRYGc1W0sZmLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=El5EMsnX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTsRuyaV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736BB606A31F;
-	Mon, 28 Dec 2026 07:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F919606A31F;
+	Mon, 28 Dec 2026 08:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=El5EMsnX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7911F000DA;
-	Mon, 28 Dec 2026 07:40:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTsRuyaV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1CB1F000DC;
+	Mon, 28 Dec 2026 08:16:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798443645;
-	bh=+c/vg/Thhm997hZDcrE5AXMTqYDTCt6KwoGZXehe54Y=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=El5EMsnX+MGpc9lQZogh/+Jzbp1d9Vj9Wvm8Lv1pG77ONDOzFaq1yO/QQzYtFt+sy
-	 yexUuExf6LMUuGU9PnZM49lz9kWqYrxFL4Mj+gH+gHJ2Tr5vLjJYMPa09zwAEIQXAR
-	 M0hFkMuaS04/jIYQqd3x2dQToF3woXampsClzqRkIswsUeWYbPK/8H1O5tsIu4FIM6
-	 j35V7tG0hm0X7Y6kJT3R+EMJCsNm1E1Cj1QNZI5VoKfKSW1hGDpVekVcbN1NexVuX4
-	 JL6zYfq1WdL9ecJoDlLs0l0XkfLXfh07Zm2i342uKzvL4QUnobOLefwhDaVYuDfmrC
-	 HfUop6PRAe0fg==
-Message-ID: <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
-Date: Mon, 28 Dec 2026 08:40:35 +0100
+	s=k20260515; t=1798445813;
+	bh=BwOH02qDpxeHQIgft6wZeSVA3usnsxoYp9BF8pcDuqc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=iTsRuyaVkuY2UsNl/1L3vOenbYXIXX92VOjaTcAyhRmhXEVeKwVkj3ExnpzoZm9I4
+	 SyOS0nw2KlATAIbTK0qKjvYz6wYcr8czM2qAc/hsYsryOVnugCLP/fk07h6CgHwraa
+	 IHIcxoZmV00VUqRvtA5BVExT45jXHjxrS5lUjqpLcZOUcyMt84dpUdbfpG36XZhUKg
+	 Ps1jZbUkuvz5s47H2yUQuk8mMQK1sXbwZKdjL4+/vN7ejZ0pAdobR8e7O4MdxMWyiS
+	 Sc4D8T4Ayu0odoZ11SiwQsqBQOwl1A2ZR8tN+SiKEqqoBFwogKTOP28sbqAaUIowi7
+	 hjF4c2IhapTIA==
+Message-ID: <026d185b-fbc0-4ddc-bd0c-73a364b91156@kernel.org>
+Date: Mon, 28 Dec 2026 09:16:44 +0100
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -52,18 +52,17 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: samsung,exynos5433-lpass:
- Describe Exynos7420
+Subject: Re: [PATCH 1/2] dt-bindings: ufs: samsung,exynos-ufs: Add
+ samsung,exynos7420-ufs
+To: jiangtianyou189@gmail.com, krzk+dt@kernel.org, robh@kernel.org,
+ James.Bottomley@HansenPartnership.com, mkp@kernel.org, conor+dt@kernel.org,
+ peter.griffin@linaro.org, alim.akhtar@samsung.com
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org, beanhuo@micron.com,
+ stanleyjhu@google.com, devicetree@vger.kernel.org, bvanassche@acm.org
+References: <20261226-scsi-ufs-exynos7420-v1-0-558d7df577f3@gmail.com>
+ <20261226-scsi-ufs-exynos7420-v1-1-558d7df577f3@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: peter.griffin@linaro.org, s.nawrocki@samsung.com, conor+dt@kernel.org,
- robh@kernel.org, lee@kernel.org, krzk+dt@kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-References: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
- <20261226-mfd-exynos-lpass-exynos7420-v2-1-88eb74fe39b1@gmail.com>
- <20261228-deft-neon-cuscus-84ef8c@quoll>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
@@ -108,49 +107,20 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261228-deft-neon-cuscus-84ef8c@quoll>
+In-Reply-To: <20261226-scsi-ufs-exynos7420-v1-1-558d7df577f3@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 28/12/2026 08:36, Krzysztof Kozlowski wrote:
-> On Sat, Dec 26, 2026 at 11:49:52AM +0000, Jiang Tianyou wrote:
->> Add samsung,exynos7420-lpass alongside samsung,exynos5433-lpass.
->> Exynos7420 (hardware VERSION register 0x00370100 observed on silicon;
->> Samsung's universal7420 driver maps the compatible to LPASS_VER_370210
->> without reading a version register) retains both the LPASS TOP
->> (0x11400000) and LPASS-s (0x11500000) register ranges, matching
->> exynos7420.dtsi and sound/soc/samsung/lpass.c.
->>
->> Keep the existing Exynos5433 sfr0_ctrl clock and example untouched.
+On 26/12/2026 12:47, Jiang Tianyou via B4 Relay wrote:
+> From: Jiang Tianyou <jiangtianyou189@gmail.com>
 > 
-> I do not see how you kept sfr0_ctrl untouched. Or what is this even
-> about. Your new device does not have sfr0_ctrl, so are you speaking
-> about existing device? But how could you even touch existing binding?
+> Add compatible string for the Samsung Exynos7420 UFS host controller.
 > 
-> Sorry, this does not go to the right direction and LLM gives you all the
-> time wrong hints.
-> 
->> Unlike Exynos5433's CLK_PCLK_SFR0_CTRL, Exynos7420 CMU_AUD does not
->> register a pclk_sfr0 gate (drivers/clk/samsung/clk-exynos7420.c:80,
->> 3320-3332 declares the enum entry without a gate). For Exynos7420,
-> 
-> Drivers are irrelevant. You describe here hardware.
-> 
->> describe the sramc clock and the reset-only dmac clock (briefly
->> enabled around the DMA software reset pulse so ADMA can clock-gate
->> independently afterward) and provide a full example with power-domains
->> and child nodes. The example uses literal clock IDs corresponding to
->> ACLK_ADMA (5), ACLK_SRAMC (8), PCLK_I2S (3), SCLK_I2S (1),
->> PCLK_UART (6) and SCLK_UART (7) from the Exynos7 clock series so it
->> validates standalone.
-> 
-> I understand nothing from entire commit msg.
+> On Exynos7420, the UFS protector (UFSP) register block is owned by
+> firmware and must be configured via Exynos SIP SMC calls rather than
 
-And to be clear: whatever you claim here that Exynos7420 does not have
-SFR0 is not true. It has. Its address space is almost the same as
-Exynos5433, so SFR exists and it has the same or almost the same
-register layout as Exynos5433. Exynos7420 comes additionally with two
-watchdogs, sysreg and VIC.
+Maybe Alim can clarify that, but I have doubts that is Exynos7420
+specific, especially that Exynos7 is some sort of pre-Exytnos7420.
 
 Best regards,
 Krzysztof
