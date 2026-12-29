@@ -1,123 +1,123 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798558178;
-	b=5mQPcInegs6Dl3wyr5VfIsB7J1lRiCOnPJYoalULY2pbOu0hKSF2Pwjbu91koYiSps5X
-	 up2AjBDy6QW8X9yTMN8n0hVHOvuUC4RKCs5wFdR0IN9UUFHoTVhRn0YXZXVVxd6xL3RSH
-	 8Bw+cc/qRUC3rbEaWtWj4k5C26Q8lx/IFwjUtwvtZasZeXdehQ2tnzRUBuOw2I/ltnZ8j
-	 C38yaGZ3l+ASnIa26cAdiqSOk4YcPOezJy6aSEWjse2+Giay8MWUwlPhD9A/MNdgbGbgr
-	 FVec1uRShhvmuYWOdLnvasMpvgZnRpBxjDrxRjBMVWXpC1HiYIzrYmFn53dPEZF+ugg==
+	t=1798558523;
+	b=O4a2n3fqmXiT34lOUYm32HqRqs0dDsyoLh8AbsZKsGBLAC5MiB7/4FF2utbDY6cTj8W8
+	 PxO9bJyDWmD1lrhrW48Wkw/BSUafwkfVTRgvhG87XEhGzaR3e8j5TXLm5MpFKsCkbh6Up
+	 pw7hjFtXnJIOljTjVwGX5MyZqKoGlN32BNcO+8AsZORZRtuzM2JofCIDTYsy/sDH0LNHH
+	 qhDluSSt8vxuwCYOkW2Ouo0fNSD1j+a2gzBXWijoAMNxrLDrNG4tD9arGCNkGHFQvlcXe
+	 lhAw8YOJehegS572onMncyRi2yhc6rBrtTE6fi5kxoTScflEdYrRT8m9paMuU5xKAyw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798558178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798558523;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
 	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
-	b=XeD6kq/QSPIlX6CZwMII2aH1G8WuIdjZJWc+qRCjT9kk7lHFDYMqvP4EvMVIfGB4KRaf
-	 ayCkoAMuEQEaVW9nD5C4SoupiPRHxqgLiEf8TFkwDEaosbqPu/fyeg6CHl27X8iT4sIGz
-	 lMXumiy47CDItDr4Cl/Lr6GS0lHl6sO7cZPICZ8pUe0HWTcGrhH9+Xm2HB+WORPe/m9dU
-	 TqP2FljJhm0YZWcAR94U3Q+8MCFREeC3mmnn9I1/RsbJ3Y3KNw+LHVeJBISk6mJTq29lz
-	 1uh1Tm9LaSOk3wEfZ4swlq/FbIrXptkVf8Uipm/0dEIXJOcFVCHOHvFY+srT8Wdwm2Q==
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9pXX2Tk0+W5D8OI0B55HEBGjmSX6RHy9dmOT1o1xC3s=;
+	b=E8+zEsSO48jxiad+mJ/Dx4t2eY1sgDQRz4sAMYyvtwIPDpJocXT1tmSXgLPY61xt6sFe
+	 /r/OHEINcY8zL/w5JoORZpXxwpcfYS90d6wkFvmlEoxZmL6hXgzqJlUc8aLicS5txhyLR
+	 v0N3xfz6IEtmBrmj2bMDe4I2xacsJaAAkMpRD3EUP8mYlEJgZpkLhbtWXTlN2VvRwV/Yn
+	 ScpaSXn7XWEYiaDosy8KLXpKwMvurUBTEs9pF0AejmB9OmOtfiSVobqBi2+Y0jsq+3ig6
+	 y8bq1tSKC6xu9whd53tMgkhsrz8Tj3DTe8Vt1MaYJa8AxAvaldMReX+7epOn//X0sTA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i5kAFxWw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lym5beNV;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NDEtWHr3;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aNdRlXcd;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1DDD606A683
-	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 15:29:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1DDD606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C31F606A685
+	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 15:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C31F606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i5kAFxWw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lym5beNV
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBkRSj2697264
-	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 15:29:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NDEtWHr3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aNdRlXcd
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTFUxsP1472237
+	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 15:35:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=; b=i5kAFxWwWakL5r2T
-	FLRj92ggShA4YdvsFA+BhIjnTkDJTkmTMlv7EIGO5R0K0pMTj2ObDUg6horztBLM
-	1sDfVfavEQ3rvx+uLp1DQeJVtqSvdSc33hY3wV8Fr9oAWgglU679lcEDYRlsUI+i
-	PHPu8Kf9tVRVxbwb//dv/dY6Dx94pF+fiM/Ffa39LJF78A4QGVnHfjlrXYljZ1T/
-	CnJIHIQAc2UDk/KgXliuwZFET2fFVCPKye4+BEUS6GKYQGi10/xJn2jKWSm2x6zz
-	yhi5N+hmQ7nBZt1F4LppT6MU71Sk/gCG+/flMok8RU3x4KZWD1XlByLmID9+sJHn
-	fSzQnQ==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juw3sba07-1
+	9pXX2Tk0+W5D8OI0B55HEBGjmSX6RHy9dmOT1o1xC3s=; b=NDEtWHr3ZwdZ6cTa
+	8n+aq7IfDb8NTb1KPYUQaNXRe3ICyuxLtp44WJi4jGf0KhdhKIzWmlDg+pew5Kmo
+	g2/mTb3Fwu4u+I6YwP2QmGXdHukvkGuolz8xa3KusoOkHTqL/WP1gcD6X+zc+3JW
+	n0zLPq2iE304T58VvICSgadEvbsf7IWvqd/YA1ChtVQDcCXCPp0HsfaNCJo/Ay8V
+	DhhqJc5TYZdJKqL6/l7LIBvPVcawqfxx5fxZiQ/FQisLM9yVN6WMIWfdhQ2MQGsw
+	5Fe1XHifxvNK0MTeU0YwUh46smiqzI8+Pa+obQs/7r7QEreIKoh0AnLTRRFTgw5k
+	nKBBkg==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juw58k9sy-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 15:29:35 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce131c6d29dso6441299a12.1
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 07:29:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798558175; cv=none;
+	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 15:35:22 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f76729f505so64030295ad.2
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 07:35:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798558521; cv=none;
         d=google.com; s=arc-20260327;
-        b=srL1ctKPMHTPneBeSZFF5kyIfCCS+2dyNuu3THToFJcHZn05slBSjvv9Jk7/YuZmE8
-         qkhm5kJGhPEUwWwKnP6P8qn1TVmLdiPfJkYZjMfaJRcpMhbZXtSSJFyFaJgbGrPAAHVn
-         zp0IsaPU/4yD4uhw97778ini+W7sNFlIbTIE14XEjqUl2q9+vPzvQyJysZxYtt40SjKs
-         UadqMJHVIbILh/QpSkilhM8pji81WodW7SFNoOjjudwP6u7YyWg+6z5RPOBpoEzAqeSX
-         7Dy4FNlv88OrSMakiWqk5NxohHpRTlh0cyLiV8RPjwarEiflF+faj9l9bUFZP/6VAurl
-         iEuQ==
+        b=UwEMKXJf1wrEMQU5CXo4543aWZV6NfVa+6gynT/gZ9j7DvqRAHVHKUf9/dtDTQVceu
+         ItQmjkfBDDju7wL87XBYxBixF2Uqpqh6/i1G1i4IVLovMpyszJxNH+b0l8G3pDXqCCw6
+         6WufH39ZjjHT/po3l3A9xfrNujS6PA8fhLFurXyN7QeVE5cnCycTLiW7o3YfOBSEVFVe
+         rckYLmuhFliNCPAwzSYW7eWZRoukaVQCSwCFjlSR/dvCFYL7JUpczwnbJX+kSbONQ3dB
+         VokTVCeoPUrcGz5R+Tr7CyJi21sTdBo+APcd1cATemO4U+SekOB/cURJ3hCEtdkdbcDf
+         8maA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
-        fh=6JSMjVaFwD10xlUrj8GBkM6Wv83Z8mJdZHnewyNsK3Y=;
-        b=i07DTLsZwNYo6fEzcfjeJ24nR9CXRQmAbcSf4p+9099ethx+SLOjWcaEBkD6ulARtS
-         ScGPKVaK+qGdw19KnF2lu5rdYdEOGR+niSitXWzMTsKx7SGq2bFjci4CppOHR1u6YLHp
-         mHm/p5RTIJ48S2Q3j11x4acYzMmag62m7O1A9V4qHWaoKlrbDTcOjrSy/6bYUOMhrL2U
-         mYA+u44D9sTxGZ2yrMfwDpavUUcpVLD4SM0UfHth3dGk1eiYU6+ubaWgA/Y/1WLYdrb2
-         RRXOWev1v55AIh0cab73D+zmjx2k1G+R7EMPlHpkUpRUR/hCww/OMR52NaZP0CB2oDda
-         82ZA==;
+        bh=9pXX2Tk0+W5D8OI0B55HEBGjmSX6RHy9dmOT1o1xC3s=;
+        fh=96DC/DIS4hdJIy1mnrrE4OGI2Mmz+63gOJfID4qBMS4=;
+        b=H0yrQI14uP/YKe/9NxEz8Hr7JD8srLn4Qzmxm3o0yNXc+Wui4OpI4/t3FOuAgMwJDS
+         Hgjettk/wvNDreZsE21vE08BZsgI4tMrGUTuUc4RvVcWfzANTKEwDL4Eix2kCCUQyZZ0
+         tHHAYYhXOsAuu++chkVKLjinEr6juBQFCjJEpv4/3NXqv7W8V66q9G6SyFWqLXA/IVc+
+         qlKWdFkvIMwE8jXYOOp7luGnqH5vzLQMGrb9MzhRl0u6JI9bZZ4JxX0qpPf2pykV1DZn
+         +MWgqO+wzvb7NQpeKNTgBReA62TKi+qGVKlras6CdVgv56+Sf0xYbOIwfJV5uX1pwooa
+         OKrA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798558175; x=1799162975; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798558521; x=1799163321; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
-        b=Lym5beNVWcfxyoiILqfSvL48mF57VNmeytMXK4azqiosTd3QcR3niGX32t2XWNnxJD
-         KvrvHruDZTL9pjhevw9VBGUUbVHZH0HfZsxWk4GWoOpzwSq2QHmYfKaxNa0AW+doGc0h
-         y7C27XRlf1yjk6ioaDGkXnhkj6aruyHfAif+i4ScIwXvc1FnqVLvzfj/LXeyc9ZAqW14
-         KpcAFgzyFnGD2aKY9/zQ8RxuLg8XWr+ZpL1SrWmtePbkFv0zy+hNViz3eiVe+HhRPaG0
-         TFib9cmxc5lfAQ0kVFqczly0cmCbaF6ietWuBw/X8nV+0n5qpxSAayHKrGXW9C1m9BQY
-         3ung==
+        bh=9pXX2Tk0+W5D8OI0B55HEBGjmSX6RHy9dmOT1o1xC3s=;
+        b=aNdRlXcdSmPhL+R31n2gFOdIXVp0MOAaj9+uWSU5zoybuADIYW1/WydoFyFC5W1909
+         ZuFw4B6fZ4S0hDvAPX4Pf+4ct7cRqmzxTdkkINTmoYBI9QnPggdIbFISZPBxxTo1D9Qv
+         lPJYXPwPsmblgovlikSn/OCBGeJ0+l04tBXw5nzahHEyu2EJJwTiZzu5d6MXBJlp64ji
+         jDsCe8sz2ks045sEuJjvSTBQfqov/SKDUBBE2OhwvzWky9q4GyhbY9XB0tQ2ErU8iYFe
+         5kdCeSX5eSiJAD+p3FnnTQ5N0IJm4Z5+kGrT9cbZrDbal3VslOZPrEDqonN24I/oz+qv
+         j+Rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798558175; x=1799162975;
+        d=1e100.net; s=20260707; t=1798558521; x=1799163321;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
-        b=RbaJuojEdjKFT8O+daO4RKSr1qCHuqLwscJRWlp0eTOYcc1oyUcLShKeRDVBYr/KBq
-         lY9YRE4516oU12HTrZTYYnhZ19VA3VC0F1n3lx/8OYFvgjPk3T+MhFS/jYoXxKV/YqM7
-         hcgCi7flqcGNO/H4FjKXIoEpxhKmBX6kKYm7pxkRkH0vcd99OjoGAWyhh9N99P63X1Lv
-         B75cN+pwJq2dy5j1i3YY/GspUqTjg/5LgkSiz8Vdz2NYyYuIqoxjRs1uClVO8CzYfVp9
-         O7srZMHEqJCFu5XwOCztRMS77HDRNCADFFktFuEkPgTmNQ3qlGyPaffinyLTk3CH8anR
-         eDvA==
-X-Forwarded-Encrypted: i=1; AL+hErHpJAclnezRCx+0A+E777z/zeVZ4g2H9AMKnpzZLarZ1ZFOfJf6qeopKIvUlBbx2x2XsZu2nkddwen68ZeN7sNrzg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7t/GUt3w8xdfI6Ei61+YLPbklBhGPdhCd8tfNnQexotEsQBnc
-	B5afZVeSL3q1SjhTW3EOUAxy0nOmOqNs90a+CFqAzxroJ6DfaPrLga95XOtEORiWFpKFGAKMlQQ
-	RitgSHNFY3BiOhdk/5HFQK8cIFf4sD4cIQHIlT44nglYcEztJa4NHhH7WQ1jNHLuv3GfI7Hhwtr
-	OANuoQwuPxukJyQyjXp/7bN9qoixy5Ls9r5sMoG7RLLXsI7sZ5
-X-Gm-Gg: AZFdTZcbjijjhO6wN2x5m5tOaOhFyesXJ6Cr8yIXPxn7c5ni0RqrmGizbRij3lzOIqs
-	fOjfNCt6SACdpkdx7z4rIIaoABvLXVrQncNjr02eUtD7s1+z8ZYx1CtOs7OkzYCdW4sHy6div/r
-	187eK0teXt31CaZVe1CxrRZwA7rYS2X7bQcHIzkr17NIXIUGm+EKEAa0Qzi5JdmDtWYC9v
-X-Received: by 2002:a05:6a21:328e:b0:424:f464:c4c3 with SMTP id adf61e73a8af0-430df6cf309mr19722726637.30.1798558175189;
-        Tue, 29 Dec 2026 07:29:35 -0800 (PST)
-X-Received: by 2002:a05:6a21:328e:b0:424:f464:c4c3 with SMTP id
- adf61e73a8af0-430df6cf309mr19722670637.30.1798558174678; Tue, 29 Dec 2026
- 07:29:34 -0800 (PST)
+        bh=9pXX2Tk0+W5D8OI0B55HEBGjmSX6RHy9dmOT1o1xC3s=;
+        b=hbTp3aV3PlSHvi2UK3THYBb+Iy+I7ZJHIItX4QTv1PxQ/BfnDnsrVSHSGq3LOreNrb
+         mZSNC8EL1PlPjZhdjYwXufquUJlYJsBkBTyp+WfYX/CQWSnYsJBINZirQwKjK64DLe+9
+         xZIxiOW8Z2spMyFDDNine9eIza9Q1/sSAM0A8XoDB1e9OWpA2W0JB6glO1Mc683Z1j4y
+         IuVAB1K3b/+HmFfU8Ig6oPLewbinGXfIbHp59Wo39bGDb4jW0VoyijBgR9fiyyaFGvxY
+         MHUfr7baOj7dyoV5oPURJ888Rs/ITRhGlZ4DRHaydC4Z7ffF7cCtHSZbqxga5sNUFEFn
+         SLQg==
+X-Forwarded-Encrypted: i=1; AL+hErF39K0SIe6GNtW+c/p8E0N3rL/SfujRDDqSEBGf6OOLrrSoE+NF98DA8Pzkze2vNCH9dhWhZju47Wc2U5FIlDvbOA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzIt694xNPDn6z+ru/JJpY7SjVUfwTsrP4dAU+zJzOWQVjZO3N
+	VfMRy/qnfWMqHMvbSOYCEjMNU0+1VKVHK+u8uzJNv+ayxLeyv2g+y6bSvDgbS7jdX3ELyFFqlbN
+	2KWDlt+uTGbPc6SOeH/W1xA5dnxwIvMi4bGv2NDyOzzJQXHkEPkVGSNBNp7Ma5G4oW20AtI/EQB
+	VhYz4eQXpwN99UjP7K8gJpT7iNsrlSZvuYzqh6kZJyzigmTHQ2
+X-Gm-Gg: AZFdTZcP/uPCnPfBB/Yqy0MwsBU506JkJo/+zc3UJl8ZGzu9s8OhoECMoy0Dmx6GWMY
+	s7EQmWIMx0p9b0rxLNVvyhL4hg/Qj1YGenVQnDyy9qe2xy3EaW/FV1CaQml1DXWtZVDkQucYsfQ
+	JvSMMD2XLJ4o82i8wLyVO481lTE0yUVCsnJ8O+OMZ/EeYvelZltFJG4ZHP0GxIRTtq0Nh2
+X-Received: by 2002:a17:90b:564d:b0:3bb:8e76:56c3 with SMTP id 98e67ed59e1d1-3bbbb7b6ffdmr19132123a91.43.1798558521454;
+        Tue, 29 Dec 2026 07:35:21 -0800 (PST)
+X-Received: by 2002:a17:90b:564d:b0:3bb:8e76:56c3 with SMTP id
+ 98e67ed59e1d1-3bbbb7b6ffdmr19132106a91.43.1798558520925; Tue, 29 Dec 2026
+ 07:35:20 -0800 (PST)
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -127,12 +127,13 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com> <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
-In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
+ <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com> <CAPx+jO_F2QmryCDdxO=yvgjgt8TdODFD+ABJBnmDT-57i0r=+Q@mail.gmail.com>
+In-Reply-To: <CAPx+jO_F2QmryCDdxO=yvgjgt8TdODFD+ABJBnmDT-57i0r=+Q@mail.gmail.com>
 From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 16:29:23 +0100
-X-Gm-Features: Aa3M54rDe0m87dVc94wfgWbEWjC7qqonyp9euip9gXRghSXD63xzU3n-oC6AU7A
-Message-ID: <CAPx+jO_F2QmryCDdxO=yvgjgt8TdODFD+ABJBnmDT-57i0r=+Q@mail.gmail.com>
+Date: Tue, 29 Dec 2026 16:35:07 +0100
+X-Gm-Features: Aa3M54okDkDl-ZEX1SCyCBsQNKqPcCfh-BmU7Q5WgaDVOTNgtRlErihrtMPtliE
+Message-ID: <CAPx+jO-G6qvHwVrmVpG59sUbQzPHd_94n-fG2EJCNwUXEa=HnA@mail.gmail.com>
 Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
 To: Brian Masney <bmasney@redhat.com>
 Cc: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
@@ -162,145 +163,136 @@ Cc: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
         linux-mediatek@lists.infradead.org, linux-samsung-soc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfX28KiqKQ3R1Mm
- oNQK7KfLSuWzBxDjCROZXxp8kGGjH5Gyjcat5ijwUMnEejZ/CpjhO5FO+hwy+uN7sGPKDy//4B+
- fid9mQ8JuDIXbztp25p8ewErM7xAYU4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfX0E6yZmgk6oLX
- xgQ2KQlabG/NRuz+VWuGUo1MgMhIBoU0PXhCU6CiaLcVgHXE0cY/u3sGJz4bU/PyPuHi7mit2TU
- aalPnQ7pqMVcCYZF8FQIYnhbBnvRVjGz2Y/Qpt/qtPi3VvbcFuFJ42X/0FtmFsiEmKZFeVevBl0
- 2OrDb4mQMNFvYJjpMmDibhZPWNgXkC5PH82MoIN06pWBSbfeEVER0JynfuPOaVRSgJ2NwRePgFP
- Nn0DmvgTfVzSaU3D3Ik3dnHpkg4AJJGxbzkZOMj/0qRlK+rKtf4/RglWCtiI9fxrDrOPsodaPTO
- sHGzeShzAab6RT3pdKEsRTy4JFWIPM8yb6jp6Wx8I5WMA+WDuAs2u9XxnthlyIN5LXkznGR/b3s
- BwUJMHPz/vnSVClbkipPcrKNUoEsW9LqgMq0mN+t3HYwi6WYiQZbA287VMUHmxKZqwSm9La6I7h
- hL75tuLUUSNfnUCpD4Q==
-X-Authority-Analysis: v=2.4 cv=NLVAaE6g c=1 sm=1 tr=0 ts=6b33d1e0 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+X-Proofpoint-GUID: GZj7olGD156iNmhCqosZU58wdK-vdWf8
+X-Proofpoint-ORIG-GUID: GZj7olGD156iNmhCqosZU58wdK-vdWf8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfX3Bmhn93oAk7m
+ vGJ2cq5/wG0lAdUHG/OYy491VwbhqH6Z5qcR5okt8dq8L0gVps1n4L7ScuvPMxi+mVWhBHb7upG
+ AkMwx8mBs90e5BFesRvs16D5dpkR+l40rxPWrGf0xnwFLrKH4e3QHvL4kX5AFGbPA9wyhc66Yu2
+ 1UbWi3aRzHwGPn3qb8Yx37DdLomCs7+Krbm/Fraf44lbBoushCjOJuJ6/Mp37QgfbmwSl9oFtnR
+ hbKJM2VBka7klvOMyiK4SU/R/AXUn6O9an/HCMytkU7onyzPhaiuEo8V6JoFfvvgyKXZHrQ0TTP
+ Iv1HcdVva2DNTiYrbM/8kWRlouYRgNLxUDiPegQEl5hrXnnnh394qWkFw87XRXTcKN1M2hdTCSX
+ P8rDGkzzty4/D6e9OSHBJptaq9BGk5oUiJY5DR6I4VoXu0vwWuEk1YmH3n3WM6+w5NwEWp0g9fC
+ iS34WLIM6I/myjXFpwg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfX5AYQK1kSM9CW
+ hB9/dhmsgqvAGk0uECY2BF9VmUAamrR6IMC/h74hm91KW5FoQaxROnllz7+ZJWSuuBcMF03+Jeg
+ mEX/2nPJMslhIZj3FaJhP5lXxh+CkB0=
+X-Authority-Analysis: v=2.4 cv=U6YHnuru c=1 sm=1 tr=0 ts=6b33d33a cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=OGjWj8McAAAA:8 a=20KFwNOVAAAA:8
- a=4TLvZH70k8p4G6NDsnAA:9 a=QEXdDO2ut3YA:10 a=bFCP_H2QrGi7Okbo017w:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=OGjWj8McAAAA:8 a=EUspDBNiAAAA:8 a=20KFwNOVAAAA:8
+ a=OXugWyjw8jQUkc8W5_0A:9 a=QEXdDO2ut3YA:10 a=GvdueXVYPmCkWapjIL-Q:22
  a=UYjydHh6ynBBc6_pBLvz:22
-X-Proofpoint-GUID: Qzc8j3Z4LTEtswuWDrvJI1rnCr6s4PmS
-X-Proofpoint-ORIG-GUID: Qzc8j3Z4LTEtswuWDrvJI1rnCr6s4PmS
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
+ definitions=2026-12-29_03,2026-12-29_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1015 malwarescore=0
- phishscore=0 impostorscore=0 bulkscore=0 adultscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ malwarescore=0 spamscore=0 adultscore=0 suspectscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612290061
 
-On Mon, Dec 7, 2026 at 2:50=E2=80=AFAM Brian Masney <bmasney@redhat.com> wr=
-ote:
+On Tue, Dec 29, 2026 at 4:29=E2=80=AFPM Ulf Hansson
+<ulf.hansson@oss.qualcomm.com> wrote:
 >
-> A single device node can be a provider for several kinds of resources at
-> once (clocks, interconnects, power domains, ...), but the driver core
-> only allows a single sync_state callback per device. At the 2026 Linux
-> Plumbers Conference in Prague, the discussion settled on rather than
-> having each framework install its own (mutually exclusive) callback,
-> the clk, icc and genpd subsystems all install this one shared callback.
-> Because they install the same function pointer, there is no collision,
-> and every relevant framework gets a chance to run its sync_state
-> handling once all consumers of dev have probed.
+> On Mon, Dec 7, 2026 at 2:50=E2=80=AFAM Brian Masney <bmasney@redhat.com> =
+wrote:
+> >
+> > A single device node can be a provider for several kinds of resources a=
+t
+> > once (clocks, interconnects, power domains, ...), but the driver core
+> > only allows a single sync_state callback per device. At the 2026 Linux
+> > Plumbers Conference in Prague, the discussion settled on rather than
+> > having each framework install its own (mutually exclusive) callback,
+> > the clk, icc and genpd subsystems all install this one shared callback.
+> > Because they install the same function pointer, there is no collision,
+> > and every relevant framework gets a chance to run its sync_state
+> > handling once all consumers of dev have probed.
+> >
+> > Link: https://lpc.events/event/20/contributions/2504/
+> > Signed-off-by: Brian Masney <bmasney@redhat.com>
+> > ---
+> >  drivers/base/core.c    | 30 ++++++++++++++++++++++++++++++
+> >  include/linux/device.h |  2 ++
+> >  2 files changed, 32 insertions(+)
+> >
+> > diff --git a/drivers/base/core.c b/drivers/base/core.c
+> > index cbe05197d4a0..3d35becbc076 100644
+> > --- a/drivers/base/core.c
+> > +++ b/drivers/base/core.c
+> > @@ -11,12 +11,14 @@
+> >  #include <linux/acpi.h>
+> >  #include <linux/blkdev.h>
+> >  #include <linux/cleanup.h>
+> > +#include <linux/clk.h>
+> >  #include <linux/cpufreq.h>
+> >  #include <linux/device.h>
+> >  #include <linux/dma-map-ops.h> /* for dma_default_coherent */
+> >  #include <linux/err.h>
+> >  #include <linux/fwnode.h>
+> >  #include <linux/init.h>
+> > +#include <linux/interconnect-provider.h>
+> >  #include <linux/kdev_t.h>
+> >  #include <linux/kstrtox.h>
+> >  #include <linux/module.h>
+> > @@ -25,6 +27,7 @@
+> >  #include <linux/notifier.h>
+> >  #include <linux/of.h>
+> >  #include <linux/of_device.h>
+> > +#include <linux/pm_domain.h>
+> >  #include <linux/pm_runtime.h>
+> >  #include <linux/sched/mm.h>
+> >  #include <linux/sched/signal.h>
+> > @@ -3251,6 +3254,33 @@ void device_initialize(struct device *dev)
+> >  }
+> >  EXPORT_SYMBOL_GPL(device_initialize);
+> >
+> > +/**
+> > + * dev_shared_sync_state - shared sync_state callback for multi-resour=
+ce devices
+> > + * @dev: device whose consumers have all probed
+> > + *
+> > + * A single device node can be a provider for several kinds of resourc=
+es at
+> > + * once (clocks, interconnects, power domains, ...), but the driver co=
+re only
+> > + * allows a single sync_state callback per device.  Rather than have e=
+ach
+> > + * framework install its own (mutually exclusive) callback, the clk, i=
+cc and
+> > + * genpd subsystems all install this one shared callback via
+> > + * dev_set_drv_sync_state().  Because they install the same function p=
+ointer,
+> > + * there is no collision, and every relevant framework gets a chance t=
+o run its
+> > + * sync_state handling once all consumers of @dev have probed.
+> > + */
+> > +void dev_shared_sync_state(struct device *dev)
+> > +{
+> > +#if IS_ENABLED(CONFIG_COMMON_CLK)
+> > +       clk_sync_state(dev);
+> > +#endif
+> > +#if IS_ENABLED(CONFIG_INTERCONNECT)
+> > +       icc_sync_state(dev);
+> > +#endif
+> > +#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
 >
-> Link: https://lpc.events/event/20/contributions/2504/
-> Signed-off-by: Brian Masney <bmasney@redhat.com>
-> ---
->  drivers/base/core.c    | 30 ++++++++++++++++++++++++++++++
->  include/linux/device.h |  2 ++
->  2 files changed, 32 insertions(+)
+> This should not be needed. We have stubs and
+> CONFIG_PM_GENERIC_DOMAINS* are not tristate.
 >
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index cbe05197d4a0..3d35becbc076 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -11,12 +11,14 @@
->  #include <linux/acpi.h>
->  #include <linux/blkdev.h>
->  #include <linux/cleanup.h>
-> +#include <linux/clk.h>
->  #include <linux/cpufreq.h>
->  #include <linux/device.h>
->  #include <linux/dma-map-ops.h> /* for dma_default_coherent */
->  #include <linux/err.h>
->  #include <linux/fwnode.h>
->  #include <linux/init.h>
-> +#include <linux/interconnect-provider.h>
->  #include <linux/kdev_t.h>
->  #include <linux/kstrtox.h>
->  #include <linux/module.h>
-> @@ -25,6 +27,7 @@
->  #include <linux/notifier.h>
->  #include <linux/of.h>
->  #include <linux/of_device.h>
-> +#include <linux/pm_domain.h>
->  #include <linux/pm_runtime.h>
->  #include <linux/sched/mm.h>
->  #include <linux/sched/signal.h>
-> @@ -3251,6 +3254,33 @@ void device_initialize(struct device *dev)
->  }
->  EXPORT_SYMBOL_GPL(device_initialize);
->
-> +/**
-> + * dev_shared_sync_state - shared sync_state callback for multi-resource=
- devices
-> + * @dev: device whose consumers have all probed
-> + *
-> + * A single device node can be a provider for several kinds of resources=
- at
-> + * once (clocks, interconnects, power domains, ...), but the driver core=
- only
-> + * allows a single sync_state callback per device.  Rather than have eac=
-h
-> + * framework install its own (mutually exclusive) callback, the clk, icc=
- and
-> + * genpd subsystems all install this one shared callback via
-> + * dev_set_drv_sync_state().  Because they install the same function poi=
-nter,
-> + * there is no collision, and every relevant framework gets a chance to =
-run its
-> + * sync_state handling once all consumers of @dev have probed.
-> + */
-> +void dev_shared_sync_state(struct device *dev)
-> +{
-> +#if IS_ENABLED(CONFIG_COMMON_CLK)
-> +       clk_sync_state(dev);
-> +#endif
-> +#if IS_ENABLED(CONFIG_INTERCONNECT)
-> +       icc_sync_state(dev);
-> +#endif
-> +#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
+> > +       genpd_sync_state(dev);
+> > +#endif
+> > +}
+> > +EXPORT_SYMBOL_GPL(dev_shared_sync_state);
+> > +
 
-This should not be needed. We have stubs and
-CONFIG_PM_GENERIC_DOMAINS* are not tristate.
+Nitpick:
 
-> +       genpd_sync_state(dev);
-> +#endif
-> +}
-> +EXPORT_SYMBOL_GPL(dev_shared_sync_state);
-> +
->  struct kobject *virtual_device_parent(void)
->  {
->         static struct kobject *virtual_dir =3D NULL;
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 429e39f647cf..6303c99763ba 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -1145,6 +1145,8 @@ static inline int dev_set_drv_sync_state(struct dev=
-ice *dev,
->         return 0;
->  }
->
-> +void dev_shared_sync_state(struct device *dev);
-> +
->  static inline void dev_set_removable(struct device *dev,
->                                      enum device_removable removable)
->  {
->
-> --
-> 2.56.1
->
+I am not that fond of the function name, but I have no strong opinions.
+
+Would perhaps dev_generic_sync_state be a better description?
+
+[...]
 
 Kind regards
 Uffe
