@@ -1,85 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798575830;
-	b=bEo87CRzprr8KfGYnvAS3Hxk+1VzosS4uH9Xpz8u1ul3c5tUGX9/5/hUE4QnsVO3jByv
-	 HK+mefafHqCLm7XeAsRB756Q7pCZVOGsOAQAQ2Rh3nlfM7oqdC3QNT64l2ycw6eoNhvSS
-	 TM+SNLWWoJ47AM+PmM89ZPGE80GMaGfe8L3S007+MkvMqyC9kz1V0u1AipF5SX1QPMJkK
-	 54m7nNeEk571AzntNgWq37APWwaxtmAfclhi92/BjoivPUFouuIpPd+0Dx4QRRCrAuSM6
-	 445aHLE/P34nbEEl7TeUQ60LAJsI+Lu66DdSFcJqUaRuXptxrrUsZHn1ULIWVRP7/Xg==
+	t=1798575833;
+	b=W4jYcyk6ISwspOS2F7Kxh6jkJS/dK5emhFg/Aw5M63T1SXD/toSLftKlsIYV0dJ66ukj
+	 nka0moLHT4D8NhKa/G5NkqfRqlxlKK0AIEYJLc4e0zY2A9qhK6l3NU+x7iYo50BCPjdtt
+	 vqUWprMURDAJ3fwOlrnJVn/tSOwCVIeo23wPtv4C17EpojHryPPeeA4d57PFhf4h4DOZQ
+	 +9co0dMBULMauf7TQoU69dU4ZQ1qvy4R7QVS/QUc3o10ODiaot0/AQASvsmdqvPweMFME
+	 vblhI5qPSqoJmg+5//gQZFvvDi6dnGkrUzxHzeaqDCpD8YpDmoa3fONGacDWHh5FP3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575833;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vo4BngLNR9wLPXLz7U0btENzJjpR/JuEGFTNPgOmDSw=;
-	b=cvoONaI81eDsH12yylZgmEL9c294wEWA99bZbAJjLWLFMEFJ6Zwa7d3ylaYDJ0lFacP/
-	 0ayprhe5f7/r20CErXQuMnCTAiOyFSvMqBsHa9Ty45gK3D5N2o191XALE0xUiJVaqx4B/
-	 bg+2HaKP+YETYPhmChc4fAO8XvFUAly7xCFSV1umq8p09NfFV37hTSrnNRJBxvULny/pT
-	 QDNnDDtc/tRM6IZ05b5RHu2UPVIgQ0yvRNSZVKSoJvgwHrufWNJyQcIsdoAJ0or1XqF0e
-	 RAmVWSypZ8ABPjIGezYG8ZoUdXoAff8kYkVspGIyj2vXyViENib83mDX4WuO19e9etw==
+	bh=5sMrpb7kcLV5k+/ZHZdCmdVLyhUi7OYj6Om/h8i8Lp4=;
+	b=Beb7EQh/jQ+m/sZVIMS9j2hIc8UrYdpn2BasPNimxom8HIU035iVmM3+7HoadO5NCo0y
+	 f8AecHWJEopyDZ0Cz+ymT5Nj3CRr2Z8/jXTgCb5E11WjXu2RU6dKS8KcFUZ1ckdBftGp5
+	 ZC3gryz660OJbL9yGqMRmq8LGP3qWHYGouBH1pme7WsZ8CVScYP4VlNi/kdMuCOQi7vUJ
+	 Z+bLXMbxrahwZ+jLxR+LnIcLou9fEMh41wUajEj2BXQ+NCV5i9TV0Zy/LhnyH0mD+pH7I
+	 qNylRPEb+cdxtHNr0jdwpNBz3aSce/qdbEGLlSzPSU6Hs3rkTLxO2vfWCcJQlXtaZPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=okhvQITI;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oONr4uQq;
 	arc=none smtp.remote-ip=209.85.160.181
 Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC82260A381F
-	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 20:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC82260A381F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AF760A2600
+	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 20:23:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11AF760A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=okhvQITI
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5607be82928so106630411cf.1
-        for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 12:23:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oONr4uQq
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5607159eb85so79692251cf.3
+        for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 12:23:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798575829; x=1799180629; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798575831; x=1799180631; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Vo4BngLNR9wLPXLz7U0btENzJjpR/JuEGFTNPgOmDSw=;
-        b=okhvQITIM3wpVDYoGE6+xN9Zj5AWoECFWdo+fbEIK+s5ekjeCWqe8eo9nXWGBg0ACM
-         nDv+j51zT6SAD3HzBhKL3aTCx96T7TRne5WOaTTT+DxggS5K1e+mCNsfyix83+E0/W8p
-         kfpitflWQU8sRXGOohVA/HU///SMlLSDVlNd0qCNYASdkxYnH5JS+cCgHgSFh3OuWS6d
-         al4v6FQJ+UpAFBniJFHOhb4s/9VkrrczPJB7vLTwukSPY9HnKrxW7Ey8wYjf32OjRaTL
-         xSH15/JkU9chr0zkEwxvkCX5k+QLLSxHMa7K3/LcKPPz6gVx38psD2wuQ2nwYMWwfUGt
-         6Mng==
+        bh=5sMrpb7kcLV5k+/ZHZdCmdVLyhUi7OYj6Om/h8i8Lp4=;
+        b=oONr4uQqfYZVy4d7GR5gGfT78NmeLxDyKhkvEeNSHyzrdffmdMra/TFdH9r/G7hrNI
+         hmby7HnVIwGSlLEKVp6AntTjn14IiK+Spf7TFWmJBQhKE9J+HDh7dR/TBIngIQ6NrIPJ
+         vyhkcGFwwl5jzuc+p4NL/lDziolpTjJH+/jPnI/BB3HFDVmxiVa16bsBHM5i6E08LxFb
+         Ox6SigKXMsWlv/mWKJHetssRWgvXQf4R0wR+zvbwj2q+ekm/HUvygaMZaid+7+1SMTI9
+         +5WWDuaeF0O6v7XPBfOq/ulFXQcGFUTfJ5sJBgHveo5DvvpuzxD3UxNbuNVWFcSCAybB
+         I6zw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798575829; x=1799180629;
+        d=1e100.net; s=20260707; t=1798575831; x=1799180631;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vo4BngLNR9wLPXLz7U0btENzJjpR/JuEGFTNPgOmDSw=;
-        b=ud8tFSYJWEfxw1BmDznVYYN5bR9VFkSaRtOutNk7Yr1vUfNEKDlik9Bi+iwqqRbGpR
-         usZkeVlw+HJiriFVGRIZbUuZ/qYe4ihV2vGxc7tjbuJn8Dvw46/De5xSuQ5mB7HOzRHR
-         WhTMuOxcwWZOSr0yKm7XHwEbI7sphDNueYWd9brKdQK2q3Rd92DLpVk1GjXQf9QtHx07
-         v91Y3ZzelG7uKztTd7gXktuAyZckGnWx3VhbwnaR7MnrBaUpL2z4rPXBDKPpHWoC/EOo
-         b9FLP95O0IRvfOC1fYt5vF6ppvNvIy0f+eKk0MmWcCFanbBtcEp3Dct6dytxzd3H4md8
-         aORg==
-X-Forwarded-Encrypted: i=1; AL+hErGI9a61BHwFmJFcEqokt+9pQVNLIdTM94XPOfuoeCK/YMbeIXnYvNx469GfatZlOdp8KD1btfO9n1aZiHF//dzszw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHD+dMKLASQ9CNVFG8Kvl20rcuth+ycUvUbGzpkn1b0+EWM/VE3
-	DoWfiemghS+1tiRPSjHJb+N+ReC0vTsWB7SJMqgpseLPpMDgV255t9Pc
-X-Gm-Gg: AZFdTZfCnfOVMTjXk8zmcnqoZ6YQBxAohbBAc4EK3D6KE3mH/8ulti9HvTim8xuU2ZK
-	xzWFMyIY6ZhgxVdji0IFVYuXW8VLlaC7mFbugQ7V9KsYphCBk0sJDQgezFoUoi6iZDJBSxWF8vC
-	0n4hpaGIYeSZ0QuN9mJRQeXRA8i7o58q1vH+OZ2sjS9C283hi9MgFhUDVt42yN8CnoqcBmrE6+4
-	p2cEV63MsyWWrHGB7VFPJjthM3NegAaGHuMV0FfY9TqHYTG7U36VGUj8DoxDBth6gVCaAXGBk6Z
-	jdjb42czib81NK32MPz5h8y8lqzEFkUr0AIhObcwfJkit/WSm3MJNpRbqlvRrKTSomk5tVFYuAU
-	V55JNUMJkfNt1dpGO8eMPVror1ydMtteucbYOx8j9oveNLWSNilbLS1RyO1CJ5t3fyNZP3HbwJ5
-	DfRtQqqp4+snZ9SfN0GtQyRHN72NiwXJpYkV2r6vsCySTOnDHMbV0mf8vXq/nGHEfsfqH6pW8Hk
-	Ivhv77TA4HBmpVINZ85/mz0kq6KIiDu2PbgpIpLoFrkQW6CEHo0wOrwkH0HpFuwUpPJQbDVQqHK
-	HuSexOqj1Q486/0OmAoYYgurZExCiUVbSRsp1/WFONBK232wiwlashF2bq8shr4m1RZx1yrk4YB
-	v/NaArJGb8gMUIaU63q6OfNZ0XqVxTMvlAbghYvumN75g3/5qsLzm56BRLIbZBSjAZmZYfMXP3B
-	hAvVhhWA==
-X-Received: by 2002:ac8:5984:0:b0:560:34b3:37b with SMTP id d75a77b69052e-5608f4c3d01mr362107061cf.14.1798575828701;
-        Tue, 29 Dec 2026 12:23:48 -0800 (PST)
+        bh=5sMrpb7kcLV5k+/ZHZdCmdVLyhUi7OYj6Om/h8i8Lp4=;
+        b=fj6QKTwlsqvZvaLnEqeknODV2k4+sLljQcz+hpEwQJl6Q9MCi8DxPZIUrTi8YDU3js
+         3jCUmzrcEoxYioiJbl+O2rBxMZoi2ebghtDc5NhyzsAFkUdAGNKj8Fqg9ioM9EIt6l1Z
+         m8adI/NPuQUxe4T+zbiwiJriDA4Ih4icaQ5Ol43brtf6jPhn87YU4u1M8alz5Xw+Qpnn
+         rBtTcplNU/Xev5G7rVoghePGahlMOiNJ4iA97VCs4dcNvIB7/cSMf4zIv1Hwn3JPvJga
+         fTIPrgHEIaIjze+C0EzQn5woaTVNKy4eaZhV7jJB3aPw//GvROjk8I5oNRLQlY0Bs+9t
+         vlJA==
+X-Forwarded-Encrypted: i=1; AL+hErH2g8woaDtok7RJQu4UxDZ1mudm0flze/apawKzSw5OHdWWS4HwBy8m4jrqd7Lq52/cm9+gPlPlpBzfVzLH8CbLGQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkPSQYdsIUDhMAfFekoqIpKXVubvQesNfHBC3/zz465jD5PkNW
+	X8WwktCdXyFf6z7fACnVtCYZ867x6CZAG0pPrQLj43CJyvEwtXGlLWUL
+X-Gm-Gg: AZFdTZciznFkOm6ALp5yZziezyJNU6GjyYDP+ukjrrJ0DKv7zsBeEKNGdr0/uHCgrgV
+	hkUs8ot7SkCEWQAe19GF41UtXA3GzaVif73IraaDw4XTrlLRtZJD/uhvUTNPt6V9DIKqiQLJ6Bm
+	kiywc6aqFcCu+TzCwPgfrvawnC5davVsSSKi9aXUIXXk0fG5zp6Zz/48NRSOw5qSZWYMDml5Py5
+	LbdRaMwEaWDIfeCyFv+jNHiHHGWon0QUhBsD6tRU1es+vt0+sejAQudKa2OSxHtWXrpw5bf5TSO
+	VKNu4kDx+OxtalrL0pi1ovYt4cIf00ilDeWDWjT5bMAqB/hanVQ5EO/5yUCFr/Pj9TEjsKghdFO
+	KvgNPdq5smFCsJ2AG4B+YKoK+kFQonu3SObpmObUZWpp7/DQwzTGDwhizWgpK98MuvnRaInkln+
+	+EPo64N/yyFSo/os6uCWoK45Gjn/6j1bnM1zr+1DifY2n24u0oWt3xRhmZVteve8mxmMwbMWm06
+	2nJg4CsucNZ3BdlurucKxN/4dl+OZ+wOxOtpDPTsFiuItbeBQ2XzG8uXetSJBVf3MzMcq4//Bpr
+	K6bsg1oPrM8afK8gspPdPT7N7B2KZypLe8UvuX8PafFeuOoeeXrc0tveRCYdZmuJzgL4KaDcxLF
+	I4XitT23h7zWFpoenXl2AZ+tYdagPBOIe/S8MV2EKxeacBPu8Z5ShT+4OtztL
+X-Received: by 2002:ac8:5a03:0:b0:560:82f8:2a81 with SMTP id d75a77b69052e-5608f4e1933mr417237281cf.23.1798575831041;
+        Tue, 29 Dec 2026 12:23:51 -0800 (PST)
 Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.46
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:23:48 -0800 (PST)
+        Tue, 29 Dec 2026 12:23:50 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Peter Griffin <peter.griffin@linaro.org>,
@@ -106,9 +105,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-clk@vger.kernel.org,
 	linux-watchdog@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 09/12] soc: samsung: exynos-pmu: Add support for gs301 and gs401
-Date: Tue, 29 Dec 2026 15:19:52 -0500
-Message-ID: <20261229201955.731569-10-trijalsaha2012@gmail.com>
+Subject: [PATCH 10/12] watchdog: s3c2410_wdt: Add support for gs301 and gs401
+Date: Tue, 29 Dec 2026 15:19:53 -0500
+Message-ID: <20261229201955.731569-11-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229201955.731569-1-trijalsaha2012@gmail.com>
 References: <20261229201955.731569-1-trijalsaha2012@gmail.com>
@@ -123,111 +122,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The PMU registers of Google Tensor G3 (GS301) and Google Tensor G4 (GS401)
-can only be written by the firmware, with the same call as on gs101. A
-direct write results in an SError. The firmware has its own list of the
-registers that it allows, and returns an error for the others. The
-watchdogs, the reboot modes and the pin controllers need this driver before
-they can probe.
-
-The clock output driver does not know these PMUs, so its probe would fail.
-It also writes to the registers directly on resume. Do not create its
-device for them.
+The watchdogs of Google Tensor G3 (GS301) and Google Tensor G4 (GS401) are
+like the ones of gs101, but CLUSTER1_NONCPU_OUT is at 0x1520 instead of
+0x1420 and CLUSTER1_NONCPU_INT_EN is at 0x1544 instead of 0x1444. Bit 4 in
+the OUT register of each cluster enables the counter of that cluster.
 
 Tested-by: Arjun Talekar <arjun22talekar@gmail.com> # Google Pixel 8, Tensor G3 (gs301)
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 ---
- drivers/soc/samsung/exynos-pmu.c | 15 +++++++++++++--
- drivers/soc/samsung/exynos-pmu.h |  3 +++
- drivers/soc/samsung/gs101-pmu.c  |  5 +++++
- 3 files changed, 21 insertions(+), 2 deletions(-)
+ drivers/watchdog/s3c2410_wdt.c | 37 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 36 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/soc/samsung/exynos-pmu.c b/drivers/soc/samsung/exynos-pmu.c
-index 702f7d21eda7..91ef9582da0f 100644
---- a/drivers/soc/samsung/exynos-pmu.c
-+++ b/drivers/soc/samsung/exynos-pmu.c
-@@ -128,6 +128,9 @@ static const struct of_device_id exynos_pmu_of_device_ids[] = {
- 	{
- 		.compatible = "google,gs101-pmu",
- 		.data = &gs101_pmu_data,
-+	}, {
-+		.compatible = "google,gs301-pmu",
-+		.data = &gs301_pmu_data,
- 	}, {
- 		.compatible = "samsung,exynos3250-pmu",
- 		.data = exynos_pmu_data_arm_ptr(exynos3250_pmu_data),
-@@ -514,6 +517,15 @@ static void destroy_cpuhp_and_cpuidle(void)
- 		cpuhp_remove_state(pmu_context->cpuhp_online_state);
- }
+diff --git a/drivers/watchdog/s3c2410_wdt.c b/drivers/watchdog/s3c2410_wdt.c
+index 7053963fb0ac..10221b469ec3 100644
+--- a/drivers/watchdog/s3c2410_wdt.c
++++ b/drivers/watchdog/s3c2410_wdt.c
+@@ -85,6 +85,10 @@
+ #define GS_CLUSTER2_NONCPU_INT_EN		0x1644
+ #define GS_RST_STAT_REG_OFFSET			0x3B44
  
-+static int exynos_pmu_add_clkout(struct device *dev)
-+{
-+	if (pmu_context->pmu_data && pmu_context->pmu_data->no_clkout)
-+		return 0;
++#define GS301_CLUSTER1_NONCPU_OUT		0x1520
++#define GS301_CLUSTER1_NONCPU_INT_EN		0x1544
++#define GS301_CLUSTER_CNT_EN_BIT			4
 +
-+	return devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE, exynos_pmu_devs,
-+				    ARRAY_SIZE(exynos_pmu_devs), NULL, 0, NULL);
-+}
-+
- static int exynos_pmu_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -591,8 +603,7 @@ static int exynos_pmu_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, pmu_context);
- 
--	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE, exynos_pmu_devs,
--				   ARRAY_SIZE(exynos_pmu_devs), NULL, 0, NULL);
-+	ret = exynos_pmu_add_clkout(dev);
- 	if (ret) {
- 		if (pmu_context->pmu_data && pmu_context->pmu_data->pmu_cpuhp)
- 			destroy_cpuhp_and_cpuidle();
-diff --git a/drivers/soc/samsung/exynos-pmu.h b/drivers/soc/samsung/exynos-pmu.h
-index fbe381e2a2e1..a985f1616711 100644
---- a/drivers/soc/samsung/exynos-pmu.h
-+++ b/drivers/soc/samsung/exynos-pmu.h
-@@ -32,6 +32,7 @@ struct exynos_pmu_conf {
-  * @pmu_cpuhp: Whether or not extra handling is required for CPU hotplug and
-  *             CPUidle outside of standard PSCI calls, due to non-compliant
-  *             firmware.
-+ * @no_clkout: Do not create the device for the clock output.
-  * @pmu_init: Optional init function.
-  * @powerdown_conf: Optional callback before entering target system states:
-  *                  SYS_AFTR, SYS_LPA, SYS_SLEEP. This will be invoked before
-@@ -50,6 +51,7 @@ struct exynos_pmu_data {
- 	const struct exynos_pmu_conf *pmu_config_extra;
- 	bool pmu_secure;
- 	bool pmu_cpuhp;
-+	bool no_clkout;
- 
- 	void (*pmu_init)(void);
- 	void (*powerdown_conf)(enum sys_powerdown);
-@@ -71,6 +73,7 @@ extern const struct exynos_pmu_data exynos5250_pmu_data;
- extern const struct exynos_pmu_data exynos5420_pmu_data;
- #endif
- extern const struct exynos_pmu_data gs101_pmu_data;
-+extern const struct exynos_pmu_data gs301_pmu_data;
- 
- extern void pmu_raw_writel(u32 val, u32 offset);
- extern u32 pmu_raw_readl(u32 offset);
-diff --git a/drivers/soc/samsung/gs101-pmu.c b/drivers/soc/samsung/gs101-pmu.c
-index 17dadc1b9c6e..a49db8ec0e72 100644
---- a/drivers/soc/samsung/gs101-pmu.c
-+++ b/drivers/soc/samsung/gs101-pmu.c
-@@ -329,6 +329,11 @@ const struct exynos_pmu_data gs101_pmu_data = {
- 	.wr_table = &gs101_pmu_wr_table,
+ #define EXYNOS990_CLUSTER2_NONCPU_OUT		0x1620
+ #define EXYNOS990_CLUSTER2_NONCPU_INT_EN	0x1644
+ #define EXYNOS990_CLUSTER2_WDTRESET_BIT		23
+@@ -359,6 +363,32 @@ static const struct s3c2410_wdt_variant drv_data_gs101_cl1 = {
+ 		  QUIRK_HAS_DBGACK_BIT,
  };
  
-+const struct exynos_pmu_data gs301_pmu_data = {
-+	.pmu_secure = true,
-+	.no_clkout = true,
++static const struct s3c2410_wdt_variant drv_data_gs301_cl0 = {
++	.mask_reset_reg = GS_CLUSTER0_NONCPU_INT_EN,
++	.mask_bit = 2,
++	.mask_reset_inv = true,
++	.rst_stat_reg = GS_RST_STAT_REG_OFFSET,
++	.rst_stat_bit = 0,
++	.cnt_en_reg = GS_CLUSTER0_NONCPU_OUT,
++	.cnt_en_bit = GS301_CLUSTER_CNT_EN_BIT,
++	.quirks = QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_MASK_RESET |
++		  QUIRK_HAS_PMU_CNT_EN | QUIRK_HAS_WTCLRINT_REG |
++		  QUIRK_HAS_DBGACK_BIT,
 +};
 +
- /*
-  * Tensor SoCs are configured so that PMU_ALIVE registers can only be written
-  * from EL3, but are still read accessible. As Linux needs to write some of
++static const struct s3c2410_wdt_variant drv_data_gs301_cl1 = {
++	.mask_reset_reg = GS301_CLUSTER1_NONCPU_INT_EN,
++	.mask_bit = 2,
++	.mask_reset_inv = true,
++	.rst_stat_reg = GS_RST_STAT_REG_OFFSET,
++	.rst_stat_bit = 1,
++	.cnt_en_reg = GS301_CLUSTER1_NONCPU_OUT,
++	.cnt_en_bit = GS301_CLUSTER_CNT_EN_BIT,
++	.quirks = QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_MASK_RESET |
++		  QUIRK_HAS_PMU_CNT_EN | QUIRK_HAS_WTCLRINT_REG |
++		  QUIRK_HAS_DBGACK_BIT,
++};
++
+ static const struct s3c2410_wdt_variant drv_data_exynosautov920_cl0 = {
+ 	.mask_reset_reg = EXYNOSAUTOV920_CLUSTER0_NONCPU_INT_EN,
+ 	.mask_bit = 2,
+@@ -388,6 +418,8 @@ static const struct s3c2410_wdt_variant drv_data_exynosautov920_cl1 = {
+ static const struct of_device_id s3c2410_wdt_match[] = {
+ 	{ .compatible = "google,gs101-wdt",
+ 	  .data = &drv_data_gs101_cl0 },
++	{ .compatible = "google,gs301-wdt",
++	  .data = &drv_data_gs301_cl0 },
+ 	{ .compatible = "samsung,s3c6410-wdt",
+ 	  .data = &drv_data_s3c6410 },
+ 	{ .compatible = "samsung,exynos5250-wdt",
+@@ -720,10 +752,11 @@ s3c2410_get_wdt_drv_data(struct platform_device *pdev, struct s3c2410_wdt *wdt)
+ 			   platform_get_device_id(pdev)->driver_data;
+ 	}
+ 
+-	/* Choose Exynos850/ExynosAutov9 driver data w.r.t. cluster index */
++	/* Choose the driver data by the cluster index */
+ 	if (variant == &drv_data_exynos850_cl0 ||
+ 	    variant == &drv_data_exynosautov9_cl0 ||
+ 	    variant == &drv_data_gs101_cl0 ||
++	    variant == &drv_data_gs301_cl0 ||
+ 	    variant == &drv_data_exynosautov920_cl0 ||
+ 	    variant == &drv_data_exynos990_cl0) {
+ 		u32 index;
+@@ -744,6 +777,8 @@ s3c2410_get_wdt_drv_data(struct platform_device *pdev, struct s3c2410_wdt *wdt)
+ 				variant = &drv_data_exynosautov9_cl1;
+ 			else if (variant == &drv_data_gs101_cl0)
+ 				variant = &drv_data_gs101_cl1;
++			else if (variant == &drv_data_gs301_cl0)
++				variant = &drv_data_gs301_cl1;
+ 			else if (variant == &drv_data_exynosautov920_cl0)
+ 				variant = &drv_data_exynosautov920_cl1;
+ 			break;
 -- 
 2.98.0
 
