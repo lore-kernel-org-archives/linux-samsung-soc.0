@@ -1,134 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498403;
-	b=1wS50Ec50jzlydfdmK0JKGKgfJ9ksVskzy+8ZoO8Kvh3tbwKXglDmSUeafJ85EmDV/XG
-	 uyvXK9t6B8audKn42tPSfw84Y8RSCELt4vZez9DXHrYWyxL1F9Yjp3TH5Je9mtBmHwC6e
-	 utWcRGcSIjfIS4UILDdtcKdKMu9yFrE2Ifs2kNpwiANG1vElAHE/vYcM0a0Y0Qr3qfbQN
-	 u5aA9cN1NbtGWIh9chzq5E21bP1jx2qaFCDS45MxISrZ0RILeaL1xsk4KcW/ZzsuiunMG
-	 JdSo2OvQdAAidoca24uZbRco8NHBzTVUBhXxzdMvrgU+8NJir2ZP1Spu1lSDxjrPXvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498403;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798516012;
+	b=Zy447BmpQsqEN0GYOmtg3WEx5kGkMqbTJ0TqXUtekAxLwTuGmI43zXNuITOetUp2Dxad
+	 Y6IfcGJlQBw/qvqD5CmPyE0N/3DjGpZLIhHwXT6z/kpeAaQ40NAOx7R+IBgW6GMZ8Rsnr
+	 8BgWxmeCvA+DflNjQ2SyD//umdpqzuKf79IAim20oq0Iycgbh7u6Gmwx4qGcCbFkvR//b
+	 ZfbxYqrCG40VIuTj9B1ZjDeOH3+EtGSO6fc6sEMLLZfIuHabXCBIA04J8hLDNnOoUC2ka
+	 SwLZxIDmBulimWHbqNN+xI5ngLfpyYPBP4wpUowppILl2qUBAREk79ds+GAsA3zuGfQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516012;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
-	b=UO49KkY9Cc7fxgzx1AvbvtmeNM8iNDqacapGW5Rka9ZaM5T+dVRXSB8wiu7gkLg6wTWW
-	 /74jAtapRVkiudqOJjodSAstzdgJp+8ymOg2mnFOW11EFl3G/HxQdqe+S0rOJxeSafF5p
-	 iXH3UT6Pxh1ALJYm6lzpRT0ce/6FAdHLF3nwmxKsr1qd0Ph3Li9medaYSC7t/F/zZomWY
-	 cLRu5HAfxLzv3CIxcNA+snzrUZW29JtsllM4/AjswOYsOrVMP5JxLheTLruOnkOnjk4a6
-	 fkM4mEn2gqZltA+h2wdsE2q9Ghdtq9rR0O0+n9tOgT9pzcT1QVHeoev+pouQnt5oWGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+	b=Wjghcyidu/Jy0kFIk8r3szQm5Y01ETRjDR6prxZJ8UAb/LFFD9Xx419NlGpun2j2onH4
+	 2PNp38AltJ4Zl0arGAvJWPAM7Zx9PWpODBjdHKSIllrrEvHe1mRFCRfKMVPtuLC1hwvMD
+	 WHkxl6Osu/hNVu9FzqYxXiWaaCMdk8nlMyrygmb9ilXqNChPu4uPJ5oIUcvVf9Y6hIuh3
+	 kErFsUSxoZK+4M2vcCvco3o+njbOWgvCaut4fk9uQJX4/TCQpJC4BB3ksEiM9mInsQJLo
+	 6QcdlHKhVZR/zXXZlCluTjevqMijxAafT/fu8Zb+a+05danBPtTusJtqKidHMYktSuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mi6HDbKY;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pjo0qO2T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DA6606A68C
-	for <linux-samsung-soc@vger.kernel.org>; Mon, 28 Dec 2026 22:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6DA6606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD8F606A335
+	for <linux-samsung-soc@vger.kernel.org>; Tue, 29 Dec 2026 03:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD8F606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mi6HDbKY
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1dc305320baso752487c88.1
-        for <linux-samsung-soc@vger.kernel.org>; Mon, 28 Dec 2026 14:53:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pjo0qO2T
+Received: by mail-oo2-f5.google.com with SMTP id 006d021491bc7-71e107c5b58so1903487eaf.0
+        for <linux-samsung-soc@vger.kernel.org>; Mon, 28 Dec 2026 19:46:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798516010; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NebZWi07rr/WQ/H0gQAy8cc7gzzGL/X2luGs9H/IXE9hs5as+MmF/zY+GdCclfSwoT
+         7cJcj2mKo7T0ckN8WaE7Xdx3TYm9Cao3YB6T1BSEVQJ9OHkkSaTRyzUziGPxUVYnaesR
+         HfZUZVnB0krxHaTZHb4E/3RLsKHdHlJUHvrvigGsrPe2/S3yrCQXfUjBGfrdCNEjfEBM
+         P2Mja4dOH5A/acW69/b80zOT3bNC6S6IMArz0/QrXxeiiez5NjSwLWI4LkSLSNueQAKr
+         YWUTYCzW9oavnabC6Xj+tcBBuU/sYHGiYNcwPCCaiwQlTBTEfUrhYhJolkIXjDNaHNBi
+         2wgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        fh=dBnmvGVvP3kCl7BBW65VVnuUpoqxyrr0wYYuUBQSuAs=;
+        b=lbSRJrV7zTks/9/rUlcCJeq5MlK/uSCDuVp8eurhEWdF6C0y2XViQ6GQi/erdANDpv
+         +zO4WRaJb1Z1sjQ7QJu0QmwXY+9HDFeiyN4f92Z1mTygytORvES+Ek1AGOqjbAOdcSE+
+         vjkcMJnu2GwGNe1G5TlJX1bxnLSgYBAdoyS+UrixJiKi3jUcR9V6cezhCM2mH1Up/zQi
+         XSSS+1hwmzb0ZwZRUBQ4K+PT5tcI0QkmRcnCl9r+JpbvxAfSuWqobum84veccnqLAjJ5
+         CWO+y32jyEvvxZ7Ob82781xwVHWHcyOeqx2vIigMlJYrhi51VJT/CTn+1ZbpwltuHrmG
+         t+Yg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798498402; x=1799103202; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
-        b=mi6HDbKYs2zGZ1BpaxYN2fzhgcjOOlYRihsNT7h3u+0Sku8LtN+V6PiofLBIOG5Ktx
-         RqSV278ZAW8trn9DJMvysi2FpnwX1YY0/b8AwypmB9myH+r3yxzIrN0s/tCDtafNUBBJ
-         LQCPthQkBWL/YkMs/K71rXwjP0aH2EF1kAQ/nigawnG7EDP1/Q062tHx+scX7Xr5nMcc
-         x8FgJoBAjc8FotxmNIZVlsa7UfVq+HD6904JFpjwoUr1AA/9/feueCQtTb2MGC8x4DZB
-         t0Jqjpsl4JYt7nHpWQEAYQpGPiu+iuzgh7xnvAEtyU8u+0LjRDDKcJdk7qhF8rwQRGjA
-         Twrg==
+        d=gmail.com; s=20260707; t=1798516010; x=1799120810; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        b=Pjo0qO2T9gtdH00cUFW/lZ+hMsx/PZtUO8ufJDpGQ3XJ8ou2oy6d50PzI0/nTDF8Kx
+         QtKew6VMByfaOsSiMABDZ0FUsbajB6+fo4pU6Dm43cX7/zRKoj0A5UXokKWBl7VP1Sg2
+         Jc+9W2/ndH7UChzAdJyvQz16hTs/fNV2VAa4l7KAP6/9Vz1X/PmLqlBPSRvnudWHLAfj
+         7HnuYS3alPa7uzCIZ8yXjVv3z6Cqu4BlNv9VRBJuG7JdP9XCmxG1X3v7Ntdw8ZOly9f0
+         E7gMr9pNNOvLtSY1l/gyZPDDmNk/uHYpA73W3QlXhUeTLF0qeD+Jh2951cw6pArxG1XP
+         GA6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498402; x=1799103202;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
-        b=GsUneOwR7DIr+OIz55keAGql8wERZwtnSD/DzeMpHwv2UFPc4a02vKK/isDfMF1sFs
-         36y/q2TrZk9gyrGXFUe6LeJc7aC4nGrD6LF7vJUH32CatztkZLjuj3K3Dxa7nVBcUBNO
-         rJIEVGv5dwi53WHOimpm/MssO5syJF39O/h2t4KLQeHpwGogmPWPKNve0juYcx1i/jYI
-         h9OOotchZOmPhqJLdNSgAonKgYvDJzsXH/DyKif9mDrXJSjWiptqD+VRMK2/PwgKbDKZ
-         mmI3m9niLqzcZqFtaxBckEPaAXBqq5GuanzI3ABMEs/UYgz8u5oyP4/XJdqLfmsD6KfS
-         gJNg==
-X-Forwarded-Encrypted: i=1; AL+hErGPZl2OSgXqM7FmxrqmYY/E99xxSt0CFlU5PNuQ/xCnT6lHWvekMBK0h8/yKQ1Wo4Itl/aYYhOIzvhMzP+qb1Ie0g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGbEWpJNTMDXM7DOjXFQSJdYWUqvoQc1GNwwbeVvPXATKOESOu
-	o/fXRQydYxN6FmasNPUaacmPvNdjcmZe6RwtbFXSDIf6Sv2Q33cVABGd
-X-Gm-Gg: AZFdTZdrYHzVwzpxuZmB4ji7RJhZVrUlfJMNxsSbbf04RsDWK4RWSd8KHVVHC6H9BcE
-	5UPl4mlwBjME6Ngtt8bD6C5pOgSVvDKe1vhdArcwDgX2xgSCRholB/UfWjU7OakDIBQTnz3CLYF
-	yekTvVi/jS2TtlfJ/7ZVhtroGZfzgPysMLAZTMMjpH1RBm7fqW5ou3UEtYEBYYqLJ4Zz7mZM3wg
-	7BWxmVsC8GIzankuY67Npp1aobXhOKrBTDqsXtpyMQr3wmN6KVvYcfS7D5ZnvJTQGMWLf/h+Y16
-	DAXj7tVL9RJEHHseNr2T3R1FXBX4sQB9ZHzPeZduCUclQ2AeIXDOj2ZEEnZez10CSUg5NNysIwx
-	G33Nszs5Ks4mFWAMfiVM9pc5eAhwvXoh2roL+HWfaHmHPUnAsSweOZzRWZxYVpOmFnfjwokHe/a
-	RyrQ3x2tXPwLBMcGKmdlrQ23w8P7m5GG0313TOyPYUUX2LZJF9pnJSCjcCGHXMxOWTXysQa2c3t
-	IdywB7cqzcr3vtBwv/fcuiIju/Yz1H5NNMjqYSGWiVyKAN6f3p8M23Eq323B2YbD2A/tkt1GDAY
-	CG/aUhp5Yi7zU6IX3uWItMUG9Exqu5g8WOkAWqFWYxQkNIna645ZJIU6MNBQ7QG/rGbbHmh5Zot
-	6SUqLL2ADilpjPCnnO7ZbfGCJyC20EsGM0596mfBJhbadl10DXpgbHrhuZgqdXXtJ0UewTBHvxN
-	Vp
-X-Received: by 2002:a05:701a:8155:20b0:1b7:7abc:76f9 with SMTP id a92af1059eb24-1c9b6b6c45cmr20033720c88.12.1798498401709;
-        Mon, 28 Dec 2026 14:53:21 -0800 (PST)
-Received: from localhost.localdomain ([177.37.182.76])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm85607251c88.7.2026.12.28.14.53.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:53:21 -0800 (PST)
-From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
-To: Brian Masney <bmasney@redhat.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Artur =?utf-8?q?=C5=9Awigo=C5=84?= <a.swigon@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	Alexandre Mergnat <amergnat@baylibre.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Xuyang Dong <dongxuyang@eswincomputing.com>,
-	linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH v4 1/9] clk: implement sync_state support
-Date: Mon, 28 Dec 2026 19:53:08 -0300
-Message-ID: <20261228225308.14967-1-paulojjj@gmail.com>
-X-Mailer: git-send-email 2.54.1
-In-Reply-To: <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com> <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
-Content-Type: text/plain; charset="utf-8"
+        d=1e100.net; s=20260707; t=1798516010; x=1799120810;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        b=YNqAT2wIs2kXyO5Gna69ORww2mK0g9o/9CBKpQy0zj250r6aW3ILNxm7Swx/UYfWmQ
+         W1j+QpfQEPtsIi5ZeNzrYFrVnWKL5fQdcy7MgifJnvqHtM95uddGCJvlMo1WGgWS1iPB
+         oO55pwdEcAqye2ggEY/PThF813+YRMR5ln2RmLF6K3QYhGMN7mw/8kGn+I6JSlpwIZdt
+         UMrWu+h0dAQGlHSKmgQ4DqygN645hKgCOVmXep6yIYOncPiFgvSDO/CP9/RTtA4qWPXd
+         /W95Qm8H9ki0f3oatOwxxQvC/KekMgiFukrESK4jB6EIfRMkfa7teAPvzg6cPDM52Ept
+         IKHA==
+X-Forwarded-Encrypted: i=1; AL+hErF/+etY5PG75K5d8PiphH5PDb7akJVcXbDgvnJlyXQv16rp8KhyOC3j2ATaln6IFnE+fco+Zo1ELrVQE5CtLhW+7Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCCKmi8CZQBH7L8xuCHpRUNP5I3gLnctUpzwHcXOdYNvXVn5MT
+	i9HTv0wu+UGZE+kQJmzJfUk5v1HQw6gmkSGR0L8SucncpeNoaFJQUHu5koWD1ddBSjG5GEfrvEq
+	pDAlg25GocVm8LSHPIAgTiS+692r4Rt4=
+X-Gm-Gg: AZFdTZdXrlLM4Yr5ia880krxvfkiVpdTfq3Qz4Vc6w6UFjAh9UWYiUKwBRtGaY16Dg6
+	haLdBaBoej6uprErFQkkL8xIeWSvgXRdxmbgQ8O/ZCdYZ7L/grsjrLYNsX9oLNSwVZE/OR11IWG
+	tMnU+8d3ocPg7ZojsVB+3OG+dZynPrBIAHLy3hNyby6MU0nymF/rsE6gDT1vCnnGc1jEkh6odTk
+	e1S37Ds5354M0ezJ/dcrarwND0xvCPFDcfKgqaNdh/2SfoqLcHSYnQKaU9r/M/gtt3uVhJ6qfIN
+	bDiAIZiJw/omEpfcFc3lE03gFMQwG/Vcbcolmks0AUEoS3HsfoVVkymOXlF9T/mm6K8NairUm2n
+	YdYmKdwpDn3WFm6Y+zrLZrHgdDBjNzsa+c8ziBT78EbmmC7zQKDj7bIJu
+X-Received: by 2002:a05:6820:5711:10b0:715:21d1:b81 with SMTP id
+ 006d021491bc7-73ac85476c4mr11736938eaf.80.1798516010464; Mon, 28 Dec 2026
+ 19:46:50 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 22:46:47 -0500
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -138,47 +105,88 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
+References: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
+ <20261226-mfd-exynos-lpass-exynos7420-v2-1-88eb74fe39b1@gmail.com>
+ <20261228-deft-neon-cuscus-84ef8c@quoll> <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Mon, 28 Dec 2026 22:46:47 -0500
+X-Gm-Features: Aa3M54pyi9Q_50Gf2upS_IHq7WU9EAKoXHWSIvWXOl_AtxVaxSvtcyvee9YrL6Y
+Message-ID: <CANiBRxc_UueC=EJP=eQG9c34b_+93MeO8+PVKJJoAhVvjZDvfA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: samsung,exynos5433-lpass:
+ Describe Exynos7420
+To: krzk@kernel.org
+Cc: peter.griffin@linaro.org, s.nawrocki@samsung.com, conor+dt@kernel.org, 
+	robh@kernel.org, lee@kernel.org, krzk+dt@kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Brian,
+Hi Krzysztof,
 
-On Sun, 06 Dec 2026 20:49:34 -0500, Brian Masney wrote:
-> - The sync_state callback will be invoked for each clk provider once all
->   consumers have probed.
+Sorry about the confusing wording in my previous replies. I didn't
+review some of the AI-assisted text carefully enough before sending
+it.
 
-Thank you for this series. It fixes a boot hang that I can force on my
-Radxa Cubie A7Z (Allwinner A733, sunxi-ng clock driver).
+I've gone back to the stock G9209 kernel and DTBs. You're right that
+the missing gate in the downstream clock driver doesn't tell us
+whether SFR0 has its own clock.
 
-earlycon does not hold the clock of its UART. If the UART driver has not
-probed when the unused clocks are disabled, that clock goes off while
-earlycon is still printing, and the board hangs. To force this, I kept
-8250_dw from probing with initcall_blacklist=dw8250_platform_driver_init
-and booted with "earlycon keep_bootcon":
+I could identify the DMAC and SRAMC gates, but not the SFR0 clock. I
+also found that the downstream driver enables DMAC before all three
+resets (MEM, I2S and DMA), not just the DMA reset as described in v2.
 
-  without the series:                      hangs (1 boot)
-  without the series, clk_ignore_unused:   boots (1 boot)
-  with the series:                         boots (3 boots)
+Does anyone have an Exynos7420 TRM or a CMU_AUD/LPASS clock diagram
+they can share? In particular, I'd like to find out which clock feeds
+SFR0 and whether the LPASS reset logic itself needs the DMAC clock or
+only the PL330 does.
 
-With the series, the clocks of the main clock controller are kept, as
-the log shows:
+I'll hold off on v3 until I can clarify these points.
 
-  sun60i-a733-ccu 2002000.clock-controller: sync_state() pending due to 2500000.serial
+Thanks,
+Jiang Tianyou
 
-In a normal boot, one clk_summary capture of each kernel shows the same
-hardware state with and without the series, so I saw no unused clock
-left on by it. The only differences are mmc0, bus-mmc0 and their parent
-ahb-store, which go on and off at run time with the SD card.
-
-The kernel is v7.4 plus Allwinner patches from the lists (the A733 clock
-driver among them, now in mainline) and local ones, one of which adds
-the CPU PLL clocks to the clock code. Both kernels have the same patches
-and configuration, apart from this series. CONFIG_INTERCONNECT is off,
-and I did not check the power domain part beyond booting.
-
-The whole series was applied, but this tag is only for the clock path:
-patch 1 here, and also patches 4 and 5 if you want to add it there.
-
-Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7Z
-
-Best regards,
-Paulo
+On Mon, 28 Dec 2026 08:40:35 +0100, Krzysztof Kozlowski <krzk@kernel.org> wrote:
+> On 28/12/2026 08:36, Krzysztof Kozlowski wrote:
+> > On Sat, Dec 26, 2026 at 11:49:52AM +0000, Jiang Tianyou wrote:
+> >> Add samsung,exynos7420-lpass alongside samsung,exynos5433-lpass.
+> >> Exynos7420 (hardware VERSION register 0x00370100 observed on silicon;
+> >> Samsung's universal7420 driver maps the compatible to LPASS_VER_370210
+> >> without reading a version register) retains both the LPASS TOP
+> >> (0x11400000) and LPASS-s (0x11500000) register ranges, matching
+> >> exynos7420.dtsi and sound/soc/samsung/lpass.c.
+> >>
+> >> Keep the existing Exynos5433 sfr0_ctrl clock and example untouched.
+> >
+> > I do not see how you kept sfr0_ctrl untouched. Or what is this even
+> > about. Your new device does not have sfr0_ctrl, so are you speaking
+> > about existing device? But how could you even touch existing binding?
+> >
+> > Sorry, this does not go to the right direction and LLM gives you all the
+> > time wrong hints.
+> >
+> >> Unlike Exynos5433's CLK_PCLK_SFR0_CTRL, Exynos7420 CMU_AUD does not
+> >> register a pclk_sfr0 gate (drivers/clk/samsung/clk-exynos7420.c:80,
+> >> 3320-3332 declares the enum entry without a gate). For Exynos7420,
+> >
+> > Drivers are irrelevant. You describe here hardware.
+> >
+> >> describe the sramc clock and the reset-only dmac clock (briefly
+> >> enabled around the DMA software reset pulse so ADMA can clock-gate
+> >> independently afterward) and provide a full example with power-domains
+> >> and child nodes. The example uses literal clock IDs corresponding to
+> >> ACLK_ADMA (5), ACLK_SRAMC (8), PCLK_I2S (3), SCLK_I2S (1),
+> >> PCLK_UART (6) and SCLK_UART (7) from the Exynos7 clock series so it
+> >> validates standalone.
+> >
+> > I understand nothing from entire commit msg.
+>
+> And to be clear: whatever you claim here that Exynos7420 does not have
+> SFR0 is not true. It has. Its address space is almost the same as
+> Exynos5433, so SFR exists and it has the same or almost the same
+> register layout as Exynos5433. Exynos7420 comes additionally with two
+> watchdogs, sysreg and VIC.
+>
+> Best regards,
+> Krzysztof
