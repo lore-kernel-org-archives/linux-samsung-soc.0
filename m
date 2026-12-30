@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627575;
-	b=RfbWC4t5z1bA3AGdsPQrzlofepHm+Q/MgPaFe1UBe3KugsAC4LqA+3xASTLR1syGaDOi
-	 PIpqm1Izl/L8Ib2N/XboRLUYfkzu8CgOWV/j+VBZwU6GvKecRBeekSyJJ2y5/uVYIU7gb
-	 qzktsqgUqjX5DKUdx5Ouvn+/6GDtN3zRFBO4zS07S5nuehwsn0mVtDlkOZG751dM0dV+A
-	 Tpja1MUnilMtorcRB/rbXQCi8AIMElm816oMugVpQRjRFB4IGIEp2bvwJ8S6loYni8bRz
-	 IzmKMydbvsz7J+OLHrHZadp2kRWlYgXrHrFXRgh6iaP6FEOcNXAqkhA/dYgKocSABqQ==
+	t=1798636590;
+	b=t/X1brwqstthc8npMKpfcQZGD6VI/bQtl+gAYLj9pxA5QP6TZLqymAWgEZv4q/sfiZ0S
+	 2v9tDjFnHqL9+3W4JjFv4BG3Dim9v3fp5hIWZgmjKrxlmxnyOniHk1xKQwRlL00jm0Qi8
+	 XA4oHS5keoAHFNcM+NzuXfxizg0832GGlp6f8QXOOsy5LYONsr4Wg897aWstaMGAIylNc
+	 3ol+JAhGLfBhqWzDDM76n9jdezbt7DFO/9lxU3/JHbI6OjiDvHojicE3JXIJDqR7/fT4q
+	 N8Tt5OP1CdkEXLoDWmnRH9sgAHhgmMUAmZyfqoDtSehQIV+s19BvyNanrjdbYeJZTOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627575;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=W2WXHEGmrhyR8GghDMU++Jbi8lxzBlPZJ/KkLmvgooc=;
-	b=Z6Q+ezJAVZEZQULwufsUeCti5HB4kuCcx53gcc1EX5EsFAhueE5xUiqfynNze47sNB7E
-	 /+ruaZbZhpVYTVV6LOXF9D0KtVko+vBWqv4FqauAO3rWrAAN8z+6UdOVhTUoPZXa6kMyX
-	 JmnQjK8uzJou7YwEe7GShqXyK+xBnQh3nhw3Mkqm/yDYUCUW5pn7xkk+XCe3x+rK1IEof
-	 gx/Uh8cvQpDOMLkrT9cQuROd8hMHoo4xKEudLrhtYibW6YtYSQhUJXaHcVFEjSuBT1ALn
-	 jGQU/VFhHPnpT10dbtO3rlL/P61+0KReb7GMACXie8APUMOHo1p01kLMbuQFVnsR5/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636590;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=r7TGyMeQjXyGcjJ+RXHIVVUvi8ZIO16FvZqB7flyQGY=;
+	b=GgLbT8HJxFntGkXYWZO0DMrGyrbS5i+XTj51Tu8a/jFcERbUvNPOzixwSjn5BcFUUjfz
+	 F2xLKdpXSpcAciS5hisc4S77RiDplRqYSNgxGW7vY/jPHxf6bp0sb3DosFD/EXTtuvgU9
+	 0/GchQ3u6BeMzj5WrqX4XvFPRVF+NDHMhGXELsI//OPrepr9GJ7lbhz0tY1Ju5tuMFUG/
+	 3YVzdM+Q+TRX7hzivpgt4GZcBwdMI+TeSw3tgbcaMOtT0KUT1GvCeqScsLWGGQZGi+GeS
+	 ng++EsZ3oVcY3aeCNYlHyjq4u4kzhdULdaEoDcM0n+Ze4uUR/UgNyTJ5PR+Wyq08iWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w8G4nQy8;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zl/NrZgR";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B0E606A692
-	for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 10:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B0E606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38933606A335;
+	Wed, 30 Dec 2026 13:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w8G4nQy8
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c598e30a5a8so1004167466b.2
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 02:46:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627573; x=1799232373; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=W2WXHEGmrhyR8GghDMU++Jbi8lxzBlPZJ/KkLmvgooc=;
-        b=w8G4nQy8Wrj6QHNsbqafUreOX/5MpaYt/nFDxVq0lNO+fl2RgBFVn4FdZ4vdr6bO0a
-         Jo/5qPdgr2uJInDl5r11CjeJlii18OB9zHs/aGILt2cyvotCm8z7nyRIjUTWNodkqd5B
-         w2LmKgu0y0VwsRnqkc1BW5uvuOvmPti2QjYiN0cXLsM9BlqNGpfk/7LOhKFn2dUwg4Pu
-         N+HYk8CqK7DpXFbAfUM9vf/9afN+pw7XqMOzg9A+J8UDwRHt105QmfNx6F9iDvA1b6Aq
-         5PhMmLlj0E10jp4Tl5mNz2ZOf5Pf7LghR25BXyigDI+79u2H1MiCNQk1kW4FGrUcA11+
-         v5rQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627573; x=1799232373;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W2WXHEGmrhyR8GghDMU++Jbi8lxzBlPZJ/KkLmvgooc=;
-        b=EKAEp/GItcF88ej0lLgDuzeJYyeao7GhGA75/SCPWss74wmUU478U2NK4/qSNNiL9H
-         Uy5HBWSkl1vJRPu0EFo1i4KSbg6jkJtVOyWKTC3RJLbM2kipOG20mAoJ83wHYWIV3OaF
-         AmKtI1mAdzPFz8e8VSciQEEH9p0UFJFhzHP2SDNRAYi1tk3hBN1/uPOuyvUUEsuJEP+O
-         Co6k2MRI2lo91lgekhtwWxd1CLozzLjtAxXLPRbpKh6w4WsTgl2KCD3i9hd3ZkS6iCWx
-         Ex4qZwiTnNJdorGE1AbxV5Mpj+oWmrLpP3kco8KYKHU4lBiNyN5+eyjm5ujFk0AWwVhc
-         7ldg==
-X-Forwarded-Encrypted: i=1; AL+hErGD4TTYRP/RQjZyhBFHif75zDtqfGM2eApNo3hmwb8PM2qrtpUY5aj2T5w5r/akrOsUTChEQcf4uMYD3cMtOz31gg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvn5YZz06iytENPzJdxLrH7USqGX8QUPm7j7+EPNrI7eYBtDPn
-	rEnbysIshFyU4PgAZ5QZc/9WgzvA/GbNZcaVUmhs7+Dg+/D9GZDV8oVPyD80gjkNeS1IwF/9ADx
-	uhMI/tbI=
-X-Gm-Gg: AZFdTZfLPpaw1+aL2p0EIyjUfl/siuIi/JVA0V6SRE32Ywoj07t5lRnAW3GUxvoomwy
-	dOXV3+5RXvqmHF7Xo2Z8Sd2Yb8B1VwJaSbR5FeevtXb2NPMNUUgvpFCRuq0ITW8eIO9jKX+ji2H
-	vb4rlSuYfHEU8uTkOJVXhDrf5ZiaC9+60LhNdOkPQ+4NFCORSGcDp2F17ofdAE1646Ah97Jw6Oz
-	ZHS3SkGL+fqFTFQdbFGHkhh+habfMCxYDrS01ZggjyDFYe8VIRm6ok+WQTdz+aoUy+EdVkWbIgQ
-	W6mFd6Uvwsle8cladNZWbLlDvjViPHiRRVyvOyTTtMyhHCmFUq3Cg3xJh0vthoJYIIt7hSoqTfj
-	tkXjZwcALU3H9L8i1oC9lHli4XtqBK7y6t0Ezr/3dNjNx44So+P7wR48uyHeiawxqrLd4WXqufl
-	+dySvgx90wyaj3mYtjl88u/nlMZGmfkoYwjpXMLlMAl0rkOV06u69QAhzt/vsAsPxyh8I4hfFV6
-	cO93qhZKQIj1D0sEHx5gl7va0Xnxbw4G1fWsOaVAIHxMALCKIhrfpL3y2L+CJPDtOBswAD/qT52
-	ysa0zXVKrBc+9jLRe44u1VlHgfE34kPB2wiRo5wWC+0/BIPj4hYKfnde783QAZ2RsVsjEU+Ceop
-	TtonmfzAhENRs719xPXqvffhI7OTT2pXoibFn8EE8qg3sRT6te34DTugtE5Q8
-X-Received: by 2002:a17:906:478f:b0:c53:6d61:66a4 with SMTP id a640c23a62f3a-c59ea82e66fmr1570665466b.39.1798627573558;
-        Wed, 30 Dec 2026 02:46:13 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d124ad6e32sm8043189a12.7.2026.12.30.02.46.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:46:12 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:46:10 +0000
-Subject: [PATCH v10 9/9] pmdomain: samsung: add support for google,gs101-pd
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl/NrZgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724C61F000DA;
+	Wed, 30 Dec 2026 13:16:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798636589;
+	bh=r7TGyMeQjXyGcjJ+RXHIVVUvi8ZIO16FvZqB7flyQGY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Zl/NrZgRowd5mbUUrGwDC+ujJMdhgyAk6JAFYH1eU/cGKDsmVESfdgdEKUsuiCc7t
+	 XP4FTpk7DcYDBeuZieCspPY+3AWEVDBi8FJwr1FPx+h/9fZ+erSXOUWJLL0GDz6gYQ
+	 oXWhBe98x9NAlXWAUKeCqa7K+WWCM6snFZrkoIS0Vlts5GcRDXbsRa52hKShSI/iC/
+	 5OcyToqdzOIN4ArYo6EN2EY6h541PL+mm1euOwrrZ791ldPGks4j7xOFwxN8Y9Kcqv
+	 GDvPpeUP4C+fybKbAPnuJ+CDWpIETYQZ8uZiWZt2IpO7cYPs/v7K94po0lr6WfrQKP
+	 ShQTkN93IXxtg==
+Date: Wed, 30 Dec 2026 07:16:28 -0600
+From: Rob Herring <robh@kernel.org>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alexey Klimov <alexey.klimov@linaro.org>,
+	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v10 0/3] dt-bindings: soc: google: add GS101 DTZPC and
+ PMU power-domain bindings
+Message-ID: <20261230131628.GA3105846-robh@kernel.org>
+References: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -93,74 +65,33 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-gs101-pd-v10-9-634993bf6c3e@linaro.org>
-References: <20261230-gs101-pd-v10-0-634993bf6c3e@linaro.org>
-In-Reply-To: <20261230-gs101-pd-v10-0-634993bf6c3e@linaro.org>
-To: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Alexey Klimov <alexey.klimov@linaro.org>, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
+In-Reply-To: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
 
-Now that parent-PMU regmap lookup, driver removal, DTZPC SMC
-save/restore, and optional domain-supply regulator control are in
-place, wire up Google GS101 power domains.
+On Mon, Dec 28, 2026 at 04:46:25PM +0000, AndrÈ Draszik wrote:
+> Hi,
+> 
+> This series prepares the Google GS101 SoC DT bindings for power domain
+> support:
+> * add the Distributed TrustZone Protection Control (google,gs101-dtzpc)
+>   binding,
+> * split google,gs101-pmu out of samsung/exynos-pmu.yaml into its own
+>   binding file, and
+> * allow power-domain@ child nodes under google,gs101-pmu.
+> 
+> Dual-licensing request (patch 2):
+> Patch 2 splits google,gs101-pmu out of GPL-2.0 exynos-pmu.yaml into a
+> new google,gs101-pmu.yaml licensed under (GPL-2.0-only OR BSD-2-Clause)
+> per DT binding guidelines. Krzysztof Kozlowski and Peter Griffin, please
+> provide your Acked-by for dual-licensing the copied and moved lines
+> (reboot-mode, syscon-poweroff, syscon-reboot,
+> google,pmu-intr-gen-syscon, the reboot-mode pattern, and
+> unevaluatedProperties).
 
-On GS101, power domain local power configuration and status use a
-single bit (BIT(0)), registers are accessed via the parent PMU's
-regmap, and DTZPC SMC calls use offset 0x0204 from the access
-controller base address.
+I didn't look at the timing of these changes, but anything from Linaro 
+can be dual licensed (unless Linaro's position has changed). Copyrights 
+are generally tied to employers, not the individual authors.
 
-Add gs101_cfg and the google,gs101-pd match table entry.
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Andr√© Draszik <andre.draszik@linaro.org>
----
- drivers/pmdomain/samsung/exynos-pm-domains.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdomain/samsung/exynos-pm-domains.c
-index 8fcabced3243..0724f14a9169 100644
---- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-+++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -10,6 +10,7 @@
- // based power domain support is included.
- 
- #include <linux/arm-smccc.h>
-+#include <linux/bits.h>
- #include <linux/container_of.h>
- #include <linux/delay.h>
- #include <linux/err.h>
-@@ -259,8 +260,17 @@ static const struct exynos_pm_domain_config exynos5433_cfg = {
- 	.local_pwr_cfg		= 0xf,
- };
- 
-+static const struct exynos_pm_domain_config gs101_cfg = {
-+	.local_pwr_cfg		= BIT(0),
-+	.smc_offset		= 0x0204,
-+	.use_parent_regmap	= true,
-+};
-+
- static const struct of_device_id exynos_pm_domain_of_match[] = {
- 	{
-+		.compatible = "google,gs101-pd",
-+		.data = &gs101_cfg,
-+	}, {
- 		.compatible = "samsung,exynos4210-pd",
- 		.data = &exynos4210_cfg,
- 	}, {
-
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Rob
