@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798627572;
-	b=JbXx9VDDW0oYOqEv75fWDiqMV7Z3Ejiplp/c5zUD1omMlV2KK9nXFK3QC8lZ5hpGqGFu
-	 PBTbVoZQfYQA2ubEBoqb1xQxM/XKFAZULR8lAs9rltanjX9m3y3YqwyD+sBTxufmBhP6O
-	 no6vW4tbdslvM56oZ6fXedZCdjzFjya9TtUookK2RIRKo0Z1xsdtY6TXck/Cs2ed19zc3
-	 kgAAC78umLYZnnqaONVaKTiPyS3HOr2BMm/y1QH6ff8pV7FlKhzxDMPqjrkFccb622BrB
-	 s0NmMdn14rmxHHAyzAQScf8Ww0mypEl5NH3u+B2v9DkszOqBHM7c2GKDq9/O1ywfp5g==
+	b=x8K/kZM9qEXP+RUl3//yGe498yZ5FNDYNWo9juZ5uttsiUuAlWDHh1MJ8c+HAdenDzMM
+	 VsP7dvln20fhZaABAQatek1tH2etmbiyEa8lXJ8xjGfDXX1SOlMrW35XN1R0IYyLF8MTW
+	 Cgl28MMA9VWt/bBd+OXec3Nq0Iqnqs8cj8gQ1A8vCULymIljCb5UQqF5Zy+RoQ5P6O97Y
+	 kXaAWPCOFk1gvDm/BE494aRyNwgZbYujkcrwcXcmoRvdMC0vAjkKrcW4kUO/i9IdoS9qv
+	 /pq/GOoXCqjKUipCJvYUWXHyPryTfw4ooyZScfVAyZGlehHwXRW2VHYcsjRB797JIrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798627572;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=iBlv0viIYEznP4dtSAnHUY2XFXSeU+NXKJ4+QRLzCnw=;
-	b=49QSd9gJzO/zgWeprtBqrN/e7NaLD7qdqQCMSArSDkliLDfzvVSTAt6vd97D0mpoYfXS
-	 iOvWcHeDx6S8tPM2jcZKMMUS7jYkBlggmGThwz/MQrFw7he4QY8ABEiY/qhFkagI+LQOU
-	 v90P/oH0HEQoZJIpLejqrS1OVRAjQCCY5UdMHJF3iBcP4tzo0OriHb/ILvbgIyGztEr4x
-	 bhqLNMJXdtfWhE+PuXlbJJMi1sfn+2Popc4GRQIfqDKeLktKE7Y6Kw64SfrHyVZwFwcwg
-	 fXIOHUolMQFdl33EBRqZDBJt9/ppkQvWSK0jEx+s6ycBpeMBvq1S+whWDTAVJ4eWYNQ==
+	bh=cuPFajh4MOO3xwwOR+Cz4xXa3UFO9JaEWUgS+A2jzBE=;
+	b=R+diW2a1U+KNqJS7u83t/ktv8fvAlcMOdLYowi5xWJU0Dwsf6Nt7gsnEtPCtcqy4wNlj
+	 +0sDJUX6gy+0JQCS0qdRuH6n7lSNt6gDarjbbujw8s1WlkpokMO0R/c4c4O98GznYYSrA
+	 hy7Hb9F6HEwxUitwJxHDV3g8bn0rwKJy7+THu+MsMrsTYqtmoT79twGrlpU0UmeNh7BZw
+	 xp9SzOCBsLDGub/AtkFciU8Skpp4MJf+S/bhwx80d4xB6yEyImqqFkm5/jtIMSVfG3zMO
+	 wyraeg7Gi2ioUa6rNiMKixHEVAn3XoNmrqVs8retLJ+WPmr8VW27TqQi6bSzVLfH7Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T30zhVKQ;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=im9GOTNn;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B37A606A335
-	for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 10:46:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B37A606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99C3606A682
+	for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 10:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99C3606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T30zhVKQ
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6de557d8b86so2744710a12.1
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 02:46:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=im9GOTNn
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so11247191a12.0
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 02:46:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627571; x=1799232371; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798627569; x=1799232369; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iBlv0viIYEznP4dtSAnHUY2XFXSeU+NXKJ4+QRLzCnw=;
-        b=T30zhVKQU5z3QdQKwLk1QFjnRwI33+piWGcx/9zuznNYSTPKhnTZPDNFrXkhZ90yj+
-         vT8FeAJ8X8oDsa0KMUbKCy6FMYo7RCIIsVgmdZWIuSyVQVpeLjPSZu5/HU+QwQTkhoTP
-         hcbXzMOGM7OKio3Gw3uKMqBTJqtJqXf5rat9Ma715+szUIwBGTg5XHSnP91iUtrIYwmG
-         6f6W0fZwcyLxvLK/atzjr8P+yM3V/LUdrBGi0y+GdwinEhdymz8JAvwL0909ocCDHsL6
-         tHqPl7drMIAYFsqC/XGJBkHWvYPDL6+CFyEk5szBcto8qjH0N8NntiDkYFJzQyNErkW5
-         ioRA==
+        bh=cuPFajh4MOO3xwwOR+Cz4xXa3UFO9JaEWUgS+A2jzBE=;
+        b=im9GOTNn6OdOe0IIpk/w4EodzESQfJruP+FvUhx/jNK+Wrr0jOBO7zmIH2CdUQZDoC
+         IB+EWRjshlXlByQjIoKcK6qK1kE5ud2odwVXv/4TQZUrrlpR5oE7z2hJPEDPUsuXe5Km
+         Wqx7BC/W7xYomiSPXKuZRAy4p0MS0dC+4vn0mS1ldz24AEA4ZLukR+QrpEIQ2wcHfKgp
+         JDvcGo9eJN9Gho7shCd8L9rHWTkVk4BtxdL3ospn+Mn0gcVlQYitG41zyG+38VjmhIW0
+         k1zElMzindpicpanLHzY2MBBiPbL/yf9TmZ6PPYGFfz8/6bv+0lDoyxBIW3fQaxjuoOW
+         ondw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627571; x=1799232371;
+        d=1e100.net; s=20260707; t=1798627569; x=1799232369;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iBlv0viIYEznP4dtSAnHUY2XFXSeU+NXKJ4+QRLzCnw=;
-        b=IAwsXWFsfDjdCQYVfN1ZmuDSdggxIpjhh/N7bnK2/titmspVi4p/xeVrd480uSsJEc
-         XXQiyczvZBQ4eipUZvfggQ1ElYbVlNa5Dnvd4DRvQDUAauGi5p9OM8Sx5he4RcLJ9/y8
-         p7INSTNVd5Z+jz7cIwVEs2w1SqomPUqrzwNYp0HOPIN5cdWGdFzPKkPjMKT7E1CTkUAz
-         Owk73hpYQbpdL4OaiFYVLwXHT6jJClJt7RjCwtvuwgZAF162LhBtG27cPMqeSpy9i91q
-         5vCieznf0UElr3f7vxgC5Uoum2s0dI29NIQycu9Ye+2C1BE3c+lljBk/Htp3R1KkurZ0
-         rlGw==
-X-Forwarded-Encrypted: i=1; AL+hErFFm+3HUF5HtK4Y6LWdC68aUpDPkAkTrHOU6n3roo1CK8xBoD+SC/6hVHeYUUEaLrQeY51+rmHicD1mFHYTje+3Ug==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFE/Qy7tAJA9Wh875xbxHuQk+g/919q7qC94Q5/267/tAYchXlN
-	2uwErLR3NDmvDng6MR4gj8J3dJn1HLiNXHZ+KufUj27tV8IBQ0caQXgYZTnFYL7lHD8=
-X-Gm-Gg: AZFdTZcLScpD9OCulXcDe5DhYQQG0y1vH0x6aeFWa1p0CrIQKvSk1G9Vd60je5r1g/k
-	3ihNVcHQF6zIOyIymQS56h0rcC7g69Rc6YJS7WdC/rTq8t9zie4NJYg7D9kVu26EGi0T7bL2DqN
-	zvqE3r0ziCmOQVuDgR7XdS0BU0H0iVaFYihIrPQP43mLIvGdv/Cpl01/Yk/XUp4OWTq2RiDL/sb
-	lJj1txtPfR5Ju3SWlbogbO1cjNsAcORzuLy5JGMn2jxBFMttuRrSP6yrAPbuhSWMzy2IyMVrZzH
-	Iz+hu0FU8ARchTbXvLlETwyuraBxP38iVyd7XM4Ci6iCcl5A5Vg/Q9FaiGiP0CIGWC2of6lYTQC
-	bSoAqmeJBjhQOlWnTMD62xYgyIum83eu18Z+1bjU0KkbILqyLyaP71GEyWLGB9jupbg1dIHMup0
-	KuXMHhW5IdCkV8to50YydqgYF1SlXmFoLDYP3Wql6OtOElNM0RaZX2FhUqUPhM44q/QVp1utdiQ
-	SofjCE5sI1ugVAGIIzjhcWwcvkGAyDAD4Q7yxYiPWyiAYlPodMNuWR5YHQd/JDxDcl4yXXD6LpI
-	xYpG7I2Gs2B6ksv6tPnsTClWV+Z0i4sgWzFNFFlso2fIL1UB8QLljTGIl3uewAb5WEi8l1fdqu/
-	KxI4BLKGfZz1Fvc3sTrS4ICZUGNA0sHs+VpdC70nGiPDgfHYJ8X8Ak8Zh6S8d
-X-Received: by 2002:a05:6402:5003:b0:6b8:854:da16 with SMTP id 4fb4d7f45d1cf-6d2ffabcff3mr12834688a12.18.1798627570723;
-        Wed, 30 Dec 2026 02:46:10 -0800 (PST)
+        bh=cuPFajh4MOO3xwwOR+Cz4xXa3UFO9JaEWUgS+A2jzBE=;
+        b=OWxge3P58ITPHftBBJ4lOU6nc3HsGiz/THCwWM5hOncOqx/nZ0XAQN6rHkgK7eSsR0
+         8rS9Kx+EHJf0WFa6u3uD0o5EtgvdiUrOKOrnQDPJjLkae6uz/9LuMusYxv0l52E6F77d
+         A+7MFo1gRvIKS2ywDF40nLZ3JDa7Z5v7wqDAIi8DXo6/xK3WZJMoU06TKx8bPA3tOhiR
+         lPj4ZdRY/GlwsL/WWLzJjh18JlHqzwPr/vJMvpYIo8nxn2KaWONh5e64lNNaxGjljy5k
+         5eN6f5TP3r0NIc+jqRyCAjj7X1rNf+hTPb2I2NVqqJYCfzN6OWJCPotD6BTfqkTn9kk+
+         UAaQ==
+X-Forwarded-Encrypted: i=1; AL+hErG41qv83E1Gp9paUMJd42KG78zAqkZCthQyHVvANQ7G6ALK9c/6fvgPfLASd0BuhEuvdI/8Nuf2i3Z3eAJ0l5/+pA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfn834X/asdrdM2/8ojMxKyb3HZHCEX9rkncq5+9WelBmy80PJ
+	jGxOAgO87i/AO0iCJxUUSoM7KwsQ5qKP2ABjsIwIo8gPsZSfLb/5JRZ7/xsUBLzsxb4dp9DDFbe
+	MyBDUhfA=
+X-Gm-Gg: AZFdTZeDpCEA3A9ocKjOT9jAEkG9qERi6VmD6/8Pb69BLX21hdBOa+BR2B8NAaNpATH
+	7htzxWTlEeKK0Gu64o4gtr7WS4lchtF2+WRjWikcBs9mCUbrEKa9AlIwG2OdySQNLGUlihYri4B
+	R7umwKPZbfbMpz0yWvOHMD+pE4P6MRP8zFtwuEe6ScsfxF8ST9O7bJS4yVyA38SRbtULVHGEpgE
+	Ow38rvYDRK9CsesABrLN6ByULktQ2HHKJA0qH8VAqu6z1YST44tWWuRNbREhffZ3Pj4CGgSq5fq
+	hsrdAOhCdcQ8tWVsJsIGQe+nH+SZx/+qvFYldXZVt8usgMY7Dx/0LtwiDayCN+dx5Uymko5OFq1
+	m/TUDjZV4AfCZi0yoFWOu3bBoy1GXNx/Mn0DMuqPcuJIDASUmgKAiO3UA/KUi0RJkv0BVZVHzlu
+	JaijcPYBSLnsg6Z3IxSz81V2j8hyjyQyd4sCRsqdLojYG/O8IPmKH9lDiFRJYooFdUUkkdfirK+
+	/34lnHZM+BqPvuvUUT8LUaw3Urs+k8XBaQDMidwrpX6dP1HTQQRg7ILt7ryIDuB8SPsz59z09xe
+	s/6riAWxAMo9fjvmV4OyFuVLfPXZoSpm0L89AjGOm3wRCdIE9bQN1e957mVSsnWJ9c3tiipX2BT
+	9QnjAcY6mqLkn/pgFsY260VndoRzl+vDqRzwhzB0=
+X-Received: by 2002:a05:6402:510f:b0:6c6:953e:427d with SMTP id 4fb4d7f45d1cf-6d2ffabd2a0mr12873799a12.8.1798627569254;
+        Wed, 30 Dec 2026 02:46:09 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d124ad6e32sm8043189a12.7.2026.12.30.02.46.10
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d124ad6e32sm8043189a12.7.2026.12.30.02.46.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:46:10 -0800 (PST)
+        Wed, 30 Dec 2026 02:46:08 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:46:07 +0000
-Subject: [PATCH v10 6/9] pmdomain: samsung: allow obtaining regmap from
- parent PMU
+Date: Wed, 30 Dec 2026 10:46:04 +0000
+Subject: [PATCH v10 3/9] pmdomain: samsung: convert to using regmap
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-gs101-pd-v10-6-634993bf6c3e@linaro.org>
+Message-Id: <20261230-gs101-pd-v10-3-634993bf6c3e@linaro.org>
 References: <20261230-gs101-pd-v10-0-634993bf6c3e@linaro.org>
 In-Reply-To: <20261230-gs101-pd-v10-0-634993bf6c3e@linaro.org>
 To: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
@@ -114,113 +114,232 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
 X-Mailer: b4 0.15.2
 
 On platforms such as Google GS101, direct MMIO register access to the
-PMU registers does not necessarily work (writes require Arm SMCCC
-calls) and access must happen via a regmap created by the PMU driver
-instead.
+PMU registers does not necessarily work (writes require Arm SMCCC calls)
+and access must happen via a regmap created by the PMU driver instead.
 
-Add a use_parent_regmap flag to the device match data and obtain the
-regmap from the parent PMU node when set, computing the power domain's
-register offset relative to the parent's IO resource, while keeping the
-direct MMIO regmap path for existing SoCs. Select MFD_SYSCON so
-syscon_node_to_regmap() is always available.
+Convert the existing MMIO accesses to a regmap wrapper so a follow-up
+commit can acquire the PMU-created regmap without changing the rest of
+the driver.
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/pmdomain/samsung/Kconfig             |  1 +
- drivers/pmdomain/samsung/exynos-pm-domains.c | 45 ++++++++++++++++++++++++----
- 2 files changed, 41 insertions(+), 5 deletions(-)
+ drivers/pmdomain/samsung/Kconfig             |   1 +
+ drivers/pmdomain/samsung/exynos-pm-domains.c | 115 ++++++++++++++++++++-------
+ 2 files changed, 89 insertions(+), 27 deletions(-)
 
 diff --git a/drivers/pmdomain/samsung/Kconfig b/drivers/pmdomain/samsung/Kconfig
-index f7f21953ccae..fa22b1d8d5e0 100644
+index 0debfe36b00a..f7f21953ccae 100644
 --- a/drivers/pmdomain/samsung/Kconfig
 +++ b/drivers/pmdomain/samsung/Kconfig
-@@ -4,6 +4,7 @@ if SOC_SAMSUNG
+@@ -4,5 +4,6 @@ if SOC_SAMSUNG
  config EXYNOS_PM_DOMAINS
  	bool "Exynos PM domains" if COMPILE_TEST
  	depends on (ARCH_EXYNOS && PM_GENERIC_DOMAINS) || COMPILE_TEST
-+	select MFD_SYSCON
- 	select REGMAP_MMIO
++	select REGMAP_MMIO
  
  endif
 diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdomain/samsung/exynos-pm-domains.c
-index 7c0237aae31c..a0e42943624c 100644
+index 5716835f4864..8aedbf0d300b 100644
 --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
 +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -14,6 +14,7 @@
- #include <linux/io.h>
- #include <linux/ioport.h>
- #include <linux/limits.h>
-+#include <linux/mfd/syscon.h>
- #include <linux/minmax.h>
- #include <linux/of.h>
+@@ -9,15 +9,18 @@
+ // conjunction with runtime-pm. Support for both device-tree and non-device-tree
+ // based power domain support is included.
+ 
+-#include <linux/io.h>
++#include <linux/delay.h>
+ #include <linux/err.h>
++#include <linux/io.h>
++#include <linux/ioport.h>
++#include <linux/limits.h>
++#include <linux/minmax.h>
++#include <linux/of.h>
  #include <linux/platform_device.h>
-@@ -25,6 +26,7 @@
+-#include <linux/slab.h>
+ #include <linux/pm_domain.h>
+-#include <linux/delay.h>
+-#include <linux/of.h>
+-#include <linux/of_address.h>
+ #include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
+ 
  struct exynos_pm_domain_config {
  	/* Value for LOCAL_PWR_CFG and STATUS fields for each domain */
+@@ -28,7 +31,7 @@ struct exynos_pm_domain_config {
+  * Exynos specific wrapper around the generic power domain
+  */
+ struct exynos_pm_domain {
+-	void __iomem *base;
++	struct regmap *regmap;
+ 	struct device *dev;
+ 	struct generic_pm_domain pd;
  	u32 local_pwr_cfg;
-+	bool use_parent_regmap;
- };
+@@ -37,32 +40,51 @@ struct exynos_pm_domain {
+ static int exynos_pd_power(struct generic_pm_domain *domain, bool power_on)
+ {
+ 	struct exynos_pm_domain *pd;
+-	void __iomem *base;
+ 	u32 timeout, pwr;
+-	char *op;
++	int err;
  
- /*
-@@ -177,9 +179,13 @@ static int exynos_pd_probe(struct platform_device *pdev)
+ 	pd = container_of(domain, struct exynos_pm_domain, pd);
+-	base = pd->base;
+ 
+ 	pwr = power_on ? pd->local_pwr_cfg : 0;
+-	writel_relaxed(pwr, base);
++	err = regmap_write(pd->regmap, 0, pwr);
++	if (err) {
++		dev_err(pd->dev,
++			"Regmap write for power domain %s %sable failed: %d\n",
++			domain->name, power_on ? "en" : "dis", err);
++		return err;
++	}
+ 
+-	/* Wait max 1ms */
++	/*
++	 * Wait up to 10 sleep retries (~1 ms). Avoid
++	 * regmap_read_poll_timeout{,_atomic}() because their ktime_get()-based
++	 * 1 ms timeout can expire after a single iteration during early boot
++	 * when clock resolution is 10 ms. Counting retries avoids that and
++	 * skips ktime_get() when the first read already matches, whereas
++	 * iopoll's atomic helper busy-waits.
++	 */
+ 	timeout = 10;
++	while (true) {
++		unsigned int val;
++
++		err = regmap_read(pd->regmap, 0x4, &val);
++		if (err || (val & pd->local_pwr_cfg) == pwr)
++			break;
+ 
+-	while ((readl_relaxed(base + 0x4) & pd->local_pwr_cfg) != pwr) {
+ 		if (!timeout) {
+-			op = (power_on) ? "enable" : "disable";
+-			dev_err(pd->dev, "Power domain %s %s failed\n",
+-				domain->name, op);
+-			return -ETIMEDOUT;
++			err = -ETIMEDOUT;
++			break;
+ 		}
++
+ 		timeout--;
+ 		cpu_relax();
+ 		usleep_range(80, 100);
+ 	}
+ 
+-	return 0;
++	if (err)
++		dev_err(pd->dev, "Power domain %s %sable failed: %d\n",
++			domain->name, power_on ? "en" : "dis", err);
++
++	return err;
+ }
+ 
+ static int exynos_pd_power_on(struct generic_pm_domain *domain)
+@@ -104,6 +126,31 @@ static const char *exynos_get_domain_name(struct device *dev,
+ 	return devm_kstrdup_const(dev, name, GFP_KERNEL);
+ }
+ 
++static struct regmap *exynos_pd_init_regmap(struct device *dev,
++					    const struct resource *res)
++{
++	const struct regmap_config reg_config = {
++		.reg_bits = 32,
++		.val_bits = 32,
++		.reg_stride = sizeof(u32),
++		.use_relaxed_mmio = true,
++		.max_register = min(resource_size(res) - sizeof(u32), UINT_MAX),
++	};
++	struct regmap *regmap;
++	void __iomem *base;
++
++	base = devm_ioremap(dev, res->start, resource_size(res));
++	if (!base)
++		return ERR_PTR(-ENOMEM);
++
++	regmap = devm_regmap_init_mmio(dev, base, &reg_config);
++	if (IS_ERR(regmap))
++		return dev_err_cast_probe(dev, regmap,
++					  "failed to init regmap\n");
++
++	return regmap;
++}
++
+ static int exynos_pd_probe(struct platform_device *pdev)
+ {
+ 	const struct exynos_pm_domain_config *pm_domain_cfg;
+@@ -111,6 +158,8 @@ static int exynos_pd_probe(struct platform_device *pdev)
+ 	struct device_node *np = dev->of_node;
+ 	struct of_phandle_args child, parent;
+ 	struct exynos_pm_domain *pd;
++	struct resource *res;
++	unsigned int val;
+ 	int on, ret;
+ 
+ 	pm_domain_cfg = of_device_get_match_data(dev);
+@@ -124,9 +173,21 @@ static int exynos_pd_probe(struct platform_device *pdev)
+ 	if (!pd->pd.name)
  		return -ENOMEM;
  
- 	/*
--	 * The resource typically points into the address space of the PMU.
-+	 * The resource typically points into the address space of the PMU and
-+	 * we have to consider two cases:
-+	 *   1) some implementations require a custom regmap (from PMU parent)
-+	 *   2) this driver might map the same addresses as the PMU driver
- 	 * Therefore, avoid using devm_platform_get_and_ioremap_resource() and
--	 * instead use platform_get_resource() and devm_ioremap() to avoid
-+	 * instead use platform_get_resource() here, and below for case 1) use
-+	 * syscon_node_to_regmap() while for case 2) use devm_ioremap() to avoid
- 	 * conflicts due to address space overlap.
- 	 */
- 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-@@ -188,9 +194,38 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 	if (resource_size(res) < 8)
- 		return dev_err_probe(dev, -EINVAL, "IO resource too small\n");
- 
--	pd->regmap = exynos_pd_init_regmap(dev, res);
--	if (IS_ERR(pd->regmap))
--		return PTR_ERR(pd->regmap);
-+	if (pm_domain_cfg->use_parent_regmap) {
-+		const struct resource *pres;
+-	pd->base = of_iomap(np, 0);
+-	if (!pd->base)
+-		return -ENODEV;
++	/*
++	 * The resource typically points into the address space of the PMU.
++	 * Therefore, avoid using devm_platform_get_and_ioremap_resource() and
++	 * instead use platform_get_resource() and devm_ioremap() to avoid
++	 * conflicts due to address space overlap.
++	 */
++	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	if (!res)
++		return dev_err_probe(dev, -ENXIO, "missing IO resources\n");
++	if (resource_size(res) < 8)
++		return dev_err_probe(dev, -EINVAL, "IO resource too small\n");
 +
-+		if (!dev->parent || !dev_is_platform(dev->parent) ||
-+		    !dev->parent->of_node)
-+			return dev_err_probe(dev, -ENODEV,
-+					     "missing parent device\n");
-+
-+		pres = platform_get_resource(to_platform_device(dev->parent),
-+					     IORESOURCE_MEM, 0);
-+		if (!pres)
-+			return dev_err_probe(dev, -ENXIO,
-+					     "missing parent IO resources\n");
-+		if (!resource_contains(pres, res))
-+			return dev_err_probe(dev, -EINVAL,
-+					     "resource not within parent\n");
-+		if (res->start - pres->start > U32_MAX - 4)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "resource offset out of range\n");
-+
-+		pd->regmap = syscon_node_to_regmap(dev->parent->of_node);
-+		if (IS_ERR(pd->regmap))
-+			return dev_err_probe(dev, PTR_ERR(pd->regmap),
-+					     "failed to acquire PMU regmap\n");
-+
-+		pd->configuration_reg = res->start - pres->start;
-+		pd->status_reg = res->start - pres->start;
-+	} else {
-+		pd->regmap = exynos_pd_init_regmap(dev, res);
-+		if (IS_ERR(pd->regmap))
-+			return PTR_ERR(pd->regmap);
-+	}
++	pd->regmap = exynos_pd_init_regmap(dev, res);
++	if (IS_ERR(pd->regmap))
++		return PTR_ERR(pd->regmap);
  
  	pd->pd.power_off = exynos_pd_power_off;
  	pd->pd.power_on = exynos_pd_power_on;
+@@ -141,16 +202,20 @@ static int exynos_pd_probe(struct platform_device *pdev)
+ 	    of_device_is_compatible(np, "samsung,exynos4210-pd"))
+ 		exynos_pd_power_off(&pd->pd);
+ 
+-	on = readl_relaxed(pd->base + 0x4) & pd->local_pwr_cfg;
++	ret = regmap_read(pd->regmap, 0x4, &val);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read status\n");
++
++	on = val & pd->local_pwr_cfg;
+ 
+ 	ret = pm_genpd_init(&pd->pd, NULL, !on);
+ 	if (ret)
+-		goto unmap;
++		return ret;
+ 
+ 	ret = of_genpd_add_provider_simple(np, &pd->pd);
+ 	if (ret) {
+ 		pm_genpd_remove(&pd->pd);
+-		goto unmap;
++		return ret;
+ 	}
+ 
+ 	if (of_parse_phandle_with_args(np, "power-domains",
+@@ -169,10 +234,6 @@ static int exynos_pd_probe(struct platform_device *pdev)
+ 
+ 	pm_runtime_enable(dev);
+ 	return 0;
+-
+-unmap:
+-	iounmap(pd->base);
+-	return ret;
+ }
+ 
+ static struct platform_driver exynos_pd_driver = {
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
