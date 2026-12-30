@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627399;
-	b=uAa9Q1QH5Vq/12/nlcoJVpbE0ib7YzPpMiPvVmnK7d/fbHaZPu4QVpsksj8H6jr2xyzT
-	 YBVZ2w6ZUJ6HtbBnnLXcm66W7GDdNuehTyf4zRN0uMHRxhZxUKoe+VuoprrRDzNCnEk6T
-	 qdgGedA7eYJIQ13FxTFQbpl7Nwb8NHTjhZdI0FpLwld0fG726/+JrDd8x+OvZ2hd4maxD
-	 3CyVLc3znSwOouwBKYtriyWkStF36013ugQYOsFTmPoa4Fu2rV1o2fAfWssPL4rhZz0Cz
-	 uIacgPOskkUqjzYAqNFDUZRNJAPhBWQe2z6mb3QUIPHQS31LfEBV7J/OurpIyi3HDFQ==
+	t=1798627569;
+	b=HRyDTl8EBO8GcoFdgQ6DZFbRrJVzFzt8XEVJx4/HalgtdwcSQ0V2hPks6cirSTFytiUt
+	 hNI6elVOPg/VeCEUzDhDbjhfQzBqnFoCICT9jA2XtOOWOb7DLy5sCOVYmc/eX5GdnvXLS
+	 2hCLYgE6UcBxcwHHFXYrC0Xq1P+jUxkgQeiy/38Yy8DpLmL+hVXrYha6oUgS4sjDcSqtM
+	 nH27DHkb9km86wiAVwLFS/8X05dIS1spujsGduExaioGezt3mvwoIcvTj3O0tq8FXN70n
+	 g8ZPQUlImtsc9czITz5x3voDV3NWwR9EpM4RkPgByZMwm3BKnfV+IbhyIP2nezhL7yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627569;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=;
-	b=uDIkO2vg/NRveBVJnANsFX1WxTkHPAeUS5Wx6DbxCoAgBgDKqLGBNoEzFLhD/QhQMfdi
-	 e4wAHzlZeeN3uGME5vhdu87ZxLuWlDfuY7X8wYvuErFi9Ye2rz9Idt/Lgm0qpXAhMNWSO
-	 Th9uKgo/AF1qqJ2kqRZIXrNaA7h6XwuPR1T7eXaQim/ASZBfD3ZSX4OhW3CYuLf2enwyL
-	 F3eWEgIeVQMj8U+cBE0+Rb3WLO7lp4RbBmtCcwEwKKsNWWFNDcV6lbdebiohEWBfy9Zm7
-	 qVnhk8nBghxapkk6FJk2DzcCWi1tA51TfPWlYn2+9pH/kjcwrsleWrOD7IqRVauUQ3A==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=cNHw3Lig1VgZdMOVeM2VSyWgmVTsdBe21KyBaCeGItY=;
+	b=ADQ+CcdhIe5SMhzibarZN+douvD8h2jLZj8gTqin1OrgxrxOzSOZBdtpvXTDUK+oeTCK
+	 HqyiEZ6wUsOj3vIDTKTmGkhLHf2y5WojC3O9LPFDbLHIZman0P9Hu+jrVcH0NlvjZWLNy
+	 w7sB0JyjwB5fNLO86oHevOyYG5C+4y9zxjn1avPtTgzjoD8knrJsF5gV48bGODVfELF+6
+	 AbFNWuBWoPMm1droWVlgkuOc5doaKlzHKXdh2iPLZWImiLLx6B4XY+jhQQPSA1Qej/53y
+	 ab6t8ZulHB4ywVqPWqL+M4Vyu8fi0px/cuWKQEU2GYvk3nUcCiwGML7xIKRQ24Lj5DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=di4qt+7Z;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fLZ0MBsT;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BCE606A6A8
-	for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 10:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1BCE606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F15606A335
+	for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 10:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F15606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=di4qt+7Z
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c566eb60272so1100247066b.1
-        for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 02:43:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fLZ0MBsT
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6d2903075dbso5910063a12.3
+        for <linux-samsung-soc@vger.kernel.org>; Wed, 30 Dec 2026 02:46:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627397; x=1799232197; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=;
-        b=di4qt+7ZqhK9MOaLBu4zNrR183HiG6FEc+P/Mf7GTUwlHlc7ozz6cJFWR7TxWnUZ20
-         H1oBYg/C3Oqi5PHIH1Avp+aodiIU/yg74fw4Rstiw0Xoia7h2DPps14FXqSL3EQAmM+H
-         3j89qzS79KRIBaX1FJoUrRp4OkPo/NXlVNkAfBIhmUGg+umuvOWb94GFSfJOe6IBcMJB
-         XljKuzHqH15/CvMXpPdOw4RGq92azc0dzwUDMt+l6pHOm+SLEhxufU/gY1BAKVwRjXz3
-         gzkFJhIFl9gewO9yigh8wEUOC9z3Pg3+ZWEuXiyPqZNcxyd9U1andpVWUP95yyJC2ogk
-         TWUQ==
+        d=linaro.org; s=google; t=1798627568; x=1799232368; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cNHw3Lig1VgZdMOVeM2VSyWgmVTsdBe21KyBaCeGItY=;
+        b=fLZ0MBsTqK/eQ4GKC5Yti0u9nVHB7UmAmRXL8zdqHzK9TDbk9WkcEspn7YE+ja6P+g
+         MToACiXy2j7QEOJr9d2DWuz5w8F+xsEWzCWP7FkRJi4Zi3rFOaiOkGoENhKTWy87J8/L
+         YVs2qwkDfJRsmWThgB4usgazxcZrhvWbnl4zEl5qzzyy2W1N1OvzMjFL//UeYcVeZpuC
+         cpv2CGAcg54gl9Z+CFY6aqDAz1IrDbBLiyIClfaWniePCYg8a8OP5JH95dnhOvFM1rIO
+         mwuf3oqcBC7O0ZuaG/NoPuXbZOwWzYW58J4SM8vvhclQC9LuVISgaUb70I+SHTlY/X5z
+         SJgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627397; x=1799232197;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=;
-        b=bJM7y63QTykToAuPxhW85bqVjg5dtXtWXhMbEU0+HIiaJO/pm/aldeQZ+gCpbMEudW
-         H6tBkakDm/rNW1DRaOA1liokv7OnKq/jEiRNHVrXML7cy5cpGemglULgV2IEvB4M0zOV
-         Befi/VRvOUHaIubiZ+oRdYtm2M5mg5s3/0R+ZOyG0fK2YAk7ZN6JKVqHyE0LhCmCyMgy
-         QqAWu9b28S7y3Gy6W7pPJyPGE4YZqJQ4oKrz0a6jQ5DhhmeHNBQHyOIXNbgVVfNVeB0q
-         nx4uG5SiPiWJ5gKdg6lGPQm4DNHubPhXVrOndRnc8noXr9U/XM6x/HBwnO3OJn7N90X1
-         XVwQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/20T/A5G0oXYfgQB9yIMlfUDhmDG2B212XAaOcrstRViDc6pTBxpKWLZQz80fAa0t4RU7XTLEaBeU1NzKID3Tfg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEG0zJ2nEuQzQ+nH7jYQRCXgwFpj1OGX6zYeJ8Udm6xnyJ4k1gV
-	VzpyMeBM6OwHC0OVEAGQfOXEwqrZ1guVeXm0iu4qa70AWPsYgyGzVUdRDuH1DSeumk4=
-X-Gm-Gg: AZFdTZev/58SKRvViu9sj3s9ntUMoBUYGgqwWJhrIw/z7DGuhCZdGbSuf+3eIgRGSJ5
-	KTnw3/wgoW58orBC0Hsw62SnFYvxJ5IYAqKDSdbhFtoQoPKOoz/qD52m3T+26bqTHD+Gfk4ybY2
-	X07IWVlrWpBFPGPIcZLgxpO0ujA6UAQma1wjGGxj4P5W2Jo5ZHnblD3Q0nxxsonMEExBYipxV62
-	5jtqLfHx0/ZBSipAN3BdK9rn49+qiFkFFGZZhq+62WKcBlAmWQV2eIBj1fYU7p/OgsFEtL43uVK
-	s805YzgEI3NovmR72F4UeGHRrU7tHh1DsNPecbDN2Drn1rxg+ewsrf4uFgGOc67hvzUJcb8BEUM
-	6lKDdbISXgAwyA/cl3RqDGgeg+pY7baTe5xt/Csw9X1H4u+cOgs0Fr/Kp/IQvchFeG8FJGF3vG6
-	w5M6WjyuRe3k3iZXQgzJMAlRrbbHC7Q2/RxQJeMwCAhsNs5EvDg5vULK3ueiBMZ/g760MB6LxWL
-	hRlASwoA4326yHwUklF1qDU3mjD6dsrlPum782msPLu4DPf7q4lLe2lBx7oOo5L5Jhanm34MOJH
-	LMNrIXNxNTQuzVXYr3wvajJNTF60XtUd+3JUQCN6gq5jl/H/iq6IaENLq8LrsmzuDkXLEa/tgLc
-	4vnTwrXxFeFqoQXiLCPOv7cN2O2I6gC55iamhdsI=
-X-Received: by 2002:a17:907:a289:b0:c55:8349:bceb with SMTP id a640c23a62f3a-c59ea7d4545mr1478040466b.12.1798627397366;
-        Wed, 30 Dec 2026 02:43:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798627568; x=1799232368;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cNHw3Lig1VgZdMOVeM2VSyWgmVTsdBe21KyBaCeGItY=;
+        b=X7a2UW2gAdFfE1nRKUueNwUxLj1ZQZRY6W/Tj8TiCs1BKpwOirjMsopVlT4bOdHZtr
+         2qWkJBxMi50Q5QNimWLJ6vN/ShuXjSZBT2MFe5CHFmFKyNX2ApB+WDhp3unQFFeaFwXE
+         CE60Qf/2ltjaXDM4pmjCvxry0JPkTQdmuPA2qHMAT9YaPOcyqs7losnfruW+QZxO8bA9
+         RRSswBZq5oJOOTNeU22x8D9K9nasIQD47MEZsizaFkMa80gO5Zr2WM7XNBLqoF4gy647
+         plws0uxf/3DgK/B9kDWOIRGU+PK2JszXhsEtxxxA0pCQV/D8e3xfYmfPH4jgCeOfQaNP
+         Qa4Q==
+X-Forwarded-Encrypted: i=1; AL+hErF8KscznkMUst0xC8fR1y8E1NM6UjnyDKA1y26ZXA2wgHlkZ7Pt30YWuu436JOA/IwByjt074VfM9NBK8DQIWKdpw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8BDX79/1QAseQNfkvjV3vKN35cn37PqpFnXCyEnPShHonC3pg
+	BjgPsNCFVbqCUt7w9w6jaJqfOGpfbhgk8Gud9T7soOn8NdcjeCylqguSFpuLFB3NXR4=
+X-Gm-Gg: AZFdTZfya4Uyxl/8KkJRUyAKxQwYJatPPu6JHXJ3zL+FDHyGnb8uhz5Xr7YHX40TxtC
+	yYy6HJGYryoV+WKznf62KOuXvW9FhJ7b6nSfOx0F8guV04c0SGpXRi2FD6u+BXUTS9RqONB2iPN
+	8wcaHtPioMkTLWK6nYj0Ktsyv+FBQZpI3EPXBWoomHHeAYUEQcVe8U4ldAHcM2tOhce1lXIwhz/
+	Z1p5EjyyI3JLuURRfAuKyuaDAvNTJIFtqTGerK5GgOq9Xpqc/MQmc1RErcUzZTPGgoXewfsjjJe
+	ZJaaJgd2ehukJjCZVc+TlOlbzxsVsCi6r3ui3k4Qyh4dByaWSQ/EoQhjqLJpEqT5QSnrCxTGPcz
+	0wWvIp+Yv8Pv6VSqcw3Tn19Cw4745FNBKFll5dZAo4YQsjfLdRrqrHvPzv43szek1WjoHNEJU57
+	K68AyjVx9bJa+eHmi0qx7iwFf4bCQ7P0ZdiSRsoDWBnFeKaSO/PWe/OyUoiT/FWhP0kt2oAHvdu
+	EP3SUKRrJtThlbHRQ2Q58RSDfPBFiNOCAEopuKzZTW3IHIxuZSGj2eCA7X4WppLAlnpqaPbro2Q
+	xOVSLPSgFBK9kXQWlUhWWNwzp3HN+Yuf8oLrK/s1986RBUNm66KpSBMUC9BHSNDu8bIuOQphJa0
+	VvYAnG8+DUzsxLq1jPCL3fvVvJqiVV52erRjBRCs=
+X-Received: by 2002:a05:6402:2750:b0:6d4:8a7d:ab6f with SMTP id 4fb4d7f45d1cf-6d48a7dad02mr10158415a12.26.1798627567752;
+        Wed, 30 Dec 2026 02:46:07 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.16
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d124ad6e32sm8043189a12.7.2026.12.30.02.46.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:43:17 -0800 (PST)
+        Wed, 30 Dec 2026 02:46:07 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:43:10 +0000
-Subject: [PATCH v2 05/15] scsi: ufs: core: allow more host quirks
+Subject: [PATCH v10 0/9] pmdomain: samsung: add support for Google GS101
+Date: Wed, 30 Dec 2026 10:46:01 +0000
+Message-Id: <20261230-gs101-pd-v10-0-634993bf6c3e@linaro.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -94,319 +94,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-blazer-ufs-v2-5-e7a333deffb9@linaro.org>
-References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
-In-Reply-To: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
- Stanley Jhu <stanleyjhu@google.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+X-B4-Tracking: v=1; b=H4sIAOngNGsC/2XPS2oDMQwG4KsErztFkh8ad9V7lC780CSGkgkzZ
+ WgJuXudQBoHbwwS/n5JZ7XKUmRVb7uzWmQra5mPtUB42al0CMe9DCXXhiIgiwA47Fes7ykP2eT
+ kOTOE0aj6/bTIVH5uWR+ftT6U9Xtefm/RG1679xD3CNlwgGGCFCEBSuD4/lWOYZlf52Wvrikbt
+ dI3kqrUkwkuRwqT9p3UjcR2pq6Sowb2rL0T7qS5SwdIYyNNlSkKx2yDAQedtA9JYBtpq5Qsxqc
+ cLQfXSfeQ+km6KscUvdUJA5PuJLeyvZOrBD1xYu9sDLaTYyOxvXOskgxa0sZBxP5O/y+RqJ3pr
+ 9tSkExOtFh6kpfL5Q8+q54rcgIAAA==
+X-Change-ID: 20251001-gs101-pd-d4dc97d70a84
+To: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
  Peter Griffin <peter.griffin@linaro.org>, 
  Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Alexey Klimov <alexey.klimov@linaro.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.15.2
 
-enum ufshcd_quirks currently uses 27 of the 32 bits in
-struct ufs_hba::quirks (reaching bit 28, with only bits 14, 17, and
-29-31 free), so adding three more host quirks reaches bit 31 and leaves
-only two unused bits.
+Hi,
 
-Convert enum ufshcd_quirks entries from 1 << N to BIT_ULL(N), widen
-struct ufs_hba::quirks along with the quirk masks in ufs-exynos and
-ufs-qcom to u64, and update the dev_err() format string in
-ufshcd_print_host_state() to match.
+This series adds support for the power domains on Google GS101.
 
-Making this core change now avoids having to widen the bitmask once the
-remaining two bits are used as well.
+There are a few differences compared to SoCs already supported by this
+driver:
+* direct MMIO register access via plain ioremap() / readl() / writel()
+  does not necessarily work (on GS101, PMU register writes require Arm
+  SMCCC calls). Instead, the regmap created by the PMU driver must be
+  used.
+* DTZPC: an SMC call needs to be made before and after power domain
+  off/on, to inform the EL3 firmware of the request.
+* power domains can be fed by a regulator rail and therefore regulator
+  control is implemented.
+
+Merge plan:
+The SoC-level DT bindings (google,gs101-dtzpc and google,gs101-pmu)
+have been split into the companion series "dt-bindings: soc: google:
+add GS101 DTZPC and PMU power-domain bindings" [1] for the Samsung SoC
+tree, while this series contains only the pmdomain binding and driver
+changes. Both series can be merged independently in any order without
+an immutable branch. Applying only this series introduces no build or
+dt_binding_check warnings and leaves existing GS101 behavior unchanged.
+Only the follow-up GS101 DTS update adding the DTZPC and power-domain
+nodes depends on both series having landed.
+
+[1] https://lore.kernel.org/r/20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org
+
+Tested on Pixel 6 (oriole) with draft GS101 DTZPC and power-domain DTS
+at v9 and v10: all 21 domains probe, hsi1/hsi2 are marked always-on via
+EL3 -ENOENT, 16 unused domains power off cleanly, and power-off timeout
+rollback was verified on eh and mfc. Runtime domain-supply switching
+(including -EPROBE_DEFER on S2MPG10 ldo31m) and unbind/rebind teardown
+across powered-on, powered-off, and subdomain domains were also verified
+on oriole. Note that the power-on and power-off failure rollback in
+patch 7 also applies to failure paths on existing exynos4210-pd and
+exynos5433-pd domains.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-samsung-soc@vger.kernel.org
+Changes in v10:
+- collect Krzysztof's Reviewed-by / Acked-by tags
+- move "pmdomain: samsung: use dev_err() instead of pr_err()" before
+  "pmdomain: samsung: convert to using regmap" so the regmap patch uses
+  dev_err() directly (Krzysztof)
+- patch 8: drop custom supply_enabled tracking in favor of standard
+  reference-counted regulator_enable() / regulator_disable() handling
+  (Krzysztof), keep supply untouched when exynos_pd_power_off() finds
+  hardware already off, release supply with a warning if power-on
+  rollback fails to restore off, and check
+  pd->pd.status == GENPD_STATE_ON on remove
+- Link to v9: https://patch.msgid.link/20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org
+
+Changes in v9:
+- split SoC bindings (google,gs101-dtzpc, google,gs101-pmu) into a
+  separate series for the Samsung SoC tree (Krzysztof)
+- rebase onto linux-next (incorporating devm_kzalloc_obj, of_node_put,
+  and pm_genpd_remove probe error path fixes)
+- update Ulf's email address to ulfh@kernel.org
+- collect Peter's Reviewed-by from v7 on patches 1, 3, and 5
+- drop Marek's Tested-by on patches 2 and 6/9 and Peter's Reviewed-by
+  on patches 2, 6, 7, 8, and 9 due to substantial changes
+- split parent-PMU regmap support (patch 6) from the google,gs101-pd
+  match entry (patch 9) so google,gs101-pd is only exposed after
+  remove, parent regmap, DTZPC SMC, and domain-supply are all in place
+- patch 1: clarify samsung,dtzpc in hardware/firmware terms (Krzysztof)
+  and split google,gs101-pd into its own example block
+- patch 2: fix PTR_ERR(pd->regmap) typo (Krzysztof), avoid reading
+  reg_config.reg_stride inside its own initializer, drop silent
+  dev_err_ptr_probe() for -ENOMEM, fix unsigned timeout underflow and
+  off-by-one, break early on regmap_read() errors, guard resource_size()
+  against underflow and clamp max_register against 64-bit truncation,
+  include <linux/ioport.h>, and document why
+  regmap_read_poll_timeout{,_atomic}() and readx_poll_timeout_atomic()
+  are avoided (Marek, Ulf: regmap_read() can sleep on non-fast_io
+  regmaps and readx_poll_timeout_atomic() cannot inspect regmap_read()'s
+  error return)
+- patch 4: new patch implementing a platform driver remove callback so
+  unbinding a parent (such as exynos-pmu) tears down runtime PM,
+  subdomain links, OF provider, and genpd cleanly
+- patch 6: select MFD_SYSCON, validate parent platform device, and check
+  resource containment and u32 offset range
+- patch 7: read power status before probing DTZPC SMC and before
+  EXYNOS_GET_IN_PD_DOWN in exynos_pd_power_off() so powered-off domains
+  are not poked or marked ALWAYS_ON, handle SMCCC_RET_NOT_SUPPORTED and
+  positive SMC return values, document the 32-bit EL3 errno truncation
+  and HWACG DTZPC PCLK handling, verify 32-bit room at smc_offset in
+  the DTZPC resource, log unexpected probe SMC errors, split power-on
+  and power-off paths around exynos_pd_set_power(), and restore
+  hardware state before EL3 rollback on failure (including failure
+  paths on existing exynos4210-pd and exynos5433-pd domains)
+- patch 8: parse the DTZPC resource before enabling domain-supply and
+  enable domain-supply before the probe SMC when the domain is already
+  on at boot to balance regulator enable/disable, still drop an active
+  supply vote when exynos_pd_power_off() finds hardware already off,
+  keep supply enabled if power-on rollback fails to restore off, power
+  off non-always-on domains before releasing their supply on remove,
+  and log regulator enable/disable errors
+- patch 9: wire up gs101_cfg and the google,gs101-pd match entry once
+  all prerequisite infrastructure is in place
+- Link to v8: https://lore.kernel.org/r/20260318-gs101-pd-v8-0-241523460b10@linaro.org
+
+Changes in v8:
+- correct use of ranges (patches 4 && 7) (Rob)
+- add missing \n in some of the new log messages (patches 5 && 10)
+- Link to v7: https://lore.kernel.org/r/20260306-gs101-pd-v7-0-03f7c7965ba5@linaro.org
+
+Changes in v7:
+- really be consistent with quoting (Krzysztof, patch 4)
+- drop invalid tested-by tag (Krzysztof, patch 3 & 4)
+- Link to v6: https://lore.kernel.org/r/20260305-gs101-pd-v6-0-8cb953c1a723@linaro.org
+
+Changes in v6:
+- collect tags
+- patch 4: update commit message footer to clarify that while
+  old/existing DT are now incomplete, they'll be updated once binding
+  is accepted.
+- Link to v5: https://lore.kernel.org/r/20260205-gs101-pd-v5-0-ede49cdb57a6@linaro.org
+
+Changes in v5:
+- add domain-supply to binding (patch 2)
+- Link to v4: https://lore.kernel.org/r/20260128-gs101-pd-v4-0-cbe7bd5a4060@linaro.org
+
+Changes in v4:
+- drop unneeded or already merged patches
+- drop patch "pmdomain: samsung: convert to regmap_read_poll_timeout()"
+  as Marek reported issues on some platforms
+- rebase
+- DTZPC related changes
+- Link to v3: https://lore.kernel.org/r/20251016-gs101-pd-v3-0-7b30797396e7@linaro.org
+
+Changes in v3:
+- use additionalProperties, not unevaluatedProperties in patch 2
+- fix path in $id in patch 2 (Rob)
+- drop comment around 'select' in patch 2 (Rob)
+- collect tags
+- Link to v2: https://lore.kernel.org/r/20251009-gs101-pd-v2-0-3f4a6db2af39@linaro.org
+
+Changes in v2:
+- Krzysztof:
+  - move google,gs101-pmu binding into separate file
+  - mark devm_kstrdup_const() patch as fix
+  - use bool for need_early_sync_state
+  - merge patches 8 and 10 from v1 series into one patch
+- collect tags
+- Link to v1: https://lore.kernel.org/r/20251006-gs101-pd-v1-0-f0cb0c01ea7b@linaro.org
+
 ---
- drivers/ufs/core/ufshcd.c     |  2 +-
- drivers/ufs/host/ufs-exynos.h |  2 +-
- drivers/ufs/host/ufs-qcom.h   |  2 +-
- include/ufs/ufshcd.h          | 57 ++++++++++++++++++++++---------------------
- 4 files changed, 32 insertions(+), 31 deletions(-)
+André Draszik (9):
+      dt-bindings: power: samsung: add google,gs101-pd
+      pmdomain: samsung: use dev_err() instead of pr_err()
+      pmdomain: samsung: convert to using regmap
+      pmdomain: samsung: don't hard-code offset for registers to 0 and 4
+      pmdomain: samsung: implement remove callback
+      pmdomain: samsung: allow obtaining regmap from parent PMU
+      pmdomain: samsung: implement SMC to save / restore TZ config
+      pmdomain: samsung: implement domain-supply regulator
+      pmdomain: samsung: add support for google,gs101-pd
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 24a2b8f14ccf..e228fa2f7a03 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -693,7 +693,7 @@ static void ufshcd_print_host_state(struct ufs_hba *hba)
- 		hba->eh_flags, hba->req_abort_count);
- 	dev_err(hba->dev, "hba->ufs_version=0x%x, Host capabilities=0x%x, caps=0x%x\n",
- 		hba->ufs_version, hba->capabilities, hba->caps);
--	dev_err(hba->dev, "quirks=0x%x, dev. quirks=0x%x\n", hba->quirks,
-+	dev_err(hba->dev, "quirks=0x%llx, dev. quirks=0x%x\n", hba->quirks,
- 		hba->dev_quirks);
- 	if (sdev_ufs)
- 		dev_err(hba->dev, "UFS dev info: %.8s %.16s rev %.4s\n",
-diff --git a/drivers/ufs/host/ufs-exynos.h b/drivers/ufs/host/ufs-exynos.h
-index abe7e472759e..2e2c2b435c52 100644
---- a/drivers/ufs/host/ufs-exynos.h
-+++ b/drivers/ufs/host/ufs-exynos.h
-@@ -179,7 +179,7 @@ struct exynos_ufs_uic_attr {
- struct exynos_ufs_drv_data {
- 	const struct ufs_hba_variant_ops *vops;
- 	struct exynos_ufs_uic_attr *uic_attr;
--	unsigned int quirks;
-+	u64 quirks;
- 	unsigned int opts;
- 	u32 iocc_mask;
- 	/* SoC's specific operations */
-diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
-index d2647695abe3..b8e663c2a4cd 100644
---- a/drivers/ufs/host/ufs-qcom.h
-+++ b/drivers/ufs/host/ufs-qcom.h
-@@ -368,7 +368,7 @@ struct ufs_qcom_host {
- };
- 
- struct ufs_qcom_drvdata {
--	enum ufshcd_quirks quirks;
-+	u64 quirks;
- 	bool no_phy_retention;
- 	const struct ufs_hba_variant_ops *vops;
- };
-diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index 41431b4c690e..b5327dc1d021 100644
---- a/include/ufs/ufshcd.h
-+++ b/include/ufs/ufshcd.h
-@@ -13,6 +13,7 @@
- #define _UFSHCD_H
- 
- #include <linux/bitfield.h>
-+#include <linux/bits.h>
- #include <linux/blk-crypto-profile.h>
- #include <linux/blk-mq.h>
- #include <linux/devfreq.h>
-@@ -653,13 +654,13 @@ enum ufshcd_pmc_policy {
- 
- enum ufshcd_quirks {
- 	/* Interrupt aggregation support is broken */
--	UFSHCD_QUIRK_BROKEN_INTR_AGGR			= 1 << 0,
-+	UFSHCD_QUIRK_BROKEN_INTR_AGGR			= BIT_ULL(0),
- 
- 	/*
- 	 * delay before each dme command is required as the unipro
- 	 * layer has shown instabilities
- 	 */
--	UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS		= 1 << 1,
-+	UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS		= BIT_ULL(1),
- 
- 	/*
- 	 * If UFS host controller is having issue in processing LCC (Line
-@@ -668,21 +669,21 @@ enum ufshcd_quirks {
- 	 * the LCC transmission on UFS device (by clearing TX_LCC_ENABLE
- 	 * attribute of device to 0).
- 	 */
--	UFSHCD_QUIRK_BROKEN_LCC				= 1 << 2,
-+	UFSHCD_QUIRK_BROKEN_LCC				= BIT_ULL(2),
- 
- 	/*
- 	 * The attribute PA_RXHSUNTERMCAP specifies whether or not the
- 	 * inbound Link supports unterminated line in HS mode. Setting this
- 	 * attribute to 1 fixes moving to HS gear.
- 	 */
--	UFSHCD_QUIRK_BROKEN_PA_RXHSUNTERMCAP		= 1 << 3,
-+	UFSHCD_QUIRK_BROKEN_PA_RXHSUNTERMCAP		= BIT_ULL(3),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller only allows
- 	 * accessing the peer dme attributes in AUTO mode (FAST AUTO or
- 	 * SLOW AUTO).
- 	 */
--	UFSHCD_QUIRK_DME_PEER_ACCESS_AUTO_MODE		= 1 << 4,
-+	UFSHCD_QUIRK_DME_PEER_ACCESS_AUTO_MODE		= BIT_ULL(4),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller doesn't
-@@ -690,77 +691,77 @@ enum ufshcd_quirks {
- 	 * is enabled, standard UFS host driver will call the vendor specific
- 	 * ops (get_ufs_hci_version) to get the correct version.
- 	 */
--	UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION		= 1 << 5,
-+	UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION		= BIT_ULL(5),
- 
- 	/*
- 	 * Clear handling for transfer/task request list is just opposite.
- 	 */
--	UFSHCI_QUIRK_BROKEN_REQ_LIST_CLR		= 1 << 6,
-+	UFSHCI_QUIRK_BROKEN_REQ_LIST_CLR		= BIT_ULL(6),
- 
- 	/*
- 	 * This quirk needs to be enabled if host controller doesn't allow
- 	 * that the interrupt aggregation timer and counter are reset by s/w.
- 	 */
--	UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR		= 1 << 7,
-+	UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR		= BIT_ULL(7),
- 
- 	/*
- 	 * This quirks needs to be enabled if host controller cannot be
- 	 * enabled via HCE register.
- 	 */
--	UFSHCI_QUIRK_BROKEN_HCE				= 1 << 8,
-+	UFSHCI_QUIRK_BROKEN_HCE				= BIT_ULL(8),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller regards
- 	 * resolution of the values of PRDTO and PRDTL in UTRD as byte.
- 	 */
--	UFSHCD_QUIRK_PRDT_BYTE_GRAN			= 1 << 9,
-+	UFSHCD_QUIRK_PRDT_BYTE_GRAN			= BIT_ULL(9),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller reports
- 	 * OCS FATAL ERROR with device error through sense data
- 	 */
--	UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR		= 1 << 10,
-+	UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR		= BIT_ULL(10),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller has
- 	 * auto-hibernate capability but it doesn't work.
- 	 */
--	UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8		= 1 << 11,
-+	UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8		= BIT_ULL(11),
- 
- 	/*
- 	 * This quirk needs to disable manual flush for write booster
- 	 */
--	UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL		= 1 << 12,
-+	UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL		= BIT_ULL(12),
- 
- 	/*
- 	 * This quirk needs to disable unipro timeout values
- 	 * before power mode change
- 	 */
--	UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING = 1 << 13,
-+	UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING	= BIT_ULL(13),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller does not
- 	 * support UIC command
- 	 */
--	UFSHCD_QUIRK_BROKEN_UIC_CMD			= 1 << 15,
-+	UFSHCD_QUIRK_BROKEN_UIC_CMD			= BIT_ULL(15),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller cannot
- 	 * support physical host configuration.
- 	 */
--	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= 1 << 16,
-+	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= BIT_ULL(16),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller has
- 	 * auto-hibernate capability but it's FASTAUTO only.
- 	 */
--	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,
-+	UFSHCD_QUIRK_HIBERN_FASTAUTO			= BIT_ULL(18),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller needs
- 	 * to reinit the device after switching to maximum gear.
- 	 */
--	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH       = 1 << 19,
-+	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH	= BIT_ULL(19),
- 
- 	/*
- 	 * Some host raises interrupt (per queue) in addition to
-@@ -768,13 +769,13 @@ enum ufshcd_quirks {
- 	 * Enabling this quirk disables CQES and IAGES and uses per-queue
- 	 * interrupts.
- 	 */
--	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= 1 << 20,
-+	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= BIT_ULL(20),
- 
- 	/*
- 	 * Some host does not implement SQ Run Time Command (SQRTC) register
- 	 * thus need this quirk to skip related flow.
- 	 */
--	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= 1 << 21,
-+	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= BIT_ULL(21),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller supports inline
-@@ -783,14 +784,14 @@ enum ufshcd_quirks {
- 	 * enabled, the standard code won't initialize the blk_crypto_profile;
- 	 * ufs_hba_variant_ops::init() must do it instead.
- 	 */
--	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= 1 << 22,
-+	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= BIT_ULL(22),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller supports inline
- 	 * encryption but does not support the CRYPTO_GENERAL_ENABLE bit, i.e.
- 	 * host controller initialization fails if that bit is set.
- 	 */
--	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= 1 << 23,
-+	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= BIT_ULL(23),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller driver copies
-@@ -798,7 +799,7 @@ enum ufshcd_quirks {
- 	 * and therefore the PRDT should be zeroized after each request (as per
- 	 * the standard best practice for managing keys).
- 	 */
--	UFSHCD_QUIRK_KEYS_IN_PRDT			= 1 << 24,
-+	UFSHCD_QUIRK_KEYS_IN_PRDT			= BIT_ULL(24),
- 
- 	/*
- 	 * This quirk indicates that the controller reports the value 1 (not
-@@ -806,27 +807,27 @@ enum ufshcd_quirks {
- 	 * Controller Capabilities register although it supports the legacy
- 	 * single doorbell mode.
- 	 */
--	UFSHCD_QUIRK_BROKEN_LSDBS_CAP			= 1 << 25,
-+	UFSHCD_QUIRK_BROKEN_LSDBS_CAP			= BIT_ULL(25),
- 
- 	/*
- 	 * This quirk indicates that DME_LINKSTARTUP should not be issued a 2nd
- 	 * time (refer link_startup_again) after the 1st time was successful,
- 	 * because it causes link startup to become unreliable.
- 	 */
--	UFSHCD_QUIRK_PERFORM_LINK_STARTUP_ONCE		= 1 << 26,
-+	UFSHCD_QUIRK_PERFORM_LINK_STARTUP_ONCE		= BIT_ULL(26),
- 
- 	/*
- 	 * On some platforms, the VCC regulator has a slow ramp-up time. Add a
- 	 * delay after enabling VCC to ensure it's stable.
- 	 */
--	UFSHCD_QUIRK_VCC_ON_DELAY			= 1 << 27,
-+	UFSHCD_QUIRK_VCC_ON_DELAY			= BIT_ULL(27),
- 
- 	/*
- 	 * This quirk indicates that Host supports TX Equalization Training
- 	 * (EQTR) using Adapt L0L1L2L3 length which is larger than what is
- 	 * allowed by M-PHY spec ver 6.0.
- 	 */
--	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= 1 << 28,
-+	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= BIT_ULL(28),
- };
- 
- enum ufshcd_caps {
-@@ -1171,7 +1172,7 @@ struct ufs_hba {
- 	bool is_irq_enabled;
- 	enum ufs_ref_clk_freq dev_ref_clk_freq;
- 
--	unsigned int quirks;	/* Deviations from standard UFSHCI spec. */
-+	u64 quirks;	/* Deviations from standard UFSHCI spec. */
- 
- 	/* Device deviations from standard UFS device spec. */
- 	unsigned int dev_quirks;
+ .../devicetree/bindings/power/pd-samsung.yaml      |  37 +-
+ drivers/pmdomain/samsung/Kconfig                   |   2 +
+ drivers/pmdomain/samsung/exynos-pm-domains.c       | 464 +++++++++++++++++++--
+ 3 files changed, 463 insertions(+), 40 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20251001-gs101-pd-d4dc97d70a84
 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+Best regards,
+--  
+André Draszik <andre.draszik@linaro.org>
 
