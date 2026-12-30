@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636590;
-	b=t/X1brwqstthc8npMKpfcQZGD6VI/bQtl+gAYLj9pxA5QP6TZLqymAWgEZv4q/sfiZ0S
-	 2v9tDjFnHqL9+3W4JjFv4BG3Dim9v3fp5hIWZgmjKrxlmxnyOniHk1xKQwRlL00jm0Qi8
-	 XA4oHS5keoAHFNcM+NzuXfxizg0832GGlp6f8QXOOsy5LYONsr4Wg897aWstaMGAIylNc
-	 3ol+JAhGLfBhqWzDDM76n9jdezbt7DFO/9lxU3/JHbI6OjiDvHojicE3JXIJDqR7/fT4q
-	 N8Tt5OP1CdkEXLoDWmnRH9sgAHhgmMUAmZyfqoDtSehQIV+s19BvyNanrjdbYeJZTOQ==
+	t=1798637292;
+	b=nyuU6QBe4J+Rcpk0CpkyWn/5ZdzbvaRoucsx3OEFIh3NxGRWIDeoyaQMCN9M7QxooaKO
+	 w7qKoovTFK3QR+xxAgRBoP+84voyRWEI2vIEMGBJ4Mow8BRmZ/ZJwoSxc0yqtx8ReW//C
+	 TRcf4sDrT7FQsoJh15QN1Li5FyoU2kyxyO+qbhxwvYon8mhkn+6OkkagqkmekptgfKZyh
+	 1rK5dJ4uMRs+7lzg729Z4qbXOukQ+ln4Fkr1rVxFs4Mauv88fFaX/qW3q2V/e4aSvx2VQ
+	 JE+Pl8B7n6CvFdR99w1XkTaUl5EsTiI1TuNvY83L/ThIkVRtnwIe2B27qFGEDqquKog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637292;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=r7TGyMeQjXyGcjJ+RXHIVVUvi8ZIO16FvZqB7flyQGY=;
-	b=GgLbT8HJxFntGkXYWZO0DMrGyrbS5i+XTj51Tu8a/jFcERbUvNPOzixwSjn5BcFUUjfz
-	 F2xLKdpXSpcAciS5hisc4S77RiDplRqYSNgxGW7vY/jPHxf6bp0sb3DosFD/EXTtuvgU9
-	 0/GchQ3u6BeMzj5WrqX4XvFPRVF+NDHMhGXELsI//OPrepr9GJ7lbhz0tY1Ju5tuMFUG/
-	 3YVzdM+Q+TRX7hzivpgt4GZcBwdMI+TeSw3tgbcaMOtT0KUT1GvCeqScsLWGGQZGi+GeS
-	 ng++EsZ3oVcY3aeCNYlHyjq4u4kzhdULdaEoDcM0n+Ze4uUR/UgNyTJ5PR+Wyq08iWQ==
+	bh=K8OUNNaJSPxgjdjnSKbIE7d2p2cOksSza0164rr2PBI=;
+	b=ctcvzd9WA14Wzv2Eof/Ydt9GTak/oZmMgoZ0W1xaCGC5+sWEMP2quL1syIl7Ovgo5OYa
+	 gJXzdevBy0PSAoFrfB6botk2dbH5n95jpqOrHExHD+CTC7JiqTSjBIrKU5k3S0fVdQ9vw
+	 gXkNKP/zTvcWDNylRI5lbjinCpscd0curxwVHnW9ovI58y3qxmi4x6SQTY7lL9QQ8ge4V
+	 puKZhXmrsDYDfrF2voMThLuXMJmVNYxRRCK4HX2faQOnw/tY39GmD+dSwDwrSO3eZ7327
+	 w8i+a/L0SM2cYZa270E9FYZV0nOcPtp9+9xHvkVD0KXrzS4Y7paKCAU2BXe2xBj/F/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zl/NrZgR";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly963pKY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38933606A335;
-	Wed, 30 Dec 2026 13:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C97606A31F;
+	Wed, 30 Dec 2026 13:28:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl/NrZgR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724C61F000DA;
-	Wed, 30 Dec 2026 13:16:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly963pKY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 485331F000D9;
+	Wed, 30 Dec 2026 13:28:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798636589;
-	bh=r7TGyMeQjXyGcjJ+RXHIVVUvi8ZIO16FvZqB7flyQGY=;
+	s=k20260515; t=1798637292;
+	bh=K8OUNNaJSPxgjdjnSKbIE7d2p2cOksSza0164rr2PBI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zl/NrZgRowd5mbUUrGwDC+ujJMdhgyAk6JAFYH1eU/cGKDsmVESfdgdEKUsuiCc7t
-	 XP4FTpk7DcYDBeuZieCspPY+3AWEVDBi8FJwr1FPx+h/9fZ+erSXOUWJLL0GDz6gYQ
-	 oXWhBe98x9NAlXWAUKeCqa7K+WWCM6snFZrkoIS0Vlts5GcRDXbsRa52hKShSI/iC/
-	 5OcyToqdzOIN4ArYo6EN2EY6h541PL+mm1euOwrrZ791ldPGks4j7xOFwxN8Y9Kcqv
-	 GDvPpeUP4C+fybKbAPnuJ+CDWpIETYQZ8uZiWZt2IpO7cYPs/v7K94po0lr6WfrQKP
-	 ShQTkN93IXxtg==
-Date: Wed, 30 Dec 2026 07:16:28 -0600
+	b=ly963pKYUL7ib2xmOR4YJM3syqsKKkdYZ/SkJk62pNDfkHT6U1xHKY1Did/6yVHc/
+	 JTs8xbdYL50t7i6Tkp1Efp+k+hD1ke5IqOUgxXNEyZvhNDHlXol1z/syTx1u3ih5/8
+	 +NU2WijkYDuAiYCVGYDx/W+Hrx4UsRcseC1/f5/4GX+2hvTDNthXILK67GwPmFEK9j
+	 weydYsYVZp+gwRABEMjOwIXvU21d3opwspT6yPWbgivkCtU4WAEgMT9R27rndORRn5
+	 nQ9R/uEuNO9fy/pkofh9AqDjKdUt8X7w9ZdnTM4iAFl1yZ/wGdXA7d5bcCpU/pM7qE
+	 RgPIe7FFT97LA==
+Date: Wed, 30 Dec 2026 07:28:10 -0600
 From: Rob Herring <robh@kernel.org>
 To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
 Cc: Krzysztof Kozlowski <krzk@kernel.org>,
@@ -54,7 +54,7 @@ Cc: Krzysztof Kozlowski <krzk@kernel.org>,
 	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
 Subject: Re: [PATCH v10 0/3] dt-bindings: soc: google: add GS101 DTZPC and
  PMU power-domain bindings
-Message-ID: <20261230131628.GA3105846-robh@kernel.org>
+Message-ID: <20261230132810.GB3105846-robh@kernel.org>
 References: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
@@ -89,9 +89,20 @@ On Mon, Dec 28, 2026 at 04:46:25PM +0000, André Draszik wrote:
 > (reboot-mode, syscon-poweroff, syscon-reboot,
 > google,pmu-intr-gen-syscon, the reboot-mode pattern, and
 > unevaluatedProperties).
+> 
+> Merge plan:
+> These patches were previously part of the v8 pmdomain series [1] and
+> have been split out here for the Samsung SoC tree alongside the
+> companion series "pmdomain: samsung: add support for Google GS101" [2]
+> for the pmdomain tree. Both series can be merged independently in any
+> order without an immutable branch. Applying only this series introduces
+> no build, dt_binding_check, or dtbs_check warnings and leaves existing
+> GS101 behavior unchanged. Only the follow-up GS101 DTS update adding
+> the DTZPC and power-domain nodes depends on both series having landed.
+> 
+> Link: https://lore.kernel.org/r/20260318-gs101-pd-v8-0-241523460b10@linaro.org [1]
+> Link: https://lore.kernel.org/r/20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org [2]
 
-I didn't look at the timing of these changes, but anything from Linaro 
-can be dual licensed (unless Linaro's position has changed). Copyrights 
-are generally tied to employers, not the individual authors.
+Doesn't this series have warnings without [2] applied?
 
 Rob
