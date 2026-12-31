@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798728752;
-	b=kvSCI/Jd0+ay2MlYrK85pMJExP66s7t9o5HoPspnjNrS4o6SmsY7EX+isnEDRj9cMxUi
-	 k9ZSKYKGiDRCcXHT/C9H9URxEEvtDEogbooXkcvBwm6vrbiP2/KQLZV4G5ZjtnEKGdGmh
-	 M4mWBB3/TZv/BsbzM2638KbTm0JDgZj3P63zEc9pKFP3dDJl7WvozeOxVra9s2yTFOKY5
-	 Oi1tqRbHYJ5X8GZpHN1ETx3iPAONMUBjGBc2l7s8OCthGy10Dow1fBe6auQyC6wChHf3t
-	 t+8QLUJwPQokU7yWW4nZGxac+IKtCn9h4hV9F/IaqR+wzlfULTCzEN1hKgFwXdMjJXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728752;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
-	b=NbZYolRsajYtxn6CwU0tBiGHtJfxpe5y1/MgFPMg+N5LCc6ZHme2wzJcemt7cwSTclRl
-	 KJoTI/VlLrS7euQQdDkZYA53lcMbNH4mwAYPPH56Iix8wNVdhgcg6RggPvHoGVtO/1MBt
-	 mdpDRkab8NIegzWo+McLyBEoW/PjSGKAFOsvTxAPEa4GaDB4mx92YzBCfq8ueM3lpbmUY
-	 LRJrUhCwCpKKYDYC+g8e9MAUNUmVUXP329ZO4DYF++CpFv4N8GqnROuN+nRdNhPlAnwuI
-	 ptjpfg5EcnRquwnYyNufeXHwGTxaSCqJ6dApZxRhVEE7UMY3ipgnizPneSwqegfPx/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuYj+Zn9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53700606A68F;
-	Thu, 31 Dec 2026 14:52:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuYj+Zn9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798728752;
-	b=eecixVuaRpvJEmFjnRjoMzaOVkD0skXWIbYp0OMWvnulzsC+OZBlUgYAgvr1O7Hu/gNj
-	 fQZJTFzEgm1Eib82KuHMx7892mGe0TXzdJdX3CSEa38+r6hB333IxermCwUnXlmO0tXDM
-	 M+WAdcOjrpMhH3LBYT+cSBM4wJgN+BMB3BjSQKwUbKdoKe9Un9lccRWllTqTLftSSSyPx
-	 S8y47V4078oMHMD4U0tbrXuQvxFeiG2oj1kdrDiVqz4Bh+/x21+HG6wrs+/McEHYGPPjH
-	 f3MjRVCQ1IRb2ppwKZHlonvBBwkv+COpW+a5s/gXeuZjw7AYa0M73jO7GRLssietMag==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798728752;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
-	b=U/50gAGJflF5FIuY1y17SxbHhpbu3fOusjMmJFYkVOLmd7tUr9TI9jGtde9i2sWr/M1I
-	 cpiL9pXEARMDiXfaDM1pkpLM9m07LApp3zt93BTZzTA1WcOrd2WhntrcAnumoxAUOBs/3
-	 0WddVdg2WEQrvi1QeSayMkTcm6LXAKDVKROru2+hNvESUJeU0RaZTpl26KYrCdtrbQYXQ
-	 +zZlrQiMkV6gF5HITOn9m8D/Eb6dIIP1QhurNCXB36l/0LBmkPlE4JGcuCPa6EAm4X7Li
-	 1+gE4/c0pkuAHEBy8WUwRJBwTKZeeZzHU1/UcCMrlhhR/TRFXARgiAL9cflS2ZnYDkQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.109
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798730886;
+	b=xTbfRcda3j/S0uaFUR49pf+EOChaHVIQ72tGICx1uoVl8mWWWAZrMxDYaM0bS7rDRmgM
+	 K1DX+n4Gld2fN/FLEJCDVh8mx0n0Cl5CzRtLIEbpSOOGAS8cwpdpS3+fdBuToF8GCsj3j
+	 tca+AYKkGCCcyNwxGlohjrrhDNN19HfemF5aMjyNYxIUG5vuFGPk8e2pCF62nvPFhcaT8
+	 jhSJktI2fG++2pv07hzJcFvp4fqRjla8aiAsU+LVWluMq2cr2DQvKxdqwmxGmEGCvRPFT
+	 +tKr9DSV/cXmTQFKZ45IdB132TSjEnfbTjiM+uW5FVCr5dxatMuFddnIbemIV5lV/PA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730886;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yc785YSko/fKyJRCnk+gjYtemZoCwG44J3xXRggqgpQ=;
+	b=JT9YxVKbaR6bJl757+gg3edDbIvvldFknJoR1OZwkz7iH6idIRxRfBWdwQAKwQl/k5Za
+	 3Mj7ySorDrA1VEoAeFTu2BSqx4cNmMiTCRd35mi/jS+Mg/pdE1REOPSGZLkn4bngiXf8w
+	 cKcjnNbYO2ua74LyDLO4MX/r7KDaq+cbu1UixQkTDrC26sFy+Gh+gYE4/DcO/+AXE/NiH
+	 M1vzbgGzQcb3PzGdN7c92HDYrGDjYMJx0CHvQzVlMTDacSpjXhfQu6x953OCzHo7ApWpm
+	 oEveT1TZpbP7FROy4oubT5pmKIJo4bbe+8teSj1WkkG3idz8B+LunQd4BvsZPje7mfA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=soheyb.dev;
+	spf=pass smtp.mailfrom=cf-bounce.soheyb.dev;
+	dkim=pass header.d=soheyb.dev header.i=@soheyb.dev header.a=rsa-sha256 header.s=cf-bounce header.b=hpGHwKMe;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=NM5Jgh6P;
+	arc=none smtp.remote-ip=104.30.16.109
+Received: from bg-baj.cloudflare-smtp.net (bg-baj.cloudflare-smtp.net [104.30.16.109])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A57641F000DE;
-	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798728752;
-	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OuYj+Zn9zu8sR8joM29mq4ZgVruGx79B8S4vOw9EV3k85ueYaM6T8dQiq2K3Y29nx
-	 GmkhhSu+FvEiOCF7XQjC+UsjRf3xQs0tcIkYYHyG7dtdmn/JwLnIXdP7O0GvWyU3k0
-	 l+rdecxh3U083SQGS11I/geuAIx08rs/r4N/hanDfAfxypoXL/AOKLuHTvWRrHifBP
-	 LUbErKB5BEfnDK3O0XfN3oxIV35TDb5OdNJ8HNkibytW0mhWLcXWPct+k1qfGLNzVQ
-	 rAkcGMkeKEGL7QzKKCgdNbTNB+VTP9YL5WiD+xBXIV+D3cnsyaHe+cbX0h+NalH2vL
-	 sf0wj39J7RHdw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 339FB58EF8;
-	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
-From: Soheyb Boulaa via B4 Relay <devnull+commits.soheyb.dev@kernel.org>
-Date: Thu, 31 Dec 2026 15:52:27 +0100
-Subject: [PATCH v4 2/3] phy: exynos5-usbdrd: return the Exynos2200
- high-speed phy init error
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6CF606A31F
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 15:28:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B6CF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=soheyb.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.soheyb.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=soheyb.dev header.i=@soheyb.dev header.a=rsa-sha256 header.s=cf-bounce header.b=hpGHwKMe;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=NM5Jgh6P
+DKIM2-Signature: i=1; m=1; t=1798730885; d=soheyb.dev; mf=PGIxYXVrc28zcmlx
+	bGh4N3pjamJ0M3dsb2V5eGhkdGM0NjRsa25qM2l2aWtlM2VhNXlzMnFAY2YtYm91bmNlLnNv
+	aGV5Yi5kZXY+; rt=PGxpbnV4LXNhbXN1bmctc29jQHZnZXIua2VybmVsLm9yZz4=; s=
+	cf-bounce:rsa-sha256:FntngvSTZi11tD9c3B+upgnUjv22bf/j8YLmS2fOPQIVhp4lu6Kn
+	6ZgVp4+WX58oI59P7TfBeYmZeBoVsPjCFl3OkU98PZjfeuQklDMV2yxoMgmjaWfBAR0dzOXb
+	MtmmvLykNFiQc7e/o8Sv+K6G+HMyDlBQc1aDClJhWOuyk2p9M9ThA2dYfg6jvWgP2ZRcsi0r
+	B5KhFaCX0nU2AiqVOZKqzxfXZc38TA1hIk9T+XIPb491fw8SCPkXVSO3PdFmX9vc/5rC8luZ
+	uuv2PWb1tY1M3mTxdSk9LfxRqGSPY9EK+rRr5UDhAGRpnER/DT5r7D1vwUgt85+vbM+tLg7k
+	LA==;
+Message-Instance: m=1; h=sha256:krMjlAii4UARQ0gcC5MIUiOVZRIVm7YDlJN6fLpp
+	8Wo=:72eQ+jj7KQIwWKsWtuO6BqxJ7zyuK/vlyvWufI5qzY4=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=soheyb.dev; c=relaxed/relaxed;
+	h=Cc:To:Subject:Date:From:Feedback-ID:from:reply-to:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798730885; x=1799335685; bh=
+	yc785YSko/fKyJRCnk+gjYtemZoCwG44J3xXRggqgpQ=; b=hpGHwKMeStj9V1Bz60/9NmDlX5H
+	xeGvTXLO10ga0h4BuKb+zoiU0NryJg4XBBLtxGgL0PSK5Wmkgb3xPTMk3HNZJC6W2CG3tFNMubs
+	0An39sRyWunihJwkziPWBlDXd32xtjciJZXrStmR/5WAJqafH9Em6T/O4Ziu7WSmiShnmRol2Vb
+	LzkA73hf+VY40eR25zfa1JFPplij1uN7CYW0voCzKHIjk6dAYsuVmldNWdqpYIo9mPxY9U25+EY
+	c5GdOQHJyWAMROCWcT2TnSUrKyTYyBTkAFUiQpHUxOT0FVp1M39vcBwiKD61LXmDLFnXdpTrpIw
+	L8msreVSULgg3vw==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=Cc:To:Subject:Date:From:Feedback-ID:from:reply-to:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798730885; x=1799335685; bh=
+	yc785YSko/fKyJRCnk+gjYtemZoCwG44J3xXRggqgpQ=; b=NM5Jgh6Pl+lOJRhZeE/KugjpkEO
+	oV+Boftq8d5xmdt1U6ff61+Lbh7v/hw/VVFsxhjZBZ+rNdpJRCdr++uTOIn8kIt3FzrkvmjpnHK
+	4lmIJNks8r0RTj7yyTi44JbfF6Y7EbxZKx5zULDfFqQrH8QQxrQJ67NFb399RPiJu0Akp9Dgdxw
+	rYSfM3aTlsQtAB5y28VHtTVIB2/A1FAH5yx8WM6o7OpHDg0KyD0VWD19Ldml0MpZKuNcwC0kFMe
+	zhZGvOFAVvPbaqozNG9oZJgcfnfOEHyDDh0Rd0Oze93jElyw4doILKueYeRgqWkCPI0cu9VF/n9
+	2e7IBpxdxdg8y7g==;
+Feedback-ID: soheyb.dev:5:5:Cloudflare
+From: "Soheyb Boulaa" <commits@soheyb.dev>
+Message-ID: <K5Xo6UcgBuaY973YHN8ECChW7fZ0NRLLcols@soheyb.dev>
+Date: Thu, 31 Dec 2026 15:27:55 +0000
+Subject: Pixel 9 (tokay, gs401) port on 7.3.3, for testing
+To: trijalsaha2012@gmail.com, luka.gejak@linux.dev
+Cc: linux-samsung-soc@vger.kernel.org
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -83,90 +84,47 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-phy-exynos2200-init-v4-2-c70b649173f1@soheyb.dev>
-References: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
-In-Reply-To: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
-To: Vinod Koul <vkoul@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>, linux-phy@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Soheyb Boulaa <commits@soheyb.dev>, 
- Sashiko <sashiko-bot@kernel.org>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2093; i=commits@soheyb.dev;
- h=from:subject:message-id;
- bh=evd97yGNhrBLndep+Nhfu2KHblhwavVED9osb5AYeC4=;
- b=owGbwMvMwCVm2Sc2W/aqVjjjabUkhmyzHN1rundFvZl7rZ5NKOhMPMPCZnpsUugB1d4TqgtlT
- Kv980w7SlkYxLgYZMUUWVQ7D8kva2Od0hTSIgMzh5UJZAgDF6cATORCEMN/V7MYB92eG3diN7N+
- m+pw/6vSCeN4j89zPynudn/IcMHnAMMv5t0MN/+uyOD6NDest33WLjnRabLsgWnsciLZQjc5dyp
- zAQA=
-X-Developer-Key: i=commits@soheyb.dev; a=openpgp;
- fpr=2589C21FA68605948254841C398E169B1DD52A57
-X-Endpoint-Received: by B4 Relay for commits@soheyb.dev/default with
- auth_id=2064
-X-Original-From: Soheyb Boulaa <commits@soheyb.dev>
-Reply-To: commits@soheyb.dev
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 7bit
 
-From: Soheyb Boulaa <commits@soheyb.dev>
+I saw your Pixel 9 series. I have a port for the Pixel 9 (tokay) and
+have made it public, so others can test it and take what is useful:
 
-exynos2200_usbdrd_utmi_init() ignores the result of phy_init() on the
-high-speed phy and returns 0. When the high-speed phy fails to
-initialize, the UTMI phy thus counts as initialized, and the controller
-goes on with a high-speed phy that is not set up.
+https://gitlab.com/life_after_code/linux
+  gs401-7.3.y          the port
+  gs401-7.3.y-testing  the same, plus newer work
 
-Return the result of phy_init(), so that a failed init of the
-high-speed phy fails the init of the UTMI phy, and power the UTMI phy
-down in that case, as when the clocks fail to enable. The clocks go off
-on both paths, so the result is checked after they are disabled.
+Both build with tokay_defconfig and clang.
 
-The next patch, which exits the high-speed phy with the UTMI phy, relies
-on the result: an exit after a failed init would otherwise take the init
-count of the high-speed phy below zero.
+Beyond what you posted, it has the GPU on panthor with its clocks, power
+domains and operating points (Mesa 26.2.4 refuses the GPU, 26.3.0-rc1
+works), CPU idle states and cluster power-down, system sleep, PCIe and
+USB3. Display, audio, modem and charging are adapted from Google's and
+Samsung's GPL drivers: useful for testing, not ready to merge. The
+testing branch adds the TPU, the DSP and a power-off fix.
 
-Fixes: cc52a697f87e ("phy: exynos5-usbdrd: support Exynos USBDRD 3.2 4nm controller")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-phy/sashiko-outbox-205724@kernel.org/
-Signed-off-by: Soheyb Boulaa <commits@soheyb.dev>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
----
- drivers/phy/samsung/phy-exynos5-usbdrd.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Known problems:
+- the ACPM firmware sometimes stops answering and the phone resets;
+  deep sleep with the charger plugged in has triggered it once
+- power-off restarts the phone on gs401-7.3.y; fixed in testing
+- the camera does not produce a picture yet
+- the power meter readings are not reliable
+- it has a device tree for tokay only, and uses the zumapro names
 
-diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 647bf3fe1..2efe21811 100644
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -1370,9 +1370,7 @@ static const struct phy_ops exynos7870_usbdrd_phy_ops = {
- static int exynos2200_usbdrd_utmi_init(struct exynos5_usbdrd_phy *phy_drd)
- {
- 	/* Configure non-Samsung IP PHY, responsible for UTMI */
--	phy_init(phy_drd->hs_phy);
--
--	return 0;
-+	return phy_init(phy_drd->hs_phy);
- }
- 
- static void exynos2200_usbdrd_link_init(struct exynos5_usbdrd_phy *phy_drd)
-@@ -1476,7 +1474,10 @@ static int exynos2200_usbdrd_phy_init(struct phy *phy)
- 
- 	clk_bulk_disable_unprepare(phy_drd->drv_data->n_clks, phy_drd->clks);
- 
--	return ret;
-+	if (ret)
-+		goto power_down;
-+
-+	return 0;
- 
- power_down:
- 	exynos5_usbdrd_phy_isol(inst, true);
+I boot it through my own U-Boot build, which is not in the repository;
+neither is any firmware.
+
+The GPU support is in both branches. I would like to post it to the
+lists next, written against mainline with the gs401 names. Is anyone
+already working on it? Test reports from a Pixel 9 are welcome, as my
+phone runs another system now.
+
+On the CPU map: MPIDR_EL1 affinity 2 is 0 for all eight CPUs, so I
+describe them as one cluster. I have not verified it beyond that.
+
+I wrote the port with the help of an AI coding assistant. It ran on my
+phone until last week.
 
 -- 
-2.56.1
-
-
+Soheyb Boulaa
+https://soheyb.dev
