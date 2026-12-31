@@ -1,104 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720118;
-	b=ULGAhouskb/ObwGceWEf8Enqx/t1kUeRd2HvkIwsL1mice0U0XDCne8IwHlbPQJH1+aE
-	 SLRM37R3G8Q5WA3P42rAHxqOEjwMccnRCbbQvwejDZwsYDIxfbRMfLVwiJASQPoZi5TXd
-	 WJ4qrg90dNBFWM6N9sWN5CM3ICrkap9QQqMgP/TlCeo/w0RCvmQfdeHiekzv2RtXDN2f6
-	 UC+01G4PqVqFIEEkGO9aAZOX1WIS4GgYlt3cnS7ootZcB8JEYZ4uxg2M+3WjqVtMdGJNf
-	 Xa+PhiQ1y/0MGl77G3JBjEJe0kkhWj1VjVQfdtjQ1znAiaM45IgW7XIG+CqT7ssiSFw==
+	t=1798725899;
+	b=NuXncED4URkDANdNZc7Ex713cskuZSc91KytjOzRiJ0kwQvYMhT9ZZWZ8J+GWmbJ3rOx
+	 aCrFTyBB4H7ZKPKpCjpG9T/CBmNrJAFO8f5mLAucZW/i3cRSHbWUlalJ0r6BM1ZUKkycR
+	 2BqN8xLATE9sdC59YtPzQIRxFmHODlPFmp2ct+/llPsXcupxhoxR+DX+ae+3Gchz0o+cQ
+	 Uq9sA5Lj21dPf3aJn642uY4X72tma1k9tKaQ2MwLHsC360X5wPvuHw0iY5qnDM5FaKP37
+	 XUJ+apcixOpkMZGDgb3w5RXyGdq0zzuy5WGTxelYxols81fB0sGw1zT9Mvytel8xCQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QWCKCv1AoifGVSZt5P6AjUGbMBLyDFIBuH3nRf5F+g4=;
-	b=u3u2/IA7gMKI2KBTgKOjX3VNRhDg64HfijKZfy4AX9XRYn+tKlX17tXK3FQ4JeNEKu+l
-	 UINu5d0UpOC0i+io2rrIiENKyqIBxB4N+1Kt3cH4CYEfW1OkxAs4fKNGy5BgmPRjVMBp+
-	 BeFPHu36EX58jzRATW6chUKhNlxBS7Y9zylKT+xT5gC5e8FyaCDnbbFAJV7gsbUXGpFZO
-	 pCqlX306ZKWRvrQIs7l/e0ElEzCbPvtU1FtRgMcb43cfBk4JEVqIJCNNYMTeC/0lbM2mG
-	 V/8EeqAaZ3zi86OIusydED8Los0r4a3LyzP7c8WqGjgPi1nnV8I0PzEyyshXYvPOWEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725899;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EF0CtYw0QRLRC68w0x29MqoCdoa4Y11sc5iLR8HwiSE=;
+	b=2eto5pYtUTAWTWkuryq58Dnk/Z4/krW3IHoxdiQuMfoD7+loPtn7ZHtHfygNfeyGhWJ+
+	 jpbnZTF3+QB/vxQWfFINEUJ4iXGyhb7Y88OcXNP5FBKBlGrYSeCHT6g2sWUxaeK1rVYgR
+	 +EwIulFJy5gRWw86q4JlaEAwY8u+Fs5nNgMR1SyhBxbn1frzZR8GY9jZmSGp+9X03lIIt
+	 FtWUszVXTe2gaIPrj3yQKQo3CSnAVZwb3vQalfJn3ejluMf6StB47qi7E4cxk3M+EbfKv
+	 OHuqk5fDXCCQVnKNUa6fRtSEtfZIvfGoaDlenlNYvSzC6cRN1AMcGFjNuiZ4+m0lI6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gj1i+xis;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dmarc=pass header.from=grimler.se;
+	spf=pass smtp.mailfrom=grimler.se;
+	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=QSudNXtx;
+	arc=none smtp.remote-ip=95.215.58.50
+Received: from out-50.mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5515A606A31F
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 12:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5515A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25580606A31F
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 14:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25580606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gj1i+xis
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f843a0e381so16411715ad.3
-        for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 04:28:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798720117; x=1799324917; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QWCKCv1AoifGVSZt5P6AjUGbMBLyDFIBuH3nRf5F+g4=;
-        b=Gj1i+xisNBhsfheuZWyZ+Ob9ZdJXzAT2k3GjHbGXz6XmyqN8weUC6T/3E7sMyzeg+2
-         fA3Cvvr69V1iI8oxMuI1w8cy9nRt+VuNrzHzNE2SN39HFgNVbgxb0w4vtEgb38MV9FmV
-         p+I4+IaBQJkiL2i0bzW1caCu+Pzw8NTitUvRL6MZ2JftIEZS2QNu+n+Asg6KidGzoBT+
-         EVvSf7dyJv0Vro0to5cliISgARdn1A5+qwWACCjbHp5V6WFMPSj04UGeKmJWDD7evL5X
-         C1sH2MEIZI0tuO+C9ZDBTbna5qAXZ3PydgXXyt/rrgaJ6bJ7LGpoekydmyMwykE8FIoA
-         rJQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798720117; x=1799324917;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QWCKCv1AoifGVSZt5P6AjUGbMBLyDFIBuH3nRf5F+g4=;
-        b=0kvRwhTJpfMxuJI7q9jiWQPdi0/KlqR9hMWD5EU9lC7s+u0w1U8UobM6YeqYHNqQK2
-         ZD+RGg6mmD/FR94cp/FWmgKoQ0X6AsZ2IavjuAQRASPxLFPe17zmtcp+60SZPsSjEoJH
-         2/30wH5VxCjmKFxyfGviA+H/gveBm/bslYUq7jfuixV4GmmisYl6+x/ogNkbnxlf1YiE
-         jS5YKm9qBMg32Y0JB7GE3Dh8/+kli4Dmzev+dqoct6vEUUR/cvK6icY2b5BQNAY+AZUd
-         H5DgHmeOXhELPTJJ3s+fBOd17PKl39cVX5dnVNLj4yetj0mzAfcWZ+d6q0Ew9o7/5Bm6
-         Ayxw==
-X-Forwarded-Encrypted: i=1; AL+hErFSlp8grcFstXY+5ud+9sonUZmEhW/Gty1CBWFIrAv/jYTResWM0TRNZYF3TjdTRa7ci9laxasJCiWlRWI7Bb2XHQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgWSjHOoCENXjLekHOp577jK3xRVF8/GPiRRlMFAwMJNY9SrMj
-	plG9TsDvh1lVAe2IfRzryjLraMo9FYFOtYxhqtONKpVni3AbhGMHlGdE
-X-Gm-Gg: AZFdTZfABjlKMTLPP+8Wo1e5HWd6YyZk5GTPODMVwUonSc7Z+/fZLmRaRTTQML1Ul3P
-	mauQ9xuQcq2IDol60knuTiOCh8RRI+ToZWHuFDHmEGMia8tfkbRd2R2c0gP8o8jRqzdx45P0k7g
-	k0T18gB+XesD5AUN/vVRU9PVDDIDvK94p0lK04JI5zGkBxxv0jgsyVQPB4pz7yWiLZlNd9R8EIE
-	N1TaXL1y+sH60FS9WQOGCOzACXTCXJFWgYQicNwVDX6bUb84VQxhddiNEV6MuZHxy/WR+AKXDTt
-	C+YLlxUrgKZgZ8SZyYLnk+r6vcSUEfeOKFylhzETsqfvEwjH7P93rNExivsBtAFik+ecD0e3JkC
-	T5L8UaSLQc79CCDG0KZ3JtO5iwWjApC6pH4sWNvwjRGzjQZWoiPE4sL6edsUg2r0/U40/9TaOot
-	3JmlyUsSojSsloe1GsyEanpcn0p5+CjOfYqhoSF/RbNmHIMvLUKQ+4ppcPrSg1j1wYMwMPQnR67
-	EedF7Xf/d6QH+mFiHbzSel87k+CqeVSA81v2+RB0tp4Yipm1etTxcdTK+9C4SWjPebUTBxdDE1n
-	sVcqEkC3KuOb36zfZpT0sH+8awXfMbZn7rWllqNFdNPo/c+w6sY7IXSxTr2xhsqisSrSx+mljyI
-	f+/V4qdo40l9FtF8rQcVwxozRfg==
-X-Received: by 2002:a17:902:ef52:b0:2f7:7005:cfd9 with SMTP id d9443c01a7336-2f772128cabmr232013575ad.33.1798720117490;
-        Thu, 31 Dec 2026 04:28:37 -0800 (PST)
-Received: from mika-pc.. (n49-191-103-189.mrk1.qld.optusnet.com.au. [49.191.103.189])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f76c346984sm200633305ad.43.2026.12.31.04.28.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:28:36 -0800 (PST)
-From: Michael Vowles <michaelvowles571@gmail.com>
-To: boris.brezillon@collabora.com,
-	robh@kernel.org,
-	steven.price@arm.com,
-	adrian.larumbe@collabora.com
-Cc: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	peter.griffin@linaro.org,
-	andre.draszik@linaro.org,
-	tudor.ambarus@linaro.org,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=QSudNXtx
+X-Envelope-To: linux-samsung-soc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RIt1xgdAiFA6G8TJ0TIusk+Lme5/wovN+MemE81sbTY=;
+ c=simple/simple; d=grimler.se;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798725895; v=1; x=1799330695;
+ b=QSudNXtxI56Q+iK+AS4a9WSQn/+vSrD+hAi/YBZLeRC9re7ui5Mc/UMRA2nJOrDUXqPLNkLd
+ GFcsrpAhu96EzEg5X0GwTA+ZhO5PAfpCS1QAEg41qFrDsnRY0cCx5g+PTmaufuC3E+PgQAoud8I
+ xbqfJxarwfFrcGM5CS9LF5hA=
+X-Envelope-To: linux-samsung-soc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8e6361a914c18f83;
+	Thu, 31 Dec 2026 14:04:55 +0000
+X-Mizu-Trace-ID: 8e6361a914c18f83
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 31 Dec 2026 15:04:53 +0100
+From: Henrik Grimler <henrik@grimler.se>
+To: Nicholas Lim <niclimcy@lineageos.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	Michael Vowles <michaelvowles571@gmail.com>
-Subject: [PATCH] drm/panfrost: Add support for Mali-G78
-Date: Thu, 31 Dec 2026 22:28:12 +1000
-Message-ID: <20261231122812.32826-1-michaelvowles571@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 0/3] ARM: EXYNOS: Fix Exynos4210 suspend and turn off
+ more supplies
+Message-ID: <20261231140453.GA83897@grimfrac.localdomain>
+References: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -108,90 +72,73 @@ List-Unsubscribe: <mailto:linux-samsung-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
 
-Mali-G78 is a Valhall v9 GPU that uses the Job Manager, like the already
-supported G57 and G68. It is found in the Google Tensor (gs101) SoC, among
-others.
++ CC: Marek Szyprowski
 
-GPU_ID reads 0x9202 on this hardware. The table entry uses 0x9002, as
-panfrost_model_cmp() masks out the minor architecture version and the
-architecture revision before comparing IDs.
+Hi Nicholas,
 
-Take the list of hardware issues from Arm's GPL kbase driver, where the G78
-is called tBEx. All revisions need the TTRX_2968_TTRX_3162 workaround, and
-r0p0 also has TTRX_3485. Unlike G57, G78 is not affected by TTRX_3076. The
-features tracked by panfrost are the same as for G57.
+This series conflicts with the the series Marek sent some weeks ago:
+https://lore.kernel.org/linux-samsung-soc/20261209115304.2507207-1-m.szyprowski@samsung.com/
 
-panfrost has no workaround for TTRX_3485 yet, so on r0p0 the flag only
-records the issue. The r0p1 GPU used for testing is not affected by it.
+Please change subjects to use `ARM: exynos:` instead of `ARM: EXYNOS:`
+prefix.  See commit 45984f0c70cc ("ARM: samsung: Rename Samsung and
+Exynos to lowercase") for rationale.
 
-Tested on a Google Pixel 6a (G78 r0p1, 20 cores) running a 7.0.6 kernel
-with out-of-tree gs101 platform support, using the same model, feature and
-issue definitions. OpenGL ES rendering works in an offscreen test and in a
-Wayland desktop session. On the drm-misc-next tree, this patch was only
-compiled.
+On Sat, Dec 26, 2026 at 11:55:09PM +0800, Nicholas Lim wrote:
+> Hi everyone,
+> 
+> LineageOS 17.0 on the Galaxy S II (GT-I9100) uses Samsung's 3.0 kernel,
+> which turns off VDD_ARM and VDD_INT in sleep. When I did the same on 6.18,
+> the device never woke up. Leaving them on works, but it didn't make sense to
+> me that the old kernel could do this and the new one can't.
+> 
+> The reason I found is that the L2 cache is not invalidated on resume.
+> The 3.0 kernel does that. Mainline did too, but it got lost in 2012.
+> Patch 1 adds it back.
+> 
+> Patch 2 is a separate bug in the same file. After one suspend,
+> CPU1 resumes from coupled AFTR into a corrupt context.
+> 
+> Patch 3 turns off VDD_ARM, VDD_INT and the GPU supply in sleep on the
+> Galaxy S II. It needs patch 1, or the device won't wake up.
+> 
+> I tested all three on my device, with a kernel based on the Android Common
+> Kernel (android17-6.18, 6.18.70). On mainline they are only build-tested.
 
-This patch and its description were prepared with an AI coding assistant
-(Claude), which compared the issue lists, wrote the table entries and ran
-the tests on the phone.
+Please test with a kernel that is at least based on up-to-date
+mainline Linux as well. How can you be sure the fix is needed in
+mainline if you have only tested Google's 6.18 android kernel?
+6.18(.0) was release more than a year ago.
 
-Signed-off-by: Michael Vowles <michaelvowles571@gmail.com>
----
- drivers/gpu/drm/panfrost/panfrost_features.h |  2 ++
- drivers/gpu/drm/panfrost/panfrost_gpu.c      |  3 +++
- drivers/gpu/drm/panfrost/panfrost_issues.h   | 10 ++++++++++
- 3 files changed, 15 insertions(+)
+Best regards,
+Henrik Grimler
 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_features.h b/drivers/gpu/drm/panfrost/panfrost_features.h
-index 34c6584..faf7c10 100644
---- a/drivers/gpu/drm/panfrost/panfrost_features.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_features.h
-@@ -123,6 +123,8 @@ enum panfrost_hw_feature {
- 
- #define hw_features_g68 hw_features_g57
- 
-+#define hw_features_g78 hw_features_g57
-+
- static inline bool panfrost_has_hw_feature(struct panfrost_device *pfdev,
- 					   enum panfrost_hw_feature feat)
- {
-diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
-index 6081b27..2c54f86 100644
---- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
-@@ -245,6 +245,9 @@ static const struct panfrost_model gpu_models[] = {
- 
- 	GPU_MODEL(g68, 0x9004,
- 		  GPU_REV(g68, 1, 0), GPU_REV(g68, 1, 1)),
-+
-+	GPU_MODEL(g78, 0x9002,
-+		  GPU_REV(g78, 0, 0), GPU_REV(g78, 0, 1), GPU_REV(g78, 1, 0)),
- 	{0},
- };
- 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_issues.h b/drivers/gpu/drm/panfrost/panfrost_issues.h
-index dd39946..117a250 100644
---- a/drivers/gpu/drm/panfrost/panfrost_issues.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_issues.h
-@@ -273,6 +273,16 @@ enum panfrost_hw_issue {
- 
- #define hw_issues_g68_r1p1 0
- 
-+#define hw_issues_g78 (\
-+	BIT_ULL(HW_ISSUE_TTRX_2968_TTRX_3162))
-+
-+#define hw_issues_g78_r0p0 (\
-+	BIT_ULL(HW_ISSUE_TTRX_3485))
-+
-+#define hw_issues_g78_r0p1 0
-+
-+#define hw_issues_g78_r1p0 0
-+
- static inline bool panfrost_has_hw_issue(const struct panfrost_device *pfdev,
- 					 enum panfrost_hw_issue issue)
- {
---
-2.43.0
-
-base-commit: f29e86608869f1f784b3572221dfd01fff8a64e8
+> I have not tested Exynos4412, so it would help if someone can.
+> 
+> I used an AI assistant (Claude Code) to help debug the hang,
+> to write the patches, and to script some of the tests.
+> 
+> Signed-off-by: Nicholas Lim <niclimcy@lineageos.org>
+> ---
+> Nicholas Lim (3):
+>       ARM: EXYNOS: Invalidate the L2 cache when resuming from sleep
+>       ARM: EXYNOS: Restore S5P_CENTRAL_SEQ_OPTION after suspend
+>       ARM: dts: samsung: exynos4210-i9100: Turn off VARM, VINT and G3D in sleep
+> 
+>  arch/arm/boot/dts/samsung/exynos4210-i9100.dts | 12 ++++++++++++
+>  arch/arm/mach-exynos/common.h                  |  1 +
+>  arch/arm/mach-exynos/sleep.S                   |  7 +++++++
+>  arch/arm/mach-exynos/suspend.c                 | 12 ++++++++++--
+>  4 files changed, 30 insertions(+), 2 deletions(-)
+> ---
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> change-id: 20261226-i9100-suspend-e3fe7c0d9520
+> 
+> Best regards,
+> -- 
+> Nicholas Lim <niclimcy@lineageos.org>
+> 
+> 
