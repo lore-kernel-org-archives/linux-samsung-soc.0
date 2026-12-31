@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798748979;
-	b=LH8iW27qv2jLEa8WJdMG3cscqZ232/czzb5eVw1iBBEv8e5nCdOlDdkECyQptP5/YFDJ
-	 qFL/sbFV9FSOn+E4oAt+aaNAQ6ysahUwDCIFJ3VEqB7fl7U6NnRqtMTOZx0z27znSxoAD
-	 ZtBChH1PySjCufZ7ieuPDAsv8OFIn9NTUUJ8Psu38f4XGfJYpL+NgS23ufrNpVadFJkrH
-	 c78SJUACiZ7LwZw+BEhMGaJc4MZms0RSgmEekUThsCGPTjInd58Q1R2/57huoaAIe7A5D
-	 b3smeGqthT/+nOuCTP+g9rrHcdkGTLDvBNxZFXDY6ZC1c4bcLoBmyH2tbKhpV/LEroA==
+	t=1798749075;
+	b=und5ZjKr6wydyMNGxQFXHfg4dYi96f/hLwiM1/bxm/BQk8VVwI1QAaISP6OBbpADbmeC
+	 KDaNmGEejrsD6jJSjuz6l+xkyxr42ac0fs+bbc+nqFzGqMR4LV+lMLHfdAoS1VqzwAolk
+	 fQdFbwGvrGdPGvJdp8WDXGj39dfZufkI0v4Z5gjVwX3iLX9mnZx2sXZjNHhn4vOE7zvBH
+	 f+vWt769jebjTh7rxi21Yyw0JrmY4OkLSAXiyD1HI9tosVgyBIo9yICciH2QZA/lDRbnX
+	 cNnx98HMAlADJRT/o1yxLeOBi9LI2rvshz0Me+LbDXehTkjy3TsrmOaQfMqicLbIG0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798748979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749075;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nLRw/9hHwAufgZYZsGS3lENBqmreRVQfp+ncgN2FZYU=;
-	b=Ue6nf+geNHex7S9qYx7BNS3RKUhgLE12rbqe7I+oDgll7FeoLv7WWc1OKBf+0Wr8SQj3
-	 M2X6nmNr4ljulrrrJmrwBlkEvqWKXIiHYb49/5IcME/d1OLsxLZt53bH1h/OsYc8K6iVT
-	 mxvxlm+Mj1cf1fCRIDdFVKE7uJs+q4DmHHzyn4vSjsv2I5H3ZFRP1Pxxj+h2YilBEN1jG
-	 2mhi46Hq78Pv1P1At/tmCUIV7TEjrEvo4qINfitqCXNszQqbg5ays9AYOw1VJxA1mvNhW
-	 Ul5bl5JGwr74/cn4VhvkqgJuixx5lpY9v3m7k2AOlBaN840+0G7epn6WWQbouOHSnyg==
+	bh=/hXhXwVYAiJb/Nvy1K9gGgdK42kXIQtb+tmvvU8rJSI=;
+	b=UoG5z0BvVqKdKyNovUMpjzGFslIi5kG/+Jt14q2fR2WD3TwYfQ9imHJFuKS28BD5J+Vx
+	 N2ChFbG6sGPO8lF2LSxSe3tT7nrWG4aW3i9vvqiQfpj5mVOrCtd8yy7zv3O17J2kgwIlm
+	 ClS6anOx4gae8sI1/eK/VsO8VWmeUPxOykfC/hcGJvojIKbIlg8qORM2b5HeTZ3oYCdU2
+	 qnbQs38pVXFnAWjN/YvKJ1KqJd3ts7lDM2TtnXaxKeAfmhs2d/RyGdwgxnDZ6gcxlFMTY
+	 Qcc+rUMS30KEDAWMI2Dfo5dqhZcfFRNGY9oudyfjdKSVjGu8e5GwF6Hd0Rxni0yGBMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PZU68+rU;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ekUKoJBd;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6E7606A683
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 20:29:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD6E7606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB323606A683
+	for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 20:31:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB323606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PZU68+rU
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38ab58f2d41so19528768eec.0
-        for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 12:29:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ekUKoJBd
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1d46385cc95so5895103c88.0
+        for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 12:31:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798748978; x=1799353778; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798749074; x=1799353874; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nLRw/9hHwAufgZYZsGS3lENBqmreRVQfp+ncgN2FZYU=;
-        b=PZU68+rUUj0BBsi+t0m3WGSqI249/5/xXCyCxXJbepVC7vYRO+CPFk8iqUgBMt5XPm
-         2J+TCadGPCMl+8CVFF2XTa0tuUG/smu5oK3YF1VRhPeMaPSeboPDVuuMu35baoEpfPSj
-         LRzxGsKTeAkJU9Ev1qH0TzProV0jhdgfFOAtg4Hd0rb4+d0SwLXUx2bBmF5t3kVqhJuK
-         SSUVZV2Zy15jVyNB5NojTqkQhLw7+3gowk+kAZe/E+6ml6/S6vC/D6AIv2qK21q0msTU
-         4S6FEhXfavfnKKBULdj5w/sypZxIH4EMdTfOiBWIluT5UULfgW+boqMvMfgFANh4qrQ2
-         TRmw==
+        bh=/hXhXwVYAiJb/Nvy1K9gGgdK42kXIQtb+tmvvU8rJSI=;
+        b=ekUKoJBdWP06cfL8FOlBSo9EhnIQxALdUJCR1sGmVSO+zjK3YaFpliFDJnKj4BJ+mi
+         yxZoRXcu+wgeELdtkXQBrAF6Ixwktfep3wcyNL23rY7yUm2T6UELZikXV1BTs6aqi8LZ
+         Jf/5wGLbY8uIw9P6QdcpsQKBXfyGWrm6wzBeL7YySEjutoDOwzG0khqzeQ41fCnwW7SC
+         ihoFIJ5oF/m9vHVa7frR5k/6Px3ejNJI12xZYFXUD4BCK11wnmNjak0hddHweaC5viv5
+         Bwd6pqZYXcsKS0Het2uBpLFw6VgFgOjjHcbJOaYoPZPKU/udE1tCvBT7d+DwZXSVPM9L
+         DaMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798748978; x=1799353778;
+        d=1e100.net; s=20260707; t=1798749074; x=1799353874;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nLRw/9hHwAufgZYZsGS3lENBqmreRVQfp+ncgN2FZYU=;
-        b=SotahOBpB13ajmmx2aGstBpGU6Lx//dA1VFTip+eskd2AZJT8mwtNQPgS35eXDSbH2
-         Er1j/a7MW8/JtVG9FYfxKi2iVpbOl2oP61p85PVB9KoJPNKdBNqFDPJWtqcxqb8crCml
-         3j/nWi+/fMa2xj2l19qaZPozrah6gJHhEi/r0cYd+7ll4GjjiETxum8zUukadc5TFzok
-         GBSnn4F1nD6etXSmjy/jL6RBok7luMeZ2PHBaC0vsKB/D+aX5qYrDJCeWUobHD/lmlWR
-         Zon77/TGSIRGyJzu3ayVMwLzpuqQcJWWTnrim+QqoKLC21/mFPjJFvvTDHx7antyUIDu
-         ouPg==
-X-Forwarded-Encrypted: i=1; AL+hErGEGVX/neZ7PgSBto1bPyTLKcPmduElop5eHvrlFBIIrlGrur6MdT1tdlFJ+hMovCVwAOX+mu1I5GabjzXttK3g0g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoApRS9yg2k68/5R8qZHyOrEWCOPH3x8DZfiIf+cqY9/cIzQRD
-	T7EJQpvhq3vHT48NWpJYNKzoaJ8omfmnlOcWgl3mGl8O3fJansfFmYerAYmqlR6Rp30=
-X-Gm-Gg: AZFdTZfA37OrCYpAaadREaAwDIHosLCl3J8prLz6EprBjY5EQRFXhe+f3dYLCB5JKxQ
-	1BtqOtxTo0d0JtkBdRUyuKyX0xcHTEpv67Mbqa6n/dbgTPoSP5s0dUS/jNZRV5A394blf+Uv9du
-	cN98pU4Ms2y2sjlBcY0Vhz3ChMTB+gvckmyxhOtBfJhHi6zAH7mOFXylqlxNGhLZwRkx3e33AKx
-	mXDaFNwdGymRhvZfe5yo0cLUB+TXMWybNSEAxG1U/LM/DbDy+ogMLceuIF6UuUMsUr+AvVReOjV
-	D9UVOUYnLK8LdVkYpEAhl/a/WTxcTNh0fjHGoIyGf4y+K452ARF7vT1IT2Ss80tiDj4f4MrecGI
-	Ayb5pOMhJzMzLjhUmepowyHIJPmSVu7IFKzOWA0S+E7uy/7xpqtEjZdc9br4nEFdRP160w2EDK+
-	IvUiZ7vT8WYKAqKUotnsxTiLlKHdPcv25eHBvrGkGBRQuLZuLEq9VcVZJqgLjlbmFgpd0J2Ou2z
-	sI++CmuR+G2EZgP3polBhuLAKioijeQNES18tgjLjM/Gn6NNre6xxIvopsniFbaz3XNZnoVccro
-	2hhOJ8g6alxCRs6n1ltlg0/YfV9qhLEKfNQ=
-X-Received: by 2002:a05:7300:f692:b0:38a:cbdb:3695 with SMTP id 5a478bee46e88-38b27896b1dmr47584861eec.8.1798748977806;
-        Thu, 31 Dec 2026 12:29:37 -0800 (PST)
+        bh=/hXhXwVYAiJb/Nvy1K9gGgdK42kXIQtb+tmvvU8rJSI=;
+        b=2Rneu7yaiImovEcn/n6Gwyyk0ZBx3LAQsMZACRD2G+8o79SO5u8Q5Pg1jhOkpB4O2W
+         XG2yldEzbbLtQ+mi8naW6CobNJkPeKDqD3fyAoPyPB2ruBRnQ1nz4BikA9x4b4cE7/7I
+         h/Ro6voV1zXYyIFarR53knjEdNMPlugsjLRopsAk60oL+MXrxJL3Q6vdrNb5ddcvud2E
+         aHMoAMW4mBTgDB/mVD1AkeYOl+I/3tdF7BcgEOyEOMD3WyHFoWpUS83Y5e6xsUUvJImI
+         u/m9/QQZmowtMx+2LeniwcQjSHHbpZYlMMdNlMYLNipe4NL0qaUSoUnxokb09nso2Tug
+         crHw==
+X-Forwarded-Encrypted: i=1; AL+hErEnSB+YUgGdE/uoS+eC9cvBAe5y7208zYI7NKYWJfQfGsn8cULRXifTaCl+mSsZHcnwudsi+Cs/3MlvD9RJDVtI6g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtM/fELH6r+ILaJvMR0GMyh9ajyjajo0GqSPoIjHgga9Ryfgj5
+	aAjUes13PYL2+fv00q3aRhi1hTeccVNvlbY5SF58mSrg/CPmPfSncvZU
+X-Gm-Gg: AZFdTZd2WYkYQ/OQYcm0XnSWInN5jaHquMrdoUbagdFo8quBMjXvwzTUX4MMUx+W4t7
+	PRcYYQYdxZd/bSIGJdst1OLHkVPPT8/rrgxBGnexpdE4zF7DIN8UkYhvo+9hHYISpT02Pub8hig
+	ns+knsRQ1EfmIX8FbYRANZPFJvjx2d1X+xU37LsAs8240uM3mfuHkyp5UA0tmKLDe95P9dfkL3l
+	WizXGO+awXeJQEn43usRczPn4QOpxBkec8XSv18Pdt3WV8WdOLMRAEpOthKhT3AAOUiLQRD4l6V
+	LcYT7a4sd6tBuHk56xuGQC1c+JZS+ldKmaT0k5SPb+BhRqmyc0g8i/hdYxh93VdtBU9WpP+toAk
+	q3hrSb/VAugCFnSUnSnV9WyGZyb47vskHN1iL8jJyYlPT3/u181RZ3w9cwMnRcrers3yYyGzLUa
+	kwf/0Nvuoir7NDEp381/YMG4dZfwZUGw+PaxaQUB0Kg2Itl4UtqQ6JuTW/sADats9FYPahmLxJy
+	6J3K25QeYo1866TAdNP72U5aflEmLOLI8UNlIULLx/hI7gcvr8rSJFKHLdh6rdiACHpX4dl36FD
+	56HfTajfuPyRaCJqM3urboNuiMAL50jzSGI=
+X-Received: by 2002:a05:701a:cbe2:10b0:144:fdf0:9d91 with SMTP id a92af1059eb24-1c9b8c27c9bmr28893673c88.24.1798749073977;
+        Thu, 31 Dec 2026 12:31:13 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm106315425c88.3.2026.12.31.12.29.33
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm106770349c88.15.2026.12.31.12.31.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:29:37 -0800 (PST)
+        Thu, 31 Dec 2026 12:31:13 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
 To: Inki Dae <inki.dae@samsung.com>,
 	Seung-Woo Kim <sw0312.kim@samsung.com>,
@@ -90,9 +90,9 @@ Cc: Alim Akhtar <alim.akhtar@samsung.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/exynos: fix G2D teardown after component master removal
-Date: Fri,  1 Jan 2027 04:29:31 +0800
-Message-ID: <20261231202931.3226161-1-0xbeac@gmail.com>
+Subject: [PATCH] drm/exynos: hdmi: free the IRQ before cancelling hotplug_work
+Date: Fri,  1 Jan 2027 04:31:07 +0800
+Message-ID: <20261231203107.3228185-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
@@ -105,70 +105,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-g2d_remove() frees the G2D cmdlist DMA allocation through
-g2d->drm_dev, but the component master may already have been unbound and
-freed the drm_device.  Free the cmdlist in g2d_unbind() while the DRM
-device is still alive, and clear g2d->drm_dev afterwards.
+hdmi_remove() cancels hotplug_work but leaves the devm HPD IRQ
+registered until devres teardown.  The IRQ handler can requeue
+hotplug_work after the cancellation, so the delayed work runs after the
+hdmi_context has been freed.
 
-The G2D IRQ is devm-managed and therefore stays active until after
-g2d_remove() returns, while g2d_remove() destroys the workqueue that the
-IRQ handler uses.  Free the IRQ before destroying the workqueue.
+Free the IRQ before cancelling hotplug_work.
 
-Also register the DMA device before allocating the cmdlist so the
-allocation and free use the same device.
-
-Fixes: d7f1642c90ab ("drm/exynos: add G2D driver")
+Fixes: 724fd140d568 ("drm/exynos: Debounce HDMI hotplug interrupts")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/gpu/drm/exynos/exynos_drm_g2d.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/exynos/exynos_hdmi.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-index 280c1a4..5dab63a 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
-@@ -1407,17 +1407,17 @@ static int g2d_bind(struct device *dev, struct device *master, void *data)
+diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exynos/exynos_hdmi.c
+index 4cf92f2..70a4f2e 100644
+--- a/drivers/gpu/drm/exynos/exynos_hdmi.c
++++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
+@@ -2091,6 +2091,8 @@ static void hdmi_remove(struct platform_device *pdev)
+ {
+ 	struct hdmi_context *hdata = platform_get_drvdata(pdev);
  
- 	g2d->drm_dev = drm_dev;
++	if (hdata->irq > 0)
++		devm_free_irq(&pdev->dev, hdata->irq, hdata);
+ 	cancel_delayed_work_sync(&hdata->hotplug_work);
  
--	/* allocate dma-aware cmdlist buffer. */
--	ret = g2d_init_cmdlist(g2d);
-+	ret = exynos_drm_register_dma(drm_dev, dev, &g2d->dma_priv);
- 	if (ret < 0) {
--		dev_err(dev, "cmdlist init failed\n");
-+		dev_err(dev, "failed to enable iommu.\n");
- 		return ret;
- 	}
- 
--	ret = exynos_drm_register_dma(drm_dev, dev, &g2d->dma_priv);
-+	/* allocate dma-aware cmdlist buffer. */
-+	ret = g2d_init_cmdlist(g2d);
- 	if (ret < 0) {
--		dev_err(dev, "failed to enable iommu.\n");
--		g2d_fini_cmdlist(g2d);
-+		dev_err(dev, "cmdlist init failed\n");
-+		exynos_drm_unregister_dma(drm_dev, dev, &g2d->dma_priv);
- 		return ret;
- 	}
- 	priv->g2d_dev = dev;
-@@ -1440,6 +1440,8 @@ static void g2d_unbind(struct device *dev, struct device *master, void *data)
- 
- 	cancel_work_sync(&g2d->runqueue_work);
- 	exynos_drm_unregister_dma(g2d->drm_dev, dev, &g2d->dma_priv);
-+	g2d_fini_cmdlist(g2d);
-+	g2d->drm_dev = NULL;
- }
- 
- static const struct component_ops g2d_component_ops = {
-@@ -1543,7 +1545,7 @@ static void g2d_remove(struct platform_device *pdev)
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
- 	pm_runtime_disable(&pdev->dev);
- 
--	g2d_fini_cmdlist(g2d);
-+	devm_free_irq(&pdev->dev, g2d->irq, g2d);
- 	destroy_workqueue(g2d->g2d_workq);
- 	kmem_cache_destroy(g2d->runqueue_slab);
- }
+ 	component_del(&pdev->dev, &hdmi_component_ops);
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
