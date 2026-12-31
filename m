@@ -1,68 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798725899;
-	b=NuXncED4URkDANdNZc7Ex713cskuZSc91KytjOzRiJ0kwQvYMhT9ZZWZ8J+GWmbJ3rOx
-	 aCrFTyBB4H7ZKPKpCjpG9T/CBmNrJAFO8f5mLAucZW/i3cRSHbWUlalJ0r6BM1ZUKkycR
-	 2BqN8xLATE9sdC59YtPzQIRxFmHODlPFmp2ct+/llPsXcupxhoxR+DX+ae+3Gchz0o+cQ
-	 Uq9sA5Lj21dPf3aJn642uY4X72tma1k9tKaQ2MwLHsC360X5wPvuHw0iY5qnDM5FaKP37
-	 XUJ+apcixOpkMZGDgb3w5RXyGdq0zzuy5WGTxelYxols81fB0sGw1zT9Mvytel8xCQw==
+	t=1798726854;
+	b=0TZgNCUbe3PoUJeCO0vq/MeOxi4lEEn/SZgvlRq5myQ0XyyVie1iPzh+qlLkai2ne+A2
+	 J/lnM4lL7ysaxqVSYyPkdQTWoUbF3xzk+ssyzrd+AaKsP3bXfE+ki2PoAXZ6HgAF1biVA
+	 v6IZDU6tlc44CNVQe3KTUU93nbgcXctaWXyi7PdXChcrPWkGzYu3GGBeAx1VvyjCV3Yp4
+	 LjgVXAJ/GVqx24b6uf/9kUfn+Ouf56ivJleO28kR5jFHJ2hbeUmcLq02r+8MyWzfhsxkl
+	 LFW3opUx1p+CnptA/xPHOpZe1N3CNhpxc4zslo5amdXlfj4MA9QzyW5J0fz1fUaODMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798725899;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726854;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EF0CtYw0QRLRC68w0x29MqoCdoa4Y11sc5iLR8HwiSE=;
-	b=2eto5pYtUTAWTWkuryq58Dnk/Z4/krW3IHoxdiQuMfoD7+loPtn7ZHtHfygNfeyGhWJ+
-	 jpbnZTF3+QB/vxQWfFINEUJ4iXGyhb7Y88OcXNP5FBKBlGrYSeCHT6g2sWUxaeK1rVYgR
-	 +EwIulFJy5gRWw86q4JlaEAwY8u+Fs5nNgMR1SyhBxbn1frzZR8GY9jZmSGp+9X03lIIt
-	 FtWUszVXTe2gaIPrj3yQKQo3CSnAVZwb3vQalfJn3ejluMf6StB47qi7E4cxk3M+EbfKv
-	 OHuqk5fDXCCQVnKNUa6fRtSEtfZIvfGoaDlenlNYvSzC6cRN1AMcGFjNuiZ4+m0lI6Q==
+	bh=MT3waekjPk70XQdnt6qhPVNmNorsC9Tj06P0y3IzFbM=;
+	b=flQUUP8h5e1HjT8rZvs+tDXbhUcm6b2QuA3l3V8HoDTA5kfznARClSWtJnGigQ2W21ci
+	 bzXGeEkmvVNuyGdC4cNxvc9LxbH6ciWEEr7XNEqIsc/lq7Ssd0jHZaXh4UvFFt3mI2K4P
+	 dEO4lSE3WwrbSCgnEcNrDEzz9237mWI4Yyox7HMzmsYl12lKknIXsa1M4lP8IdYNEL1mN
+	 n9w7EOu9vmvWHBJukxPygIAWoNyKbXTgYZYh3dgAaZQF2vIF2Dyj0HPIAm1LGHj3RRe8A
+	 vVTyo7T0vfwVDihUKZRr/tCnmRnccTPgbqVKr/CR7aN5/xwtRP9U/NAzlJmBuXjwFKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=grimler.se;
-	spf=pass smtp.mailfrom=grimler.se;
-	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=QSudNXtx;
-	arc=none smtp.remote-ip=95.215.58.50
-Received: from out-50.mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP3WAZAZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25580606A31F
-	for <linux-samsung-soc@vger.kernel.org>; Thu, 31 Dec 2026 14:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25580606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBE3606A683;
+	Thu, 31 Dec 2026 14:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=QSudNXtx
-X-Envelope-To: linux-samsung-soc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RIt1xgdAiFA6G8TJ0TIusk+Lme5/wovN+MemE81sbTY=;
- c=simple/simple; d=grimler.se;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798725895; v=1; x=1799330695;
- b=QSudNXtxI56Q+iK+AS4a9WSQn/+vSrD+hAi/YBZLeRC9re7ui5Mc/UMRA2nJOrDUXqPLNkLd
- GFcsrpAhu96EzEg5X0GwTA+ZhO5PAfpCS1QAEg41qFrDsnRY0cCx5g+PTmaufuC3E+PgQAoud8I
- xbqfJxarwfFrcGM5CS9LF5hA=
-X-Envelope-To: linux-samsung-soc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8e6361a914c18f83;
-	Thu, 31 Dec 2026 14:04:55 +0000
-X-Mizu-Trace-ID: 8e6361a914c18f83
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 31 Dec 2026 15:04:53 +0100
-From: Henrik Grimler <henrik@grimler.se>
-To: Nicholas Lim <niclimcy@lineageos.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/3] ARM: EXYNOS: Fix Exynos4210 suspend and turn off
- more supplies
-Message-ID: <20261231140453.GA83897@grimfrac.localdomain>
-References: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP3WAZAZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC2CE1F000DA;
+	Thu, 31 Dec 2026 14:20:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798726853;
+	bh=MT3waekjPk70XQdnt6qhPVNmNorsC9Tj06P0y3IzFbM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DP3WAZAZjzgdrG4+9fHA52gDqXG9imCfnh2ICjs4zZQf2SEjDK6e8zkj3hnJaB0wj
+	 xJMBA+2N8i44u+iwXnGGf9P+QatdQ0B0frpmU79Zx0pY2LlfOQ7U32sZOcoAcD5DEI
+	 MvDrIWk177C9l+jl10sVu+bUckcz1zVw7Ay95RHjA4KgU+oQnVYEgtKQsESoXw64vi
+	 lD1vIa2duRCi0uNbbiIJwrz5nW+nQ/E4/SAU0+PLuupWvkBCmZltgOFKBOi/8Vli82
+	 514FRkK2uUtM/ZDojd7HpF8dGvYcl60+u0FKiVdF8mYL5DOVesaVQ6WSZxqLJ+NukX
+	 3BrEezLHi4ITw==
+Date: Thu, 31 Dec 2026 08:20:47 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Trijal Saha <trijalsaha2012@gmail.com>
+Cc: luka.gejak@linux.dev, alim.akhtar@samsung.com, sboyd@kernel.org,
+	devicetree@vger.kernel.org, krzk@kernel.org, conor+dt@kernel.org,
+	linux-pm@vger.kernel.org, linux-clk@vger.kernel.org,
+	peter.griffin@linaro.org, bmasney+clk@redhat.com,
+	s.nawrocki@samsung.com, p.zabel@pengutronix.de,
+	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	cw00.choi@samsung.com, jbrunet+clk@baylibre.com, brgl@kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: clock: Describe the Samsung S5910 clock
+ buffer
+Message-ID: <179872684718.387282.12679149073681991011.robh@kernel.org>
+References: <20261231021553.365721-1-trijalsaha2012@gmail.com>
+ <20261231021553.365721-2-trijalsaha2012@gmail.com>
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -74,71 +65,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
+In-Reply-To: <20261231021553.365721-2-trijalsaha2012@gmail.com>
 
-+ CC: Marek Szyprowski
 
-Hi Nicholas,
-
-This series conflicts with the the series Marek sent some weeks ago:
-https://lore.kernel.org/linux-samsung-soc/20261209115304.2507207-1-m.szyprowski@samsung.com/
-
-Please change subjects to use `ARM: exynos:` instead of `ARM: EXYNOS:`
-prefix.  See commit 45984f0c70cc ("ARM: samsung: Rename Samsung and
-Exynos to lowercase") for rationale.
-
-On Sat, Dec 26, 2026 at 11:55:09PM +0800, Nicholas Lim wrote:
-> Hi everyone,
+On Wed, 30 Dec 2026 21:15:47 -0500, Trijal Saha wrote:
+> The S5910 buffers the reference clock of the Exynos modem, and draws
+> power from the battery even when the modem is off. Describe it, so that
+> the host can put it into low power mode at shutdown and take it out of
+> this mode before the modem starts.
 > 
-> LineageOS 17.0 on the Galaxy S II (GT-I9100) uses Samsung's 3.0 kernel,
-> which turns off VDD_ARM and VDD_INT in sleep. When I did the same on 6.18,
-> the device never woke up. Leaving them on works, but it didn't make sense to
-> me that the old kernel could do this and the new one can't.
-> 
-> The reason I found is that the L2 cache is not invalidated on resume.
-> The 3.0 kernel does that. Mainline did too, but it got lost in 2012.
-> Patch 1 adds it back.
-> 
-> Patch 2 is a separate bug in the same file. After one suspend,
-> CPU1 resumes from coupled AFTR into a corrupt context.
-> 
-> Patch 3 turns off VDD_ARM, VDD_INT and the GPU supply in sleep on the
-> Galaxy S II. It needs patch 1, or the device won't wake up.
-> 
-> I tested all three on my device, with a kernel based on the Android Common
-> Kernel (android17-6.18, 6.18.70). On mainline they are only build-tested.
-
-Please test with a kernel that is at least based on up-to-date
-mainline Linux as well. How can you be sure the fix is needed in
-mainline if you have only tested Google's 6.18 android kernel?
-6.18(.0) was release more than a year ago.
-
-Best regards,
-Henrik Grimler
-
-> I have not tested Exynos4412, so it would help if someone can.
-> 
-> I used an AI assistant (Claude Code) to help debug the hang,
-> to write the patches, and to script some of the tests.
-> 
-> Signed-off-by: Nicholas Lim <niclimcy@lineageos.org>
+> Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
+> Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+> Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 > ---
-> Nicholas Lim (3):
->       ARM: EXYNOS: Invalidate the L2 cache when resuming from sleep
->       ARM: EXYNOS: Restore S5P_CENTRAL_SEQ_OPTION after suspend
->       ARM: dts: samsung: exynos4210-i9100: Turn off VARM, VINT and G3D in sleep
+>  .../bindings/clock/samsung,s5910.yaml         | 45 +++++++++++++++++++
+>  1 file changed, 45 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/clock/samsung,s5910.yaml
 > 
->  arch/arm/boot/dts/samsung/exynos4210-i9100.dts | 12 ++++++++++++
->  arch/arm/mach-exynos/common.h                  |  1 +
->  arch/arm/mach-exynos/sleep.S                   |  7 +++++++
->  arch/arm/mach-exynos/suspend.c                 | 12 ++++++++++--
->  4 files changed, 30 insertions(+), 2 deletions(-)
-> ---
-> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-> change-id: 20261226-i9100-suspend-e3fe7c0d9520
-> 
-> Best regards,
-> -- 
-> Nicholas Lim <niclimcy@lineageos.org>
-> 
-> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
