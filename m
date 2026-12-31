@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798728752;
-	b=qAnBUBRY4MrEUV8fillwVEQzZkovM0xFZMw3Tcady0K9AlujqFBSww+X0J+JCdLA5Nvc
-	 q4E+7b/cP2QSoKyMGSoULXh8hhoYO98AsTNKWgtQfdzw5tnu1Fl665BgGdcIlgYYjOMOv
-	 ds7UFQYuhOyjgdzjwIT/LLnkCo8FiIYnOCRSe6DvS6Br40M77sgC7QPw/x7jqEbhJ9fEz
-	 +EZEIobYfHn7SDALuTXq9PjNU5UmhSKxtnGaRE3nkkKmwbvWZKAThhzBtoSjHv/0/t7jq
-	 T+c40cgwq8c14ys1ORU76PPwlTjN05qGozop/4UuWDuE9H1S4fncJsWG7bhviQbR3WA==
+	b=kvSCI/Jd0+ay2MlYrK85pMJExP66s7t9o5HoPspnjNrS4o6SmsY7EX+isnEDRj9cMxUi
+	 k9ZSKYKGiDRCcXHT/C9H9URxEEvtDEogbooXkcvBwm6vrbiP2/KQLZV4G5ZjtnEKGdGmh
+	 M4mWBB3/TZv/BsbzM2638KbTm0JDgZj3P63zEc9pKFP3dDJl7WvozeOxVra9s2yTFOKY5
+	 Oi1tqRbHYJ5X8GZpHN1ETx3iPAONMUBjGBc2l7s8OCthGy10Dow1fBe6auQyC6wChHf3t
+	 t+8QLUJwPQokU7yWW4nZGxac+IKtCn9h4hV9F/IaqR+wzlfULTCzEN1hKgFwXdMjJXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798728752;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=b86PA423j9sojL0HGzxaJdjXoVA02/f4Un5q7iQrPkM=;
-	b=nL8/5QTTCK7x2d15zL5fRU6fL1A5hNOXxNXJPMNNoN+d1J3Z9JSVrPBIqU5ewRP+MzAl
-	 aAn6kOE5GJucE2u5NHGvpysoMdajnRl3XNUecRRezCtct+bycDhBzb90UDhfBWEFPW/yS
-	 AAKOii6wvMZcX5XEsBUe/q81sHR2uA4Skf9x/wjYbDreve55Cxrs9D62okTVsoRWRYq0k
-	 /+QU+lx04dDW9cxS85Gqvh7hlrEv5LbaX9rptt9hWCgoahzaUxHJLk49Jx+/HwO1cUoU8
-	 qS1E7u5a7IDdaVlxdO/AqaI+xlLBA6qekDemBR4UFaxdTTpAU6hAY36YuxARu34qCZw==
+	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
+	b=NbZYolRsajYtxn6CwU0tBiGHtJfxpe5y1/MgFPMg+N5LCc6ZHme2wzJcemt7cwSTclRl
+	 KJoTI/VlLrS7euQQdDkZYA53lcMbNH4mwAYPPH56Iix8wNVdhgcg6RggPvHoGVtO/1MBt
+	 mdpDRkab8NIegzWo+McLyBEoW/PjSGKAFOsvTxAPEa4GaDB4mx92YzBCfq8ueM3lpbmUY
+	 LRJrUhCwCpKKYDYC+g8e9MAUNUmVUXP329ZO4DYF++CpFv4N8GqnROuN+nRdNhPlAnwuI
+	 ptjpfg5EcnRquwnYyNufeXHwGTxaSCqJ6dApZxRhVEE7UMY3ipgnizPneSwqegfPx/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeLlOK+d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuYj+Zn9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC33606A696;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53700606A68F;
 	Thu, 31 Dec 2026 14:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeLlOK+d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuYj+Zn9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798728752;
-	b=GW4fX//nd/6h7RGyasywnXz804467HewTr15t+X5BJUD+g5N190b0bukb38SU8F2sOUj
-	 CwTsIP7ro+7FGzeQP3Tmdta0Z+cusjynlqvMVBY6/iNZxUSKo84FR+62bYhx7XWY5I2iq
-	 jEEhx+eCvLfvTTmn55HCwQbsF1739bLLVP5IpEefc7B6RBofxkoIv2wFecUAyC3hVCxvS
-	 tvDImD2mfTQGjNDwWOW3svjGJoBM2bR2CzC270iyrZNFMfiGz25W+7wrv5B8ruE8t7r4f
-	 8nhj2/mB5l1Mu6rUZfdLZjIqAoc1c6wsWSuuyWf3oKUT7epRi/DIyrsUsuoYvYD/lgA==
+	b=eecixVuaRpvJEmFjnRjoMzaOVkD0skXWIbYp0OMWvnulzsC+OZBlUgYAgvr1O7Hu/gNj
+	 fQZJTFzEgm1Eib82KuHMx7892mGe0TXzdJdX3CSEa38+r6hB333IxermCwUnXlmO0tXDM
+	 M+WAdcOjrpMhH3LBYT+cSBM4wJgN+BMB3BjSQKwUbKdoKe9Un9lccRWllTqTLftSSSyPx
+	 S8y47V4078oMHMD4U0tbrXuQvxFeiG2oj1kdrDiVqz4Bh+/x21+HG6wrs+/McEHYGPPjH
+	 f3MjRVCQ1IRb2ppwKZHlonvBBwkv+COpW+a5s/gXeuZjw7AYa0M73jO7GRLssietMag==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798728752;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=b86PA423j9sojL0HGzxaJdjXoVA02/f4Un5q7iQrPkM=;
-	b=Hp1O+IwigAuDKuhpaLgcw0H57PkLNyfLjeOgYCIiqvPDvufyH9+0Yzt8YLdpSGiH+GWV
-	 CQUqNI3YGxU3WtRKnATc6XcpexkGjd38EjksPGo7en0T8LXJbBaeryokY5kOstf0cK6Kw
-	 7vJD8hnXoRCqDuJMK7ON0R0vqygl8JaytAzY5vZkFWRwqRQOF4du3eu0t3ZrdQ4yU+Vt5
-	 vtp3NInLoqMAul+RhG2vwNci5PDXvh4BXOTALWD13xrs3JJv+/iJc31ZumaJdow4Az48p
-	 lGhH5G0+AuiiPRIfBkjhMY7u38ixj/7YCysmCPz+z3ojyRgh+GLY7ol+1xWnGqoZs9Q==
+	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
+	b=U/50gAGJflF5FIuY1y17SxbHhpbu3fOusjMmJFYkVOLmd7tUr9TI9jGtde9i2sWr/M1I
+	 cpiL9pXEARMDiXfaDM1pkpLM9m07LApp3zt93BTZzTA1WcOrd2WhntrcAnumoxAUOBs/3
+	 0WddVdg2WEQrvi1QeSayMkTcm6LXAKDVKROru2+hNvESUJeU0RaZTpl26KYrCdtrbQYXQ
+	 +zZlrQiMkV6gF5HITOn9m8D/Eb6dIIP1QhurNCXB36l/0LBmkPlE4JGcuCPa6EAm4X7Li
+	 1+gE4/c0pkuAHEBy8WUwRJBwTKZeeZzHU1/UcCMrlhhR/TRFXARgiAL9cflS2ZnYDkQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E6D491F000E4;
+	by smtp.kernel.org (Postfix) with ESMTPS id A57641F000DE;
 	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798728752;
-	bh=b86PA423j9sojL0HGzxaJdjXoVA02/f4Un5q7iQrPkM=;
+	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GeLlOK+dDWYkztXxJ98aNvkuKWwRkjT+SkSmlzSJhNbFBbygsEuNX/JjxqRbTOlca
-	 ge7vdI4OlQYQZIlwGe/dGAdU8zkB5AYo54tr5rZMpxMUqq2X0k7KkCjefy55mkSjoX
-	 nUAaVfUIhUW60LYL1DXIpad7D8Po/ZzZeU2Ebo/2STpRbW8af+zOctpu4guEpciQgd
-	 uLerj5rdbOaxOmDOYF6L2PDdRuywkiOUqfLyw9UeLbAexLBSrMqOJ68725j1sevXup
-	 /NFjGgcS3gI+/E2Cx3vjgclLF9Er+A6YWTPRfvpETIX1uZKzxLEjoRef6Z2HsvtF/u
-	 2JA5utGdAwqfQ==
+	b=OuYj+Zn9zu8sR8joM29mq4ZgVruGx79B8S4vOw9EV3k85ueYaM6T8dQiq2K3Y29nx
+	 GmkhhSu+FvEiOCF7XQjC+UsjRf3xQs0tcIkYYHyG7dtdmn/JwLnIXdP7O0GvWyU3k0
+	 l+rdecxh3U083SQGS11I/geuAIx08rs/r4N/hanDfAfxypoXL/AOKLuHTvWRrHifBP
+	 LUbErKB5BEfnDK3O0XfN3oxIV35TDb5OdNJ8HNkibytW0mhWLcXWPct+k1qfGLNzVQ
+	 rAkcGMkeKEGL7QzKKCgdNbTNB+VTP9YL5WiD+xBXIV+D3cnsyaHe+cbX0h+NalH2vL
+	 sf0wj39J7RHdw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 751D458EFC;
+	by lkml.kernel.org (Postfix) with ESMTP id 339FB58EF8;
 	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
 From: Soheyb Boulaa via B4 Relay <devnull+commits.soheyb.dev@kernel.org>
-Date: Thu, 31 Dec 2026 15:52:28 +0100
-Subject: [PATCH v4 3/3] phy: exynos5-usbdrd: fix HS phy init count
- imbalance on Exynos2200
+Date: Thu, 31 Dec 2026 15:52:27 +0100
+Subject: [PATCH v4 2/3] phy: exynos5-usbdrd: return the Exynos2200
+ high-speed phy init error
 X-Mailing-List: linux-samsung-soc@vger.kernel.org
 List-Id: <linux-samsung-soc.vger.kernel.org>
 List-Post: <mailto:linux-samsung-soc@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-samsung-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-phy-exynos2200-init-v4-3-c70b649173f1@soheyb.dev>
+Message-Id: <20261231-phy-exynos2200-init-v4-2-c70b649173f1@soheyb.dev>
 References: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
 In-Reply-To: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
 To: Vinod Koul <vkoul@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>
@@ -95,16 +95,16 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
  Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>, linux-phy@lists.infradead.org, 
  linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Soheyb Boulaa <commits@soheyb.dev>, 
- stable@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1981; i=commits@soheyb.dev;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2093; i=commits@soheyb.dev;
  h=from:subject:message-id;
- bh=lS7tTMA5l+vG+0gQK3b6JTvdepX/8T23OyByA3H87ko=;
- b=owGbwMvMwCVm2Sc2W/aqVjjjabUkhmyzHN1QmbYHkRuXrkrZO1Us5g3D2SsfZRgUivW2lRcsv
- r7s397NHaUsDGJcDLJiiiyqnYfkl7WxTmkKaZGBmcPKBDKEgYtTAC6ykOGvbClT/3Ru0cVTdrYW
- /9TdHnUtvm0vx+6tjQxP+nZKrXpnzvA/+FfF5BhJjomdiV+ur5q0zn33s2+7NB6euaZfcmOJh4o
- LAwA=
+ bh=evd97yGNhrBLndep+Nhfu2KHblhwavVED9osb5AYeC4=;
+ b=owGbwMvMwCVm2Sc2W/aqVjjjabUkhmyzHN1rundFvZl7rZ5NKOhMPMPCZnpsUugB1d4TqgtlT
+ Kv980w7SlkYxLgYZMUUWVQ7D8kva2Od0hTSIgMzh5UJZAgDF6cATORCEMN/V7MYB92eG3diN7N+
+ m+pw/6vSCeN4j89zPynudn/IcMHnAMMv5t0MN/+uyOD6NDest33WLjnRabLsgWnsciLZQjc5dyp
+ zAQA=
 X-Developer-Key: i=commits@soheyb.dev; a=openpgp;
  fpr=2589C21FA68605948254841C398E169B1DD52A57
 X-Endpoint-Received: by B4 Relay for commits@soheyb.dev/default with
@@ -115,52 +115,56 @@ Content-Transfer-Encoding: 7bit
 
 From: Soheyb Boulaa <commits@soheyb.dev>
 
-exynos2200_usbdrd_utmi_init() calls phy_init() on the high-speed phy,
-but exynos2200_usbdrd_phy_exit() never calls phy_exit() on it. The init
-count of the high-speed phy therefore never drops back to zero: after
-the first init, every later phy_init() of it returns early, and its
-clocks and supplies stay enabled across an exit of the UTMI phy.
+exynos2200_usbdrd_utmi_init() ignores the result of phy_init() on the
+high-speed phy and returns 0. When the high-speed phy fails to
+initialize, the UTMI phy thus counts as initialized, and the controller
+goes on with a high-speed phy that is not set up.
 
-When the high-speed phy loses power while the controller is suspended,
-it is thus not set up again on resume, and the DWC3 core soft reset
-times out:
+Return the result of phy_init(), so that a failed init of the
+high-speed phy fails the init of the UTMI phy, and power the UTMI phy
+down in that case, as when the clocks fail to enable. The clocks go off
+on both paths, so the result is checked after they are disabled.
 
-  dwc3 11210000.usb: DWC3 controller soft reset failed
-
-Exit the high-speed phy when the UTMI phy exits, last, once the rest of
-the exit has succeeded: the phy core counts a failed exit as no exit,
-so the high-speed phy has to stay initialized along with the UTMI phy.
+The next patch, which exits the high-speed phy with the UTMI phy, relies
+on the result: an exit after a failed init would otherwise take the init
+count of the high-speed phy below zero.
 
 Fixes: cc52a697f87e ("phy: exynos5-usbdrd: support Exynos USBDRD 3.2 4nm controller")
-Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-phy/sashiko-outbox-205724@kernel.org/
 Signed-off-by: Soheyb Boulaa <commits@soheyb.dev>
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 ---
- drivers/phy/samsung/phy-exynos5-usbdrd.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/phy/samsung/phy-exynos5-usbdrd.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 2efe21811..92afba85f 100644
+index 647bf3fe1..2efe21811 100644
 --- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
 +++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -1511,8 +1511,15 @@ static int exynos2200_usbdrd_phy_exit(struct phy *phy)
- 	clk_bulk_disable_unprepare(phy_drd->drv_data->n_clks, phy_drd->clks);
- 
- 	exynos5_usbdrd_phy_isol(inst, true);
--	return regulator_bulk_disable(phy_drd->drv_data->n_regulators,
--				      phy_drd->regulators);
-+	ret = regulator_bulk_disable(phy_drd->drv_data->n_regulators,
-+				     phy_drd->regulators);
-+	if (ret)
-+		return ret;
-+
-+	if (inst->phy_cfg->id == EXYNOS5_DRDPHY_UTMI)
-+		return phy_exit(phy_drd->hs_phy);
-+
-+	return 0;
+@@ -1370,9 +1370,7 @@ static const struct phy_ops exynos7870_usbdrd_phy_ops = {
+ static int exynos2200_usbdrd_utmi_init(struct exynos5_usbdrd_phy *phy_drd)
+ {
+ 	/* Configure non-Samsung IP PHY, responsible for UTMI */
+-	phy_init(phy_drd->hs_phy);
+-
+-	return 0;
++	return phy_init(phy_drd->hs_phy);
  }
  
- static const struct phy_ops exynos2200_usbdrd_phy_ops = {
+ static void exynos2200_usbdrd_link_init(struct exynos5_usbdrd_phy *phy_drd)
+@@ -1476,7 +1474,10 @@ static int exynos2200_usbdrd_phy_init(struct phy *phy)
+ 
+ 	clk_bulk_disable_unprepare(phy_drd->drv_data->n_clks, phy_drd->clks);
+ 
+-	return ret;
++	if (ret)
++		goto power_down;
++
++	return 0;
+ 
+ power_down:
+ 	exynos5_usbdrd_phy_isol(inst, true);
 
 -- 
 2.56.1
